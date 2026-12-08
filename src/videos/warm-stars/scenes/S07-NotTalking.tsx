@@ -113,4 +113,4 @@ export const S07NotTalking: React.FC = () => {
 };
 
 /** Where the lens sits when the dive starts (for the zDive focus). */
-export const S07_LENS_FOCUS = { x: 0.47, y: 0.5 };
+export const S07_LENS_FOCUS = { x: 0.5, y: 0.73 };
