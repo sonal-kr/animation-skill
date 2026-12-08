@@ -30,7 +30,7 @@ export const EarthLimb: React.FC<{ cx: number; cy: number; r: number; drift: num
   const px = (u: number, speed = 1) => ((((u - drift * speed) % W) + W) % W) - 600;
   return (
     <>
-      <Glow x={cx} y={top + r * 0.04} radius={r * 0.55} color="#34E8F5" core="#A8FFE0" intensity={0.35} halo={1.5} />
+      <Glow x={cx} y={top + r * 0.06} radius={Math.min(520, r * 0.25)} color="#34E8F5" core="#A8FFE0" intensity={0.22} halo={1.6} />
       <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
         <defs>
           <radialGradient id={`${id}-ocean`} cx="40%" cy="0%" r="65%">

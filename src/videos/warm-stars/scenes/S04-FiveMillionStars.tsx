@@ -26,7 +26,7 @@ const fmt = (n: number) => n.toLocaleString("en-US");
 const TEAM: { id: string; look: CharacterLook; x: number; y: number; h: number; facing: 1 | -1 }[] = [
   { id: "astro-a", x: 150, y: 1190, h: 660, facing: 1, look: { gender: "female", skin: "umber", hairStyle: "curly", hairColor: "black", wardrobe: "labCoat", glasses: true } },
   { id: "astro-b", x: 1780, y: 1190, h: 660, facing: -1, look: { gender: "male", skin: "tan", hairStyle: "short", hairColor: "darkBrown", wardrobe: "labCoat", facialHair: "beard" } },
-  { id: "astro-c", x: 1180, y: 930, h: 360, facing: -1, look: { gender: "male", skin: "porcelain", hairStyle: "short", hairColor: "ginger", wardrobe: "cozy", colors: { top: "#FFC93A", bottom: "#3A1E9E" } } },
+  { id: "astro-c", x: 1180, y: 930, h: 360, facing: 1, look: { gender: "male", skin: "porcelain", hairStyle: "short", hairColor: "ginger", wardrobe: "cozy", colors: { top: "#FFC93A", bottom: "#3A1E9E" } } },
 ];
 
 export const S04FiveMillionStars: React.FC = () => {
@@ -86,7 +86,7 @@ export const S04FiveMillionStars: React.FC = () => {
     const look = [
       [{ frame: 0, pose: "idle" as const }, { frame: L(W2.searched), pose: { ...POSES.curious, headTurn: 0.5, headTilt: -8 } }, { frame: at[0] + 4, pose: "shocked" as const }, { frame: at[0] + 46, pose: { ...POSES.triumphant, headTurn: 0.4 } }, { frame: L(W2.theOne), pose: { ...POSES.curious, headTurn: 0.5 } }],
       [{ frame: 0, pose: "idle" as const }, { frame: L(W2.searched) + 10, pose: { ...POSES.thinking, headTurn: -0.4 } }, { frame: at[0] + 8, pose: "shocked" as const }, { frame: at[0] + 50, pose: { ...POSES.explaining, headTurn: -0.4 } }],
-      [{ frame: 0, pose: "idle" as const }, { frame: L(W2.searched) + 4, pose: { ...POSES.curious, headTilt: -10 } }, { frame: at[0] + 2, pose: { ...POSES.pointing, armL: 150, foreL: 10, headTilt: -12 } }],
+      [{ frame: 0, pose: "idle" as const }, { frame: L(W2.searched) + 4, pose: { ...POSES.curious, headTilt: -10 } }, { frame: at[0] + 2, pose: { ...POSES.curious, armL: 138, foreL: 12, armR: 12, foreR: 8, headTilt: -12, headTurn: -0.3, smile: 0.6 } }],
     ];
     return look[k];
   };
@@ -105,7 +105,9 @@ export const S04FiveMillionStars: React.FC = () => {
       </DepthLayer>
       <DepthLayer depth="subject" parallax={0.6}>
         <div style={{ position: "absolute", inset: 0, transform: `translateY(${orbitY}px) scale(${orbitS})`, transformOrigin: `${C.x}px ${C.y}px` }}>
-          <EarthLimb cx={760} cy={2900} r={2100} drift={frame * 1.4} id="s04earth" />
+          <div style={{ position: "absolute", inset: 0, opacity: Math.min(1, reveal * 1.6) }}>
+            <EarthLimb cx={760} cy={2900} r={2100} drift={frame * 1.4} id="s04earth" />
+          </div>
           {/* field of view toward the centre star */}
           <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: 0.25 * scopeIn }}>
             <path d={`M 1236 664 L ${C.x - 30} ${C.y - 40} L ${C.x + 30} ${C.y + 40} Z`} fill="#2FE8F5" />
