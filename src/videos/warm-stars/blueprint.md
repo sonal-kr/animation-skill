@@ -192,29 +192,33 @@ lead's "So what if they're just not talking?" by match-morphing out of the dark 
 
 | scene | frames (global) | seconds | emotion | world mode | camera grammar | exit |
 |---|---|---|---|---|---|---|
-| S04 Five Million Stars | 2344 – 3004 | 39.07 – 50.07 | curiosity → discovery | labViolet (night-dome) | through-frame POV (dome slit) | zDive(warm story star → wall screen) |
-| S05 Maybe Not | 2964 – 3898 | 49.40 – 64.97 | excitement → deflation → intrigue | magentaPlasma (cosy interior) | isometric cutaway | whip right (day slabs) |
+| S04 Five Million Stars | 2344 – 3004 | 39.07 – 50.07 | curiosity → discovery | labViolet (orbit → lab) | orbital wide → tilt-down into lab wide | zDive(warm star on lab wall screen → station screen) |
+| S05 Maybe Not | 2964 – 3898 | 49.40 – 64.97 | excitement → deflation → intrigue | magentaPlasma (station interior over Earth) | isometric cutaway | whip right (day slabs) |
 | S06 Point a Giant Dish | 3872 – 5034 | 64.53 – 83.90 | familiar idea → the catch: silence | dayBloom → night | tracking side-scroll → rising pull-out | matchMorph(dark lamp) → Part 3 |
 
 Check: modes labViolet → magentaPlasma → dayBloom · grammar never repeats · transitions zDive, whip, (matchMorph out).
 
 ### S04 · Five Million Stars
-**Core idea:** a real survey of ~5 million stars turned up seven that look like the swarm story. **Metaphor:** looking up
-through an observatory dome slit; a cyan sweep scans the sky band by band while a counter rolls to 5,000,000; seven stars
-flare warm; a lavender ghost of the Part 1 swarm settles round the centre one. The 5M → 7 *filter* is held back for ~7:30.
+**Core idea:** a real survey of ~5 million stars turned up seven that look like the swarm story. **Metaphor (revised 2026-12-09 per user notes):**
+a space telescope in Earth orbit looks at the sky; its data beams down and the camera drops into a big astronomy lab where
+a team of three astronomers watches its live sky on a huge wall screen; a cyan sweep scans it while a counter rolls to
+5,000,000; seven stars flare warm and the team reacts; a lavender ghost of the Part 1 swarm settles round the centre one.
+The 5M → 7 *filter* is held back for ~7:30.
 **Beats:** 0 orb → real star (in-scene match-morph) · 2387 "2024" chip · 2464 pull-back reveals dome · 2541 shutters slam
 wider, 3 sweeps + counter · 2752 seven flare (4 f cascade), others dim (ripple) · 2858 ghost swarm · 2771→ push → zDive.
-**Character:** none (the camera is "us").
-**Fingerprint:** `labViolet · through-frame POV · dome slit + seven warm stars · centre/low · zDive(warm story star)`
+**Characters:** three astronomers (reacting, no lines): umber-skinned woman with curly hair + glasses (lab coat), tan man
+with beard (lab coat), ginger man in a yellow sweater who points at the screen.
+**Fingerprint:** `labViolet · orbital wide → lab wide · orbit telescope + lab wall screen · centre/low · zDive(warm star on wall screen)`
 
 ### S05 · Maybe Not
 **Core idea:** probably not aliens, but how we found them, what they are and what they'd see of us is a stranger story.
-**Metaphor:** isometric cutaway observatory room; the warm star on the wall screen; an "ALIENS?" dial whose needle is the
+**Metaphor (revised 2026-12-09):** isometric cutaway of a space-station module (padded walls, rails, porthole, trusses +
+solar wings) drifting slowly while Earth scrolls by underneath; the lead floats gently inside; the warm star on the wall screen; an "ALIENS?" dial whose needle is the
 narrator's tone; three story cards pop out of the screen and stack into one.
 **Beats:** 2997 lead jumps (shocked), speaks; 3098 needle slams YES + sparks · 3150 → MAYBE, 3241 → NO, lead deflates ·
 3329 / 3430 / 3531 cards pop · 3733 cards stack, needle wobbles, seal slams · whip right.
 **Character:** lead (option C), speaking "Wait. Actual aliens?", then reacting (sad → sheepish → curious → thinking).
-**Fingerprint:** `magentaPlasma · isometric cutaway · ALIENS? dial + story cards · left-third/mid · whip(day slabs)`
+**Fingerprint:** `magentaPlasma · isometric cutaway · station module over Earth + ALIENS? dial · left-third/mid · whip(day slabs)`
 
 ### S06 · Point a Giant Dish
 **Core idea:** we've listened by radio since 1960, but a message only works if someone is sending one to us right now.

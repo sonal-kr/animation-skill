@@ -20,6 +20,6 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - warm-stars · S03 · voidNight · top-down map · mirror swarm ring → story orb · centre-left/none · matchMorph(story orb→survey star)
 
 <!-- warm-stars (video 2), part 2 -->
-- warm-stars · S04 · labViolet · through-frame POV · dome slit + seven warm stars · centre/low · zDive(warm story star)
-- warm-stars · S05 · magentaPlasma · isometric cutaway · ALIENS? dial + story cards · left-third/mid · whip(day slabs)
+- warm-stars · S04 · labViolet · orbital wide → lab wide · orbit telescope + lab wall screen · centre/low · zDive(warm star on wall screen)
+- warm-stars · S05 · magentaPlasma · isometric cutaway · station module over Earth + ALIENS? dial · left-third/mid · whip(day slabs)
 - warm-stars · S06 · dayBloom · tracking side-scroll · dish row → silent transmitter · left-third/low · matchMorph(dark lamp)
