@@ -1,0 +1,57 @@
+# Cloud test frames: renders a handful of stills of one composition on a GitHub machine
+# and attaches them to the run as the "stills" artifact (PNG, half scale by default).
+#
+#   gh workflow run stills.yml -f composition=WarmStars-P2 -f frames="0 240 600"
+#   gh run download <run-id> -n stills -D out/stills/<tag>
+
+name: stills
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: Composition id (e.g. WarmStars-P2)
+        required: true
+      frames:
+        description: Space-separated frame numbers (composition-local)
+        required: true
+      scale:
+        description: Still scale (0.5 = 960x540)
+        default: "0.5"
+
+permissions:
+  contents: read
+
+jobs:
+  stills:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with: { lfs: true }
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install project
+        run: |
+          npm ci --no-audit --no-fund
+          fix() {
+            [ -f "node_modules/$1/package.json" ] || return 0
+            [ -d "node_modules/$2" ] && return 0
+            v=$(node -p "require('./node_modules/$1/package.json').version")
+            npm i --no-save --no-audit --no-fund "$2@$v"
+          }
+          fix @rspack/binding @rspack/binding-linux-x64-gnu
+          fix @remotion/renderer @remotion/compositor-linux-x64-gnu
+      - name: Render stills
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+          FRAMES: ${{ inputs.frames }}
+          STILL_SCALE: ${{ inputs.scale }}
+        run: node scripts/stills.mjs "$COMPOSITION" out/stills $FRAMES
+      - uses: actions/upload-artifact@v7
+        with:
+          name: stills
+          path: out/stills/*.png
+          retention-days: 3

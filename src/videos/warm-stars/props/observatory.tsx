@@ -1,12 +1,10 @@
 /**
  * Warm Stars — S04 props: the survey sky (dense galactic band + seven warm candidates),
- * the observatory dome interior seen from below (open slit), and the telescope.
+ * the ghost of the Part 1 swarm and the story-orb dot.
  * Deterministic: seeded random only.
  */
 import React from "react";
-import { rand, breathe, rgba, mix, shade, light, Glow } from "../../../components/hybrid-kit";
-
-export const SLIT = { x0: 600, x1: 1320, top: -120, bottom: 870, r: 70 };
+import { rand, breathe, rgba, mix, Glow } from "../../../components/hybrid-kit";
 
 /** Seven candidates (sky coordinates, 1920×1080). #3 is the story star at frame centre. */
 export const SEVEN = [
@@ -127,82 +125,6 @@ export const GhostSwarm: React.FC<{ x: number; y: number; frame: number; o: numb
         const a = rand(`gs-a${k}`, 0, Math.PI * 2) + frame * 0.012 * Math.pow(30 / r, 1.5);
         return <rect key={k} x={x + Math.cos(a) * r - 3} y={y + Math.sin(a) * r - 1.2} width={6} height={2.4} rx={1.2} fill={k % 4 ? "#E4DEFF" : "#FFE36A"} />;
       })}
-    </svg>
-  );
-};
-
-/** Dome interior seen from the floor: walls + meridian ribs, an open slit, lit edges. `open` 0..1 widens it. */
-export const DomeInterior: React.FC<{ open: number; frame: number }> = ({ open, frame }) => {
-  const cx = 960;
-  const half = ((SLIT.x1 - SLIT.x0) / 2) * (0.86 + 0.14 * open);
-  const x0 = cx - half;
-  const x1 = cx + half;
-  const { top, bottom, r } = SLIT;
-  const slit = `M ${x0} ${top} L ${x1} ${top} L ${x1} ${bottom - r} Q ${x1} ${bottom} ${x1 - r} ${bottom} L ${x0 + r} ${bottom} Q ${x0} ${bottom} ${x0} ${bottom - r} Z`;
-  const outer = "M -400 -400 L 2320 -400 L 2320 1480 L -400 1480 Z";
-  const vp = { x: 960, y: -1500 };
-  return (
-    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
-      <defs>
-        <radialGradient id="dome-g" cx="50%" cy="35%" r="80%">
-          <stop offset="0" stopColor="#6A3BE0" />
-          <stop offset="0.45" stopColor="#4A23B8" />
-          <stop offset="1" stopColor="#1E0C66" />
-        </radialGradient>
-        <clipPath id="dome-walls">
-          <path d={`${outer} ${slit}`} clipRule="evenodd" />
-        </clipPath>
-      </defs>
-      <path d={`${outer} ${slit}`} fill="url(#dome-g)" fillRule="evenodd" />
-      <g clipPath="url(#dome-walls)">
-        {/* meridian ribs converging overhead */}
-        {Array.from({ length: 13 }, (_, i) => {
-          const bx = -500 + i * 245;
-          const c = { x: (bx + vp.x) / 2 + (bx - 960) * 0.25, y: 400 };
-          return (
-            <g key={i}>
-              <path d={`M ${bx} 1500 Q ${c.x} ${c.y} ${vp.x} ${vp.y}`} stroke="#2A1280" strokeWidth={34} fill="none" />
-              <path d={`M ${bx - 9} 1500 Q ${c.x - 9} ${c.y} ${vp.x} ${vp.y}`} stroke="#8A5BF0" strokeOpacity={0.35} strokeWidth={8} fill="none" strokeLinecap="round" />
-            </g>
-          );
-        })}
-        {/* ring beam at the dome base */}
-        <ellipse cx={960} cy={1210} rx={1300} ry={260} fill="none" stroke="#2A1280" strokeWidth={60} />
-        <ellipse cx={960} cy={1196} rx={1300} ry={260} fill="none" stroke="#8A5BF0" strokeOpacity={0.4} strokeWidth={10} />
-        {/* small work lights on the ring */}
-        {[260, 620, 1300, 1660].map((x, i) => (
-          <circle key={x} cx={x} cy={i % 3 === 0 ? 1000 : 965} r={9} fill="#FFC93A" opacity={0.55 + 0.45 * Math.sin(frame / 14 + i)} />
-        ))}
-      </g>
-      {/* lit slit edges (starlight rim) + shutter lips */}
-      <path d={slit} fill="none" stroke="#B3A4F5" strokeWidth={10} strokeOpacity={0.7} />
-      <path d={slit} fill="none" stroke="#1E0C66" strokeWidth={36} strokeOpacity={0.5} transform="translate(0 4)" />
-      {[x0 - 34, x1 + 34].map((x, i) => (
-        <rect key={i} x={x - 22} y={-200} width={44} height={bottom + 140} rx={22} fill={i ? shade("#4A23B8", 0.05) : light("#4A23B8", 0.04)} />
-      ))}
-    </svg>
-  );
-};
-
-/** Telescope tube on its pier, pointing up into the slit. */
-export const Telescope: React.FC<{ angle: number; frame: number; drop?: number }> = ({ angle, frame, drop = 0 }) => {
-  const base = { x: 1250, y: 1060 };
-  const len = 400;
-  const w = 130;
-  return (
-    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: drop, overflow: "visible" }}>
-      {/* pier */}
-      <path d={`M ${base.x - 120} 1120 L ${base.x - 60} ${base.y - 40} L ${base.x + 60} ${base.y - 40} L ${base.x + 120} 1120 Z`} fill="#2A1280" />
-      <rect x={base.x - 70} y={base.y - 70} width={140} height={44} rx={22} fill="#3A1E9E" />
-      <g transform={`translate(${base.x} ${base.y - 60}) rotate(${angle})`}>
-        <rect x={-w / 2} y={-len} width={w} height={len} rx={w / 2} fill="#3A1E9E" />
-        <rect x={-w / 2 + 14} y={-len + 30} width={22} height={len - 80} rx={11} fill="#6A3BE0" opacity={0.7} />
-        <rect x={w / 2 - 22} y={-len + 30} width={10} height={len - 80} rx={5} fill="#1E0C66" opacity={0.6} />
-        <rect x={-w / 2 - 12} y={-len - 10} width={w + 24} height={70} rx={35} fill="#4A23B8" />
-        <rect x={-w / 2} y={-len - 4} width={w} height={14} rx={7} fill="#2FE8F5" opacity={0.6 + 0.2 * Math.sin(frame / 20)} />
-        <rect x={-w / 2 - 20} y={-150} width={w + 40} height={56} rx={28} fill="#2A1280" />
-        <circle cx={0} cy={-122} r={14} fill="#FFC93A" opacity={0.8} />
-      </g>
     </svg>
   );
 };

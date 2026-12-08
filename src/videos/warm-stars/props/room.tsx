@@ -1,5 +1,5 @@
 /**
- * Warm Stars — S05 props: an isometric cutaway observatory room (magentaPlasma, cosy interior),
+ * Warm Stars — S05 props: an isometric cutaway space-station module (magentaPlasma, cosy interior),
  * the wall screen showing the warm candidate, the "ALIENS?" dial, and the three story cards.
  * Isometric axes: a → down-left, b → down-right (from the back floor corner), h → up.
  */
@@ -39,7 +39,7 @@ const Box: React.FC<{ a0: number; a1: number; b0: number; b1: number; h: number;
   </>
 );
 
-/** Room shell: floor, two walls with cut edges, rug, desk, shelf. */
+/** Station module shell: hull underside, floor, two padded walls with cut hull edges, rails, porthole, desk, shelf. */
 export const RoomShell: React.FC<{ frame: number }> = ({ frame }) => {
   const T = 26; // wall thickness
   const BT = iso(0, 0, WALL_H);
@@ -47,8 +47,9 @@ export const RoomShell: React.FC<{ frame: number }> = ({ frame }) => {
   const RT = iso(0, RIGHT_LEN, WALL_H);
   return (
     <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
-      {/* island slab under the room */}
-      <polygon points={pts([iso(LEFT_LEN + 40, -40), iso(LEFT_LEN + 40, RIGHT_LEN + 40), iso(-40, RIGHT_LEN + 40), iso(-40, -40)])} fill="#12042A" transform="translate(0 40)" />
+      {/* pressure hull under the floor (the cut shows its thickness) */}
+      <polygon points={pts([iso(LEFT_LEN + 24, -24), iso(LEFT_LEN + 24, RIGHT_LEN + 24), iso(-24, RIGHT_LEN + 24), iso(-24, -24)])} fill="#8A7EA8" transform="translate(0 56)" />
+      <polygon points={pts([iso(LEFT_LEN + 24, -24), iso(LEFT_LEN + 24, RIGHT_LEN + 24), iso(-24, RIGHT_LEN + 24), iso(-24, -24)])} fill="#D8D0E8" transform="translate(0 30)" />
       {/* floor */}
       <polygon points={pts([iso(0, 0), iso(LEFT_LEN, 0), iso(LEFT_LEN, RIGHT_LEN), iso(0, RIGHT_LEN)])} fill="#3A0A3E" />
       {Array.from({ length: 8 }, (_, i) => (
@@ -67,10 +68,34 @@ export const RoomShell: React.FC<{ frame: number }> = ({ frame }) => {
       <polygon points={pts([iso(0, 0), iso(0, RIGHT_LEN), RT, BT])} fill="#4A1270" />
       <polygon points={pts([iso(0, 0), iso(0, RIGHT_LEN), iso(0, RIGHT_LEN, 60), iso(0, 0, 60)])} fill="#3A0A3E" />
       {/* cut edges (wall tops + ends) */}
-      <polygon points={pts([LT, BT, { x: BT.x, y: BT.y - T * 0.6 }, { x: LT.x - T * 0.5, y: LT.y - T * 0.3 }])} fill="#E05BFF" />
-      <polygon points={pts([BT, RT, { x: RT.x + T * 0.5, y: RT.y - T * 0.3 }, { x: BT.x, y: BT.y - T * 0.6 }])} fill="#C23BE8" />
-      <polygon points={pts([iso(LEFT_LEN, 0), LT, { x: LT.x - T * 0.5, y: LT.y - T * 0.3 }, { x: iso(LEFT_LEN, 0).x - T * 0.5, y: iso(LEFT_LEN, 0).y - T * 0.3 }])} fill="#8A3BFF" />
-      <polygon points={pts([iso(0, RIGHT_LEN), RT, { x: RT.x + T * 0.5, y: RT.y - T * 0.3 }, { x: iso(0, RIGHT_LEN).x + T * 0.5, y: iso(0, RIGHT_LEN).y - T * 0.3 }])} fill="#2A0838" />
+      <polygon points={pts([LT, BT, { x: BT.x, y: BT.y - T * 1.2 }, { x: LT.x - T, y: LT.y - T * 0.6 }])} fill="#F2ECFA" />
+      <polygon points={pts([BT, RT, { x: RT.x + T, y: RT.y - T * 0.6 }, { x: BT.x, y: BT.y - T * 1.2 }])} fill="#D8D0E8" />
+      <polygon points={pts([iso(LEFT_LEN, 0), LT, { x: LT.x - T, y: LT.y - T * 0.6 }, { x: iso(LEFT_LEN, 0).x - T, y: iso(LEFT_LEN, 0).y - T * 0.6 }])} fill="#B9AFC9" />
+      <polygon points={pts([iso(0, RIGHT_LEN), RT, { x: RT.x + T, y: RT.y - T * 0.6 }, { x: iso(0, RIGHT_LEN).x + T, y: iso(0, RIGHT_LEN).y - T * 0.6 }])} fill="#8A7EA8" />
+      {/* padded wall panels */}
+      {Array.from({ length: 5 }, (_, i) =>
+        [0, 1].map((r) => {
+          const a0 = 30 + i * 122;
+          const h0 = 40 + r * 190;
+          return <polygon key={`pl${i}${r}`} points={pts([iso(a0, 0, h0), iso(a0 + 104, 0, h0), iso(a0 + 104, 0, h0 + 170), iso(a0, 0, h0 + 170)])} fill="#7A2AAE" opacity={0.55} />;
+        }),
+      )}
+      {Array.from({ length: 6 }, (_, i) =>
+        [0, 1].map((r) => {
+          const b0 = 20 + i * 116;
+          const h0 = 40 + r * 190;
+          return <polygon key={`pr${i}${r}`} points={pts([iso(0, b0, h0), iso(0, b0 + 98, h0), iso(0, b0 + 98, h0 + 170), iso(0, b0, h0 + 170)])} fill="#5A1A86" opacity={0.5} />;
+        }),
+      )}
+      {/* handrails */}
+      <line x1={iso(40, 0, 205).x} y1={iso(40, 0, 205).y} x2={iso(600, 0, 205).x} y2={iso(600, 0, 205).y} stroke="#FFC93A" strokeWidth={10} strokeLinecap="round" />
+      <line x1={iso(0, 590, 120).x} y1={iso(0, 590, 120).y} x2={iso(0, 700, 120).x} y2={iso(0, 700, 120).y} stroke="#FFC93A" strokeWidth={10} strokeLinecap="round" />
+      {/* porthole on the right wall: Earth below */}
+      <ellipse cx={iso(0, 650, 290).x} cy={iso(0, 650, 290).y} rx={44} ry={60} fill="#D8D0E8" transform={`rotate(-14 ${iso(0, 650, 290).x} ${iso(0, 650, 290).y})`} />
+      <ellipse cx={iso(0, 650, 290).x} cy={iso(0, 650, 290).y} rx={33} ry={47} fill="#0C0A2A" transform={`rotate(-14 ${iso(0, 650, 290).x} ${iso(0, 650, 290).y})`} />
+      <ellipse cx={iso(0, 650, 290).x + 6} cy={iso(0, 650, 290).y + 30} rx={34} ry={20} fill="#3B8CE8" opacity={0.9} />
+      {/* cable run along the floor seam */}
+      <path d={`M ${iso(600, 0, 6).x} ${iso(600, 0, 6).y} L ${iso(0, 0, 6).x} ${iso(0, 0, 6).y} L ${iso(0, 110, 6).x} ${iso(0, 110, 6).y}`} stroke="#2FD5F5" strokeWidth={6} strokeLinecap="round" fill="none" opacity={0.6} />
       {/* screen glow pooled on the floor */}
       <ellipse cx={iso(150, 330).x} cy={iso(150, 330).y} rx={260} ry={90} fill={rgba("#FF8A3A", 0.1 + 0.03 * Math.sin(frame / 11))} />
       {/* desk under the screen */}

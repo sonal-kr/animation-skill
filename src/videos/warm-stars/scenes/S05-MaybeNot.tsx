@@ -1,7 +1,7 @@
 /**
  * S05 · Maybe Not (global 2964–3898, offset 2964)
- * magentaPlasma, cosy-interior shift · isometric cutaway of a small observatory room.
- * The dive opens on the warm star on the wall screen; the lead jumps: "Wait. Actual aliens?" and the
+ * magentaPlasma, cosy-interior shift · isometric cutaway of a space-station module orbiting slowly over Earth.
+ * The dive opens on the warm star on the module's wall screen (Earth scrolls by below the station); the lead jumps: "Wait. Actual aliens?" and the
  * ALIENS? dial slams to YES. "Maybe not. Probably not." swings it back to NO while she deflates.
  * Three story cards pop out of the screen, then stack into one ("a much stranger story") → whip right.
  */
@@ -11,7 +11,8 @@ import {
   TactileStage, DepthLayer, ExperiencerCharacter, ContactShadow, ImpactBurst, Glow,
   springAt, springTrack, breathe, POSES, type CharacterLook,
 } from "../../../components/hybrid-kit";
-import { RoomShell, WallScreen, AliensDial, StoryCard, PlasmaNight, screenCentre, iso, LEFT_LEN, WALL_H } from "../props/room";
+import { RoomShell, WallScreen, AliensDial, StoryCard, PlasmaNight, screenCentre, iso, LEFT_LEN, RIGHT_LEN, WALL_H } from "../props/room";
+import { EarthLimb, TrussWing } from "../props/orbit";
 import { W2, P2 } from "../cues";
 import { LEAD } from "../lead";
 
@@ -60,26 +61,40 @@ export const S05MaybeNot: React.FC = () => {
     { frame: L(W2.thats) + 6, value: { x: 190, y: -30, push: 0.2, roll: 0 }, preset: "TACTILE_WEIGHT" },
   ]);
   const landing = L(W2.wait) + 18;
+  // the station drifts slowly; Earth scrolls underneath (orbit)
+  const drift = { x: -frame * 0.05, rot: -0.6 + frame * 0.0012 };
+  const float = 10 + 8 * breathe(frame, fps, 3.2, "float");
+  const BT = iso(0, 0, 250);
 
   return (
     <TactileStage mode="magentaPlasma" camera={{ ...cam, roll: cam.roll + 0.3 * breathe(frame, fps, 8, "s05roll") }} baseColor="#1A0838" palette={{ shadow: "#12042A", accents: ["#FF3DF0", "#FFE36A", "#2FD5F5"] }} vignette={0.45}>
       <DepthLayer depth="farSky">
         <PlasmaNight frame={frame} fps={fps} />
+        <EarthLimb cx={960} cy={2560} r={1900} drift={frame * 1.1} id="s05earth" night={0.5} />
+      </DepthLayer>
+      <DepthLayer depth="background" parallax={0.7}>
+        <div style={{ position: "absolute", inset: 0, transform: `translateX(${drift.x}px) rotate(${drift.rot}deg)`, transformOrigin: "860px 560px" }}>
+          <TrussWing a={BT} b={{ x: BT.x - 0.866 * 980, y: BT.y - 0.5 * 980 }} wing={300} frame={frame} />
+          <TrussWing a={BT} b={{ x: BT.x + 0.866 * 980, y: BT.y - 0.5 * 980 }} wing={300} frame={frame} flip />
+          <TrussWing a={iso(LEFT_LEN, 0, 200)} b={{ x: iso(LEFT_LEN, 0, 200).x - 0.866 * 520, y: iso(LEFT_LEN, 0, 200).y + 0.5 * 520 }} wing={200} frame={frame} />
+          <TrussWing a={iso(0, RIGHT_LEN, 200)} b={{ x: iso(0, RIGHT_LEN, 200).x + 0.866 * 520, y: iso(0, RIGHT_LEN, 200).y + 0.5 * 520 }} wing={200} frame={frame} flip />
+        </div>
       </DepthLayer>
 
       <DepthLayer depth="subject">
+        <div style={{ position: "absolute", inset: 0, transform: `translateX(${drift.x}px) rotate(${drift.rot}deg)`, transformOrigin: "860px 560px" }}>
         <RoomShell frame={frame} />
         <WallScreen frame={frame} fps={fps} glow={1} />
         <Glow x={sc.x} y={sc.y} radius={70} color="#FF8A3A" core="#FFE9D6" intensity={0.3} halo={2.6} />
         <AliensDial needle={needle} yes={yes} />
         {yes > 0.01 ? <Glow x={dialC.x} y={dialC.y - 60} radius={120} color="#FF3DF0" core="#FFFFFF" intensity={0.4 * yes} halo={2.4} /> : null}
         <ImpactBurst at={L(W2.aliens) + 6} x={dialC.x + 60} y={dialC.y - 120} color="#FF3DF0" radius={160} particles={12} seed="dialyes" />
-        <ContactShadow x={FEET.x} y={FEET.y} width={160} color="#12042A" />
+        <ContactShadow x={FEET.x} y={FEET.y} width={160} color="#12042A" height={float} />
         <ImpactBurst at={landing} x={FEET.x} y={FEET.y} color="#E05BFF" dust="#3A0A3E" radius={140} particles={10} flatten={0.4} seed="leadland" />
         <ExperiencerCharacter
           id="viewer"
           x={FEET.x}
-          y={FEET.y}
+          y={FEET.y - float}
           height={420}
           look={LEAD as CharacterLook}
           rim="#FF3DF0"
@@ -96,6 +111,7 @@ export const S05MaybeNot: React.FC = () => {
             { frame: L(W2.thats), pose: { ...POSES.thinking, smile: 0.5, headTurn: 0.5 } },
           ]}
         />
+        </div>
       </DepthLayer>
 
       <DepthLayer depth="overlayFx" parallax={1.2}>
