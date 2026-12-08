@@ -4,14 +4,18 @@
  * each later part continues from the previous part's last scene.
  */
 import React from "react";
-import { AbsoluteFill, Audio, staticFile } from "remotion";
+import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1 } from "./cues";
+import { P1, P2 } from "./cues";
 import { S01NineHundredLightYears } from "./scenes/S01-NineHundredLightYears";
 import { S02MirrorOne } from "./scenes/S02-MirrorOne";
 import { S03TenThousandYears } from "./scenes/S03-TenThousandYears";
 import { Part1Sound } from "./sound/Part1Sound";
+import { S04FiveMillionStars } from "./scenes/S04-FiveMillionStars";
+import { S05MaybeNot } from "./scenes/S05-MaybeNot";
+import { S06PointAGiantDish } from "./scenes/S06-PointAGiantDish";
+import { Part2Sound } from "./sound/Part2Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -45,4 +49,43 @@ export const WarmStarsPart1: React.FC<{ timeline: Timeline | null }> = ({ timeli
       <Part1Sound timeline={timeline} />
     </AbsoluteFill>
   </VoiceoverProvider>
+);
+
+/** Part 2: S04 → zDive → S05 → whip → S06. Opens on the last image of Part 1 (the story orb) and morphs it in-scene. */
+export const Part2Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S04-five-million-stars",
+        durationInFrames: P2.S04.duration,
+        node: <S04FiveMillionStars />,
+        out: { kind: "zDive", frames: P2.S04.out, props: { focusX: 0.5, focusY: 0.5, openX: 0.594, openY: 0.562, depth: 10, rim: "#FF8A3A" } },
+      },
+      {
+        id: "S05-maybe-not",
+        durationInFrames: P2.S05.duration,
+        node: <S05MaybeNot />,
+        out: { kind: "whip", frames: P2.S05.out, props: { direction: "right", slabColors: ["#3FF0D0", "#FFC72C", "#4FB548"] } },
+      },
+      { id: "S06-point-a-giant-dish", durationInFrames: P2.S06.duration, node: <S06PointAGiantDish /> },
+    ]}
+  />
+);
+
+/**
+ * Part 2 composition. Everything inside the outer Sequence runs on GLOBAL frames (voiceover, amplitude,
+ * sound cues); the scenes sit in a nested Sequence starting at P2.start so they get local frames.
+ */
+export const WarmStarsPart2: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P2.start} durationInFrames={P2.start + P2.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("warm-stars/voiceover-amp.wav")}>
+        <Sequence from={P2.start} durationInFrames={P2.total} name="part-2">
+          <Part2Scenes />
+        </Sequence>
+        <Audio src={staticFile("warm-stars/voiceover.mp3")} />
+        <Part2Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
 );

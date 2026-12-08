@@ -68,3 +68,83 @@ export const W = {
 
 /** global → local for a scene */
 export const local = (globalFrame: number, offset: number) => globalFrame - offset;
+
+/**
+ * Part 2 layout (global frames): Part 2 runs 2344–5034 (39.07–83.90 s).
+ * S04 → zDive(40) → S05 → whip(26) → S06. Offsets are global, so scenes use L(g) = g − offset.
+ */
+export const P2 = {
+  start: 2344,
+  S04: { offset: 2344, duration: 660, out: 40 },
+  S05: { offset: 2964, duration: 934, out: 26 },
+  S06: { offset: 3872, duration: 1162 },
+  total: 2690,
+} as const;
+
+/** Part 2 word onsets (global frames) */
+export const W2 = {
+  but: f(39.3),
+  y2024: f(39.78),
+  aTeam: f(41.06),
+  astronomers: f(41.7),
+  searched: f(42.34),
+  about: f(42.98),
+  million: f(43.38),
+  stars: f(44.34),
+  starsEnd: f(45.14),
+  found: f(45.46),
+  seven: f(45.86),
+  that: f(46.27),
+  look: f(46.59),
+  theOne: f(47.63),
+  started: f(48.34),
+  building: f(48.74),
+  around: f(49.14),
+  aroundEnd: f(49.78),
+  // S05
+  wait: f(49.95),
+  actual: f(50.98),
+  aliens: f(51.63),
+  aliensEnd: f(52.34),
+  maybe: f(52.5),
+  not1: f(52.98),
+  probably: f(54.02),
+  not2: f(54.5),
+  howWe: f(55.49),
+  them1: f(56.53),
+  whatThey: f(57.17),
+  really: f(57.81),
+  andWhat: f(58.85),
+  sayAbout: f(59.49),
+  ifAliens: f(60.13),
+  lookedBack: f(60.85),
+  thats: f(62.21),
+  stranger: f(63.41),
+  story: f(63.97),
+  storyEnd: f(64.61),
+  // S06
+  so: f(64.93),
+  exist: f(66.37),
+  how: f(67.33),
+  find: f(68.29),
+  most: f(69.33),
+  radio: f(70.21),
+  point: f(71.22),
+  giantDish: f(71.7),
+  sky: f(72.58),
+  listen: f(73.22),
+  message1: f(74.02),
+  weve: f(74.83),
+  since: f(75.7),
+  y1960: f(76.02),
+  but2: f(77.38),
+  catch: f(77.94),
+  aMessage: f(78.74),
+  only: f(79.3),
+  someone: f(80.42),
+  sending: f(80.98),
+  toUs: f(81.86),
+  right: f(82.74),
+  now: f(83.22),
+  nowEnd: f(83.78),
+} as const;

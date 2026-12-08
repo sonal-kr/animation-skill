@@ -183,3 +183,53 @@ Ledger check: shares with kit-showcase S2 = 1 (grammar) · with S01 = 1 (mode) �
 - SFX (subtle, from the free library): long whoosh on the pull-away · low boom on the star's arrival · soft clunk on the
   gauge · fizz/pop on the gauge cap · button press + launch rumble · paper unfold rustle · light chime on starlight ·
   quick ticks on the counter · a soft "rewind" swell on "made up".
+
+---
+
+## Part 2 arc (39.07 – 83.90 s · global 2344 – 5034 · comp `WarmStars-P2`)
+Approved 2026-12-09 (storyboard page "Warm Stars Part 2"). Cut after "…right now." (0.24 s pause); Part 3 opens on the
+lead's "So what if they're just not talking?" by match-morphing out of the dark ON AIR lamp.
+
+| scene | frames (global) | seconds | emotion | world mode | camera grammar | exit |
+|---|---|---|---|---|---|---|
+| S04 Five Million Stars | 2344 – 3004 | 39.07 – 50.07 | curiosity → discovery | labViolet (night-dome) | through-frame POV (dome slit) | zDive(warm story star → wall screen) |
+| S05 Maybe Not | 2964 – 3898 | 49.40 – 64.97 | excitement → deflation → intrigue | magentaPlasma (cosy interior) | isometric cutaway | whip right (day slabs) |
+| S06 Point a Giant Dish | 3872 – 5034 | 64.53 – 83.90 | familiar idea → the catch: silence | dayBloom → night | tracking side-scroll → rising pull-out | matchMorph(dark lamp) → Part 3 |
+
+Check: modes labViolet → magentaPlasma → dayBloom · grammar never repeats · transitions zDive, whip, (matchMorph out).
+
+### S04 · Five Million Stars
+**Core idea:** a real survey of ~5 million stars turned up seven that look like the swarm story. **Metaphor:** looking up
+through an observatory dome slit; a cyan sweep scans the sky band by band while a counter rolls to 5,000,000; seven stars
+flare warm; a lavender ghost of the Part 1 swarm settles round the centre one. The 5M → 7 *filter* is held back for ~7:30.
+**Beats:** 0 orb → real star (in-scene match-morph) · 2387 "2024" chip · 2464 pull-back reveals dome · 2541 shutters slam
+wider, 3 sweeps + counter · 2752 seven flare (4 f cascade), others dim (ripple) · 2858 ghost swarm · 2771→ push → zDive.
+**Character:** none (the camera is "us").
+**Fingerprint:** `labViolet · through-frame POV · dome slit + seven warm stars · centre/low · zDive(warm story star)`
+
+### S05 · Maybe Not
+**Core idea:** probably not aliens, but how we found them, what they are and what they'd see of us is a stranger story.
+**Metaphor:** isometric cutaway observatory room; the warm star on the wall screen; an "ALIENS?" dial whose needle is the
+narrator's tone; three story cards pop out of the screen and stack into one.
+**Beats:** 2997 lead jumps (shocked), speaks; 3098 needle slams YES + sparks · 3150 → MAYBE, 3241 → NO, lead deflates ·
+3329 / 3430 / 3531 cards pop · 3733 cards stack, needle wobbles, seal slams · whip right.
+**Character:** lead (option C), speaking "Wait. Actual aliens?", then reacting (sad → sheepish → curious → thinking).
+**Fingerprint:** `magentaPlasma · isometric cutaway · ALIENS? dial + story cards · left-third/mid · whip(day slabs)`
+
+### S06 · Point a Giant Dish
+**Core idea:** we've listened by radio since 1960, but a message only works if someone is sending one to us right now.
+**Metaphor:** a sunny valley; a giant dish slams up, swivels, listens; the camera trucks along one dish per decade, all
+static; on the catch it rises into night to a far world whose ON AIR lamp is dark; the path "to us" lights up empty and
+the signal goes flat.
+**Beats:** 3896 "?" bubble · 4213 dish slams up (dust, trees shiver) · 4274 swivel · 4394 listening rings + SIGNAL readout
+· 4490 truck 1960 → Today · 4643 stop kick, static freezes · 4677 rise + zoom out · 4912 path draws · 4965 NOW, flat line ·
+push in on the lamp.
+**Character:** none.
+**Fingerprint:** `dayBloom · tracking side-scroll · dish row → silent transmitter · left-third/low · matchMorph(dark lamp)`
+
+## Sound plan (Part 2)
+Music bed 2 "Survey" (`scripts/compose-warm-stars-audio-p2.mjs` → music-p2.wav): Part 1's held A fades; curious plucked
+arpeggio under the scan; seven bells on "found seven"; brassy stab under "Actual aliens?"; descending plucks on "maybe
+not… probably not"; G minor(maj7) mystery turn on "stranger story"; sparse D pulse in the valley; one low note after the
+catch, near-silence on "right now". SFX: scan sweeps, counter ticks, seven pings, dive/whip whooshes, landing, dial click,
+card pops, dish boom, servo hum, radio static, stop click, path ping, lamp switch click.
