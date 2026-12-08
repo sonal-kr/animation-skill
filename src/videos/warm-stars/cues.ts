@@ -148,3 +148,71 @@ export const W2 = {
   now: f(83.22),
   nowEnd: f(83.78),
 } as const;
+
+/**
+ * Part 3 layout (global frames): Part 3 runs 5034–6989 (83.90–116.48 s).
+ * S07 → zDive(40, thermal-camera lens) → S08 → matchMorph(32, her warm head → round window) → S09.
+ */
+export const P3 = {
+  start: 5034,
+  S07: { offset: 5034, duration: 430, out: 40 },
+  S08: { offset: 5424, duration: 992, out: 32 },
+  S09: { offset: 6384, duration: 605 },
+  total: 1955,
+} as const;
+
+/** Part 3 word onsets (global frames) */
+export const W3 = {
+  // S07 (lead: "So what if they're just… not talking?")
+  so: f(84.02),
+  just: f(84.91),
+  not: f(85.46),
+  talking: f(85.94),
+  talkingEnd: f(86.66),
+  then: f(86.82),
+  look: f(87.3),
+  something: f(87.7),
+  cant: f(88.42),
+  hide: f(88.82),
+  their: f(89.62),
+  heat: f(89.94),
+  heatEnd: f(90.66),
+  // S08
+  heres: f(90.98),
+  rule: f(91.46),
+  everything: f(92.34),
+  energy: f(93.54),
+  every: f(94.34),
+  machine: f(94.66),
+  city: f(95.46),
+  living: f(96.18),
+  ends: f(97.06),
+  leaking: f(97.7),
+  asHeat: f(98.66),
+  energy2: f(99.34),
+  never: f(100.06),
+  disappears: f(100.63),
+  disappearsEnd: f(101.5),
+  phone: f(102.15),
+  warm1: f(102.78),
+  laptop: f(103.67),
+  warm2: f(104.47),
+  you: f(105.27),
+  warm3: f(105.91),
+  warm3End: f(106.47),
+  // S09
+  a: f(106.7),
+  civilization: f(106.94),
+  different: f(108.31),
+  bigger: f(109.27),
+  more: f(110.63),
+  glows: f(111.03),
+  glowsEnd: f(111.58),
+  notIn: f(111.96),
+  see: f(113.16),
+  inIR: f(113.88),
+  infrared: f(114.12),
+  heatLight: f(115.4),
+  light: f(115.72),
+  end: f(116.28),
+} as const;

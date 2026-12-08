@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2 } from "./cues";
+import { P1, P2, P3 } from "./cues";
 import { S01NineHundredLightYears } from "./scenes/S01-NineHundredLightYears";
 import { S02MirrorOne } from "./scenes/S02-MirrorOne";
 import { S03TenThousandYears } from "./scenes/S03-TenThousandYears";
@@ -16,6 +16,10 @@ import { S04FiveMillionStars } from "./scenes/S04-FiveMillionStars";
 import { S05MaybeNot } from "./scenes/S05-MaybeNot";
 import { S06PointAGiantDish } from "./scenes/S06-PointAGiantDish";
 import { Part2Sound } from "./sound/Part2Sound";
+import { S07NotTalking, S07_LENS_FOCUS } from "./scenes/S07-NotTalking";
+import { S08CantHide, S08_HEAD_PATH } from "./scenes/S08-CantHide";
+import { S09TheBiggerItGlows, S09_WINDOW_PATH } from "./scenes/S09-TheBiggerItGlows";
+import { Part3Sound } from "./sound/Part3Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -85,6 +89,42 @@ export const WarmStarsPart2: React.FC<{ timeline: Timeline | null }> = ({ timeli
         </Sequence>
         <Audio src={staticFile("warm-stars/voiceover.mp3")} />
         <Part2Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 3: S07 (home lab) → zDive into the thermal camera → S08 (thermal POV) → matchMorph(head → window) → S09. */
+export const Part3Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S07-not-talking",
+        durationInFrames: P3.S07.duration,
+        node: <S07NotTalking />,
+        out: { kind: "zDive", frames: P3.S07.out, props: { focusX: S07_LENS_FOCUS.x, focusY: S07_LENS_FOCUS.y, openX: 0.5, openY: 0.5, depth: 11, rim: "#FF9A3A" } },
+      },
+      {
+        id: "S08-cant-hide",
+        durationInFrames: P3.S08.duration,
+        node: <S08CantHide />,
+        out: { kind: "matchMorph", frames: P3.S08.out, props: { fromPath: S08_HEAD_PATH, toPath: S09_WINDOW_PATH, fromColor: "#FFC75A", toColor: "#AE2A8E", rim: "#FF9A3A" } },
+      },
+      { id: "S09-the-bigger-it-glows", durationInFrames: P3.S09.duration, node: <S09TheBiggerItGlows /> },
+    ]}
+  />
+);
+
+/** Part 3 composition (same global-time trick as Part 2). */
+export const WarmStarsPart3: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P3.start} durationInFrames={P3.start + P3.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("warm-stars/voiceover-amp.wav")}>
+        <Sequence from={P3.start} durationInFrames={P3.total} name="part-3">
+          <Part3Scenes />
+        </Sequence>
+        <Audio src={staticFile("warm-stars/voiceover.mp3")} />
+        <Part3Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>

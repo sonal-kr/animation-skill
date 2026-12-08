@@ -7,7 +7,9 @@ timeline: `public/warm-stars/timeline.md`
 | part | global seconds | ends on | pause used |
 |---|---|---|---|
 | 1 | 0.00 – 39.07 | "Now that story is made up." | 38.83 → 39.31 |
-| 2 | 39.07 – ~84.0 | "…sending one to us right now." / viewer "not talking?" | decided in Part 2 |
+| 2 | 39.07 – 83.90 | "…sending one to us right now." | 83.78 → 84.02 |
+| 3 | 83.90 – 116.48 | "…In infrared. Heat light." | 116.28 → 116.68 |
+| 4 (planned) | 116.48 – ~156.9 | "Who would ever need that much power?" | 156.72 → 157.12 |
 | … | later parts are planned one at a time, each continuing from the previous exit | | |
 
 ## Part 1 arc
@@ -237,3 +239,35 @@ arpeggio under the scan; seven bells on "found seven"; brassy stab under "Actual
 not… probably not"; G minor(maj7) mystery turn on "stranger story"; sparse D pulse in the valley; one low note after the
 catch, near-silence on "right now". SFX: scan sweeps, counter ticks, seven pings, dive/whip whooshes, landing, dial click,
 card pops, dish boom, servo hum, radio static, stop click, path ping, lamp switch click.
+
+---
+
+## Part 3 arc (83.90 – 116.48 s · global 5034 – 6989 · comp `WarmStars-P3`) — storyboard, awaiting approval
+Part 2 approved final 2026-12-09 (draft 2). Part 3 is 32.6 s: the next clean pauses are mid-Dyson (125.1) or 137.8 (54 s),
+so this cut keeps the whole "heat" chapter; Part 4 = Dyson + sci-fi + "who would ever need that much power?" (~40 s).
+User rule: every scene with the lead is set in her **home lab** (one persistent set, reused with new angles).
+
+| scene | frames (global) | seconds | emotion | world mode | camera grammar | exit |
+|---|---|---|---|---|---|---|
+| S07 Not Talking | 5034 – ~5465 | 83.90 – 91.08 | wistful → spark of an idea | labViolet, amber lamp shift | eye-level medium, slow push | zDive(thermal camera screen) |
+| S08 Can't Hide | ~5445 – ~6410 | 90.75 – 106.83 | discovery → playful | lavaHeat as thermal ramp | through-frame POV (thermal viewfinder) | matchMorph(her warm glow → glowing window) |
+| S09 The Bigger It Glows | ~6395 – 6989 | 106.58 – 116.48 | scale-up → wonder | voidNight + thermal overlay | rising pull-out → split-plane (sliding IR lens) | hold on infrared Earth → Part 4 |
+
+- **S07:** P2's dark ON AIR lamp morphs into the dark SIGNAL light on her desk radio; pull back: her home lab at night
+  (round window onto the city, whiteboard with the seven stars circled, dog asleep in a basket, ticking 3D printer, steaming
+  mug, laptop, phone). Headphones down: "So what if they're just… not talking?"; on "can't hide" she grabs a handheld
+  thermal camera; on "Their heat" lifts it to us, click → dive into its screen.
+- **S08:** the same room through the thermal camera (indigo cold → magenta → orange → yellow hot), temperature bar + crosshair.
+  Rule chip ENERGY → HEAT · "machine" printer motor · "city" window · "living thing" dog · heat ripples on "leaking" ·
+  "never disappears": bead socket → cable → laptop → equal warm wisp (IN = OUT) · phone · laptop · "You get warm": she
+  flips to selfie, her silhouette is the hottest thing in the room, awkward wave.
+- **S09:** her glow morphs into the window; one continuous rise: thermal city → city grows (time-lapse) → Earth's night side
+  glowing. "Not in light you can see": a glass IR lens slides off (ordinary dark Earth); "In infrared": it slides back, Earth
+  blazes; spectrum strip, marker slides past red into INFRARED; "Heat light": one warm pulse, hold.
+
+Fingerprints: S07 `labViolet · eye-level medium push · home lab desk + dark receiver light · right-third/mid · zDive(thermal camera screen)`
+· S08 `lavaHeat · through-frame POV · thermal viewfinder sweep of the lab · moving-centre/mid · matchMorph(warm glow→window)`
+· S09 `voidNight · rising pull-out → split-plane · glowing Earth under a sliding IR lens · low-centre/curved · hold(IR glow)`
+Ledger: S07 shares 1 with S04 (mode) · S08 shares 1 with S02 (mode) · S09 shares 1 with S03 (mode), ≤ 1 with S06–S08 ✅
+Sound: bed 3 "Warm Signal" (soft keys + receiver static in the lab; warm swell + camera click on "Their heat"; pizzicato
+steps for phone / laptop / you, tiny sting on the wave; pad opens on the pull-out; warm chord on "heat light").
