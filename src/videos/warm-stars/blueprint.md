@@ -1,0 +1,185 @@
+# Scene & Metaphor Blueprint — Warm Stars (Video 2)
+
+slug: `warm-stars` · full VO: 725.39 s / 43 584 f @ 60 · speakers: narrator (off-screen), viewer (on-screen lead)
+timeline: `public/warm-stars/timeline.md`
+
+## Parts plan (cut only in voice pauses, ~38–48 s each)
+| part | global seconds | ends on | pause used |
+|---|---|---|---|
+| 1 | 0.00 – 39.07 | "Now that story is made up." | 38.83 → 39.31 |
+| 2 | 39.07 – ~84.0 | "…sending one to us right now." / viewer "not talking?" | decided in Part 2 |
+| … | later parts are planned one at a time, each continuing from the previous exit | | |
+
+## Part 1 arc
+| scene | frames (global) | seconds | emotion | world mode | camera grammar | exit |
+|---|---|---|---|---|---|---|
+| S01 Nine Hundred Light-Years | 0 – 984 | 0.00 – 16.40 | intimate wonder → urgency | voidNight (ember shift) | dolly-through | zDive(launch-site beacon) |
+| S02 Mirror One | 984 – 1780 | 16.40 – 29.67 | pride → awe | lavaHeat (dim-dusk shift) | worm's-eye → tilt-up to orbit | whip left (time skip) |
+| S03 Ten Thousand Years | 1780 – 2344 | 29.67 – 39.07 | epic patience → playful rug-pull | voidNight (cool shift) | top-down map | matchMorph(story orb → survey star) → Part 2 |
+
+Check: modes voidNight → lavaHeat → voidNight (never > 2 in a row) · grammar never repeats · transition kinds zDive, whip, matchMorph.
+
+---
+
+## S01 · Nine Hundred Light-Years (0–984)
+
+**Narration:** "Imagine you're an engineer, not on Earth, nine hundred light-years from here, on a world circling a small, dim,
+red star. Your people have a problem. They need energy. Way more than any planet could ever give them."
+**Core idea:** you are far from home, on a small world beside a weak red sun, and that world can't power its people.
+**Emotion:** intimate wonder → quiet urgency.
+
+### Metaphor
+| candidate | readable | moves | feeling | new | camera | total |
+|---|---|---|---|---|---|---|
+| physical: the camera flies a dashed light-year road from Earth to the red star | 5 | 5 | 4 | 5 | 5 | 24 |
+| scale shift: Earth shrinks to one pixel among stars | 4 | 4 | 4 | 4 | 4 | 20 |
+| everyday mirror: planet as a phone battery at 2 % | 5 | 4 | 3 | 4 | 3 | 19 |
+| living: planet's cities as fireflies dimming | 3 | 4 | 4 | 4 | 3 | 18 |
+
+**Chosen:** one continuous dolly. A cyan marble Earth falls away behind the camera; stars stream past along a dashed
+"light road" with capsule mile-markers; a counter chip slams "900 LIGHT-YEARS"; we arrive at a soft coral-red dwarf with a
+small teal-violet rocky planet on a dashed orbit. The camera pushes onto the planet's night side, where city lights
+cluster, and a capsule **energy gauge** docks beside the planet: the *supply* fill is a short lime stub, the *demand* fill
+shoots up past it, pops the gauge cap and keeps rising out of frame while the city lights brown-out flicker
+(the "battery" mirror, used as a prop, not as the world).
+**Hero:** red dwarf (3D `Sphere3D`, matte, dim halo) + planet (3D sphere with 2D city-light layer) — entry HEAVY_SLAM from
+deep Z at "world" (6.40 s).
+**Mechanism beats:** "small" → star scale dips 0.9 · "dim" → halo dials down 40 % · "red" → hue deepens · "way more" →
+demand fill launches and pops the cap.
+
+### World
+- Mode `voidNight`, accents swapped to ember: star coral `#FF5A1A` / core `#FFB27A`, Earth cyan `#34E8F5`,
+  gauge lime `#8CFF2A` turning magenta `#FF2BD6` on overflow. Shadow tint `#07052A`.
+- Camera: dolly-through, push keyed per beat; hero right third once we arrive; no horizon.
+- Depth: farSky streaked star field (3 parallax bands) · background faint galactic dust lanes · midground light road
+  + mile-markers · subject 3D star/planet · foreground dark asteroid-dust clumps sweeping past the lens · overlayFx glints.
+
+### Motion beats (global frame)
+| frame | anchor | event | helper |
+|---|---|---|---|
+| 0 | start | close on Earth, camera already pulling back | TACTILE_WEIGHT springTrack |
+| 134 | "not on Earth" | hard pull-away, Earth → dot, stars streak | springTrack push −0.6 |
+| 216 | "900" | counter chip slams in, ticks 0 → 900 by "years" | HEAVY_SLAM · ImpactBurst |
+| 365 | "on a world" | red dwarf slams from deep Z, planet sweeps its orbit | Kinetic3D HEAVY_SLAM · ripple stars |
+| 446 / 480 / 514 | "small" / "dim" / "red" | three micro-beats on the star | emphasizeAt |
+| 595 | "Your people" | push onto planet night side, city lights Cascade on | Cascade step 4 |
+| 715 | "They need energy" | gauge docks with a clunk, supply stub fills | SNAPPY_POP |
+| 807 | "way more" | demand fill launches, pops cap, cities flicker | ELASTIC_SQUASH · ImpactBurst |
+| 945–987 | pause after "them." | push to the brightest city light → zDive | zDive 42 f |
+
+### Character — none. Reason: this scene is about distance and scale; "you" is the camera's point of view. The lead
+appears where she acts and speaks (S02).
+
+**Fingerprint:** `voidNight · dolly-through · red dwarf + gauge planet · right-third/none · zDive(launch-site beacon)`
+Ledger check: max shared with ledger = 1 · previous scenes: none ✅
+
+---
+
+## S02 · Mirror One (984–1780)
+
+**Narration + lead:** "So today, you're launching the first mirror." — LEAD: "Okay. Mirror one… away!" — "It's paper-thin
+and a few kilometers wide. It unfolds in orbit and starts catching starlight."
+**Core idea:** one huge, thin sheet goes up and starts catching light — the first step of something enormous.
+**Emotion:** pride and nerves → awe.
+
+### Metaphor
+| candidate | readable | moves | feeling | new | camera | total |
+|---|---|---|---|---|---|---|
+| physical: a folded origami sheet in a canister, fired up a launch rail, unfurling in orbit | 5 | 5 | 5 | 5 | 5 | 25 |
+| scale shift: sheet edge-on is a hairline, face-on it covers a city | 5 | 4 | 4 | 4 | 4 | 21 |
+| everyday mirror: a sail catching wind | 4 | 4 | 4 | 3 | 3 | 18 |
+| living: a seed pod opening into a leaf | 3 | 4 | 4 | 4 | 3 | 18 |
+
+**Chosen:** worm's-eye on a dusk ridge under a huge, soft, dim red sun. A launch rail angles into the sky with a capsule
+canister on it; the lead stands at a small console, its cyan screen lighting her face. On "away" she slams the big launch
+button; the canister fires up the rail. The camera tilts up with it into orbit: the canister splits; the mirror appears
+**edge-on as a single glowing hairline** ("paper-thin"), rotates face-on and stretches wide (dashed scale bracket with
+a tiny city silhouette for "a few km"), then **unfolds** in a cascade of panels (fold pattern opening outward), and red
+starlight sweeps across it, every panel glinting, a thin beam of energy streaming back to the planet.
+(Scale-shift candidate folded into the chosen one.)
+**Hero:** the mirror (3D `ExtrudedPolygon` panels, matte gold-cream, `flatBands`) — mechanism beat "unfolds" (25.79 s).
+
+### World
+- Mode `lavaHeat`, shifted dim: sky `#2A0412 → #6A0E2E → #C21A3A`, sun disc `#FF9A5A → #B8122E`, ridge silhouettes
+  `#2A0616` with `#FF6A3A` rim. Lead's teal suit is the complementary accent; console cyan `#34E8F5`.
+  Orbit half switches the sky to near-black wine `#1A0410` with the red star as the only light.
+- Camera: worm's-eye (tilt −6°), lead left third, rail rising right; low horizon → tilt-up into orbit (no horizon).
+- Depth: farSky dim sun + dusk gradient · background far ridges · midground launch rail + console · subject lead (2D) /
+  canister + mirror (3D) · foreground dark rock lip + cable coils bottom-left · overlayFx dust motes, launch sparks.
+
+### Motion beats
+| frame | anchor | event | helper |
+|---|---|---|---|
+| 984 | iris opens | camera still pulling back from the dive | push 0.3 → 0 |
+| 1000 | "So today" | lead + console settle in (determined pose), rail lights Cascade up | KineticWrapper · Cascade |
+| 1177 | LEAD "Okay" | talking gesture, lip-sync | useCharacterDrive |
+| 1290 | LEAD "away!" (stressed) | palm slams button → squash, canister fires, dust ring, ponytail bounce, 1-beat camera kick | ELASTIC_SQUASH · ImpactBurst · impactReaction |
+| 1335 | "It's paper-thin" | tilt-up follows canister to orbit; canister splits; hairline mirror glints | TACTILE_WEIGHT springTrack |
+| 1440 | "a few kilometers wide" | mirror swings face-on and stretches; scale bracket pops | HEAVY_SLAM · SNAPPY_POP |
+| 1547 | "It unfolds" | panels flip open in a 4-frame radial cascade | radialStagger · Kinetic3D |
+| 1680 | "catching starlight" | red light sweep across panels, glints, beam to planet | emphasizeAt · Glow |
+| 1767–1793 | pause after "starlight." | whip left | whipParallax 26 f |
+
+### Character — speaking. Reason: dialogue + human experiencer ("you're launching"). Lead per approved sheet option.
+Reactions: 1000 `determined` · 1177–1331 speaking (auto gestures, lip-sync) · 1335 `curious` (looking up, small in frame as
+the camera leaves her) · exits frame bottom during tilt-up.
+
+**Fingerprint:** `lavaHeat · worm's-eye · unfolding mirror on launch rail · left-third/low · whip(ember slabs)`
+Ledger check: max shared with ledger = 0 · with S01 = 0 ✅
+
+---
+
+## S03 · Ten Thousand Years (1780–2344)
+
+**Narration:** "Tomorrow, you'll launch another. And another. For the next ten thousand years. Now, that story is made up."
+**Core idea:** patience at a cosmic scale — one mirror a day becomes a swarm — and then: this was a thought experiment.
+**Emotion:** epic patience → playful rug-pull → curiosity.
+
+### Metaphor
+| candidate | readable | moves | feeling | new | camera | total |
+|---|---|---|---|---|---|---|
+| physical: top-down orbit map filling with mirror flecks, star dimming | 5 | 5 | 4 | 5 | 4 | 23 |
+| scale shift: a calendar flip-book of 3.6 M pages | 4 | 4 | 3 | 4 | 3 | 18 |
+| everyday mirror: tiles laid on a floor, one a day | 4 | 3 | 3 | 3 | 3 | 16 |
+| "made up": the whole system sits inside a story bubble that pops back to a real sky | 5 | 5 | 5 | 5 | 5 | 25 |
+
+**Chosen:** both, in sequence. Plan view of the system: red dwarf left of centre, planet on its dashed orbit, mirror 1
+gliding on an inner orbit ring. "another" → mirror 2 pops into orbit; "and another" → mirror 3; then time-lapse: a counter
+chip spins DAY 2 → YEAR 10,000 while hundreds of gold flecks cascade around concentric orbit rings and the star visibly
+dims, a faint warm haze growing around it. "Now, that story is made up": everything freezes, colours drain to a lavender
+sketch (orbits turn to pencil dashes), the camera pulls back to reveal the whole system has been inside a small glowing
+**story orb** floating in a real, dark star field; the orb shrinks into one star among thousands.
+**Hero:** the swarm ring / story orb (2D, dense detail) — mechanism beat "ten thousand years" (34.03 s).
+
+### World
+- Mode `voidNight`, cool shift: rings cyan `#34E8F5` at 30 %, mirrors gold `#FFE36A`, star `#FF5A1A`; sketch state
+  lavender `#B3A4F5` on `#0C0A2A`.
+- Camera: top-down map, slow push; hero centre-left; horizon none; ends in a long pull-out.
+- Depth: farSky real star field (hidden behind map until the pull-out) · background plan-view grid at 10 % · midground
+  orbit rings · subject star, planet, mirrors · foreground none (open, calm) · overlayFx counter chip + sparkle.
+
+### Motion beats
+| frame | anchor | event | helper |
+|---|---|---|---|
+| 1780 | whip lands | map settles from the whip | WhipContext |
+| 1787 | "Tomorrow" | counter chip DAY 1 → DAY 2 | SNAPPY_POP |
+| 1869 | "another" | mirror 2 pops into orbit | SNAPPY_POP · ImpactBurst small |
+| 1941 | "and another" | mirror 3 | SNAPPY_POP |
+| 2042 | "ten thousand" | time-lapse: rings fill, counter spins, star dims | radialStagger · Cascade 3 f |
+| 2200 | "Now" | freeze + desaturate to sketch | springTrack on colour mix |
+| 2233–2330 | "that story is made up" | pull-out reveals the story orb in a real sky | TACTILE_WEIGHT push −0.8 |
+| 2310–2344+ | pause before "But in 2024" | orb → one survey star (matchMorph into Part 2) | matchMorph 32 f |
+
+### Character — none. Reason: a cosmic time-lapse; the lead returns in Part 2 for "Wait. Actual aliens?".
+
+**Fingerprint:** `voidNight · top-down map · mirror swarm ring → story orb · centre-left/none · matchMorph(story orb→survey star)`
+Ledger check: shares with kit-showcase S2 = 1 (grammar) · with S01 = 1 (mode) · with S02 = 0 ✅
+
+---
+
+## Sound plan (Part 1)
+- Music bed 1 "Distant Light" (code-composed): slow warm pad + soft pulse, starts under S01, lifts a step at "Mirror one,
+  away", sustains through the unfold, thins to a single held note on "made up" so Part 2 can open fresh. Ducked under voice.
+- SFX (subtle, from the free library): long whoosh on the pull-away · low boom on the star's arrival · soft clunk on the
+  gauge · fizz/pop on the gauge cap · button press + launch rumble · paper unfold rustle · light chime on starlight ·
+  quick ticks on the counter · a soft "rewind" swell on "made up".

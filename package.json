@@ -1,0 +1,35 @@
+{
+  "name": "tactile-hybrid-motion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hybrid 2D + 3D tactile explainer-animation studio (Remotion 4, 60 fps)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "check": "tsc --noEmit",
+    "timeline": "node scripts/build-timeline.mjs",
+    "still": "remotion still KitShowcase out/showcase.png --frame=150 --scale=0.5"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/media-utils": "4.0.549",
+    "@remotion/paths": "4.0.549",
+    "@remotion/shapes": "4.0.549",
+    "@remotion/three": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.549",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@remotion/bundler": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "@types/react": "19.2.7",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}

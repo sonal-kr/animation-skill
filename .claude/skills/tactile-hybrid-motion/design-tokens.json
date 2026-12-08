@@ -1,0 +1,229 @@
+{
+  "$schema": "tactile-hybrid-motion/design-tokens@1",
+  "meta": {
+    "version": "1.0.0",
+    "source": "Sampled from the attached reference set: a 30-frame space-journey contact sheet plus 11 scene stills (isometric eco-city, hologram dome, isometric town square, forest camp, alien sage, macro cell blob, bacteria vs. cell colony, fossil lab, membrane probe, street greeting, patient reading).",
+    "canvas": { "width": 1920, "height": 1080, "fps": 60, "finalScale": 2, "notes": "Design at 1080p, render finals at scale 2 (4K). Every number in this file is in 1080p pixels." },
+    "principles": [
+      "No black outlines anywhere. Form is described by 2-3 flat tonal steps (base, shade, light) plus a thin rim highlight on the lit edge.",
+      "Shadows are always tinted (indigo / violet / deep teal). Never neutral grey, never pure black.",
+      "Every scene has exactly one luminance focal point: the brightest + most saturated thing in frame is the subject.",
+      "Dark worlds glow, light worlds bloom: neon accents on deep indigo, or saturated pastels on mint/lime/peach skies.",
+      "Shapes are friendly primitives with fully rounded corners: capsules, circles, superellipses, rounded polygons, stacked-circle clouds.",
+      "Detail density is high but hierarchical: big calm masses, mid-size readable props, tiny sparkle particles."
+    ]
+  },
+
+  "color": {
+    "worldModes": {
+      "voidNight": {
+        "use": "space, micro-biology, data, hologram, mystery, scale-reveal scenes",
+        "background": { "deepest": "#05040F", "base": "#0C0A2A", "lift": "#170F4A", "horizonGlow": "#2A1580" },
+        "midtones": ["#1E3BFF", "#3B2BC8", "#5B1FD6", "#7A2BE8", "#0E6E78", "#13105A"],
+        "accents": ["#34E8F5", "#FF2BD6", "#8CFF2A", "#FFE83A", "#FFB21E"],
+        "shadowTint": "#07052A",
+        "contrastTarget": "focal accent vs. background >= 9:1 luminance ratio"
+      },
+      "dayBloom": {
+        "use": "cities, nature, everyday life, human stories, optimism, resolution beats",
+        "background": { "skyTop": "#3FF0D0", "skyBottom": "#DFFFE8", "paper": "#E8FFE8", "warmHaze": "#FFE9D6" },
+        "midtones": ["#7BE04A", "#4FB548", "#2F9E44", "#3B8CE8", "#2D6BD6", "#F5C9A0"],
+        "accents": ["#FFC72C", "#FF8A2A", "#E8766A", "#8A3BE8", "#2EEBE6"],
+        "shadowTint": "#3A1E6E",
+        "contrastTarget": "subject vs. background >= 4.5:1; subject saturation >= background saturation + 15%"
+      },
+      "magentaPlasma": {
+        "use": "energy, danger, transformation, portal, climax beats",
+        "background": { "deepest": "#1A0838", "base": "#3A0A3E", "lift": "#6A1E9E", "hot": "#C21AA6" },
+        "midtones": ["#8A3BFF", "#C23BE8", "#E05BFF", "#2F7BFF"],
+        "accents": ["#FF3DF0", "#FFE36A", "#2FD5F5", "#FFFFFF"],
+        "shadowTint": "#12042A",
+        "contrastTarget": ">= 7:1 between plasma core and backdrop"
+      },
+      "lavaHeat": {
+        "use": "heat, pressure, crisis, molten / volcanic / stellar scenes",
+        "background": { "deepest": "#5A0A1E", "base": "#E3164E", "lift": "#F0283C", "glow": "#FF8A1A" },
+        "midtones": ["#FF5A1A", "#FF8A1A", "#FFB21E"],
+        "accents": ["#FFE83A", "#FFF3B0", "#FF3DCB"],
+        "shadowTint": "#4A0626",
+        "contrastTarget": "subject silhouette must be dark-on-bright here (inverted hierarchy)"
+      },
+      "labViolet": {
+        "use": "interiors, labs, workshops, explanation rooms",
+        "background": { "deepest": "#2A1280", "base": "#4A23B8", "lift": "#6A3BE0", "wall": "#8A5BF0" },
+        "midtones": ["#3A1E9E", "#B3A4F5", "#F5B3E8"],
+        "accents": ["#FFC93A", "#E0183C", "#2FE8F5", "#FF8A3A", "#5CFF4A"],
+        "shadowTint": "#1E0C66",
+        "contrastTarget": "spotlight cone lifts the subject 2 tonal steps above the room"
+      }
+    },
+
+    "families": {
+      "indigo":  { "900": "#05040F", "800": "#0C0A2A", "700": "#13105A", "600": "#1E1580", "500": "#2A1FB0", "400": "#3B2BC8", "300": "#6E5BD0", "200": "#B3A4F5", "100": "#E4DEFF" },
+      "violet":  { "900": "#1E0C66", "800": "#3A1E9E", "700": "#4A23B8", "600": "#5B1FD6", "500": "#7A2BE8", "400": "#8A3BE8", "300": "#9B5BFF", "200": "#C9A8FF", "100": "#EDE2FF" },
+      "magenta": { "900": "#3A0A3E", "800": "#6A0E5E", "700": "#A0127E", "600": "#C21AA6", "500": "#E02BD0", "400": "#FF3DCB", "300": "#FF6FE0", "200": "#FFA8EE", "100": "#FFE0F8" },
+      "electric":{ "900": "#0A1260", "800": "#1028A8", "700": "#1E3BFF", "600": "#2F55FF", "500": "#2F7BFF", "400": "#3B8CE8", "300": "#6FAEFF", "200": "#A8CCFF", "100": "#E0EEFF" },
+      "aqua":    { "900": "#062E36", "800": "#0E6E78", "700": "#18B8B0", "600": "#2FE0D0", "500": "#34E8F5", "400": "#3FF5E0", "300": "#7DF5D0", "200": "#A8FFE0", "100": "#E0FFF6" },
+      "lime":    { "900": "#0F3A1A", "800": "#1E6A2A", "700": "#2F9E44", "600": "#3FD33A", "500": "#4FD34A", "400": "#7BE04A", "300": "#8CF04A", "200": "#B8F57A", "100": "#E6FFCC" },
+      "forest":  { "900": "#0F3A32", "800": "#0F5A52", "700": "#1E8A4A", "600": "#2FA65A", "500": "#3FBF6A", "400": "#9BD660", "300": "#C8E87A" },
+      "amber":   { "900": "#6A2A06", "800": "#B3470E", "700": "#D9661F", "600": "#FF8A1A", "500": "#FFB21E", "400": "#FFC72C", "300": "#FFCF3A", "200": "#FFE36A", "100": "#FFF3B0" },
+      "coral":   { "900": "#5A0A1E", "800": "#A0122E", "700": "#E0183C", "600": "#E3164E", "500": "#F0283C", "400": "#E8766A", "300": "#F08A6A", "200": "#F5B3A0", "100": "#FFE0D6" },
+      "cream":   { "600": "#D9CBA8", "500": "#E8DFC2", "400": "#F2EAD3", "300": "#FFF5E0", "200": "#FFE9D6", "100": "#FFFDF6" },
+      "peach":   { "500": "#F2B38A", "400": "#F5C9A0", "300": "#FFD0A6", "200": "#FFE3C8" }
+    },
+
+    "skinTones": {
+      "note": "Warm, slightly saturated, never grey. Each tone = base / shade (violet-shifted) / light. Pick per character; vary across a cast.",
+      "porcelain": { "base": "#FFD9C2", "shade": "#E8A89A", "light": "#FFF0E6" },
+      "peach":     { "base": "#F5B396", "shade": "#D9837A", "light": "#FFD6C2" },
+      "coral":     { "base": "#F08A6A", "shade": "#C8605E", "light": "#FFB596" },
+      "tan":       { "base": "#E8805A", "shade": "#B8564E", "light": "#F5A880" },
+      "bronze":    { "base": "#C8693E", "shade": "#94403A", "light": "#E08C5E" },
+      "umber":     { "base": "#8E4A2E", "shade": "#5E2A26", "light": "#B0663E" },
+      "deep":      { "base": "#5E301E", "shade": "#3A1A1A", "light": "#7E4430" }
+    },
+    "hairTones": {
+      "black": "#1E1030", "darkBrown": "#4A1E2A", "auburn": "#8A2A4A", "chestnut": "#A0461E",
+      "blonde": "#FFD9A0", "platinum": "#FFF0D6", "silver": "#E4DEFF", "ginger": "#E0662A"
+    },
+
+    "glow": {
+      "falloff": "Two-stage: tight core (radius r, alpha 0.9) + wide halo (radius 3r-5r, alpha 0.18-0.35). Halo color = accent hue, NOT white.",
+      "coreRadiusPx": { "small": 4, "medium": 10, "large": 24 },
+      "haloMultiplier": { "min": 3, "max": 5 },
+      "haloAlpha": { "min": 0.18, "max": 0.35 },
+      "radialStops": [
+        { "offset": 0, "alpha": 0.9 },
+        { "offset": 0.18, "alpha": 0.55 },
+        { "offset": 0.45, "alpha": 0.2 },
+        { "offset": 1, "alpha": 0 }
+      ],
+      "pairs": {
+        "aquaOnIndigo":    { "core": "#A8FFE0", "halo": "#34E8F5", "bg": "#0C0A2A" },
+        "magentaOnIndigo": { "core": "#FFA8EE", "halo": "#FF2BD6", "bg": "#170F4A" },
+        "limeOnPlum":      { "core": "#E6FFCC", "halo": "#8CFF2A", "bg": "#3A0A3E" },
+        "amberOnNavy":     { "core": "#FFF3B0", "halo": "#FFB21E", "bg": "#13105A" },
+        "whiteOnViolet":   { "core": "#FFFFFF", "halo": "#C9A8FF", "bg": "#4A23B8" }
+      },
+      "performanceRule": "Never animate CSS blur()/drop-shadow on large or zooming layers. Build glows from radial gradients (2D) or additive sprite planes (3D)."
+    },
+
+    "gradients": {
+      "voidSky":     { "type": "radial", "stops": ["#2A1580", "#0C0A2A", "#05040F"], "center": [0.5, 0.85] },
+      "dayBloomSky": { "type": "linear", "angle": 180, "stops": ["#3FF0D0", "#9FFFE0", "#DFFFE8"] },
+      "plasma":      { "type": "radial", "stops": ["#FFE36A", "#FF3DF0", "#8A3BFF", "#3A0A3E"], "center": [0.55, 0.45] },
+      "lava":        { "type": "linear", "angle": 160, "stops": ["#E3164E", "#F0283C", "#FF8A1A", "#FFB21E"] },
+      "planetTerminator": { "type": "linear", "angle": 120, "stops": ["#7DF5D0", "#18B8B0", "#0E6E78", "#062E36", "#05040F"], "note": "light side -> rim -> core -> night side; add 2px rim light on the lit edge" },
+      "hologramBeam": { "type": "linear", "angle": 0, "stops": ["#FF2BD6CC", "#FF2BD644", "#FF2BD600"] },
+      "spotlightCone": { "type": "linear", "angle": 180, "stops": ["#E4DEFFAA", "#B3A4F544", "#B3A4F500"] }
+    }
+  },
+
+  "shading25D": {
+    "tonalSteps": "Every solid form gets base + shade (-12% L, +8deg hue toward violet) + light (+10% L, -4deg hue toward yellow). Shade sits on the side away from the key light (default key = top-left).",
+    "rimLight": { "widthPx": [2, 6], "color": "lighten(base, 22%) or the scene's dominant accent", "side": "the edge facing the strongest glow source; on void scenes rim = accent color" },
+    "ambientOcclusion": { "color": "shadowTint", "alpha": [0.25, 0.45], "where": "contact points, neck, under collars, sleeve cuffs, under props, between stacked shapes", "softnessPx": [6, 18] },
+    "contactShadow": { "shape": "ellipse", "widthRatio": 1.1, "heightRatio": 0.18, "color": "shadowTint", "alpha": 0.35, "note": "Lilac/indigo ellipse under every grounded object, like the armchair scene. Scales inversely with object height when it jumps." },
+    "dropShadow": {
+      "svgFilter": "<feDropShadow dx='0' dy='{d}' stdDeviation='{s}' flood-color='{shadowTint}' flood-opacity='{o}'/>",
+      "levels": {
+        "z1": { "dy": 4,  "stdDeviation": 3,  "opacity": 0.28 },
+        "z2": { "dy": 10, "stdDeviation": 8,  "opacity": 0.32 },
+        "z3": { "dy": 22, "stdDeviation": 16, "opacity": 0.36 }
+      },
+      "useOn": "small/medium static-scale elements only (icons, cards, characters <= 40% of frame). Large zooming slabs use a baked gradient shadow shape instead."
+    },
+    "grain": { "type": "fractalNoise", "baseFrequency": 0.85, "numOctaves": 2, "opacity": [0.05, 0.09], "blend": "overlay", "animate": "re-seed every 2 frames (deterministic: seed = floor(frame/2))" },
+    "vignette": { "innerStop": 0.55, "color": "shadowTint", "alpha": [0.35, 0.6] }
+  },
+
+  "material3D": {
+    "tactileMatte": { "type": "meshStandardMaterial", "roughness": [0.65, 0.85], "metalness": [0, 0.08], "default": { "roughness": 0.75, "metalness": 0.02 } },
+    "softPlastic":  { "type": "meshPhysicalMaterial", "roughness": 0.6, "metalness": 0, "clearcoat": 0.25, "clearcoatRoughness": 0.6, "sheen": 0.3 },
+    "neonEmissive": { "type": "meshStandardMaterial", "roughness": 0.4, "emissiveIntensity": [1.2, 2.5], "note": "emissive = accent; pair with additive glow sprite" },
+    "glassHolo":    { "type": "meshPhysicalMaterial", "roughness": 0.15, "transmission": 0, "opacity": 0.45, "transparent": true, "emissiveIntensity": 0.6 },
+    "flatShadingBands": "Prefer meshToonMaterial with a 3-step gradientMap when a scene must match flat 2D exactly; prefer tactileMatte for hero props.",
+    "extrusion": { "depthRatio": [0.12, 0.35], "bevelSize": "6-10% of the shortest side", "bevelSegments": 4, "curveSegments": 24 }
+  },
+
+  "lighting3D": {
+    "rig": "key + rim + hemisphere fill. No pure-white lights: tint every light.",
+    "hemisphere": { "sky": "accent-tinted light (e.g. #B3A4F5)", "ground": "shadowTint", "intensity": [0.55, 0.9] },
+    "key": { "type": "directional", "position": [-4, 6, 5], "color": "#FFF0E0", "intensity": [1.4, 2.2] },
+    "rim": { "type": "directional", "position": [5, 2, -6], "color": "scene accent (#34E8F5 / #FF2BD6 / #8CFF2A)", "intensity": [1.6, 3.0] },
+    "bounce": { "type": "point", "position": [0, -2, 3], "color": "ground midtone", "intensity": [0.3, 0.6] },
+    "toneMapping": "ACESFilmic, exposure 1.0-1.15; output sRGB"
+  },
+
+  "geometry": {
+    "strokes": { "weightPx": { "hairline": 3, "regular": 6, "bold": 10, "hero": 16 }, "linecap": "round", "linejoin": "round", "note": "Strokes are DETAIL lines inside shapes (window bars, panel seams, dashes, tentacles), never outlines around silhouettes." },
+    "cornerRadius": { "chip": 8, "card": 18, "slab": 32, "building": 14, "ratioOfShortSide": [0.12, 0.5] },
+    "primitives": ["capsule", "circle", "superellipse (n=4)", "rounded triangle", "rounded hexagon", "stacked-circle cloud", "pill particle", "concentric rings", "blob (smooth closed spline, 6-10 points)"],
+    "silhouetteRules": [
+      "Every important object must read as a filled silhouette at 64px tall.",
+      "Exaggerate scale contrast: hero object 35-60% of frame height, props 5-15%, particles 0.3-1.2%.",
+      "Organic subjects = concentric offset layers (outer glowing rim, darker body, bright nucleus).",
+      "Architecture = extruded rounded boxes with repeated window capsules; never sharp corners.",
+      "Clouds = 5-12 overlapping circles in 2-3 tones with a flat-ish base."
+    ],
+    "isometric": { "angleDeg": 30, "gridRatio": "2:1", "gridLineAlpha": 0.18, "gridLineColor": "lighten(ground, 12%)" },
+    "particles": { "shapes": ["pill (2-tone)", "dot", "4-point sparkle", "diamond shard"], "sizePx": [4, 18], "countPerScene": [40, 220] }
+  },
+
+  "typography": {
+    "family": "rounded geometric sans (heavy weight for titles). Put any licensed rounded geometric face first in the stack.",
+    "stack": "ui-rounded, system-ui, sans-serif",
+    "weights": { "label": 700, "title": 900 },
+    "sizesPx": { "label": 28, "callout": 44, "title": 96, "hero": 160 },
+    "tracking": { "label": "0.08em uppercase", "title": "-0.01em" },
+    "rules": ["Minimal on-screen text: labels and numbers only, no captions.", "Text sits on a rounded chip or glows; never bare text on busy art.", "Small uppercase tag in a corner chip is the only persistent label style (e.g. a planet name)."]
+  },
+
+  "depthLayers": {
+    "note": "Z-stack used by TactileStage. parallax = multiplier on camera offset.",
+    "layers": [
+      { "name": "farSky",      "z": -1000, "parallax": 0.08, "blurPx": 0, "saturation": 0.8,  "lightness": -0.08 },
+      { "name": "background",  "z": -600,  "parallax": 0.25, "blurPx": 0, "saturation": 0.9,  "lightness": -0.04 },
+      { "name": "midground",   "z": -250,  "parallax": 0.55, "blurPx": 0, "saturation": 1.0,  "lightness": 0 },
+      { "name": "subject",     "z": 0,     "parallax": 1.0,  "blurPx": 0, "saturation": 1.1,  "lightness": 0.02 },
+      { "name": "foreground",  "z": 300,   "parallax": 1.8,  "blurPx": 0, "saturation": 1.05, "lightness": -0.1 },
+      { "name": "overlayFx",   "z": 500,   "parallax": 2.4,  "blurPx": 0, "saturation": 1.0,  "lightness": 0 }
+    ],
+    "foregroundFrame": "Frame the subject with a dark foreground mass (cockpit rim, leaves, cell clusters, clouds) on 20-40% of the frame edge in at least half the shots."
+  },
+
+  "motion": {
+    "fps": 60,
+    "springs": {
+      "HEAVY_SLAM":     { "mass": 1.4, "stiffness": 280, "damping": 18 },
+      "SNAPPY_POP":     { "mass": 0.7, "stiffness": 360, "damping": 16 },
+      "TACTILE_WEIGHT": { "mass": 2.2, "stiffness": 180, "damping": 22 },
+      "ELASTIC_SQUASH": { "mass": 0.9, "stiffness": 420, "damping": 10, "note": "drives a bounce value b; scaleX = 1 + b, scaleY = 1 - b" }
+    },
+    "entry": { "anticipationFrames": [3, 5], "anticipationScale": 0.85, "anticipationPullPx": -15, "overshootScale": 1.08, "settleScale": 1.0 },
+    "stagger": { "framesMin": 3, "framesMax": 5 },
+    "impactRipple": { "reactWithinFrames": [2, 4], "shockwaveScale": [1.0, 1.06], "shadowExpand": 1.25, "dustParticles": [8, 18] },
+    "ambient": { "bobAmplitudePx": [3, 10], "bobPeriodSeconds": [2.4, 4.2], "orbitTiltDeg": [1, 4], "pulseOnAudio": [0.0, 0.04] },
+    "shotLengthSeconds": { "min": 1.2, "typical": 2.5, "max": 6 },
+    "banned": ["linear easing on visible motion", "fade-only entrances for major elements", "simultaneous group entrances", "static frames", "hard cuts", "Math.random()"]
+  },
+
+  "character": {
+    "proportions": { "headsTall": 5.2, "headToShoulder": 1.6, "limbTaper": "capsule, 8% thinner at wrist/ankle", "handScale": 0.9, "footScale": 1.1 },
+    "face": {
+      "eyes": "white sclera ellipse + solid dark pupil (#1E1030), single tiny highlight dot; no eyelashes clutter (female: 1 short lash flick allowed)",
+      "brows": "rounded capsule strokes, 14% of head width, primary emotion carrier",
+      "nose": "single small rounded shape in skin shade, or omitted",
+      "mouth": "closed line / open rounded shape in #7A1E3E with optional tongue #E0566E; 6 viseme shapes",
+      "cheeks": "optional coral blush ellipse, alpha 0.35"
+    },
+    "wardrobe": {
+      "casualModern": { "top": "#6A1E9E", "bottom": "#D9661F", "shoes": "#3A1E6E", "accent": "#2F7BFF" },
+      "labCoat":      { "top": "#F2EAD3", "inner": "#3B8CE8", "bottom": "#3A1E9E", "shoes": "#1E1030", "accent": "#34E8F5" },
+      "explorer":     { "top": "#4FB548", "bottom": "#A0461E", "shoes": "#4A1E2A", "accent": "#FFC93A", "hat": "#FFC93A" },
+      "spaceSuit":    { "top": "#7DF5D0", "inner": "#18B8B0", "bottom": "#7DF5D0", "shoes": "#0E6E78", "accent": "#FF8A1A", "visor": "#FFB596" },
+      "cozy":         { "top": "#E4DEFF", "bottom": "#3A1E9E", "shoes": "#3A1E9E", "accent": "#8A3BE8" }
+    },
+    "aoAtCreases": { "color": "shadowTint", "alpha": 0.35, "where": ["under chin", "collar", "armpit", "belt line", "sleeve cuffs", "knee bend"] }
+  }
+}

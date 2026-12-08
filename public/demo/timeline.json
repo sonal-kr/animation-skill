@@ -1,0 +1,686 @@
+{
+ "fps": 60,
+ "durationSeconds": 9.605000000000004,
+ "durationInFrames": 636,
+ "speakers": [
+  "narrator",
+  "maya"
+ ],
+ "segments": [
+  {
+   "id": "s0-narrator",
+   "index": 0,
+   "speaker": "narrator",
+   "role": "narrator",
+   "text": "Every second, your body quietly rebuilds itself.",
+   "start": 0.3,
+   "end": 3.384999999999998,
+   "startFrame": 18,
+   "endFrame": 203,
+   "words": [
+    {
+     "text": "Every",
+     "start": 0.3,
+     "end": 0.625,
+     "startFrame": 18,
+     "endFrame": 38,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "second,",
+     "start": 0.675,
+     "end": 1.1299999999999997,
+     "startFrame": 41,
+     "endFrame": 68,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "your",
+     "start": 1.1799999999999997,
+     "end": 1.4399999999999995,
+     "startFrame": 71,
+     "endFrame": 86,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "body",
+     "start": 1.4899999999999995,
+     "end": 1.7499999999999993,
+     "startFrame": 89,
+     "endFrame": 105,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "quietly",
+     "start": 1.7999999999999994,
+     "end": 2.254999999999999,
+     "startFrame": 108,
+     "endFrame": 135,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "rebuilds",
+     "start": 2.304999999999999,
+     "end": 2.8249999999999984,
+     "startFrame": 138,
+     "endFrame": 169,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "itself.",
+     "start": 2.8749999999999982,
+     "end": 3.384999999999998,
+     "startFrame": 172,
+     "endFrame": 203,
+     "speaker": "narrator",
+     "stress": false
+    }
+   ]
+  },
+  {
+   "id": "s1-maya",
+   "index": 1,
+   "speaker": "maya",
+   "role": "character",
+   "text": "Wait... ALL of it?",
+   "start": 4.620000000000001,
+   "end": 5.9100000000000055,
+   "startFrame": 277,
+   "endFrame": 355,
+   "words": [
+    {
+     "text": "Wait...",
+     "start": 4.620000000000001,
+     "end": 5.240000000000003,
+     "startFrame": 277,
+     "endFrame": 314,
+     "speaker": "maya",
+     "stress": false
+    },
+    {
+     "text": "ALL",
+     "start": 5.290000000000003,
+     "end": 5.485000000000004,
+     "startFrame": 317,
+     "endFrame": 329,
+     "speaker": "maya",
+     "stress": true
+    },
+    {
+     "text": "of",
+     "start": 5.535000000000004,
+     "end": 5.6650000000000045,
+     "startFrame": 332,
+     "endFrame": 340,
+     "speaker": "maya",
+     "stress": false
+    },
+    {
+     "text": "it?",
+     "start": 5.715000000000004,
+     "end": 5.9100000000000055,
+     "startFrame": 343,
+     "endFrame": 355,
+     "speaker": "maya",
+     "stress": true
+    }
+   ]
+  },
+  {
+   "id": "s2-narrator",
+   "index": 2,
+   "speaker": "narrator",
+   "role": "narrator",
+   "text": "Almost all of it. Let's dive inside and see how.",
+   "start": 6.510000000000005,
+   "end": 9.605000000000004,
+   "startFrame": 391,
+   "endFrame": 576,
+   "words": [
+    {
+     "text": "Almost",
+     "start": 6.510000000000005,
+     "end": 6.9000000000000075,
+     "startFrame": 391,
+     "endFrame": 414,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "all",
+     "start": 6.950000000000007,
+     "end": 7.1450000000000085,
+     "startFrame": 417,
+     "endFrame": 429,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "of",
+     "start": 7.195000000000008,
+     "end": 7.325000000000009,
+     "startFrame": 432,
+     "endFrame": 440,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "it.",
+     "start": 7.375000000000009,
+     "end": 7.62500000000001,
+     "startFrame": 443,
+     "endFrame": 458,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "Let's",
+     "start": 7.67500000000001,
+     "end": 8.00000000000001,
+     "startFrame": 461,
+     "endFrame": 480,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "dive",
+     "start": 8.050000000000011,
+     "end": 8.31000000000001,
+     "startFrame": 483,
+     "endFrame": 499,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "inside",
+     "start": 8.36000000000001,
+     "end": 8.750000000000007,
+     "startFrame": 502,
+     "endFrame": 525,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 8.800000000000008,
+     "end": 8.995000000000006,
+     "startFrame": 528,
+     "endFrame": 540,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "see",
+     "start": 9.045000000000007,
+     "end": 9.240000000000006,
+     "startFrame": 543,
+     "endFrame": 554,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "how.",
+     "start": 9.290000000000006,
+     "end": 9.605000000000004,
+     "startFrame": 557,
+     "endFrame": 576,
+     "speaker": "narrator",
+     "stress": false
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "b0-narrator",
+   "index": 0,
+   "speaker": "narrator",
+   "role": "narrator",
+   "text": "Every second, your body quietly rebuilds itself.",
+   "start": 0.3,
+   "end": 3.384999999999998,
+   "startFrame": 18,
+   "endFrame": 203,
+   "words": [
+    {
+     "text": "Every",
+     "start": 0.3,
+     "end": 0.625,
+     "startFrame": 18,
+     "endFrame": 38,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "second,",
+     "start": 0.675,
+     "end": 1.1299999999999997,
+     "startFrame": 41,
+     "endFrame": 68,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "your",
+     "start": 1.1799999999999997,
+     "end": 1.4399999999999995,
+     "startFrame": 71,
+     "endFrame": 86,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "body",
+     "start": 1.4899999999999995,
+     "end": 1.7499999999999993,
+     "startFrame": 89,
+     "endFrame": 105,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "quietly",
+     "start": 1.7999999999999994,
+     "end": 2.254999999999999,
+     "startFrame": 108,
+     "endFrame": 135,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "rebuilds",
+     "start": 2.304999999999999,
+     "end": 2.8249999999999984,
+     "startFrame": 138,
+     "endFrame": 169,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "itself.",
+     "start": 2.8749999999999982,
+     "end": 3.384999999999998,
+     "startFrame": 172,
+     "endFrame": 203,
+     "speaker": "narrator",
+     "stress": false
+    }
+   ]
+  },
+  {
+   "id": "b1-maya",
+   "index": 1,
+   "speaker": "maya",
+   "role": "character",
+   "text": "Wait...",
+   "start": 4.620000000000001,
+   "end": 5.240000000000003,
+   "startFrame": 277,
+   "endFrame": 314,
+   "words": [
+    {
+     "text": "Wait...",
+     "start": 4.620000000000001,
+     "end": 5.240000000000003,
+     "startFrame": 277,
+     "endFrame": 314,
+     "speaker": "maya",
+     "stress": false
+    }
+   ]
+  },
+  {
+   "id": "b2-maya",
+   "index": 2,
+   "speaker": "maya",
+   "role": "character",
+   "text": "ALL of it?",
+   "start": 5.290000000000003,
+   "end": 5.9100000000000055,
+   "startFrame": 317,
+   "endFrame": 355,
+   "words": [
+    {
+     "text": "ALL",
+     "start": 5.290000000000003,
+     "end": 5.485000000000004,
+     "startFrame": 317,
+     "endFrame": 329,
+     "speaker": "maya",
+     "stress": true
+    },
+    {
+     "text": "of",
+     "start": 5.535000000000004,
+     "end": 5.6650000000000045,
+     "startFrame": 332,
+     "endFrame": 340,
+     "speaker": "maya",
+     "stress": false
+    },
+    {
+     "text": "it?",
+     "start": 5.715000000000004,
+     "end": 5.9100000000000055,
+     "startFrame": 343,
+     "endFrame": 355,
+     "speaker": "maya",
+     "stress": true
+    }
+   ]
+  },
+  {
+   "id": "b3-narrator",
+   "index": 3,
+   "speaker": "narrator",
+   "role": "narrator",
+   "text": "Almost all of it.",
+   "start": 6.510000000000005,
+   "end": 7.62500000000001,
+   "startFrame": 391,
+   "endFrame": 458,
+   "words": [
+    {
+     "text": "Almost",
+     "start": 6.510000000000005,
+     "end": 6.9000000000000075,
+     "startFrame": 391,
+     "endFrame": 414,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "all",
+     "start": 6.950000000000007,
+     "end": 7.1450000000000085,
+     "startFrame": 417,
+     "endFrame": 429,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "of",
+     "start": 7.195000000000008,
+     "end": 7.325000000000009,
+     "startFrame": 432,
+     "endFrame": 440,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "it.",
+     "start": 7.375000000000009,
+     "end": 7.62500000000001,
+     "startFrame": 443,
+     "endFrame": 458,
+     "speaker": "narrator",
+     "stress": false
+    }
+   ]
+  },
+  {
+   "id": "b4-narrator",
+   "index": 4,
+   "speaker": "narrator",
+   "role": "narrator",
+   "text": "Let's dive inside and see how.",
+   "start": 7.67500000000001,
+   "end": 9.605000000000004,
+   "startFrame": 461,
+   "endFrame": 576,
+   "words": [
+    {
+     "text": "Let's",
+     "start": 7.67500000000001,
+     "end": 8.00000000000001,
+     "startFrame": 461,
+     "endFrame": 480,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "dive",
+     "start": 8.050000000000011,
+     "end": 8.31000000000001,
+     "startFrame": 483,
+     "endFrame": 499,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "inside",
+     "start": 8.36000000000001,
+     "end": 8.750000000000007,
+     "startFrame": 502,
+     "endFrame": 525,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "and",
+     "start": 8.800000000000008,
+     "end": 8.995000000000006,
+     "startFrame": 528,
+     "endFrame": 540,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "see",
+     "start": 9.045000000000007,
+     "end": 9.240000000000006,
+     "startFrame": 543,
+     "endFrame": 554,
+     "speaker": "narrator",
+     "stress": false
+    },
+    {
+     "text": "how.",
+     "start": 9.290000000000006,
+     "end": 9.605000000000004,
+     "startFrame": 557,
+     "endFrame": 576,
+     "speaker": "narrator",
+     "stress": false
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "text": "Every",
+   "start": 0.3,
+   "end": 0.625,
+   "startFrame": 18,
+   "endFrame": 38,
+   "speaker": "narrator",
+   "stress": false
+  },
+  {
+   "text": "second,",
+   "start": 0.675,
+   "end": 1.1299999999999997,
+   "startFrame": 41,
+   "endFrame": 68,
+   "speaker": "narrator",
+   "stress": false
+  },
+  {
+   "text": "your",
+   "start": 1.1799999999999997,
+   "end": 1.4399999999999995,
+   "startFrame": 71,
+   "endFrame": 86,
+   "speaker": "narrator",
+   "stress": false
+  },
+  {
+   "text": "body",
+   "start": 1.4899999999999995,
+   "end": 1.7499999999999993,
+   "startFrame": 89,
+   "endFrame": 105,
+   "speaker": "narrator",
+   "stress": false
+  },
+  {
+   "text": "quietly",
+   "start": 1.7999999999999994,
+   "end": 2.254999999999999,
+   "startFrame": 108,
+   "endFrame": 135,
+   "speaker": "narrator",
+   "stress": false
+  },
+  {
+   "text": "rebuilds",
+   "start": 2.304999999999999,
+   "end": 2.8249999999999984,
+   "startFrame": 138,
+   "endFrame": 169,
+   "speaker": "narrator",
+   "stress": false
+  },
+  {
+   "text": "itself.",
+   "start": 2.8749999999999982,
+   "end": 3.384999999999998,
+   "startFrame": 172,
+   "endFrame": 203,
+   "speaker": "narrator",
+   "stress": false
+  },
+  {
+   "text": "Wait...",
+   "start": 4.620000000000001,
+   "end": 5.240000000000003,
+   "startFrame": 277,
+   "endFrame": 314,
+   "speaker": "maya",
+   "stress": false
+  },
+  {
+   "text": "ALL",
+   "start": 5.290000000000003,
+   "end": 5.485000000000004,
+   "startFrame": 317,
+   "endFrame": 329,
+   "speaker": "maya",
+   "stress": true
+  },
+  {
+   "text": "of",
+   "start": 5.535000000000004,
+   "end": 5.6650000000000045,
+   "startFrame": 332,
+   "endFrame": 340,
+   "speaker": "maya",
+   "stress": false
+  },
+  {
+   "text": "it?",
+   "start": 5.715000000000004,
+   "end": 5.9100000000000055,
+   "startFrame": 343,
+   "endFrame": 355,
+   "speaker": "maya",
+   "stress": true
+  },
+  {
+   "text": "Almost",
+   "start": 6.510000000000005,
+   "end": 6.9000000000000075,
+   "startFrame": 391,
+   "endFrame": 414,
+   "speaker": "narrator",
+   "stress": false
+  },
+  {
+   "text": "all",
+   "start": 6.950000000000007,
+   "end": 7.1450000000000085,
+   "startFrame": 417,
+   "endFrame": 429,
+   "speaker": "narrator",
+   "stress": false
+  },
+  {
+   "text": "of",
+   "start": 7.195000000000008,
+   "end": 7.325000000000009,
+   "startFrame": 432,
+   "endFrame": 440,
+   "speaker": "narrator",
+   "stress": false
+  },
+  {
+   "text": "it.",
+   "start": 7.375000000000009,
+   "end": 7.62500000000001,
+   "startFrame": 443,
+   "endFrame": 458,
+   "speaker": "narrator",
+   "stress": false
+  },
+  {
+   "text": "Let's",
+   "start": 7.67500000000001,
+   "end": 8.00000000000001,
+   "startFrame": 461,
+   "endFrame": 480,
+   "speaker": "narrator",
+   "stress": false
+  },
+  {
+   "text": "dive",
+   "start": 8.050000000000011,
+   "end": 8.31000000000001,
+   "startFrame": 483,
+   "endFrame": 499,
+   "speaker": "narrator",
+   "stress": false
+  },
+  {
+   "text": "inside",
+   "start": 8.36000000000001,
+   "end": 8.750000000000007,
+   "startFrame": 502,
+   "endFrame": 525,
+   "speaker": "narrator",
+   "stress": false
+  },
+  {
+   "text": "and",
+   "start": 8.800000000000008,
+   "end": 8.995000000000006,
+   "startFrame": 528,
+   "endFrame": 540,
+   "speaker": "narrator",
+   "stress": false
+  },
+  {
+   "text": "see",
+   "start": 9.045000000000007,
+   "end": 9.240000000000006,
+   "startFrame": 543,
+   "endFrame": 554,
+   "speaker": "narrator",
+   "stress": false
+  },
+  {
+   "text": "how.",
+   "start": 9.290000000000006,
+   "end": 9.605000000000004,
+   "startFrame": 557,
+   "endFrame": 576,
+   "speaker": "narrator",
+   "stress": false
+  }
+ ]
+}

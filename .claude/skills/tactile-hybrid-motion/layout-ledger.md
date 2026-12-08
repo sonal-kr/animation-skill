@@ -1,0 +1,20 @@
+# Layout ledger
+
+Every finished scene appends one line here (Step 4). Step 2 reads this file and rejects any new scene whose
+fingerprint shares more than 2 fields with an entry below, or more than 1 field with each of the previous 3 scenes
+of the same video.
+
+Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero-archetype> · <hero-pos>/<horizon> · <transition>(<object>)`
+
+## Entries
+
+<!-- kit smoke test (not a real video — listed so videos do not imitate it) -->
+- kit-showcase · S1 · magentaPlasma · abstract data void · extruded hexagon cell · centre/none · zDive(cell core)
+- kit-showcase · S2 · dayBloom · top-down map · 3×3 slab grid · centre/none · whip(capsule slabs)
+- kit-showcase · S3 · labViolet · abstract data void · flat golden orb · mid-left/none · matchMorph(orb→slab)
+- kit-showcase · S4 · lavaHeat · abstract data void · dark rounded slab · mid-right/none · end
+
+<!-- warm-stars (video 2), part 1 -->
+- warm-stars · S01 · voidNight · dolly-through · red dwarf + gauge planet · right-third/none · zDive(launch-site beacon)
+- warm-stars · S02 · lavaHeat · worm's-eye · unfolding mirror on launch rail · left-third/low · whip(ember slabs)
+- warm-stars · S03 · voidNight · top-down map · mirror swarm ring → story orb · centre-left/none · matchMorph(story orb→survey star)
