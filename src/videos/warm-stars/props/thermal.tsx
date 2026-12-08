@@ -57,13 +57,13 @@ const Blob: React.FC<{ id: string; x: number; y: number; rx: number; ry?: number
 export const POV = {
   window: { x: 980, y: 330, r: 240 },
   printer: { x: 310, y: 470 },
-  socket: { x: 700, y: 600 },
+  socket: { x: 590, y: 540 },
   laptop: { x: 830, y: 800 },
   phone: { x: 1180, y: 928 },
   mug: { x: 1315, y: 880 },
   dog: { x: 1630, y: 868 },
 };
-export const CABLE = `M ${POV.socket.x} ${POV.socket.y + 14} C 712 720, 600 760, 652 880`;
+export const CABLE = `M ${POV.socket.x} ${POV.socket.y + 14} C 600 640, 540 720, 560 800 S 600 880, 640 905`;
 const CABLE_LEN = getLength(CABLE);
 export const cablePoint = (t: number) => getPointAtLength(CABLE, Math.max(0, Math.min(1, t)) * CABLE_LEN);
 
@@ -141,8 +141,8 @@ export const PovRoom: React.FC<{ frame: number; heat: PovHeat; ripple: number; b
         <rect x={420} y={340} width={50} height={40} rx={8} fill={g(0.3 + 0.5 * heat.printer)} />
         {/* wall socket + cable */}
         <rect x={POV.socket.x - 30} y={POV.socket.y - 36} width={60} height={72} rx={12} fill={g(0.24)} />
-        <circle cx={POV.socket.x - 10} cy={POV.socket.y - 6} r={5} fill={g(0.08)} />
-        <circle cx={POV.socket.x + 10} cy={POV.socket.y - 6} r={5} fill={g(0.08)} />
+        <rect x={POV.socket.x - 14} y={POV.socket.y - 18} width={7} height={20} rx={3} fill={g(0.08)} />
+        <rect x={POV.socket.x + 7} y={POV.socket.y - 18} width={7} height={20} rx={3} fill={g(0.08)} />
         <path d={CABLE} stroke={g(0.22 + 0.4 * heat.cable)} strokeWidth={10} fill="none" strokeLinecap="round" />
         {bp ? (
           <>

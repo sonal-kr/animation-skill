@@ -144,7 +144,7 @@ export const S08CantHide: React.FC = () => {
           </div>
         ) : (
           <div style={{ position: "absolute", inset: 0, transform: `scaleX(${Math.min(1, flipIn)})`, transformOrigin: "960px 540px" }}>
-            <Crosshair x={sp.head.x} y={sp.head.y + 20} label="37°" s={1.1} />
+            <Crosshair x={sp.head.x + sp.headR * 0.62} y={sp.head.y + sp.headR * 0.55} label="37°" s={1.1} />
           </div>
         )}
         <KineticWrapper delay={ruleIn} exitAt={L(W3.energy2) - 14} preset="HEAVY_SLAM" style={{ left: 735, top: 92 }} origin="50% 50%" emphasizeAt={[L(W3.leaking)]}>

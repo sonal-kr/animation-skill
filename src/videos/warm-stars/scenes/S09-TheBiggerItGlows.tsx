@@ -43,7 +43,7 @@ export const S09TheBiggerItGlows: React.FC = () => {
 
   // ── C. pull out to Earth ─────────────────────────────────────────────────────
   const out = Easing.inOut(Easing.cubic)(interpolate(frame, [L(W3.more) - 8, L(W3.notIn) - 12], [0, 1], clamp));
-  const cityScale = lerp(1.35 - 0.45 * rise, 0.04, Math.pow(out, 0.6));
+  const cityScale = lerp(1.5 - 0.5 * rise, 0.04, Math.pow(out, 0.6));
   const cityO = cityIn * interpolate(out, [0.25, 0.55], [1, 0], clamp);
   const earthK = lerp(9, 1, out);
   const earthO = interpolate(out, [0.12, 0.4], [0, 1], clamp);
@@ -91,7 +91,7 @@ export const S09TheBiggerItGlows: React.FC = () => {
           </div>
         ) : null}
         {cityO > 0 ? (
-          <div style={{ position: "absolute", inset: 0, opacity: cityO, transform: `translateY(${rise * 260 * (1 - out)}px) scale(${cityScale})`, transformOrigin: `${lerp(960, CITY_ON_EARTH.x, out)}px ${lerp(620, CITY_ON_EARTH.y, out)}px` }}>
+          <div style={{ position: "absolute", inset: 0, opacity: cityO, transform: `translateY(${(rise * 90 - 60) * (1 - out)}px) scale(${cityScale})`, transformOrigin: `${lerp(960, CITY_ON_EARTH.x, out)}px ${lerp(980, CITY_ON_EARTH.y, out)}px` }}>
             <HeatCity frame={frame} grow={grow} glow={cityGlow} />
           </div>
         ) : null}

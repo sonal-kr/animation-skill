@@ -23,7 +23,7 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const P2_LAMP = { x: 1130, y: 364 };
 const OPEN_PUSH = Math.log(267 / SIGNAL.w) / 0.9; // pill appears at the same size as Part 2's lamp
 
-const HOLD: Partial<typeof POSES.idle> = { lean: 2, headTilt: -3, headTurn: 0, brow: 0.55, browAngle: -0.1, eyeOpen: 1.05, smile: 0.55, armL: 64, foreL: 118, armR: 64, foreR: 118 };
+const HOLD: Partial<typeof POSES.idle> = { lean: 2, headTilt: -3, headTurn: 0, brow: 0.55, browAngle: -0.1, eyeOpen: 1.05, smile: 0.55, armL: 26, foreL: 142, armR: 26, foreR: 142 };
 
 export const S07NotTalking: React.FC = () => {
   const frame = useCurrentFrame();
@@ -51,7 +51,7 @@ export const S07NotTalking: React.FC = () => {
   // ── thermal camera: rest → in her left hand → held up in both hands ──────────
   const grab = springAt(frame, fps, "SNAPPY_POP", L(W3.cant) + 2);
   const lift = springAt(frame, fps, "HEAVY_SLAM", L(W3.their) - 4);
-  const holdPos = { x: (pts.handL.x + pts.handR.x) / 2, y: (pts.handL.y + pts.handR.y) / 2 - 34 };
+  const holdPos = { x: (pts.handL.x + pts.handR.x) / 2, y: (pts.handL.y + pts.handR.y) / 2 - 24 };
   const inHand = { x: pts.handL.x + 10, y: pts.handL.y - 30 };
   const camX = lerp(lerp(CAM_REST.x, inHand.x, Math.min(1, grab)), holdPos.x, Math.min(1.08, lift));
   const camY = lerp(lerp(CAM_REST.y, inHand.y, Math.min(1, grab)), holdPos.y, Math.min(1.08, lift));
@@ -63,16 +63,15 @@ export const S07NotTalking: React.FC = () => {
   // ── camera: pushed in on the SIGNAL pill (matches Part 2's lamp) → pull back → gentle push ─────
   const s0 = Math.exp(OPEN_PUSH * 0.9);
   const cam = springTrack(frame, fps, [
-    { frame: 0, value: { x: (SIGNAL.x - 960) * s0, y: (SIGNAL.y - 540) * s0, push: OPEN_PUSH } },
-    { frame: 18, value: { x: -40, y: 30, push: 0.06 }, preset: "TACTILE_WEIGHT" },
+    { frame: 0, value: { x: 960 - P2_LAMP.x + (SIGNAL.x - 960) * s0, y: 540 - P2_LAMP.y + (SIGNAL.y - 540) * s0, push: OPEN_PUSH } },
+    { frame: 16, value: { x: -40, y: 30, push: 0.06 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W3.then), value: { x: -30, y: 10, push: 0.12 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W3.their) - 4, value: { x: -60, y: -10, push: 0.22 }, preset: "TACTILE_WEIGHT" },
   ]);
   const kick = frame >= L(W3.heat) + 2 ? 6 * Math.exp(-(frame - L(W3.heat) - 2) / 6) * Math.sin((frame - L(W3.heat)) / 2) : 0;
 
   // ── the frozen Part 2 frame, sliding its lamp onto the SIGNAL pill ─────────
-  const mt = Easing.inOut(Easing.cubic)(interpolate(frame, [0, 16], [0, 1], clamp));
-  const plateO = interpolate(frame, [8, 22], [1, 0], clamp);
+  const plateO = Easing.inOut(Easing.quad)(interpolate(frame, [2, 14], [1, 0], clamp));
 
   const staticAmp = interpolate(frame, [L(W3.then), L(W3.then) + 40], [1, 0.35], clamp);
 
@@ -103,7 +102,7 @@ export const S07NotTalking: React.FC = () => {
         </DepthLayer>
       </TactileStage>
       {plateO > 0 ? (
-        <div style={{ position: "absolute", inset: 0, opacity: plateO, transform: `translate(${(960 - P2_LAMP.x) * mt}px, ${(540 - P2_LAMP.y) * mt}px)` }}>
+        <div style={{ position: "absolute", inset: 0, opacity: plateO }}>
           <Freeze frame={P2.S06.duration - 1}>
             <S06PointAGiantDish />
           </Freeze>

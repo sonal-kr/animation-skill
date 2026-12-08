@@ -108,7 +108,7 @@ export const Part3Scenes: React.FC = () => (
         id: "S08-cant-hide",
         durationInFrames: P3.S08.duration,
         node: <S08CantHide />,
-        out: { kind: "matchMorph", frames: P3.S08.out, props: { fromPath: S08_HEAD_PATH, toPath: S09_WINDOW_PATH, fromColor: "#FFC75A", toColor: "#AE2A8E", rim: "#FF9A3A" } },
+        out: { kind: "matchMorph", frames: P3.S08.out, props: { fromPath: S08_HEAD_PATH, toPath: S09_WINDOW_PATH, fromColor: "#FF9A3A", toColor: "#3A1470", rim: "#FF9A3A" } },
       },
       { id: "S09-the-bigger-it-glows", durationInFrames: P3.S09.duration, node: <S09TheBiggerItGlows /> },
     ]}

@@ -120,6 +120,7 @@ export const LabWall: React.FC<{ frame: number }> = ({ frame }) => {
         {CIRCLED.map((k, i) => (
           <circle key={`c${k}`} cx={wb.x + STARS[k].x * wb.w} cy={wb.y + STARS[k].y * wb.h} r={15} fill="none" stroke="#E2368F" strokeWidth={4} strokeLinecap="round" strokeDasharray={`${70 + i * 3} 200`} transform={`rotate(${i * 50} ${wb.x + STARS[k].x * wb.w} ${wb.y + STARS[k].y * wb.h})`} />
         ))}
+        <rect x={wb.x + 14} y={wb.y + wb.h - 66} width={250} height={52} rx={10} fill="#F2EEFF" />
         <text x={wb.x + 26} y={wb.y + wb.h - 26} fontFamily={FONT} fontWeight={900} fontSize={34} fill="#E2368F">7 / 5,000,000</text>
         <path d={`M ${wb.x + 330} ${wb.y + wb.h - 40} q 40 -30 80 0 t 70 -10`} stroke="#3A2B84" strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.6} />
         <rect x={wb.x + wb.w - 110} y={wb.y + 24} width={80} height={74} rx={6} fill="#FFE36A" transform={`rotate(4 ${wb.x + wb.w - 70} ${wb.y + 60})`} />
@@ -258,7 +259,7 @@ export const Headphones: React.FC<{ head: Pt; headR: number; tilt: number; down:
   // down 0 = on the head, 1 = resting around the neck
   const r = headR;
   const cx = head.x + (neck.x - head.x) * down;
-  const cy = head.y + (neck.y + r * 0.1 - head.y) * down;
+  const cy = head.y + (neck.y - r * 0.05 - head.y) * down;
   const band = 1 - down;
   return (
     <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
@@ -267,12 +268,12 @@ export const Headphones: React.FC<{ head: Pt; headR: number; tilt: number; down:
           <path d={`M ${cx - r * 1.08} ${cy} A ${r * 1.12} ${r * 1.22} 0 0 1 ${cx + r * 1.08} ${cy}`} stroke="#2A1F66" strokeWidth={r * 0.2} fill="none" strokeLinecap="round" opacity={band} />
         ) : null}
         {down > 0.02 ? (
-          <path d={`M ${cx - r * 1.05} ${cy - r * 0.1} Q ${cx} ${cy + r * 0.9} ${cx + r * 1.05} ${cy - r * 0.1}`} stroke="#2A1F66" strokeWidth={r * 0.18} fill="none" strokeLinecap="round" opacity={down} />
+          <path d={`M ${cx - r * 0.76} ${cy} Q ${cx} ${cy + r * 0.75} ${cx + r * 0.76} ${cy}`} stroke="#2A1F66" strokeWidth={r * 0.18} fill="none" strokeLinecap="round" opacity={down} />
         ) : null}
         {[-1, 1].map((s) => (
-          <g key={s}>
-            <rect x={cx + s * r * 1.08 - r * 0.24} y={cy - r * 0.36} width={r * 0.48} height={r * 0.72} rx={r * 0.22} fill="#2FD5C8" />
-            <rect x={cx + s * r * 1.08 - r * 0.24} y={cy - r * 0.36} width={r * 0.48} height={r * 0.16} rx={r * 0.08} fill="#7FF0E2" />
+          <g key={s} transform={`rotate(${s * -18 * down} ${cx + s * r * (1.08 - 0.32 * down)} ${cy})`}>
+            <rect x={cx + s * r * (1.08 - 0.32 * down) - r * 0.24} y={cy - r * 0.36} width={r * 0.48} height={r * 0.72} rx={r * 0.22} fill="#2FD5C8" />
+            <rect x={cx + s * r * (1.08 - 0.32 * down) - r * 0.24} y={cy - r * 0.36} width={r * 0.48} height={r * 0.16} rx={r * 0.08} fill="#7FF0E2" />
           </g>
         ))}
       </g>
