@@ -1,78 +1,10 @@
 /**
- * The engineer's home world (3D matte sphere lit by its red star) + its city lights and
- * the energy gauge used in S01.
+ * The energy gauge used in S01 (the home world itself lives in homeworld.tsx).
  */
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { px, Stage3D, TactileMaterial, rand, springAt, rgba, Glow, ImpactBurst } from "../../../components/hybrid-kit";
+import { springAt, Glow, ImpactBurst } from "../../../components/hybrid-kit";
 import { Chip } from "./space";
-
-const to3 = (x: number, y: number): [number, number, number] => [px(x - 960), -px(y - 540), 0];
-
-/** 3D planet. `lightFrom` = screen point the star light comes from. */
-export const HomeWorld3D: React.FC<{ x: number; y: number; r: number; lightFrom: { x: number; y: number }; spin?: number; kick?: number }> = ({
-  x,
-  y,
-  r,
-  lightFrom,
-  spin = 0,
-  kick = 1,
-}) => {
-  const dx = lightFrom.x - x;
-  const dy = -(lightFrom.y - y);
-  const L = Math.hypot(dx, dy) || 1;
-  return (
-    <Stage3D lights={false}>
-      <ambientLight color="#6E5BD0" intensity={0.9} />
-      <hemisphereLight args={["#5B1FD6", "#07052A", 0.35]} />
-      <directionalLight position={[(dx / L) * 6, (dy / L) * 6, 3.2]} color="#FF8A5A" intensity={6.5} />
-      <directionalLight position={[-(dx / L) * 5, -(dy / L) * 5, -2]} color="#34E8F5" intensity={1.6} />
-      <group position={to3(x, y)} rotation={[0.35, spin, 0.18]} scale={[kick, kick, kick]}>
-        <mesh>
-          <sphereGeometry args={[px(r), 48, 32]} />
-          <TactileMaterial color="#3FB0C0" roughness={0.78} />
-        </mesh>
-      </group>
-    </Stage3D>
-  );
-};
-
-/** City-light clusters on the planet's night side (left half), cascading on, able to brown out. */
-export const CityLights: React.FC<{ x: number; y: number; r: number; on: number; flickerFrom?: number; flickerTo?: number }> = ({
-  x,
-  y,
-  r,
-  on,
-  flickerFrom = 1e9,
-  flickerTo = 1e9,
-}) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const N = 26;
-  return (
-    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
-      {Array.from({ length: N }, (_, i) => {
-        const a = rand(`cl-a${i}`, Math.PI * 0.62, Math.PI * 1.42);
-        const d = Math.sqrt(rand(`cl-d${i}`, 0.08, 0.86)) * r;
-        const cx = x + Math.cos(a) * d;
-        const cy = y + Math.sin(a) * d * 0.9;
-        const s = springAt(frame, fps, "SNAPPY_POP", on + i * 3);
-        let b = s;
-        if (frame >= flickerFrom && frame < flickerTo) {
-          const k = Math.floor((frame - flickerFrom) / 3);
-          b *= rand(`fl-${i}-${k}`) > 0.55 ? 1 : 0.25;
-        }
-        const size = r * rand(`cl-s${i}`, 0.018, 0.04);
-        return (
-          <g key={i} opacity={Math.max(0, Math.min(1, b))}>
-            <circle cx={cx} cy={cy} r={size * 2.2} fill={rgba("#FFB21E", 0.3)} />
-            <circle cx={cx} cy={cy} r={size} fill="#FFE36A" />
-          </g>
-        );
-      })}
-    </svg>
-  );
-};
 
 /**
  * Capsule energy gauge: a short lime "supply" stub, and a magenta "need" fill that launches at

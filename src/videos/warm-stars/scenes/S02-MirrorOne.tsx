@@ -11,7 +11,10 @@ import {
   springAt, springTrack, impactReaction, useCharacterDrive, POSES, rgba, mix, type CharacterLook, type PoseParams,
 } from "../../../components/hybrid-kit";
 import { Starfield, RedDwarf, Chip } from "../props/space";
-import { LaunchRail, LaunchConsole, MirrorPacket, UnfoldingMirror, MIRROR } from "../props/launch";
+import { LaunchConsole, MirrorPacket, UnfoldingMirror, MIRROR } from "../props/launch";
+import { LaunchPad, FlyingRocket, PAD } from "../props/rocket";
+import { CitySkyline, ElevatorAndTraffic, SkyRing, PlanetLimb } from "../props/civ";
+import { GasGiant } from "../props/system";
 import { W, P1 } from "../cues";
 import { LEAD } from "../lead";
 
@@ -73,11 +76,9 @@ export const S02MirrorOne: React.FC = () => {
   const orbitY = (tilt - 1) * 1150;
 
   // ── orbit beats ─────────────────────────────────────────────────────────────
-  const arrive = springAt(frame, fps, "TACTILE_WEIGHT", tiltAt + 4);
-  const can = { x: lerp(1300, MIRROR.cx, arrive), y: lerp(2500, MIRROR.cy, arrive) };
   const splitAt = tiltAt + 46;
-  const split = springAt(frame, fps, "SNAPPY_POP", splitAt);
   const packet = springAt(frame, fps, "SNAPPY_POP", splitAt + 3);
+  const can = { x: MIRROR.cx, y: MIRROR.cy };
   const unfoldAt = L(W.itUnfolds) + 6;
   const packetGone = frame >= unfoldAt + 2;
   const sweep = interpolate(frame, [L(W.catching), L(W.starlightEnd) + 10], [0, 1], clamp);
@@ -92,31 +93,33 @@ export const S02MirrorOne: React.FC = () => {
         <Starfield count={90} seed="s02" opacity={0.25 + 0.75 * tilt} colors={["#FFE9D6", "#F5B3A0"]} />
         <div style={{ position: "absolute", inset: 0, transform: `translateY(${groundY * 0.45}px)` }}>
           <Glow x={1300} y={760} radius={150} color="#FF3D2A" core="#FFB27A" intensity={0.45} halo={3} />
+          <div style={{ position: "absolute", inset: 0, opacity: 1 - tilt }}>
+            <SkyRing frame={frame} />
+          </div>
           <div style={{ position: "absolute", left: 1300 - 340, top: 760 - 340, width: 680, height: 680, borderRadius: 340, background: "radial-gradient(circle at 42% 38%, #FF9A5A 0%, #F0402E 55%, #B8122E 100%)", opacity: 0.9 }} />
         </div>
         {/* orbit: the red star itself, small and high */}
         <div style={{ position: "absolute", inset: 0, transform: `translateY(${orbitY * 0.6}px)`, opacity: tilt }}>
           <RedDwarf x={300} y={200} r={92} glow={0.75} heat={1} id="s02star" />
+          <GasGiant x={1330} y={110} r={30} frame={frame} lightFrom={{ x: 300, y: 200 }} id="s02gg" />
         </div>
       </DepthLayer>
 
       <DepthLayer depth="background">
+        <div style={{ position: "absolute", inset: 0, transform: `translateY(${groundY * 0.8}px)` }}>
+          <div style={{ position: "absolute", inset: 0, opacity: 1 - tilt }}>
+            <ElevatorAndTraffic frame={frame} />
+          </div>
+          <CitySkyline frame={frame} />
+        </div>
         <svg width={1920} height={1080} style={{ position: "absolute", transform: `translateY(${groundY * 0.8}px)` }}>
           <path d="M0 850 C 300 790, 520 830, 760 802 S 1260 770, 1500 816 S 1800 790, 1920 810 L1920 1200 L0 1200 Z" fill="#5A0A24" />
           <path d="M0 850 C 300 790, 520 830, 760 802 S 1260 770, 1500 816 S 1800 790, 1920 810" stroke="#FF6A3A" strokeOpacity={0.35} strokeWidth={5} fill="none" />
         </svg>
         {/* orbit: the home world's limb below */}
-        <svg width={1920} height={1800} style={{ position: "absolute", transform: `translateY(${(1 - tilt) * 700}px)`, opacity: tilt }}>
-          <defs>
-            <radialGradient id="limb" cx="50%" cy="0%" r="70%">
-              <stop offset="0" stopColor="#2A8A9A" />
-              <stop offset="1" stopColor="#13105A" />
-            </radialGradient>
-          </defs>
-          <circle cx={960} cy={2420} r={1520} fill={rgba("#FF6A4A", 0.25)} />
-          <circle cx={960} cy={2430} r={1500} fill="url(#limb)" />
-          <circle cx={960} cy={2430} r={1494} fill="none" stroke="#FF8A5A" strokeWidth={8} strokeDasharray="900 3000" strokeDashoffset={-1900} strokeLinecap="round" opacity={0.7} />
-        </svg>
+        <div style={{ position: "absolute", inset: 0, transform: `translateY(${(1 - tilt) * 700}px)`, opacity: tilt }}>
+          <PlanetLimb frame={frame} />
+        </div>
       </DepthLayer>
 
       <DepthLayer depth="midground">
@@ -125,8 +128,8 @@ export const S02MirrorOne: React.FC = () => {
             <path d="M0 905 C 420 875, 800 910, 1180 885 S 1700 875, 1920 897 L1920 1300 L0 1300 Z" fill="#2A0616" />
             <path d="M0 905 C 420 875, 800 910, 1180 885 S 1700 875, 1920 897" fill="none" stroke="#FF6A3A" strokeOpacity={0.6} strokeWidth={6} strokeLinecap="round" />
           </svg>
-          <LaunchRail lightsAt={L(W.soToday) + 6} fireAt={fire} shake={shake} />
-          <ImpactBurst at={fire + 2} x={1110} y={870} color="#FFB27A" dust="#6A1A3E" radius={260} particles={18} seed="launch" />
+          <LaunchPad lightsAt={L(W.soToday) + 6} fireAt={fire} shake={shake} />
+          <ImpactBurst at={fire + 2} x={PAD.x} y={PAD.y - 4} color="#FFB27A" dust="#6A1A3E" radius={260} particles={18} seed="launch" />
         </div>
       </DepthLayer>
 
@@ -138,6 +141,9 @@ export const S02MirrorOne: React.FC = () => {
           {frame < tiltAt + 80 ? <Lead offset={o} pressAt={fire - 2} lookUpAt={fire + 16} /> : null}
         </div>
 
+        {/* the rocket: followed from the pad to orbit; lower stage drops, fairing splits */}
+        <FlyingRocket fireAt={fire} tilt={tilt} groundY={groundY} orbitX={MIRROR.cx} orbitY={MIRROR.cy} stageAt={tiltAt + 26} splitAt={splitAt} shake={shake} />
+
         {/* ── orbit stage ── */}
         <div style={{ position: "absolute", inset: 0, transform: `translateY(${orbitY}px)` }}>
           {/* beam back to the planet */}
@@ -145,17 +151,6 @@ export const S02MirrorOne: React.FC = () => {
             <svg width={1920} height={1080} style={{ position: "absolute" }}>
               <line x1={MIRROR.cx} y1={MIRROR.cy + 230} x2={MIRROR.cx - 40} y2={1080} stroke={rgba("#FFB21E", 0.35)} strokeWidth={40 * beam} strokeLinecap="round" />
               <line x1={MIRROR.cx} y1={MIRROR.cy + 230} x2={MIRROR.cx - 40} y2={1080} stroke="#FFE36A" strokeWidth={10 * beam} strokeLinecap="round" strokeDasharray="30 26" strokeDashoffset={-frame * 6} />
-            </svg>
-          ) : null}
-          {/* canister halves */}
-          {frame >= tiltAt && frame < splitAt + 50 ? (
-            <svg width={1920} height={1080} style={{ position: "absolute", overflow: "visible" }}>
-              {[-1, 1].map((sgn) => (
-                <g key={sgn} transform={`translate(${can.x + sgn * split * 340} ${can.y - split * 40}) rotate(${sgn * split * 70 - 45})`} opacity={1 - Math.max(0, frame - splitAt - 30) / 20}>
-                  <rect x={sgn < 0 ? -95 : 0} y={-36} width={95} height={72} rx={30} fill="#F2EAD3" />
-                  <rect x={sgn < 0 ? -95 : 0} y={6} width={95} height={30} rx={15} fill="#D9CBA8" />
-                </g>
-              ))}
             </svg>
           ) : null}
           {!packetGone && frame >= splitAt ? <MirrorPacket x={can.x} y={can.y} s={packet} /> : null}

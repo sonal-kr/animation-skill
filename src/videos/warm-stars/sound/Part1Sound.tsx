@@ -12,7 +12,7 @@ const S = (f: string) => staticFile(`sfx/${f}`);
 
 type Cue = { at: number; src: string; vol: number };
 
-const fire = W.away + 4; // canister leaves the rail
+const fire = W.away + 4; // rocket lifts off
 const CUES: Cue[] = [
   { at: W.notOnEarth - 33, src: A("sfx-whoosh.wav"), vol: 0.45 },
   { at: 196 - 20, src: A("sfx-whoosh.wav"), vol: 0.28 },
@@ -24,7 +24,8 @@ const CUES: Cue[] = [
   { at: fire, src: A("sfx-roar.wav"), vol: 0.45 },
   { at: fire + 6, src: S("impact-soft-2.wav"), vol: 0.35 },
   { at: fire + 6, src: A("sfx-whoosh.wav"), vol: 0.3 },
-  { at: fire + 70, src: S("pop-2.wav"), vol: 0.3 },
+  { at: fire + 50, src: S("click-firm-1.wav"), vol: 0.35 }, // lower stage separates
+  { at: fire + 70, src: S("pop-2.wav"), vol: 0.3 }, // fairing halves split
   { at: W.paperThin + 8, src: S("tick-1.wav"), vol: 0.3 },
   { at: W.aFew, src: S("tick-2.wav"), vol: 0.3 },
   { at: W.itUnfolds + 6, src: A("sfx-rustle.wav"), vol: 0.5 },

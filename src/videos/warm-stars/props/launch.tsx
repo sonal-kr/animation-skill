@@ -1,60 +1,11 @@
 /**
- * S02 props: launch rail + canister, console with the big button, and the unfolding mirror.
+ * S02 props: console with the big button, the folded mirror packet and the unfolding mirror.
  */
 import React from "react";
-import { useCurrentFrame, useVideoConfig, interpolate, Easing } from "remotion";
+import { useCurrentFrame, useVideoConfig, interpolate } from "remotion";
 import { springAt, elasticSquash, rand, rgba, mix, shade, light } from "../../../components/hybrid-kit";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-
-export const RAIL = { x0: 1060, y0: 860, x1: 1760, y1: 170 };
-export const railPoint = (u: number) => ({ x: RAIL.x0 + (RAIL.x1 - RAIL.x0) * u, y: RAIL.y0 + (RAIL.y1 - RAIL.y0) * u });
-const RAIL_ANG = (Math.atan2(RAIL.y1 - RAIL.y0, RAIL.x1 - RAIL.x0) * 180) / Math.PI;
-
-/** Launch rail with struts and lights that cascade on at `lightsAt`; canister fires at `fireAt`. */
-export const LaunchRail: React.FC<{ lightsAt: number; fireAt: number; shake: number }> = ({ lightsAt, fireAt, shake }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = Math.max(0, frame - fireAt);
-  const u = frame < fireAt ? 0.07 : 0.07 + Easing.in(Easing.quad)(Math.min(1, t / 40)) * 1.25;
-  const c = railPoint(u);
-  const flame = frame >= fireAt ? Math.min(1, t / 4) : 0;
-  return (
-    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
-      <g transform={`translate(0 ${shake})`}>
-        {[0.25, 0.5, 0.74].map((s, i) => {
-          const p = railPoint(s);
-          return <line key={i} x1={p.x} y1={p.y} x2={p.x + 30} y2={900} stroke="#2A0616" strokeWidth={22} strokeLinecap="round" />;
-        })}
-        <line x1={RAIL.x0} y1={RAIL.y0} x2={RAIL.x1} y2={RAIL.y1} stroke="#3A0A2E" strokeWidth={52} strokeLinecap="round" />
-        <line x1={RAIL.x0 - 6} y1={RAIL.y0 - 14} x2={RAIL.x1 - 6} y2={RAIL.y1 - 14} stroke="#6A1A3E" strokeWidth={12} strokeLinecap="round" />
-        {Array.from({ length: 11 }, (_, i) => {
-          const p = railPoint(0.12 + i * 0.08);
-          const on = springAt(frame, fps, "SNAPPY_POP", lightsAt + i * 4);
-          return (
-            <g key={i} opacity={on}>
-              <circle cx={p.x + 18} cy={p.y + 14} r={16} fill={rgba("#FFB21E", 0.25)} />
-              <circle cx={p.x + 18} cy={p.y + 14} r={7} fill="#FFE36A" />
-            </g>
-          );
-        })}
-        {/* canister + flame */}
-        <g transform={`translate(${c.x} ${c.y}) rotate(${RAIL_ANG})`}>
-          {flame > 0 ? (
-            <>
-              <rect x={-230} y={-30} width={190 * flame} height={60} rx={30} fill={rgba("#FF8A1A", 0.55)} transform={`scale(${1 + 0.08 * Math.sin(frame * 1.7)} 1)`} />
-              <rect x={-150} y={-17} width={110 * flame} height={34} rx={17} fill="#FFF3B0" />
-            </>
-          ) : null}
-          <rect x={-40} y={-36} width={190} height={72} rx={36} fill="#F2EAD3" />
-          <rect x={-40} y={6} width={190} height={30} rx={15} fill="#D9CBA8" />
-          <rect x={40} y={-36} width={26} height={72} fill="#FFC72C" />
-          <rect x={-24} y={-26} width={140} height={10} rx={5} fill="#FFFDF6" opacity={0.8} />
-        </g>
-      </g>
-    </svg>
-  );
-};
 
 /** Small console desk with a cyan screen and a big amber launch button. */
 export const LaunchConsole: React.FC<{ x: number; y: number; pressAt: number; shake: number }> = ({ x, y, pressAt, shake }) => {

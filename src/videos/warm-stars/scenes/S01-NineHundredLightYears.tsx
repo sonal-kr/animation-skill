@@ -6,9 +6,11 @@
  */
 import React from "react";
 import { interpolate, Easing, useCurrentFrame, useVideoConfig } from "remotion";
-import { TactileStage, DepthLayer, KineticWrapper, ImpactBurst, Glow, springAt, springTrack, impactReaction, breathe } from "../../../components/hybrid-kit";
+import { TactileStage, DepthLayer, KineticWrapper, ImpactBurst, Glow, springAt, springTrack, impactReaction, breathe, rand } from "../../../components/hybrid-kit";
 import { Starfield, EarthMarble, RedDwarf, LightRoad, Chip } from "../props/space";
-import { HomeWorld3D, CityLights, EnergyGauge } from "../props/planet";
+import { EnergyGauge } from "../props/planet";
+import { HomeWorld3D, Atmosphere } from "../props/homeworld";
+import { SystemExtras } from "../props/systemS01";
 import { W, P1 } from "../cues";
 
 const VP = { x: 1240, y: 470 }; // where the red star appears
@@ -22,7 +24,7 @@ export const S01NineHundredLightYears: React.FC = () => {
   const L = (g: number) => g - o;
 
   // ── camera: gentle drift, then the long push into the beacon ─────────────────
-  const BEACON = { x: 585, y: 505 };
+  const BEACON = { x: 575, y: 622 };
   const cam = springTrack(frame, fps, [
     { frame: 0, value: { x: 0, y: 0, push: 0.06, roll: 0 } },
     { frame: L(W.notOnEarth), value: { x: 0, y: 0, push: -0.04, roll: -1.5 } },
@@ -55,9 +57,13 @@ export const S01NineHundredLightYears: React.FC = () => {
   const orbitPos = { x: VP.x + Math.cos(theta) * 440, y: VP.y + Math.sin(theta) * 125 };
   const planetIn = springAt(frame, fps, "SNAPPY_POP", 392);
   const P = { x: lerp(orbitPos.x, 720, push), y: lerp(orbitPos.y, 590, push) };
-  const pR = lerp(38, 300, push) * planetIn;
+  const pR = lerp(46, 300, push) * planetIn;
   const gaugePop = L(W.wayMore) + 26;
   const jolt = impactReaction(frame, gaugePop, 700, 0.8);
+  // city lights: brighten as we arrive, brown out when the need fill bursts the gauge
+  const fk = Math.floor((frame - gaugePop - 4) / 3);
+  const brown = frame >= gaugePop + 4 && frame < 935 && rand(`bo-${fk}`) < 0.5;
+  const cityLights = interpolate(frame, [600, 690], [1.1, 1.8], clamp) * (brown ? 0.25 : 1);
 
   return (
     <TactileStage mode="voidNight" camera={cam} palette={{ accents: ["#FF5A1A", "#34E8F5", "#FF2BD6", "#8CFF2A", "#FFB27A"] }}>
@@ -81,10 +87,7 @@ export const S01NineHundredLightYears: React.FC = () => {
         <div style={{ position: "absolute", inset: 0, transform: `translateX(${(1 - swing) * 1300}px)` }}>
           <LightRoad vx={VP.x} vy={VP.y} travel={travel} opacity={roadOpacity} />
         </div>
-        {/* the orbit path */}
-        <svg width={1920} height={1080} style={{ position: "absolute", opacity: planetIn * (1 - push) }}>
-          <ellipse cx={VP.x} cy={VP.y} rx={440} ry={125} fill="none" stroke="#34E8F5" strokeWidth={4} strokeDasharray="3 22" strokeLinecap="round" opacity={0.55} />
-        </svg>
+        <SystemExtras frame={frame} star={VP} home={P} homeAng={theta} push={push} appear={L(W.onAWorld) + 14} />
       </DepthLayer>
 
       <DepthLayer depth="subject">
@@ -92,10 +95,13 @@ export const S01NineHundredLightYears: React.FC = () => {
         <ImpactBurst at={L(W.onAWorld) + 10} x={VP.x} y={VP.y} color="#FF8A3A" dust="#FFB27A" radius={300} flatten={1} particles={18} seed="arrive" />
       </DepthLayer>
 
-      {pR > 1 ? <HomeWorld3D x={P.x} y={P.y + jolt.lift} r={pR} lightFrom={star} spin={frame * 0.0025} kick={jolt.scale} /> : null}
+      {pR > 1 ? <HomeWorld3D x={P.x} y={P.y + jolt.lift} r={pR} lightFrom={star} spin={frame * 0.0025} kick={jolt.scale} lights={cityLights} /> : null}
 
       <DepthLayer depth="subject">
-        {push > 0.5 ? <CityLights x={P.x} y={P.y + jolt.lift} r={pR} on={650} flickerFrom={gaugePop + 4} flickerTo={935} /> : null}
+        {pR > 1 ? <Atmosphere x={P.x} y={P.y + jolt.lift} r={pR} /> : null}
+        <KineticWrapper delay={400} exitAt={L(W.yourPeople) - 4} preset="SNAPPY_POP" style={{ left: P.x - 110, top: P.y + pR + 40 }} origin="50% 0%">
+          <Chip text="Your world" color="#A8FFE0" size={28} />
+        </KineticWrapper>
         {frame > 860 ? (
           <>
             <Glow x={BEACON.x} y={BEACON.y + jolt.lift} radius={14 + 10 * interpolate(frame, [870, 960], [0, 1], clamp)} color="#FFB21E" core="#FFF3B0" intensity={0.9 + 0.1 * breathe(frame, fps, 0.9, "bc")} />

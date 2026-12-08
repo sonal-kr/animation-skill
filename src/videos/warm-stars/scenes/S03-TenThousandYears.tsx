@@ -9,6 +9,7 @@ import React from "react";
 import { interpolate, Easing, useCurrentFrame, useVideoConfig } from "remotion";
 import { TactileStage, DepthLayer, KineticWrapper, Glow, springAt, springTrack, rand, mix, rgba, breathe } from "../../../components/hybrid-kit";
 import { Starfield, RedDwarf, Chip } from "../props/space";
+import { GasGiant, Rocky, AsteroidBelt, TrafficLane, Beacon } from "../props/system";
 import { W, P1 } from "../cues";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -76,6 +77,14 @@ export const S03TenThousandYears: React.FC = () => {
   const sys = (x: number, y: number) => ({ x: R + x, y: R + y });
   const planetAng = -0.6 + tau * 0.0035;
   const pl = sys(Math.cos(planetAng) * PLANET_ORBIT, Math.sin(planetAng) * PLANET_ORBIT);
+  // the rest of the advanced system
+  const ink = (c: string) => mix(c, SKETCH, sketch);
+  const at = (r: number, a: number) => sys(Math.cos(a) * r, Math.sin(a) * r);
+  const innerP = at(108, 1.1 + tau * 0.03);
+  const giant = at(800, -0.34 + tau * 0.0006);
+  const iceP = at(990, 0.3 + tau * 0.0004);
+  const ringPt = at(RINGS[3], planetAng - 0.5);
+  const C0 = { x: R, y: R };
 
   return (
     <TactileStage mode="voidNight" camera={{ x: 0, y: 0, push: 0, roll: 0 }} palette={{ accents: ["#34E8F5", "#FFE36A", "#FF5A1A"] }} vignette={0.4}>
@@ -115,6 +124,21 @@ export const S03TenThousandYears: React.FC = () => {
             <circle cx={R} cy={R} r={PLANET_ORBIT} fill="none" stroke={ringColor} strokeWidth={4} strokeDasharray="3 22" strokeLinecap="round" opacity={0.5} />
           </svg>
 
+          {/* outer system: belt, giant, ice world, inner rock, traffic */}
+          <AsteroidBelt c={C0} rx={650} flatten={1} frame={tau} ink={ink} count={260} width={30} scale={1.4} />
+          {[650, 800, 990].map((r) => (
+            <svg key={r} width={1} height={1} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+              <circle cx={R} cy={R} r={r} fill="none" stroke={ink("#C9A8FF")} strokeWidth={3} strokeDasharray="2 20" strokeLinecap="round" opacity={0.35} />
+            </svg>
+          ))}
+          <Rocky x={innerP.x} y={innerP.y} r={16} base="#A0563E" lightFrom={C0} ink={ink} craters={3} id="s03inner" />
+          <GasGiant x={giant.x} y={giant.y} r={58} frame={tau} lightFrom={C0} ink={ink} id="s03gg" ringTilt={0.8} />
+          <Rocky x={iceP.x} y={iceP.y} r={24} base="#7FA8E8" lightFrom={C0} ink={ink} craters={2} cap id="s03ice" />
+          <TrafficLane a={pl} b={ringPt} bend={0.18} frame={tau} ink={ink} color="#FFE36A" seed="s3a" ships={4} speed={0.01} width={4} />
+          <TrafficLane a={pl} b={giant} bend={-0.22} frame={tau} ink={ink} seed="s3b" width={4} />
+          <TrafficLane a={pl} b={iceP} bend={0.2} frame={tau} ink={ink} color="#C9A8FF" seed="s3c" ships={2} width={4} />
+          <Beacon x={at(650, 2.2).x} y={at(650, 2.2).y} s={14} frame={frame} ink={ink} seed="s3b1" />
+          <Beacon x={at(650, 4.4).x} y={at(650, 4.4).y} s={14} frame={frame} ink={ink} seed="s3b2" />
           {/* the star (dims and warms as the swarm grows) */}
           <Glow x={R} y={R} radius={110 + 60 * haze} color="#FF8A1A" core="#FFB27A" intensity={0.5 * haze} halo={2.8} />
           {sketch < 0.98 ? (
@@ -128,6 +152,15 @@ export const S03TenThousandYears: React.FC = () => {
             {/* home world */}
             <circle cx={pl.x} cy={pl.y} r={26} fill={mix("#2A8A9A", "#151040", sketch)} stroke={sketch > 0.02 ? SKETCH : "none"} strokeWidth={5} strokeDasharray="8 8" />
             <circle cx={pl.x - 8} cy={pl.y - 8} r={8} fill="#A8FFE0" opacity={0.6 * (1 - sketch)} />
+            <circle cx={pl.x} cy={pl.y} r={42} fill="none" stroke={ink("#C9A8FF")} strokeWidth={4} opacity={0.8} />
+            {[0, 1, 2, 3].map((i) => {
+              const a = i * 1.57 + tau * 0.01;
+              return <rect key={i} x={pl.x + Math.cos(a) * 42 - 5} y={pl.y + Math.sin(a) * 42 - 5} width={10} height={10} rx={3} fill={ink("#F2EAD3")} />;
+            })}
+            {Array.from({ length: 7 }, (_, i) => {
+              const a = i * 0.9;
+              return <circle key={`c${i}`} cx={pl.x + Math.cos(a) * 14} cy={pl.y + Math.sin(a) * 14} r={2.5} fill={ink("#FFE36A")} opacity={1 - sketch} />;
+            })}
             {/* the swarm */}
             {Array.from({ length: SWARM }, (_, k) => {
               const at = appearAt(k);

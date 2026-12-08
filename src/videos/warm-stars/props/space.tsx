@@ -151,6 +151,23 @@ export const RedDwarf: React.FC<{ x: number; y: number; r: number; glow?: number
           const d = rand(`${id}-d${i}`, 0.15, 0.7) * r;
           return <circle key={i} cx={x + Math.cos(a) * d} cy={y + Math.sin(a) * d} r={r * rand(`${id}-s${i}`, 0.08, 0.16)} fill={light(body, 0.05)} opacity={0.35} />;
         })}
+        {/* prominence loops arcing off the limb */}
+        {r > 40
+          ? [0.4, 1.9, 3.3, 4.9].map((a0, i) => {
+              const a = a0 + Math.sin(frame * 0.01 + i) * 0.08;
+              const span = 0.28 + 0.06 * Math.sin(frame * 0.02 + i * 2);
+              const h = r * (0.32 + 0.1 * Math.sin(frame * 0.03 + i * 1.7));
+              const p1 = { x: x + Math.cos(a - span) * r, y: y + Math.sin(a - span) * r };
+              const p2 = { x: x + Math.cos(a + span) * r, y: y + Math.sin(a + span) * r };
+              const cpt = { x: x + Math.cos(a) * (r + h * 2), y: y + Math.sin(a) * (r + h * 2) };
+              return (
+                <g key={i}>
+                  <path d={`M ${p1.x} ${p1.y} Q ${cpt.x} ${cpt.y} ${p2.x} ${p2.y}`} fill="none" stroke={rgba(rim, 0.35)} strokeWidth={r * 0.11} strokeLinecap="round" />
+                  <path d={`M ${p1.x} ${p1.y} Q ${cpt.x} ${cpt.y} ${p2.x} ${p2.y}`} fill="none" stroke={light(rim, 0.05)} strokeWidth={r * 0.035} strokeLinecap="round" />
+                </g>
+              );
+            })
+          : null}
         <circle cx={x} cy={y} r={r * 0.96} fill="none" stroke={rim} strokeWidth={r * 0.06} opacity={0.6} strokeDasharray={`${r * 1.6} ${r * 9}`} strokeDashoffset={r * 2.4} strokeLinecap="round" />
       </svg>
     </>
