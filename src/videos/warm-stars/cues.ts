@@ -460,3 +460,107 @@ export const W6 = {
   more2: f(239.94),
   more2End: f(240.27),
 } as const;
+
+/**
+ * Part 7 layout (global frames): Part 7 runs 14431–17033 (240.52–283.88 s), cut in the 0.74 s pause after
+ * "…crashes into the star it's wrapped around." Opens exactly where Part 6 ends: S19 keeps running for a beat
+ * (S19 tail), then zDive(40, through her window into the red star) → S20 (survey of her solar system, the
+ * small rocky planet, exploded-view plan) → whip(up) → S21 (outside her window: "The whole planet?") →
+ * zDive(40, the planet reflected in her glass) → S22 (robots, factories, 40 doublings) → matchMorph(32, the
+ * star → the same star) → S23 (the solid shell: drifts, crashes, shatters; Part 8 builds the swarm).
+ */
+export const P7 = {
+  start: 14431,
+  S19T: { offset: 14431, duration: 96, out: 40 },
+  S20: { offset: 14487, duration: 553, out: 28 },
+  S21: { offset: 15012, duration: 278, out: 40 },
+  S22: { offset: 15250, duration: 906, out: 32 },
+  S23: { offset: 16124, duration: 909 },
+  total: 2602,
+} as const;
+
+/** Part 7 word onsets (global frames) */
+export const W7 = {
+  // S20 · survey of her solar system
+  so: f(240.78),
+  look: f(241.26),
+  solar: f(242.15),
+  system: f(242.54),
+  raw: f(243.59),
+  material: f(243.59),
+  materialEnd: f(244.39),
+  and: f(244.78),
+  spot: f(245.1),
+  small: f(245.67),
+  rocky: f(246.15),
+  planet: f(246.63),
+  close: f(247.26),
+  star: f(248.22),
+  starEnd: f(248.87),
+  you: f(249.1),
+  take: f(249.26),
+  apart: f(249.75),
+  apartEnd: f(250.47),
+  // S21 · her line, outside her window
+  whole: f(250.78),
+  wholeEnd: f(252.31),
+  whole2: f(252.47),
+  whole2End: f(253.91),
+  // S22 · robots, factories, doublings
+  robots: f(254.62),
+  mine: f(255.18),
+  build: f(256.06),
+  mirrors: f(256.38),
+  then: f(257.26),
+  build2: f(257.42),
+  moreRobots: f(257.74),
+  that: f(258.54),
+  build3: f(258.78),
+  moreMirrors: f(259.1),
+  mirrorsEnd: f(260.06),
+  every: f(260.46),
+  years: f(261.02),
+  fleet: f(261.74),
+  doubles: f(262.14),
+  doublesEnd: f(263.02),
+  start: f(263.34),
+  one: f(263.98),
+  factory: f(264.22),
+  double: f(265.02),
+  n40: f(265.5),
+  times: f(266.06),
+  timesEnd: f(266.62),
+  have: f(267.1),
+  over: f(267.5),
+  trillion: f(268.06),
+  trillionEnd: f(268.46),
+  // S23 · the solid shell
+  now: f(269.27),
+  picture: f(270.24),
+  giant: f(270.79),
+  solid: f(271.27),
+  ball: f(271.75),
+  wrapped: f(272.15),
+  around: f(272.56),
+  theStar: f(273.04),
+  starEnd2: f(273.75),
+  bad: f(273.91),
+  idea: f(274.31),
+  ideaEnd: f(275.04),
+  shell: f(275.51),
+  cant: f(276.31),
+  hold: f(276.71),
+  place: f(277.19),
+  placeEnd: f(277.83),
+  oneTiny: f(278.15),
+  nudge: f(278.88),
+  drifts: f(279.91),
+  driftsEnd: f(280.79),
+  until: f(280.88),
+  crashes: f(281.51),
+  into: f(282.0),
+  star3: f(282.39),
+  its: f(282.63),
+  wrapped2: f(283.04),
+  aroundEnd: f(283.51),
+} as const;

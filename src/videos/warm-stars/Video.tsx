@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, P6 } from "./cues";
+import { P1, P2, P3, P4, P5, P6, P7 } from "./cues";
 import { S01NineHundredLightYears } from "./scenes/S01-NineHundredLightYears";
 import { S02MirrorOne } from "./scenes/S02-MirrorOne";
 import { S03TenThousandYears } from "./scenes/S03-TenThousandYears";
@@ -33,6 +33,11 @@ import { S17InBetweenScores, S17_BEAD_FOCUS } from "./scenes/S17-InBetweenScores
 import { S18FiveHundredBulbs, S18_STAR_PATH } from "./scenes/S18-FiveHundredBulbs";
 import { S19MeAgain, S19_STAR_PATH } from "./scenes/S19-MeAgain";
 import { Part6Sound } from "./sound/Part6Sound";
+import { S19Tail, S19T_FOCUS, S20RawMaterial } from "./scenes/S20-RawMaterial";
+import { S21TheWholePlanet, S21_PLANET_FOCUS } from "./scenes/S21-TheWholePlanet";
+import { S22DoubleIt, S22_STAR_PATH } from "./scenes/S22-DoubleIt";
+import { S23BadIdea } from "./scenes/S23-BadIdea";
+import { Part7Sound } from "./sound/Part7Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -252,6 +257,56 @@ export const WarmStarsPart6: React.FC<{ timeline: Timeline | null }> = ({ timeli
         </Sequence>
         <Audio src={staticFile("warm-stars/voiceover.mp3")} />
         <Part6Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+const S23_STAR_PATH = "M 840 540 A 120 120 0 1 0 1080 540 A 120 120 0 1 0 840 540 Z";
+
+/** Part 7: S19 tail → zDive(her window's red star) → S20 (survey, the plan) → whip(up) → S21 (outside her window) → zDive(the reflected planet) → S22 (robots, 40 doublings) → matchMorph(star) → S23 (the solid shell). */
+export const Part7Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S19-tail",
+        durationInFrames: P7.S19T.duration,
+        node: <S19Tail />,
+        out: { kind: "zDive", frames: P7.S19T.out, props: { focusX: S19T_FOCUS.x, focusY: S19T_FOCUS.y, openX: 0.5, openY: 0.5, depth: 10, rim: "#FF8A5A" } },
+      },
+      {
+        id: "S20-raw-material",
+        durationInFrames: P7.S20.duration,
+        node: <S20RawMaterial />,
+        out: { kind: "whip", frames: P7.S20.out, props: { direction: "up", slabColors: ["#4A1240", "#FF8A5A", "#3E164A"] } },
+      },
+      {
+        id: "S21-the-whole-planet",
+        durationInFrames: P7.S21.duration,
+        node: <S21TheWholePlanet />,
+        out: { kind: "zDive", frames: P7.S21.out, props: { focusX: S21_PLANET_FOCUS.x, focusY: S21_PLANET_FOCUS.y, openX: 0.5, openY: 0.62, depth: 12, rim: "#FF9A5A" } },
+      },
+      {
+        id: "S22-double-it",
+        durationInFrames: P7.S22.duration,
+        node: <S22DoubleIt />,
+        out: { kind: "matchMorph", frames: P7.S22.out, props: { fromPath: S22_STAR_PATH, toPath: S23_STAR_PATH, fromColor: "#FF6A3A", toColor: "#FF7A3A", rim: "#FFB27A" } },
+      },
+      { id: "S23-bad-idea", durationInFrames: P7.S23.duration, node: <S23BadIdea /> },
+    ]}
+  />
+);
+
+/** Part 7 composition (same global-time trick as Part 2). */
+export const WarmStarsPart7: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P7.start} durationInFrames={P7.start + P7.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("warm-stars/voiceover-amp.wav")}>
+        <Sequence from={P7.start} durationInFrames={P7.total} name="part-7">
+          <Part7Scenes />
+        </Sequence>
+        <Audio src={staticFile("warm-stars/voiceover.mp3")} />
+        <Part7Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>

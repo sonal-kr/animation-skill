@@ -3,8 +3,8 @@ import { Composition } from "remotion";
 import { KitShowcase } from "./showcase/KitShowcase";
 import { CharacterSheet } from "./videos/warm-stars/sheet/CharacterSheet";
 import { loadTimeline, type Timeline } from "./components/hybrid-kit";
-import { WarmStarsPart1, WarmStarsPart2, WarmStarsPart3, WarmStarsPart4, WarmStarsPart5, WarmStarsPart6 } from "./videos/warm-stars/Video";
-import { P1, P2, P3, P4, P5, P6 } from "./videos/warm-stars/cues";
+import { WarmStarsPart1, WarmStarsPart2, WarmStarsPart3, WarmStarsPart4, WarmStarsPart5, WarmStarsPart6, WarmStarsPart7 } from "./videos/warm-stars/Video";
+import { P1, P2, P3, P4, P5, P6, P7 } from "./videos/warm-stars/cues";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -98,6 +98,19 @@ export const RemotionRoot: React.FC = () => (
       calculateMetadata={async () => {
         const timeline = await loadTimeline("warm-stars/timestamps.json", { scriptPath: "warm-stars/script.txt", fps: 60 });
         return { durationInFrames: P6.total, props: { timeline } };
+      }}
+    />
+    <Composition
+      id="WarmStars-P7"
+      component={WarmStarsPart7}
+      fps={60}
+      width={1920}
+      height={1080}
+      durationInFrames={P7.total}
+      defaultProps={{ timeline: null as Timeline | null }}
+      calculateMetadata={async () => {
+        const timeline = await loadTimeline("warm-stars/timestamps.json", { scriptPath: "warm-stars/script.txt", fps: 60 });
+        return { durationInFrames: P7.total, props: { timeline } };
       }}
     />
   </>
