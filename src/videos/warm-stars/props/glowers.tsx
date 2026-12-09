@@ -177,3 +177,38 @@ export const SwarmIcon: React.FC<{ x: number; y: number; s: number; frame: numbe
     </svg>
   );
 };
+
+/**
+ * Heat ripples: soft rings pulsing out from a warm thing (Part 3's "leaking heat" language). Draw them BEHIND the
+ * subject so they read as its glow spreading into the room. `r0`→`r1` ring travel, `period` frames per ring.
+ */
+export const HeatRipples: React.FC<{ cx: number; cy: number; r0: number; r1: number; frame: number; o: number; count?: number; period?: number; width?: number; squash?: number }> = ({
+  cx,
+  cy,
+  r0,
+  r1,
+  frame,
+  o,
+  count = 3,
+  period = 75,
+  width = 7,
+  squash = 1,
+}) => {
+  if (o <= 0.01) return null;
+  return (
+    <svg width={1920} height={1080} style={SVG}>
+      {Array.from({ length: count }, (_, i) => {
+        const t = (((frame + (i * period) / count) % period) + period) % period / period;
+        const r = r0 + (r1 - r0) * t;
+        const a = Math.sin(t * Math.PI) * (1 - t * 0.4);
+        const n = 96;
+        const d = Array.from({ length: n }, (_, k) => {
+          const th = (k / n) * Math.PI * 2;
+          const rr = r * (1 + 0.025 * Math.sin(th * 10 + frame / 8));
+          return `${(cx + Math.cos(th) * rr).toFixed(1)} ${(cy + Math.sin(th) * rr * squash).toFixed(1)}`;
+        });
+        return <path key={i} d={`M ${d.join(" L ")} Z`} fill="none" stroke={t < 0.5 ? "#FFB45A" : "#F04E5A"} strokeWidth={width * (1 - 0.5 * t)} opacity={o * a} />;
+      })}
+    </svg>
+  );
+};

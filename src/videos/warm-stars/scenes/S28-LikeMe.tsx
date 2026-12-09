@@ -19,7 +19,7 @@ import { LabWall, Chair, Radio, DeskStuff, Desk, Headphones, ThermalCam, leadPoi
 import { BoardIdeas } from "../props/scifi";
 import { Chip } from "../props/space";
 import { GRAPH, PEAK_300, xOfL, planck, LMAX } from "../props/spectrum";
-import { HeatRays, DogHead, DogPaws, HandMug, SwarmIcon } from "../props/glowers";
+import { HeatRays, HeatRipples, DogHead, DogPaws, HandMug, SwarmIcon } from "../props/glowers";
 import { S27RoomTemperatureGlow } from "./S27-RoomTemperatureGlow";
 import { P8, P9, W9 } from "../cues";
 import { LEAD } from "../lead";
@@ -131,7 +131,7 @@ const toScreen0 = (p: { x: number; y: number }) => {
 const ARMS0 = { armL: 20, foreL: 157, armR: 14, foreR: 40 };
 const DOWN: PoseParams = { ...POSES.idle, ...ARMS0, lean: 2, headTilt: 12, headTurn: 0.05, brow: 0.85, browAngle: 0.3, eyeOpen: 1.15, smile: 0.15 };
 const LAUGH: PoseParams = { ...POSES.idle, ...ARMS0, lean: -4, headTilt: -10, headTurn: 0.05, brow: 0.6, browAngle: 0.1, eyeOpen: 0.3, smile: 1, shrug: 0.5 };
-const PRESENT: PoseParams = { ...POSES.idle, armL: 20, foreL: 157, armR: 110, foreR: -10, lean: 2, headTilt: -4, headTurn: 0.35, brow: 0.6, eyeOpen: 1.1, smile: 0.6 };
+const PRESENT: PoseParams = { ...POSES.idle, armL: 20, foreL: 157, armR: 60, foreR: -120, lean: 2, headTilt: -4, headTurn: 0.35, brow: 0.6, eyeOpen: 1.1, smile: 0.6 };
 const ME: PoseParams = { ...POSES.idle, armL: 20, foreL: 157, armR: 25, foreR: 125, lean: 4, headTilt: 9, headTurn: 0, brow: 0.95, browAngle: 0.15, eyeOpen: 1.15, smile: 0.8 };
 const GRIN: PoseParams = { ...ME, lean: 1, headTilt: 4, brow: 0.5, browAngle: 0, eyeOpen: 0.85, smile: 1 };
 const DOGLOOK: PoseParams = { ...POSES.idle, armL: 20, foreL: 157, armR: 22, foreR: 70, lean: 3, headTilt: 9, headTurn: 0.42, brow: 0.6, eyeOpen: 0.95, smile: 1 };
@@ -222,15 +222,19 @@ export const S28LikeMe: React.FC = () => {
         <BoardIdeas rings={[1, 1, 1, 1, 1, 1, 1]} bolt={1} q={1} frame={frame} />
       </DepthLayer>
       <DepthLayer depth="subject" parallax={1}>
+        <HeatRipples cx={LEAD_AT.x} cy={pts.neck.y + 10} r0={150} r1={470} frame={frame} o={0.75 * herRays} squash={0.92} />
         <Chair x={LEAD_AT.x} />
         <Glow x={LEAD_AT.x} y={pts.neck.y + 30} radius={150} color="#F04E5A" core="#FFB45A" intensity={0.35 + 0.45 * herGlow} halo={2.4} />
-        <ExperiencerCharacter id="viewer" x={LEAD_AT.x} y={LEAD_AT.y} height={LEAD_AT.h} look={LEAD as CharacterLook} rim="#FF9A3A" drive={drive} lookAt={lookAt} />
+        <div style={{ position: "absolute", inset: 0, filter: `drop-shadow(0 0 ${10 + 8 * herGlow}px rgba(255,170,80,${(0.35 + 0.5 * herGlow).toFixed(3)})) drop-shadow(0 0 ${26 + 20 * herGlow}px rgba(240,78,90,${(0.25 + 0.45 * herGlow).toFixed(3)}))` }}>
+          <ExperiencerCharacter id="viewer" x={LEAD_AT.x} y={LEAD_AT.y} height={LEAD_AT.h} look={LEAD as CharacterLook} rim="#FF9A3A" drive={drive} lookAt={lookAt} />
+        </div>
         <Headphones head={pts.head} headR={pts.headR} tilt={pts.tilt} down={1} neck={pts.neck} />
         {/* the little swarm on her raised palm */}
         <SwarmIcon x={pts.handR.x} y={pts.handR.y - 78} s={0.9 * icon} frame={frame} warm={iconWarm} />
         <HeatRays id="s28-icon" cx={pts.handR.x} cy={pts.handR.y - 78} r0={72} len={150} angles={[-140, -90, -40]} frame={frame} o={iconWarm * Math.min(1, icon)} amp={9} width={5} />
         {/* her dog, behind the desk beside her chair */}
         {dogGlow > 0.01 ? <Glow x={DOG.x} y={DOG.y + 10} radius={90} color="#F04E5A" core="#FFB45A" intensity={0.3 + 0.4 * dogGlow} halo={2.2} /> : null}
+        <HeatRipples cx={DOG.x} cy={DOG.y} r0={70} r1={250} frame={frame + 20} o={0.8 * dogGlow} width={6} />
         {pop > 0.01 ? <DogHead x={DOG.x} y={DOG.y} s={0.95} pop={Math.min(1.08, pop)} tilt={dogTilt} earLag={earLag} tongue={prog(L(W9.dog) + 10, L(W9.dog) + 24)} blink={dogBlink} /> : null}
         <Desk />
         <Radio frame={frame} staticAmp={0.15} antennaTilt={70} />
@@ -244,14 +248,11 @@ export const S28LikeMe: React.FC = () => {
           <circle cx={pts.handL.x} cy={pts.handL.y} r={pts.scale * 16} fill={SKIN.base} />
           <circle cx={pts.handL.x - 4} cy={pts.handL.y - 4} r={pts.scale * 7} fill={SKIN.light} opacity={0.6} />
         </svg>
-        {/* the same long waves off all three */}
-        <HeatRays id="s28-her" cx={LEAD_AT.x} cy={pts.neck.y + 20} r0={150} len={300} angles={[-158, -128, -52, -22]} frame={frame} o={0.85 * herRays} amp={13} width={7} />
-        <HeatRays id="s28-dog" cx={DOG.x} cy={DOG.y + 10} r0={92} len={260} angles={[-38, -8, 22]} frame={frame} o={0.9 * dogGlow} amp={12} width={7} reach={prog(L(W9.dog), L(W9.dog) + 30)} />
-        <HeatRays id="s28-mug" cx={mug.x} cy={mug.y} r0={66} len={240} angles={[192, 218, 244]} frame={frame} o={0.9 * prog(L(W9.warm) - 8, L(W9.warm) + 12)} amp={11} width={7} reach={prog(L(W9.warm) - 8, L(W9.coffee))} />
+                <HeatRipples cx={mug.x} cy={mug.y} r0={50} r1={150} frame={frame + 40} o={0.85 * prog(L(W9.warm) - 8, L(W9.warm) + 12)} width={5} count={2} period={60} />
       </DepthLayer>
       <DepthLayer depth="overlayFx" parallax={0}>
-        <KineticWrapper delay={L(W9.like2) - 2} preset="SNAPPY_POP" style={{ left: 120, top: 118 }} origin="0% 50%" from={{ x: -20, y: 0 }}>
-          <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
+        <KineticWrapper delay={L(W9.like2) - 2} preset="SNAPPY_POP" style={{ left: 880, top: 112 }} origin="50% 50%" from={{ x: 0, y: -20 }}>
+          <div style={{ transform: "translateX(-50%)" }}>
             <Chip text="all glow at ≈ 10 µm" size={44} color="#2A0E44" bg="#FFC56A" style={{ textTransform: "none" }} />
           </div>
         </KineticWrapper>

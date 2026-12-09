@@ -13,9 +13,10 @@ export const FSTAR = { x: 960, y: 500, r: 78 };
 
 type Ring = { rx: number; ry: number; tilt: number; n: number; speed: number; ph: number };
 const RINGS: Ring[] = [
-  { rx: 250, ry: 74, tilt: -16, n: 22, speed: 1 / 90, ph: 0 },
-  { rx: 330, ry: 120, tilt: 14, n: 28, speed: -1 / 120, ph: 1.3 },
-  { rx: 410, ry: 92, tilt: 34, n: 34, speed: 1 / 150, ph: 2.1 },
+  { rx: 250, ry: 74, tilt: -16, n: 30, speed: 1 / 90, ph: 0 },
+  { rx: 330, ry: 120, tilt: 14, n: 38, speed: -1 / 120, ph: 1.3 },
+  { rx: 410, ry: 92, tilt: 34, n: 46, speed: 1 / 150, ph: 2.1 },
+  { rx: 480, ry: 150, tilt: -4, n: 52, speed: -1 / 170, ph: 0.6 },
 ];
 const ringPt = (r: Ring, a: number) => {
   const t = (r.tilt * Math.PI) / 180;
@@ -33,9 +34,9 @@ const RingHalf: React.FC<{ frame: number; front: boolean; glitter: number }> = (
           const a = r.ph + (i / r.n) * Math.PI * 2 + frame * r.speed;
           const p = ringPt(r, a);
           if (p.front !== front) return null;
-          const glint = Math.pow(Math.max(0, Math.sin(a * 3 + frame / 9 + i)), 18) * glitter;
-          const w = 22;
-          const h = 15;
+          const glint = Math.pow(Math.max(0, Math.sin(a * 3 + frame / 9 + i)), 10) * glitter;
+          const w = 34;
+          const h = 22;
           const shade = front ? "#F2C24A" : "#A8742A";
           return (
             <g key={i} transform={`translate(${p.x} ${p.y}) rotate(${r.tilt + Math.cos(a) * 20})`}>
@@ -43,7 +44,8 @@ const RingHalf: React.FC<{ frame: number; front: boolean; glitter: number }> = (
               <path d={`M ${-w / 2} 0 L 0 ${-h / 2} L ${w / 2} 0 Z`} fill="#FFF0B0" opacity={front ? 0.45 : 0.15} />
               {glint > 0.05 ? (
                 <g opacity={glint}>
-                  <path d="M 0 -26 L 4 -4 L 26 0 L 4 4 L 0 26 L -4 4 L -26 0 L -4 -4 Z" fill="#FFFDF0" />
+                  <path d="M 0 -34 L 5 -5 L 34 0 L 5 5 L 0 34 L -5 5 L -34 0 L -5 -5 Z" fill="#FFFDF0" />
+                  <circle cx={0} cy={0} r={10} fill="#FFF6C8" opacity={0.8} />
                 </g>
               ) : null}
             </g>
@@ -70,10 +72,11 @@ export const GlitterSwarm: React.FC<{ frame: number; glitter: number; sweep: num
       </linearGradient>
     </defs>
     {RINGS.map((r, ri) => (
-      <ellipse key={ri} cx={FSTAR.x} cy={FSTAR.y} rx={r.rx} ry={r.ry} transform={`rotate(${r.tilt} ${FSTAR.x} ${FSTAR.y})`} fill="none" stroke="#C99A3A" strokeWidth={3} opacity={0.35} />
+      <ellipse key={ri} cx={FSTAR.x} cy={FSTAR.y} rx={r.rx} ry={r.ry} transform={`rotate(${r.tilt} ${FSTAR.x} ${FSTAR.y})`} fill="none" stroke="#E8B84A" strokeWidth={7} opacity={0.45} />
     ))}
     <RingHalf frame={frame} front={false} glitter={glitter * 0.6} />
     <circle cx={FSTAR.x} cy={FSTAR.y} r={FSTAR.r * 2.2} fill={rgba("#FF6A3A", 0.16)} />
+    <ellipse cx={FSTAR.x} cy={FSTAR.y} rx={520} ry={260} fill={rgba("#FFD86A", 0.07 * glitter)} />
     <circle cx={FSTAR.x} cy={FSTAR.y} r={FSTAR.r} fill="url(#gs-star)" />
     <RingHalf frame={frame} front={true} glitter={glitter} />
     {/* blinking beacons on the rings: "machine" */}
@@ -83,11 +86,11 @@ export const GlitterSwarm: React.FC<{ frame: number; glitter: number; sweep: num
       return <circle key={i} cx={p.x} cy={p.y} r={7} fill={i % 2 ? "#2FE8A0" : "#FF3D6A"} opacity={on ? 0.95 * glitter : 0.25 * glitter} />;
     })}
     {/* floating sparkles */}
-    {Array.from({ length: 16 }, (_, i) => {
-      const x = FSTAR.x + rand(`gs-x${i}`, -480, 480);
+    {Array.from({ length: 30 }, (_, i) => {
+      const x = FSTAR.x + rand(`gs-x${i}`, -520, 520);
       const y = FSTAR.y + rand(`gs-y${i}`, -260, 260);
       const tw = Math.pow(Math.max(0, Math.sin(frame / 11 + rand(`gs-p${i}`, 0, 6.28))), 6) * glitter;
-      const s = rand(`gs-s${i}`, 0.5, 1.2) * tw;
+      const s = rand(`gs-s${i}`, 0.7, 1.6) * tw;
       return tw > 0.04 ? <path key={i} transform={`translate(${x} ${y}) scale(${s})`} d="M 0 -22 L 3 -3 L 22 0 L 3 3 L 0 22 L -3 3 L -22 0 L -3 -3 Z" fill="#FFF6C8" /> : null;
     })}
     {sweep > 0 && sweep < 1 ? (
@@ -105,7 +108,7 @@ export const bandPath = (cx: number, cy: number, r: number, k: number, wob = 1) 
   const n = 72;
   const pts = Array.from({ length: n }, (_, i) => {
     const a = (i / n) * Math.PI * 2;
-    const w = 1 + wob * (0.035 * Math.sin(a * 3 + k * 1.7) + 0.025 * Math.sin(a * 5 - k));
+    const w = 1 + wob * (0.016 * Math.sin(a * 3 + k * 1.7) + 0.01 * Math.sin(a * 5 - k));
     return `${(cx + Math.cos(a) * r * w).toFixed(1)} ${(cy + Math.sin(a) * r * 1.06 * w).toFixed(1)}`;
   });
   return `M ${pts.join(" L ")} Z`;

@@ -25,7 +25,7 @@ const ridgePath = (cx: number, cy: number, i: number) => {
   const ry = rx * 1.25;
   const open = i >= 5;
   const a0 = open ? 2.2 + i * 0.04 : 0;
-  const a1 = open ? a0 + Math.PI * 2 - 0.9 - i * 0.03 : Math.PI * 2;
+  const a1 = open ? a0 + Math.PI * 2 - 0.5 - i * 0.02 : Math.PI * 2;
   const n = 90;
   const pts = Array.from({ length: n + 1 }, (_, k) => {
     const a = a0 + (k / n) * (a1 - a0);
