@@ -889,3 +889,106 @@ export const W10 = {
   one3: f(416.07),
   oneEnd: f(416.63),
 } as const;
+
+/**
+ * Part 11 layout (global frames): Part 11 runs 25005–27828 (416.75–463.80 s), cut in the 1.04 s pause after
+ * "…out with anything that had a boring explanation." (Part 12 opens on "5,000,000 stars went in, seven came out.").
+ * Opens on Part 10's last frame (S34 keeps running: "It wasn't." — she deflates) → zDive(her laptop screen) → S35 (the
+ * light bench: blue dims more than red; a solid mirror would dim both the same, fine dust doesn't — it was dust) →
+ * matchMorph(dust cloud → her laptop screen) → S36 (her lab: "Of course it was dust.", she shuts the laptop, puff) →
+ * zDive(the seven circled stars on her whiteboard) → S37 (the forge: 2024, Project Hephaistos, three telescopes poured
+ * into one mould of 5,000,000 stars) → whip(down) → S38 (the forged three-tier sieve: out with young dusty stars,
+ * blurry/blended/noisy, boring explanations; continues into Part 12).
+ */
+export const P11 = {
+  start: 25005,
+  S34T: { offset: 25005, duration: 150, out: 28 },
+  S35: { offset: 25127, duration: 633, out: 26 },
+  S36: { offset: 25734, duration: 200, out: 28 },
+  S37: { offset: 25906, duration: 1150, out: 26 },
+  S38: { offset: 27030, duration: 798 },
+  total: 2823,
+} as const;
+
+/** Part 11 word onsets (global frames) */
+export const W11 = {
+  // S34 tail
+  it: f(416.88),
+  wasnt: f(417.68),
+  wasntEnd: f(418.48),
+  // S35 · blue vs red
+  dimming: f(419.03),
+  stronger: f(419.68),
+  blue: f(420.39),
+  red: f(421.51),
+  redEnd: f(422.07),
+  solid: f(422.39),
+  mirrors: f(422.79),
+  block: f(423.19),
+  all: f(423.68),
+  colors: f(424.0),
+  same: f(424.71),
+  wayEnd: f(425.12),
+  fine: f(425.85),
+  dust: f(426.25),
+  doesnt: f(426.81),
+  doesntEnd: f(427.61),
+  it2: f(427.93),
+  dust2: f(428.33),
+  dust2End: f(429.05),
+  // S36 · her line
+  of: f(429.29),
+  course: f(430.17),
+  it3: f(430.57),
+  dust3: f(430.89),
+  dust3End: f(431.61),
+  which: f(431.69),
+  brings: f(432.01),
+  // S37 · the forge
+  y2024: f(432.89),
+  y2024End: f(434.25),
+  team: f(434.89),
+  sweden: f(435.61),
+  launched: f(436.09),
+  search: f(436.81),
+  called: f(437.29),
+  project: f(437.69),
+  hephaistos: f(438.17),
+  greek: f(439.86),
+  god: f(440.1),
+  fire: f(440.57),
+  forges: f(441.21),
+  forgesEnd: f(442.1),
+  combined: f(442.57),
+  three: f(443.77),
+  telescopes: f(444.1),
+  gaia: f(445.13),
+  wise: f(445.86),
+  twoMass: f(446.74),
+  about: f(447.85),
+  fiveM: f(448.25),
+  nearby: f(449.06),
+  stars: f(449.69),
+  starsEnd: f(450.42),
+  // S38 · the filter
+  then: f(450.81),
+  built: f(451.38),
+  filter: f(451.85),
+  filterEnd: f(452.18),
+  out1: f(452.57),
+  young: f(453.13),
+  because: f(454.25),
+  wrapped: f(455.29),
+  natural: f(455.77),
+  dust4: f(456.25),
+  dust4End: f(456.89),
+  out2: f(457.21),
+  blurry: f(457.93),
+  blended: f(458.73),
+  noisy: f(459.45),
+  noisyEnd: f(460.17),
+  out3: f(460.41),
+  boring: f(461.93),
+  explanation: f(462.41),
+  explanationEnd: f(463.29),
+} as const;

@@ -1,0 +1,198 @@
+/**
+ * S38 · The Filter (global 27030–27828, offset 27030; continues into Part 12)
+ * lavaHeat · vertical crane: a wide of the whole tower, then a descent tray by tray down a forged three-tier sieve.
+ * The whip down out of the forge lands in a tall brass shaft. "Then they built a filter": three perforated brass dishes
+ * slam onto their pillars bottom-up, a FILTER sign drops, and the star pellets from the mould rain onto the top dish.
+ * "Out with young stars, because young stars are wrapped in natural dust": the camera drops to dish 1; the dust-wrapped
+ * stars light up orange, their cocoons swell on "wrapped in natural dust", the dish tips left and they slide down the
+ * chute; the rest fall through the holes. "Out with anything blurry, blended or noisy": dish 2 — a blurred star, a
+ * doubled star and a jittering star light up on their words, the dish tips right, out they go. "Out with anything that
+ * had a boring explanation": dish 3 — grey tags pop on a few stars ("nebula", "galaxy", "binary"), the dish tips left.
+ * Part 11 ends with the survivors on dish 3 above the shut outlet (Part 12: "5,000,000 stars went in, seven came out").
+ */
+import React from "react";
+import { useCurrentFrame, useVideoConfig } from "remotion";
+import { TactileStage, DepthLayer, KineticWrapper, ImpactBurst, Glow, springAt, springTrack, breathe, rand } from "../../../components/hybrid-kit";
+import { Chip } from "../props/space";
+import { TRAY, CHUTE_SIDE, chuteTop, chuteEnd, TrayBody, TrayLip, Chute, Pillars, Outlet, Pellet, SieveDefs, type Kind } from "../props/sieve";
+import { P11, W11 } from "../cues";
+
+const o = P11.S38.offset;
+const L = (g: number) => g - o;
+const C = (p: number, wx: number, wy: number) => {
+  const s = Math.exp(0.9 * p);
+  return { x: s * (wx - 960), y: s * (wy - 540), push: p };
+};
+const SVG: React.CSSProperties = { position: "absolute", left: 0, top: 0, overflow: "visible" };
+
+// ─── the stars and their fates ────────────────────────────────────────────────
+const N = 40;
+const KINDS: Kind[] = (() => {
+  const k: Kind[] = Array.from({ length: N }, (_, i) => (i % 4 === 1 ? "young" : "clean"));
+  const r1 = k.map((v, i) => (v === "clean" ? i : -1)).filter((i) => i >= 0);
+  [2, 9, 16].forEach((j) => (k[r1[j]] = "blurry"));
+  [5, 12, 20].forEach((j) => (k[r1[j]] = "blended"));
+  [7, 18, 26].forEach((j) => (k[r1[j]] = "noisy"));
+  const r2 = k.map((v, i) => (v === "clean" ? i : -1)).filter((i) => i >= 0);
+  [1, 4, 8, 12, 15, 19].forEach((j) => (k[r2[j]] = "boring"));
+  return k;
+})();
+const TAGS = ["nebula", "galaxy", "binary"];
+const LAST = (k: number) => (KINDS[k] === "young" ? 0 : KINDS[k] === "boring" || KINDS[k] === "clean" ? 2 : 1);
+/** order of each reject among the rejects of its own dish */
+const REJ_IDX = KINDS.map((_, k) => KINDS.slice(0, k).filter((q, j) => q !== "clean" && LAST(j) === LAST(k)).length);
+/** resting place on dish i (dish-local offsets from its centre) */
+const home = (i: number, k: number) => {
+  const a = rand(`sv-a${i}-${k}`, 0, Math.PI * 2);
+  const d = Math.sqrt(rand(`sv-d${i}-${k}`, 0.05, 1));
+  return { x: Math.cos(a) * d * TRAY.rx * 0.82, y: Math.sin(a) * d * TRAY.ry * 0.62 };
+};
+const G = 1.3;
+
+const POUR = L(W11.filter) - 2;
+const SLIDE = [L(W11.dust4) - 2, L(W11.noisyEnd) - 4, L(W11.explanationEnd) - 26];
+const DROP = [L(W11.dust4End) + 2, L(W11.out3) + 2];
+const HI: Record<Kind, number> = { clean: 1e9, young: L(W11.young) - 4, blurry: L(W11.blurry) - 4, blended: L(W11.blended) - 4, noisy: L(W11.noisy) - 4, boring: L(W11.boring) - 4 };
+
+type StarAt = { group: number; mode: "fall" | "sit" | "chute"; x: number; y: number; o: number; s: number };
+/** where star k is at frame f (dish-local for "sit", world for "fall"/"chute"), or null when not in view */
+const starAt = (k: number, f: number): StarAt | null => {
+  const last = LAST(k);
+  for (let i = 0; i <= last; i++) {
+    const h = home(i, k);
+    const to = { x: TRAY.x + h.x, y: TRAY.ys[i] + h.y };
+    const start = i === 0 ? POUR + k * 0.9 : DROP[i - 1] + (k % 10) * 1.5;
+    if (f < start) return null;
+    const fromY = i === 0 ? TRAY.ys[0] - 900 : TRAY.ys[i - 1] + home(i - 1, k).y;
+    const dur = Math.sqrt((2 * (to.y - fromY)) / G);
+    const t = f - start;
+    if (t < dur) {
+      const y = fromY + 0.5 * G * t * t;
+      const hidden = i > 0 && y < TRAY.ys[i - 1] + TRAY.ry + 70;
+      return hidden ? null : { group: i, mode: "fall", x: to.x, y, o: 1, s: 1 };
+    }
+    const landed = t - dur;
+    const squash = 1 + 0.25 * Math.exp(-landed / 5) * Math.cos(landed / 1.6);
+    const leaves = i < last ? DROP[i] + (k % 10) * 1.5 : Infinity;
+    if (f < leaves) {
+      if (i === last && KINDS[k] !== "clean") {
+        const s0 = SLIDE[i] + REJ_IDX[k] * 3;
+        const u = (f - s0) / 16;
+        if (u < 0) return { group: i, mode: "sit", x: h.x, y: h.y, o: 1, s: squash };
+        if (u < 1) {
+          const e = u * u;
+          return { group: i, mode: "sit", x: h.x + (CHUTE_SIDE[i] * TRAY.rx * 1.02 - h.x) * e, y: h.y * (1 - e), o: 1, s: 1 };
+        }
+        const v = (f - s0 - 16) / 26;
+        if (v > 1) return null;
+        const a = chuteTop(i), b = chuteEnd(i);
+        return { group: i, mode: "chute", x: a.x + (b.x - a.x) * v, y: a.y - 40 + (b.y - a.y) * v, o: v > 0.7 ? (1 - v) / 0.3 : 1, s: 1 };
+      }
+      return { group: i, mode: "sit", x: h.x, y: h.y, o: 1, s: squash };
+    }
+  }
+  return null;
+};
+
+export const S38TheFilter: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const sp = (at: number, preset: "SNAPPY_POP" | "HEAVY_SLAM" | "TACTILE_WEIGHT" | "ELASTIC_SQUASH" = "SNAPPY_POP") => springAt(frame, fps, preset, at);
+
+  const slam = [2, 1, 0].map((i) => sp(L(W11.built) - 8 + (2 - i) * 5, "HEAVY_SLAM"));
+  const trayIn = (i: number) => slam[2 - i];
+  const tilt = (i: number) => CHUTE_SIDE[i] * 8 * (Math.min(1, sp(SLIDE[i] - 8, "TACTILE_WEIGHT")) - (i < 2 ? Math.min(1, sp(DROP[i] - 12, "TACTILE_WEIGHT")) : 0));
+  const stars = Array.from({ length: N }, (_, k) => ({ k, at: starAt(k, frame) }));
+
+  const cam = springTrack(frame, fps, [
+    { frame: 0, value: C(-0.55, 960, 1100) },
+    { frame: L(W11.out1) - 14, value: C(0.08, 960, 470), preset: "TACTILE_WEIGHT" as const },
+    { frame: L(W11.out2) - 16, value: C(0.08, 960, 1130), preset: "TACTILE_WEIGHT" as const },
+    { frame: L(W11.out3) + 2, value: C(0.08, 960, 1800), preset: "TACTILE_WEIGHT" as const },
+  ]);
+
+  const pellet = (k: number, x: number, y: number, s: number) => {
+    const kind = KINDS[k];
+    const hiOn = Math.min(1, sp(HI[kind]));
+    const gone = frame > SLIDE[LAST(k)] ? 0 : 1;
+    const hi = kind === "clean" || kind === "boring" ? 0 : hiOn * gone;
+    const tag = kind === "boring" ? Math.min(1.08, sp(HI.boring + REJ_IDX[k] * 4)) : 0;
+    const swell = kind === "young" ? Math.min(1, sp(L(W11.wrapped) - 6)) * 0.5 : 0;
+    return <Pellet key={k} x={x} y={y} kind={kind} hi={hi + swell} tag={tag} tagText={TAGS[REJ_IDX[k] % 3]} frame={frame} k={k} s={s} />;
+  };
+
+  const chip = (at: number, text: string, left: number, top: number, align: "left" | "right", bg = "#E0303A", color = "#FFF3DE") => (
+    <KineticWrapper delay={at} preset="SNAPPY_POP" style={{ left, top }} origin={align === "left" ? "0% 50%" : "100% 50%"} from={{ x: align === "left" ? -24 : 24, y: 0 }}>
+      <div style={{ transform: align === "left" ? "translate(0, -50%)" : "translate(-100%, -50%)" }}>
+        <Chip text={text} size={40} color={color} bg={bg} style={{ textTransform: "none" }} />
+      </div>
+    </KineticWrapper>
+  );
+
+  return (
+    <TactileStage mode="lavaHeat" camera={{ ...cam, roll: 0.2 * breathe(frame, fps, 8, "s38roll") }} baseColor="#1A0810" palette={{ shadow: "#12040A", accents: ["#FFE9A6", "#FF6A2A", "#C8803A"] }} vignette={0.55}>
+      <DepthLayer depth="background" parallax={0.55}>
+        <svg width={1920} height={1080} style={SVG}>
+          <defs>
+            <linearGradient id="s38-shaft" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#5A2014" />
+              <stop offset="0.3" stopColor="#2E0E14" />
+              <stop offset="1" stopColor="#14060C" />
+            </linearGradient>
+          </defs>
+          <rect x={-1400} y={-1600} width={4800} height={4600} fill="url(#s38-shaft)" />
+          {Array.from({ length: 14 }, (_, i) => (
+            <rect key={i} x={-1200 + i * 330} y={-1600} width={22} height={4600} rx={11} fill="#3A1418" opacity={0.7} />
+          ))}
+          {Array.from({ length: 60 }, (_, i) => (
+            <circle key={`r${i}`} cx={-1189 + (i % 14) * 330} cy={-1400 + Math.floor(i / 14) * 700} r={9} fill="#5A2A24" />
+          ))}
+          <ellipse cx={960} cy={-500} rx={1400} ry={700} fill="#FF8A3A" opacity={0.18 + 0.04 * Math.sin(frame / 10)} />
+        </svg>
+      </DepthLayer>
+      <DepthLayer depth="subject" parallax={1}>
+        <svg width={1920} height={1080} style={SVG}>
+          <SieveDefs />
+          <Pillars />
+          <Outlet frame={frame} />
+          {[0, 1, 2].map((i) => {
+            const t = trayIn(i);
+            if (t <= 0.01) return null;
+            const dy = -420 * (1 - Math.min(1, t));
+            const rot = `rotate(${tilt(i)} ${TRAY.x} ${TRAY.ys[i]})`;
+            return (
+              <g key={i} transform={`translate(0 ${dy})`} opacity={Math.min(1, t * 3)}>
+                <Chute i={i} />
+                <g transform={rot}>
+                  <TrayBody i={i} />
+                </g>
+                {stars.map(({ k, at }) => (at && at.group === i && at.mode === "fall" ? pellet(k, at.x, at.y, 1) : null))}
+                <g transform={rot}>
+                  {stars.map(({ k, at }) => (at && at.group === i && at.mode === "sit" ? pellet(k, TRAY.x + at.x, TRAY.ys[i] + at.y, at.s) : null))}
+                  <TrayLip i={i} />
+                </g>
+                {stars.map(({ k, at }) => (at && at.group === i && at.mode === "chute" ? <g key={`c${k}`} opacity={at.o}>{pellet(k, at.x, at.y, 1)}</g> : null))}
+              </g>
+            );
+          })}
+        </svg>
+        {[0, 1, 2].map((i) => (
+          <ImpactBurst key={i} at={L(W11.built) - 8 + (2 - i) * 5 + 8} x={TRAY.x} y={TRAY.ys[i] + 20} color="#FFC56A" dust="#FF8A3A" radius={560} particles={14} flatten={0.25} seed={`s38t${i}`} />
+        ))}
+        <Glow x={TRAY.x} y={TRAY.ys[0] - 200} radius={500} color="#FFE9A6" core="#FFFFFF" intensity={0.1} halo={1.4} />
+        {/* the FILTER sign over the tower, and the reasons, pinned by each chute */}
+        <KineticWrapper delay={L(W11.filter) - 8} preset="HEAVY_SLAM" style={{ left: 960, top: 170 }} origin="50% 0%" from={{ x: 0, y: -60 }}>
+          <div style={{ transform: "translate(-50%, -50%)" }}>
+            <Chip text="FILTER" size={64} color="#2A0E1E" bg="#FFC56A" style={{ letterSpacing: "0.3em" }} />
+          </div>
+        </KineticWrapper>
+        {chip(L(W11.young) - 6, "✗ young stars", 70, 210, "left")}
+        {chip(L(W11.natural) - 6, "wrapped in natural dust", 70, 290, "left", "#B88A6A", "#2A0E1E")}
+        {chip(L(W11.blurry) - 6, "✗ blurry", 1850, 820, "right")}
+        {chip(L(W11.blended) - 6, "✗ blended", 1850, 900, "right")}
+        {chip(L(W11.noisy) - 6, "✗ noisy", 1850, 980, "right")}
+        {chip(L(W11.boring) - 6, "✗ boring explanation", 70, 1490, "left")}
+      </DepthLayer>
+    </TactileStage>
+  );
+};

@@ -187,7 +187,8 @@ export const MysteryShape: React.FC<{ x: number; y: number; s: number; frame: nu
 
 // ─── her laptop, spinning round to face us (S34) ──────────────────────────────
 /** laptop lid centred at (x, y), ~290 × 200; `spin` 0 = back to us, 1 = screen to us */
-export const LaptopSpin: React.FC<{ x: number; y: number; spin: number; frame: number; lift: number }> = ({ x, y, spin, frame, lift }) => {
+/** `shut` 0..1 folds the lid down onto the base (S36) */
+export const LaptopSpin: React.FC<{ x: number; y: number; spin: number; frame: number; lift: number; shut?: number }> = ({ x, y, spin, frame, lift, shut = 0 }) => {
   const c = Math.cos(spin * Math.PI);
   const sx = Math.max(0.04, Math.abs(c));
   const front = c < 0;
@@ -202,6 +203,7 @@ export const LaptopSpin: React.FC<{ x: number; y: number; spin: number; frame: n
   return (
     <svg width={1920} height={1080} style={SVG}>
       <g transform={`translate(${x} ${y - lift}) scale(${sx} 1)`}>
+        <g transform={`translate(0 ${H / 2 + 14}) scale(1 ${Math.max(0.06, 1 - 0.92 * shut)}) translate(0 ${-(H / 2 + 14)})`}>
         {front ? (
           <g>
             <rect x={-W / 2 - 14} y={-H / 2 - 14} width={W + 28} height={H + 28} rx={22} fill="#C9BFF5" />
@@ -223,6 +225,7 @@ export const LaptopSpin: React.FC<{ x: number; y: number; spin: number; frame: n
             <rect x={-60} y={44} width={50} height={26} rx={8} fill="#FFC72C" transform="rotate(-8 -35 57)" />
           </g>
         )}
+        </g>
         {/* the base, a thin wedge under the lid */}
         <path d={`M ${-W / 2 - 24} ${H / 2 + 14} L ${W / 2 + 24} ${H / 2 + 14} L ${W / 2 + 34} ${H / 2 + 34} L ${-W / 2 - 34} ${H / 2 + 34} Z`} fill="#A896F0" />
       </g>

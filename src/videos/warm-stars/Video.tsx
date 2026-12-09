@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, P6, P7, P8, P9, P10 } from "./cues";
+import { P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11 } from "./cues";
 import { S01NineHundredLightYears } from "./scenes/S01-NineHundredLightYears";
 import { S02MirrorOne } from "./scenes/S02-MirrorOne";
 import { S03TenThousandYears } from "./scenes/S03-TenThousandYears";
@@ -50,8 +50,13 @@ import { Part9Sound } from "./sound/Part9Sound";
 import { S30Tail, S30T_FOCUS, S31QuarterMillion } from "./scenes/S31-QuarterMillion";
 import { S32HundredThousandGalaxies, S32_DOT_FOCUS } from "./scenes/S32-HundredThousandGalaxies";
 import { S33TabbysStar } from "./scenes/S33-TabbysStar";
-import { S34ThatsTheOne } from "./scenes/S34-ThatsTheOne";
+import { S34ThatsTheOne, S34T_FOCUS } from "./scenes/S34-ThatsTheOne";
 import { Part10Sound } from "./sound/Part10Sound";
+import { S35BlueVersusRed, S35_CLOUD_PATH } from "./scenes/S35-BlueVersusRed";
+import { S36OfCourseItWasDust, S36_LAPTOP_PATH, S36_BOARD_FOCUS } from "./scenes/S36-OfCourseItWasDust";
+import { S37ProjectHephaistos } from "./scenes/S37-ProjectHephaistos";
+import { S38TheFilter } from "./scenes/S38-TheFilter";
+import { Part11Sound } from "./sound/Part11Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -453,6 +458,58 @@ export const WarmStarsPart10: React.FC<{ timeline: Timeline | null }> = ({ timel
         </Sequence>
         <Audio src={staticFile("warm-stars/voiceover.mp3")} />
         <Part10Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 11: S34 tail (her lab: "It wasn't.") → zDive(her laptop screen) → S35 (the light bench: blue dims more than red; mirror vs dust) → matchMorph(the dust cloud → her laptop screen) → S36 ("Of course it was dust.", lid slapped shut) → zDive(the seven circled stars) → S37 (the forge: 2024, Project Hephaistos, three telescopes, 5,000,000 stars) → whip(down) → S38 (the three-tier filter; continues into Part 12). */
+export const Part11Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S34-tail",
+        durationInFrames: P11.S34T.duration,
+        node: (
+          <Sequence from={-P10.S34.duration} name="S34-continued">
+            <S34ThatsTheOne />
+          </Sequence>
+        ),
+        out: { kind: "zDive", frames: P11.S34T.out, props: { focusX: S34T_FOCUS.x, focusY: S34T_FOCUS.y, openX: 0.5, openY: 0.5, depth: 12, rim: "#FFE9A6" } },
+      },
+      {
+        id: "S35-blue-versus-red",
+        durationInFrames: P11.S35.duration,
+        node: <S35BlueVersusRed />,
+        out: { kind: "matchMorph", frames: P11.S35.out, props: { fromPath: S35_CLOUD_PATH, toPath: S36_LAPTOP_PATH, fromColor: "#B88A6A", toColor: "#0E0A2E", rim: "#FFE9A6" } },
+      },
+      {
+        id: "S36-of-course-it-was-dust",
+        durationInFrames: P11.S36.duration,
+        node: <S36OfCourseItWasDust />,
+        out: { kind: "zDive", frames: P11.S36.out, props: { focusX: S36_BOARD_FOCUS.x, focusY: S36_BOARD_FOCUS.y, openX: 0.4, openY: 0.6, depth: 12, rim: "#FFC56A" } },
+      },
+      {
+        id: "S37-project-hephaistos",
+        durationInFrames: P11.S37.duration,
+        node: <S37ProjectHephaistos />,
+        out: { kind: "whip", frames: P11.S37.out, props: { direction: "down", slabColors: ["#B8401E", "#FFE9A6", "#3E1418"] } },
+      },
+      { id: "S38-the-filter", durationInFrames: P11.S38.duration, node: <S38TheFilter /> },
+    ]}
+  />
+);
+
+/** Part 11 composition (same global-time trick as Part 2). */
+export const WarmStarsPart11: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P11.start} durationInFrames={P11.start + P11.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("warm-stars/voiceover-amp.wav")}>
+        <Sequence from={P11.start} durationInFrames={P11.total} name="part-11">
+          <Part11Scenes />
+        </Sequence>
+        <Audio src={staticFile("warm-stars/voiceover.mp3")} />
+        <Part11Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>

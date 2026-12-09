@@ -61,3 +61,9 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - warm-stars · S28 · labViolet · morph arrival close → stepped pull-back to a three-glow medium · her + dog + coffee glowing with heat ripples, palm swarm · centre → centre-right triad/mid · whip(up)
 - warm-stars · S29 · magentaPlasma · frame-becomes-camera HUD clamp → IR wipe → pull-back to one star · glittering swarm → feverish heat-band star, fever thermometer, VISIBLE/INFRARED vitals · centre/none · matchMorph(fever halo→fingerprint)
 - warm-stars · S30 · voidNight · insert → card to corner → search hops + decades rail → satellite slam, map paints behind · fingerprint card, IRAS over Earth's limb, all-sky infrared oval · centre → right-low/curved · continues (Part 10)
+
+<!-- warm-stars (video 2), part 10 -->
+- warm-stars · S31 · lavaHeat · low oblique macro over an endless card drawer · catalogue cards, tally counter, fingerprint template, flagged ✗ cards · left-centre + right counter/low · whip(right)
+- warm-stars · S32 · magentaPlasma · fly-across sharpening wipe → deep-field pull-back → wanted-card collapse · WISE, blurry/sharp sky, galaxy field + check sweep, Type III heat galaxy · centre → right-third/none · zDive(dot)
+- warm-stars · S33 · voidNight · front-on star over a scrolling chart recorder → push-in · Tabby's star, name tag, pen trace with dips, ragged ? shape · upper-centre + low ribbon/none · whip(left)
+- warm-stars · S34 · labViolet · whip arrival → crash-zoom · home lab, she spins her laptop round (light curve) · centre-right/mid · continues (Part 11)
