@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12 } from "./cues";
+import { P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13 } from "./cues";
 import { S01NineHundredLightYears } from "./scenes/S01-NineHundredLightYears";
 import { S02MirrorOne } from "./scenes/S02-MirrorOne";
 import { S03TenThousandYears } from "./scenes/S03-TenThousandYears";
@@ -59,7 +59,13 @@ import { S38TheFilter, S38T_PLATE_PATH } from "./scenes/S38-TheFilter";
 import { S39Seven, S39_LABEL_PATH, S39_BOARD_FOCUS } from "./scenes/S39-Seven";
 import { S40SevenRedDwarfs, S40_STAR_PATH } from "./scenes/S40-SevenRedDwarfs";
 import { S41BuiltToLast } from "./scenes/S41-BuiltToLast";
-import { S42ACloserLook } from "./scenes/S42-ACloserLook";
+import { S42ACloserLook, S42T_FOCUS } from "./scenes/S42-ACloserLook";
+import { S43HotDogs, S43_GALAXY_PATH } from "./scenes/S43-HotDogs";
+import { S44NotASnack, S44_DOG_PATH } from "./scenes/S44-NotASnack";
+import { S45BuriedInDust, S45_APERTURE_PATH } from "./scenes/S45-BuriedInDust";
+import { S46BillionsBehind, S46_GALAXY_PATH } from "./scenes/S46-BillionsBehind";
+import { S47ASingleDot } from "./scenes/S47-ASingleDot";
+import { Part13Sound } from "./sound/Part13Sound";
 import { Part12Sound } from "./sound/Part12Sound";
 import { Part11Sound } from "./sound/Part11Sound";
 
@@ -570,6 +576,64 @@ export const WarmStarsPart12: React.FC<{ timeline: Timeline | null }> = ({ timel
         </Sequence>
         <Audio src={staticFile("warm-stars/voiceover.mp3")} />
         <Part12Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 13: S42 tail (the team lab: within weeks, a reply paper points at G, a sneaky problem) → zDive(candidate G) → S43 (a fly-through: the universe is full of hot-dog galaxies) → matchMorph(hero galaxy → the hot dog in her hand) → S44 (her lab: "Hot dogs?"; Hot Dust-Obscured Galaxies; not a snack) → whip(up) → S45 (a black hole buried in dust; the filter wheel: almost invisible → blazing in infrared) → matchMorph(aperture → the blazing galaxy) → S46 (billions of light years behind G; from Earth they line up) → zDive → S47 (one dot; an ordinary red dwarf with a mysterious warm glow). */
+export const Part13Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S42-tail",
+        durationInFrames: P13.S42T.duration,
+        node: (
+          <Sequence from={-P12.S42.duration} name="S42-continued">
+            <S42ACloserLook />
+          </Sequence>
+        ),
+        out: { kind: "zDive", frames: P13.S42T.out, props: { focusX: S42T_FOCUS.x, focusY: S42T_FOCUS.y, openX: 0.5, openY: 0.5, depth: 12, rim: "#FF9A3A" } },
+      },
+      {
+        id: "S43-hot-dogs",
+        durationInFrames: P13.S43.duration,
+        node: <S43HotDogs />,
+        out: { kind: "matchMorph", frames: P13.S43.out, props: { fromPath: S43_GALAXY_PATH, toPath: S44_DOG_PATH, fromColor: "#F2A65A", toColor: "#E9A55A", rim: "#FFE9A6" } },
+      },
+      {
+        id: "S44-not-a-snack",
+        durationInFrames: P13.S44.duration,
+        node: <S44NotASnack />,
+        out: { kind: "whip", frames: P13.S44.out, props: { direction: "up", slabColors: ["#5E2A1E", "#FFE9A6", "#14060A"] } },
+      },
+      {
+        id: "S45-buried-in-dust",
+        durationInFrames: P13.S45.duration,
+        node: <S45BuriedInDust />,
+        out: { kind: "matchMorph", frames: P13.S45.out, props: { fromPath: S45_APERTURE_PATH, toPath: S46_GALAXY_PATH, fromColor: "#FF9A3A", toColor: "#F04E5A", rim: "#FFE9A6" } },
+      },
+      {
+        id: "S46-billions-behind",
+        durationInFrames: P13.S46.duration,
+        node: <S46BillionsBehind />,
+        out: { kind: "zDive", frames: P13.S46.out, props: { focusX: 0.5, focusY: 0.5, openX: 0.5, openY: 0.48, depth: 12, rim: "#A8FFF8" } },
+      },
+      { id: "S47-a-single-dot", durationInFrames: P13.S47.duration, node: <S47ASingleDot /> },
+    ]}
+  />
+);
+
+/** Part 13 composition (same global-time trick as Part 2). */
+export const WarmStarsPart13: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P13.start} durationInFrames={P13.start + P13.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("warm-stars/voiceover-amp.wav")}>
+        <Sequence from={P13.start} durationInFrames={P13.total} name="part-13">
+          <Part13Scenes />
+        </Sequence>
+        <Audio src={staticFile("warm-stars/voiceover.mp3")} />
+        <Part13Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
