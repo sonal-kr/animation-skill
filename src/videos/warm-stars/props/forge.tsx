@@ -48,7 +48,7 @@ export const ForgePlanet: React.FC<{ x: number; y: number; r: number; lightFrom:
           const sx = x + Math.cos(a0) * d0;
           const sy = y + Math.sin(a0) * d0;
           const pts = Array.from({ length: 4 }, (_, k) => `${sx + rand(`${id}-lx${i}${k}`, -0.25, 0.25) * r * (k + 1) * 0.5},${sy + rand(`${id}-ly${i}${k}`, -0.25, 0.25) * r * (k + 1) * 0.5}`);
-          return <polyline key={i} points={`${sx},${sy} ${pts.join(" ")}`} fill="none" stroke="#FF7A2A" strokeWidth={r * 0.035} strokeLinecap="round" strokeLinejoin="round" opacity={0.55 + 0.35 * Math.sin(frame / 14 + i)} />;
+          return <polyline key={i} points={`${sx},${sy} ${pts.join(" ")}`} fill="none" stroke="#FF7A2A" strokeWidth={Math.min(r * 0.03, 3)} strokeLinecap="round" strokeLinejoin="round" opacity={0.35 + 0.25 * Math.sin(frame / 14 + i)} />;
         })}
       </g>
       <circle cx={x} cy={y} r={r * 0.97} fill="none" stroke="#FFD09A" strokeWidth={r * 0.05} opacity={0.55} strokeDasharray={`${r * 1.5} ${r * 9}`} strokeDashoffset={-((ang + Math.PI * 0.75) * r)} strokeLinecap="round" />

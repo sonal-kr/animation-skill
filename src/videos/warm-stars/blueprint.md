@@ -391,3 +391,52 @@ hopeful sus chord on 0.73; a comic slide-whistle on "not even close"; three pluc
 the bulb lights; a fast shimmer as 499 bulbs light; falling bells for "that far away"; a suspended chord for Type II; A minor
 for the alien world; question/answer plucks for "Me again?" / "You again."; seven glint bells; a widening pad into Part 7.
 SFX: case thud, tape zip, hook click, ticks, bead pop, ding, slide whistle, bulb switch + hum, whooshes, chime, boom, swell, glass, pings.
+
+## Part 7 arc (240.52 – 283.88 s · global 14431 – 17033 · comp `WarmStars-P7`) — built directly (user: no storyboard review)
+Part 6 approved 2026-12-09. Cut in the 0.74 s pause after "…crashes into the star it's wrapped around." (283.51 → 284.25);
+Part 8 opens on "So you build a swarm. Countless separate collectors…" — the shards of S23 can become the collectors.
+Through-line: **an engineer's plan, then its execution, then the tempting wrong design**. Her window → her solar system →
+the planet she picks → the self-copying factory that eats it (2⁴⁰) → the solid shell everyone pictures, and why it fails.
+S19 keeps running for a beat (same component, `Sequence from={-S19.duration}`), so Part 7 starts on Part 6's last frame.
+
+| scene | frames (global) | seconds | emotion | world mode | camera grammar | exit |
+|---|---|---|---|---|---|---|
+| S19 tail | 14431 – 14527 | 240.52 – 242.12 | wide-eyed | labViolet | (S19's push continues) | zDive(red star in her window) |
+| S20 Raw Material | 14487 – 15040 | 241.45 – 250.67 | shopping → decision → bold plan | voidNight (crimson) | emerge from the star → orbital survey wide → push onto the planet | whip(up, crimson slabs) |
+| S21 The Whole Planet | 15012 – 15290 | 250.20 – 254.83 | alarm → gulp → resigned nod | labViolet (dusk outside) | exterior reverse angle through her window, slow push to the glass | zDive(planet reflected in the glass) |
+| S22 Double It | 15250 – 16156 | 254.17 – 269.27 | busy, cheerful → exponential awe | lavaHeat (dark forge) | surface side-view tracking → stepped log pull-back to orbit | matchMorph(star → star) |
+| S23 Bad Idea | 16124 – 17033 (→ Part 8) | 268.73 – 283.88 | "obvious!" → rejection → slow dread → crash | magentaPlasma | front view → cutaway section, dolly toward the closing gap | (continues in Part 8) |
+
+Self-critique (rounds, rejected versions in brackets):
+- **S20** [a planet catalogue on her laptop: flat, and it would compete with the window device; a narrator map with labels:
+  no "looking around"] → we dive through her window into the red star and come out over her own system (Part 1's red dwarf,
+  her seven gold mirrors, home world, belt, ringed giant): "look around" is a survey reticle hopping between bodies, with
+  quick ✗ verdicts (just gas · that's home), so "raw material" is a choice, not a label. The lock and push onto the inner
+  planet make "close to your star" visible (the star's limb fills the left third). Round 2: "you take it apart" can't
+  actually happen yet (S22 shows how) → it is her **exploded-view plan**, teal line art lifting off the real planet.
+- **S21** [another front shot at her desk: S19 just did it; a window insert: S16/S19 again] → the **reverse angle**: outside
+  her house on the alien world, looking in through her lab window. New grammar, home-lab rule kept, and the glass reflects
+  the sky (red star + the little planet), which gives the next transition a real object to dive into. Her own "whoa" hands
+  on the line; the narrator's deadpan answer gets a gulp and a slow nod.
+- **S22** [a factory flow-chart: abstract; a chessboard of rice grains: borrowed metaphor, and S18 just used a grid
+  pull-back] → a tiny planet diorama under a huge red sun: haulers, drill pit, dome factory, launch rail flinging folded gold
+  mirrors (Part 1/S02's mirror language), a new robot popping out to build the next dome. The camera *is* the doubling:
+  each pull-back shows twice as many domes; then the planet whole ("1 factory" — the others dim), a 40-tick bar races, lights
+  multiply over the face while the planet is eaten and a stream of mirrors spirals into a gold band round the star.
+  Number shown: 2⁴⁰ = 1,099,511,627,776 ("over a trillion").
+- **S23** [her whiteboard sketch of a shell: too small for "giant"; a shell drawn in perspective only: the drift is
+  unreadable] → a real clamshell slams shut round the star (CLANG), a red ✗ on "bad idea", then the front half lifts away
+  into a **cross-section ring** with two centre markers (star + / shell ○). A pebble taps it, the ring slides (accelerating —
+  nothing pulls it back) while a gap meter shrinks, contact, cracks, shatter. The shards drifting outward are the honest
+  hand-off to Part 8's "so you build a swarm".
+
+Fingerprints: S20 `voidNight · emerge → survey wide → push onto planet · alien system survey + exploded-view plan · moving reticle → right-third/none · whip(crimson slabs)`
+· S21 `labViolet · exterior reverse angle through glass · her lab seen from outside, sky reflected · left-centre/low · zDive(reflected planet)`
+· S22 `lavaHeat · surface side-view tracking → stepped log pull-back · self-copying factory line → planet eaten into a mirror band · centre → right/curved · matchMorph(star)`
+· S23 `magentaPlasma · front view → cutaway section dolly · clamshell shell → drifting ring → shards · centre/none · continues (Part 8)`.
+S20 shares mode with S18; S21 shares mode with S19 (home-lab rule), nothing else; S22, S23 share nothing with S19–S21.
+Sound: bed 7 "Forge" (`scripts/compose-warm-stars-audio-p7.mjs`): A-minor survey pad + scanning bells, a gold lock bell,
+three plucks for small · rocky · close, a falling crack for the plan; a hanging question / deadpan answer for her line; a
+thumping factory groove whose ostinato doubles in density; 40 rising plucks that speed up; a bright chord on the trillion;
+then a low ominous pad, a diminished stab on "bad idea", accelerating ticks during the drift, and falling bells for the
+shards. SFX: whooshes, scan, ding, pops, servo, rail zaps, ticks, riser, chime, clang, buzzer, tink, boom, roar, shatter.

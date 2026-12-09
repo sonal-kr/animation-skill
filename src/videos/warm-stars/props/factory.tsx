@@ -137,14 +137,18 @@ export const Regolith: React.FC<{ dx0: number; dx1: number }> = ({ dx0, dx1 }) =
 );
 
 /** factory lights spread over the planet's face (zoomed out): `n` lights, disc radius `rr` */
+/** 520 light slots on the unit disc (golden-angle spread), ordered by distance from the top: lights fill from the first domes outward */
+export const LIGHT_SLOTS = Array.from({ length: 520 }, (_, i) => {
+  const t = Math.sqrt((i + 0.5) / 520);
+  const a = i * 2.39996;
+  return { x: Math.cos(a) * t * 0.96, y: Math.sin(a) * t * 0.96 };
+}).sort((p, q) => Math.hypot(p.x, p.y + 0.96) - Math.hypot(q.x, q.y + 0.96));
+
 export const FactoryLights: React.FC<{ n: number; rr: number; frame: number }> = ({ n, rr, frame }) => (
   <g>
-    {Array.from({ length: Math.min(n, 520) }, (_, i) => {
-      // golden-angle spread from the top of the disc downward
-      const t = Math.sqrt((i + 0.5) / 520);
-      const a = i * 2.39996 - Math.PI / 2;
-      const px = PLANET.x + Math.cos(a) * t * rr * 0.96;
-      const py = PLANET.y + Math.sin(a) * t * rr * 0.96;
+    {LIGHT_SLOTS.slice(0, Math.min(n, 520)).map((q, i) => {
+      const px = PLANET.x + q.x * rr;
+      const py = PLANET.y + q.y * rr;
       return <circle key={i} cx={px} cy={py} r={2.4} fill={i % 4 ? "#FFE36A" : "#2FD5C8"} opacity={0.7 + 0.3 * Math.sin(frame / 7 + i)} />;
     })}
   </g>

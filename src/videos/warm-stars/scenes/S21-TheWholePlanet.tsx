@@ -37,7 +37,7 @@ export const S21_PLANET_FOCUS = (() => {
 })();
 
 const UP: PoseParams = { ...POSES.idle, armL: 10, foreL: 10, armR: 10, foreR: 10, lean: 1, headTurn: 0.3, headTilt: -12, brow: 0.45, eyeOpen: 1.1, smile: 0.1 };
-const WHOA: PoseParams = { ...POSES.shocked, lean: 3, headTurn: 0.15, headTilt: -8, brow: 1, browAngle: 0.45, eyeOpen: 1.35, jaw: 0.4, armL: 42, foreL: 140, armR: 42, foreR: 140, shrug: 0.5 };
+const WHOA: PoseParams = { ...POSES.shocked, lean: 3, headTurn: 0.15, headTilt: -8, brow: 1, browAngle: 0.45, eyeOpen: 1.35, jaw: 0.4, armL: 34, foreL: 64, armR: 34, foreR: 64, shrug: 0.75 };
 const GULP: PoseParams = { ...POSES.idle, armL: 14, foreL: 40, armR: 14, foreR: 40, lean: -1, headTurn: 0.1, headTilt: 4, brow: 0.6, browAngle: 0.6, eyeOpen: 1.0, smile: -0.25, jaw: 0, shrug: 0.25 };
 const OKAY: PoseParams = { ...POSES.determined, armL: 18, foreL: 100, armR: 18, foreR: 100, lean: 1, headTurn: 0.2, headTilt: -4, eyeOpen: 1, smile: 0.3, brow: 0.1, browAngle: -0.4, stance: 4, crouch: 0 };
 

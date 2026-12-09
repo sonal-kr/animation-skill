@@ -16,7 +16,7 @@ import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { TactileStage, DepthLayer, KineticWrapper, Glow, springAt, springTrack, breathe, rgba } from "../../../components/hybrid-kit";
 import { Starfield, Chip, RedDwarf, FONT } from "../props/space";
 import { ForgePlanet } from "../props/forge";
-import { PLANET, STAR22, onSurface, Robot, Factory, LaunchRail, MirrorShot, MinePit, Regolith, FactoryLights, MirrorBand, MirrorStream } from "../props/factory";
+import { PLANET, STAR22, LIGHT_SLOTS, onSurface, Robot, Factory, LaunchRail, MirrorShot, MinePit, Regolith, FactoryLights, MirrorBand, MirrorStream } from "../props/factory";
 import { P7, W7 } from "../cues";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -126,8 +126,8 @@ export const S22DoubleIt: React.FC = () => {
                 </g>
                 {firstOnly > 0.02 ? (
                   <g opacity={firstOnly}>
-                    <circle cx={PLANET.x} cy={PLANET.y - rr * 0.96 * Math.sqrt(0.5 / 520) - 0} r={4} fill="#FFE36A" />
-                    <circle cx={PLANET.x} cy={PLANET.y - rr * 0.96 * Math.sqrt(0.5 / 520)} r={16 + 4 * Math.sin(frame / 6)} fill="none" stroke="#FFE36A" strokeWidth={3} />
+                    <circle cx={PLANET.x + LIGHT_SLOTS[0].x * rr} cy={PLANET.y + LIGHT_SLOTS[0].y * rr} r={4} fill="#FFE36A" />
+                    <circle cx={PLANET.x + LIGHT_SLOTS[0].x * rr} cy={PLANET.y + LIGHT_SLOTS[0].y * rr} r={16 + 4 * Math.sin(frame / 6)} fill="none" stroke="#FFE36A" strokeWidth={3} />
                   </g>
                 ) : null}
               </g>

@@ -26,8 +26,8 @@ const CAM_KEYS = [
   { frame: 0, value: K(1, 960, 540) },
   { frame: L(W7.ball) - 20, value: K(0.92, 960, 540), preset: "TACTILE_WEIGHT" as const },
   { frame: L(W7.shell) - 6, value: K(1.05, 960, 540), preset: "TACTILE_WEIGHT" as const },
-  { frame: T_HIT + 10, value: K(1.32, 880, 540), preset: "TACTILE_WEIGHT" as const },
-  { frame: T_BREAK, value: K(0.86, 930, 540), preset: "TACTILE_WEIGHT" as const },
+  { frame: T_HIT + 10, value: K(1.32, 1030, 540), preset: "TACTILE_WEIGHT" as const },
+  { frame: T_BREAK, value: K(0.86, 980, 540), preset: "TACTILE_WEIGHT" as const },
 ];
 
 export const S23BadIdea: React.FC = () => {
@@ -72,7 +72,7 @@ export const S23BadIdea: React.FC = () => {
   const tink = frame >= T_HIT ? Math.exp(-(frame - T_HIT) / 8) : 0;
 
   const starPulse = 1 + 0.12 * flash;
-  const contact = { x: STAR23.x - STAR23.r, y: STAR23.y };
+  const contact = { x: STAR23.x + STAR23.r, y: STAR23.y };
   const hit = S(pebHit);
   const ss = S(STAR23);
 
@@ -103,10 +103,10 @@ export const S23BadIdea: React.FC = () => {
                 {closed > 0.95 ? <line x1={STAR23.x} y1={STAR23.y - RS - TH} x2={STAR23.x} y2={STAR23.y + RS + TH} stroke="#FFB27A" strokeWidth={3 + 6 * Math.exp(-Math.max(0, frame - L(W7.wrapped)) / 12)} opacity={0.7} /> : null}
               </g>
             ) : null}
-            <ShellRing cx={shellC.x} cy={shellC.y} o={ringO} crack={crack} crackAt={Math.PI} glow={flash} />
+            <ShellRing cx={shellC.x} cy={shellC.y} o={ringO} crack={crack} crackAt={0} glow={flash} />
             <Shards cx={shellC.x} cy={shellC.y} t={frame - T_BREAK} />
             <Markers star={STAR23} shell={shellC} o={markersO} />
-            <GapMeter x0={shellC.x - RS} x1={STAR23.x - STAR23.r} y={STAR23.y + 4} o={gapO} />
+            <GapMeter x0={STAR23.x + STAR23.r} x1={shellC.x + RS} y={STAR23.y + 4} o={gapO} />
             {/* the pebble */}
             {pebO > 0.01 ? (
               <g opacity={pebO}>

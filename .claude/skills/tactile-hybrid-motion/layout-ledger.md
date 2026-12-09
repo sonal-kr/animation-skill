@@ -44,3 +44,9 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - warm-stars · S17 · labViolet · medium → tabletop push onto the desk edge · home lab, tape measure as the civilization scale (0 · decimals · I) · left-third → right-third/low · zDive(Earth bead at 0.73)
 - warm-stars · S18 · voidNight · tiny-planet close-up → two-stage log pull-back → push onto a star · night Earth feeding one bulb → 25×20 board of 500 bulbs → Type II star · centre → left/none · matchMorph(star→red star in her window)
 - warm-stars · S19 · labViolet · window insert → lateral pan into a two-plane rack-focus · home lab with the alien sky in the window, gold mirrors + dotted swarm-to-build · left-third + right-third/mid · continues (Part 7, through the window)
+
+<!-- warm-stars (video 2), part 7 -->
+- warm-stars · S20 · voidNight · emerge from the star → orbital survey wide → push onto a planet · her solar system, survey reticle + exploded-view plan of the rocky planet · moving reticle → right-third/none · whip(crimson slabs)
+- warm-stars · S21 · labViolet · exterior reverse angle through her window glass, slow push · her home lab seen from outside on the alien world, sky reflected in the glass · left-centre/low · zDive(reflected planet)
+- warm-stars · S22 · lavaHeat · surface side-view tracking → stepped log pull-back to orbit · self-copying factory diorama → planet eaten into a gold mirror band (40-tick bar) · centre → right/curved · matchMorph(star→star)
+- warm-stars · S23 · magentaPlasma · front view → cutaway section, dolly toward the gap · clamshell solid shell → drifting cross-section ring → shards · centre/none · continues (Part 8)
