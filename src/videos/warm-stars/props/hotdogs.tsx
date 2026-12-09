@@ -86,7 +86,7 @@ export const ReplyPaper: React.FC<{ s: number; fig: number; stamp: number; frame
         {st > 0.01 ? (
           <g transform={`translate(10 -30) rotate(-9) scale(${2.2 - 1.2 * st})`} opacity={clamp01(st * 2)}>
             <rect x={-250} y={-52} width={500} height={104} rx={20} fill="none" stroke="#E0303A" strokeWidth={10} />
-            <text x={0} y={17} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={50} fill="#E0303A" letterSpacing="0.05em">
+            <text x={0} y={17} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={43} fill="#E0303A" letterSpacing="0.04em">
               SNEAKY PROBLEM
             </text>
           </g>

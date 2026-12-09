@@ -722,3 +722,75 @@ the ring, a warm swell for "more than it should", flutter + gold chord for the s
 candles with a long rising line for "trillions", a sagging note as the yellow candle goes out (+ sfx-snuff), a homey
 resolution and bell on "pick"; a tiptoeing staccato for the careful team, a sour stab under "aliens", then a giddy
 ostinato with notification blips (+ sfx-notify) for the internet, left open for Part 13.
+
+## Part 13 arc (506.80 – 548.95 s · global 30408 – 32937 · comp `WarmStars-P13`) — built directly (user: no storyboard review)
+Part 12 approved 2026-12-09. Cut in the 0.48 s pause after "…a mysterious warm glow." (548.74 → 549.22);
+Part 14 opens on "Imagine you could fly out there and check." → her "Okay, probe launched, coming up on candidate G."
+Through-line: **the twist (a sneaky problem) → what hot dogs are (buried black holes, invisible in light, blazing in
+infrared) → how one fakes a warm star (billions of light years behind, lined up from Earth, one dot)**.
+S42 keeps running as the tail (`Sequence from={-P12.S42.duration}`; S42 got Part 13 keys, all after its Part 12 end,
+so Part 12 renders unchanged). The star the magnifier picked in S42 is named **G** from here on (Part 14 needs it).
+
+| scene | frames (global) | seconds | emotion | world mode | camera grammar | exit |
+|---|---|---|---|---|---|---|
+| S42 tail | 30408 – 30698 | 506.80 – 511.63 | calm → doubt | labViolet | (S42's wide) → push onto candidate G on the wall screen | zDive(G) |
+| S43 Hot Dogs | 30672 – 30940 | 511.20 – 515.67 | wonder → comedy | voidNight | 3D forward fly-through, decelerating onto one galaxy | matchMorph(hero galaxy → hot dog in her hand) |
+| S44 Not a Snack | 30912 – 31296 | 515.20 – 521.60 | confusion → sheepish | labViolet | comic snap-zoom to her face → snap back wide → small push | whip(up) |
+| S45 Buried in Dust | 31272 – 31920 | 521.20 – 532.00 | awe → hidden → reveal | lavaHeat | push deep into the core → pull back → iris into a locked-off filter-wheel aperture | matchMorph(aperture → blazing galaxy) |
+| S46 Billions Behind | 31892 – 32355 | 531.53 – 539.25 | scale → alignment | voidNight | true-perspective side truck along the sight line → pull back → 90° swing to Earth's view | zDive(lined-up pair) |
+| S47 A Single Dot | 32331 – 32937 (→ Part 14) | 538.85 – 548.95 | uncertainty → mystery | magentaPlasma | locked-off sensor HUD, slow push; the image changes resolution | (continues in Part 14) |
+
+Self-critique (rounds, rejected versions in brackets):
+- **S42 tail** [a new panel of "other astronomers": a fourth cast for 4 s; a headline "DEBUNKED": too strong, the
+  answer isn't in yet] → same lab, calmer: the posts fly back out, a tear-off WEEK calendar pops onto the wall and sheds
+  pages ("within weeks"); a sober REPLY paper slides onto the screen, a red marker arrow points at one of the seven —
+  tagged **G** — and a faint smudge glows in right behind it as the paper gets a red "SNEAKY PROBLEM" stamp (the paper's
+  little figure already draws the answer: a star with a smudge behind it). Round 2: the push ends with the foreground
+  team and consoles out of frame, so the dive reads as going INTO G.
+- **S43** [the WISE deep field again (S32): same look; a galaxy catalogue page: text] → a real 3D fly-through of a
+  field of ordinary blue spirals and long edge-on orange galaxies whose dark dust lane sits in the glowing disc like a
+  sausage in a bun — the name explains itself visually before anyone says it. "Hot dogs" = catalogue tags slamming on,
+  the hero's last and biggest. Round 2: tags pinned to a fixed set of galaxies that are all on screen at the end (no
+  tags swapping targets), the one overlapping the hero's tag moved.
+- **S44** [her line over the galaxy: home-lab rule; another seat-bound reaction like S36/S39 with nothing in her hands]
+  → the hero galaxy morphs into the hot dog she was about to bite (late dinner at her desk — the joke lands without a
+  word). Snap-zoom on "Hot dogs?", brows up and worried, holding it out to us. The narrator's correction is kinetic
+  type: "HOT DUST-OBSCURED GALAXIES" with H-O-T and D, O, G in orange; every other letter squeezes out and the kept
+  ones slide together into "HOT DOGS". "Not a snack": a red chip, she lowers the hot dog out of sight behind the desk
+  with a guilty grin. Round 2: her smile driven from her own track (it was flattened), the hand lowered far enough that
+  no bun peeks over the desk.
+- **S45** [a labelled cross-section diagram: static; S35's dust bench again; S29's VISIBLE/INFRARED vitals again] → the
+  same galaxy, closer: we dive into its blazing core (a black hole with a photon ring and a lensed, swirling disc),
+  then pull back while dust puffs roll in from every side and bury it. The comparison is a physical instrument: an iris
+  closes into a telescope's filter-wheel aperture; through the VISIBLE window the cocoon is a barely-there smudge,
+  then the wheel clacks one step and the INFRARED window wipes across — the same cocoon blazes in the one heat colour
+  code. Round 2: the galaxy's core drawn as a soft gradient (it read as a pale bubble), cloudier dust, a readable
+  "infrared · blazing" chip.
+- **S46** [a flat diagram with arrows: no sense of depth; a pull-out from Earth only: misses "behind"] → a true
+  perspective camera on the sight line: start side-on at the blazing galaxy, truck left the whole length of "billions
+  of light years" (dots and near dust smear with speed) and brake on G; pull back to Earth · G · galaxy with brackets
+  "≤ 1,000 light years" and "billions of light years" (≈ break, "not to scale"); then swing 90° round to Earth's own
+  view — the galaxy slides in right behind the star, the dotted line collapses to a point, a reticle clicks on.
+  Round 2: the truck was a 40-frame spring (gone before "billions" finished) → an eased truck that lands on "seven".
+- **S47** [say "blur" with a CSS blur only: reads as an out-of-focus video, not a measurement] → the telescope's
+  infrared sensor: star + galaxy sharp, then softened, then snapped into coarser and coarser pixels in the heat colour
+  code until they're ONE blob ("1 dot"). The HUD flips to the catalogue card for candidate G: a crisp ordinary red
+  dwarf inside S40's dashed "expected" ring; on "mysterious warm glow" a warm halo swells past the ring and pulses —
+  with only the faint ghost of the galaxy inside it, so the audience is one step ahead of the catalogue.
+
+Fingerprints: S43 `voidNight · 3D fly-through decelerating onto one galaxy · blue spirals + edge-on dusty "hot dog" galaxies, HOT DOG tags · centre hero/none · matchMorph(galaxy → hot dog)`
+· S44 `labViolet · snap-zoom face → snap wide → small push · home lab, hot dog in hand, letter-squeeze acronym, red chip · centre/mid + top type · whip(up)`
+· S45 `lavaHeat · core dive → pull back → iris to locked-off aperture · black hole + accretion disc, dust cocoon, filter wheel VISIBLE→INFRARED · centre/none · matchMorph(aperture → galaxy)`
+· S46 `voidNight · perspective side truck → pull back → 90° swing to Earth's view · sight line, G, Earth, blazing galaxy, distance brackets, reticle · line across/low · zDive(centre)`
+· S47 `magentaPlasma · locked-off sensor HUD, slow push · pixel mosaic in heat code, catalogue card, expected ring, warm halo + ghost galaxy · centre/none · continues (Part 14)`.
+S44 shares mode + set with S39 (home-lab rule), never its grammar; S43 and S46 share voidNight and nothing else
+(fly-through vs side truck/swing).
+Sound: bed 13 "Hot Dogs" (`scripts/compose-warm-stars-audio-p13.mjs`): Part 12's giddy ostinato thins out, a clock-like
+tick for "within weeks", a tiptoeing D-minor pizzicato for "a sneaky problem"; an F-major wonder pad with twinkly
+arpeggios for the field and a comic low "boop-boop" on "hot dogs"; a quizzical rising pluck under her line, three
+staccato stabs for the acronym, a quick run as the letters squeeze, a deadpan "wah-wah" for "not a snack"; a deep
+C-minor drone and heartbeat for the buried black hole, a hush for "almost invisible", a big bright burst for "blazing";
+a travelling pulse under the truck that brakes on "seven", a swooping rise into the swing and a bell when they line up;
+a cool uncertain wash for the pixels, a plain C chord for "ordinary", and an unresolved warm Fmaj7(#11) swell for
+"a mysterious warm glow", left open for Part 14. SFX from the library + existing synthesized ones (paper, marker,
+stamp, shutter, switch, beep…); no new sfx files.
