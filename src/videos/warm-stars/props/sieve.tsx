@@ -88,8 +88,8 @@ export const Pillars: React.FC = () => (
   </g>
 );
 
-/** the funnel under the last dish, its hatch still shut */
-export const Outlet: React.FC<{ frame: number }> = ({ frame }) => {
+/** the funnel under the last dish; `open` 0..1 swings its hatch down (Part 12) and lights the mouth */
+export const Outlet: React.FC<{ frame: number; open?: number }> = ({ frame, open = 0 }) => {
   const { x, y } = OUTLET;
   const top = TRAY.ys[2] + 70;
   return (
@@ -99,6 +99,17 @@ export const Outlet: React.FC<{ frame: number }> = ({ frame }) => {
       <rect x={x - 90} y={y - 40} width={180} height={60} rx={20} fill="#5A2A10" />
       <ellipse cx={x} cy={y + 18} rx={80} ry={18} fill="#2A0E06" />
       <ellipse cx={x} cy={y + 18} rx={80} ry={18} fill="none" stroke="#FFB04A" strokeWidth={4} opacity={0.35 + 0.25 * Math.sin(frame / 12)} />
+      {open > 0.001 ? (
+        <g>
+          <ellipse cx={x} cy={y + 18} rx={74} ry={15} fill="#FFE9A6" opacity={Math.min(1, open) * (0.75 + 0.2 * Math.sin(frame / 5))} />
+          <ellipse cx={x} cy={y + 30} rx={130 * Math.min(1, open)} ry={60 * Math.min(1, open)} fill="#FFC56A" opacity={0.22 * Math.min(1, open)} />
+          {/* the hatch lid, hinged at its left edge, swinging down */}
+          <g transform={`rotate(${78 * open} ${x - 80} ${y + 18})`}>
+            <rect x={x - 82} y={y + 10} width={164} height={18} rx={9} fill="#A8642A" />
+            <rect x={x - 82} y={y + 10} width={164} height={6} rx={3} fill="#FFD08A" opacity={0.6} />
+          </g>
+        </g>
+      ) : null}
     </g>
   );
 };

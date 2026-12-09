@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11 } from "./cues";
+import { P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12 } from "./cues";
 import { S01NineHundredLightYears } from "./scenes/S01-NineHundredLightYears";
 import { S02MirrorOne } from "./scenes/S02-MirrorOne";
 import { S03TenThousandYears } from "./scenes/S03-TenThousandYears";
@@ -55,7 +55,12 @@ import { Part10Sound } from "./sound/Part10Sound";
 import { S35BlueVersusRed, S35_CLOUD_PATH } from "./scenes/S35-BlueVersusRed";
 import { S36OfCourseItWasDust, S36_LAPTOP_PATH, S36_BOARD_FOCUS } from "./scenes/S36-OfCourseItWasDust";
 import { S37ProjectHephaistos } from "./scenes/S37-ProjectHephaistos";
-import { S38TheFilter } from "./scenes/S38-TheFilter";
+import { S38TheFilter, S38T_PLATE_PATH } from "./scenes/S38-TheFilter";
+import { S39Seven, S39_LABEL_PATH, S39_BOARD_FOCUS } from "./scenes/S39-Seven";
+import { S40SevenRedDwarfs, S40_STAR_PATH } from "./scenes/S40-SevenRedDwarfs";
+import { S41BuiltToLast } from "./scenes/S41-BuiltToLast";
+import { S42ACloserLook } from "./scenes/S42-ACloserLook";
+import { Part12Sound } from "./sound/Part12Sound";
 import { Part11Sound } from "./sound/Part11Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
@@ -510,6 +515,61 @@ export const WarmStarsPart11: React.FC<{ timeline: Timeline | null }> = ({ timel
         </Sequence>
         <Audio src={staticFile("warm-stars/voiceover.mp3")} />
         <Part11Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 12: S38 tail (the whole tower: 5,000,000 in, the outlet opens, seven out) → matchMorph(catch plate → her whiteboard label) → S39 (her lab: "Seven.") → zDive(the seven circled stars) → S40 (seven red dwarfs within 1,000 light years, too warm; one sixth covered) → matchMorph(that star → a red marble) → S41 (3 in 4 stars; candles: trillions of years; a home that lasts) → whip(right) → S42 (the team: never said aliens, a closer look; the internet did not wait). */
+export const Part12Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S38-tail",
+        durationInFrames: P12.S38T.duration,
+        node: (
+          <Sequence from={-P11.S38.duration} name="S38-continued">
+            <S38TheFilter />
+          </Sequence>
+        ),
+        out: { kind: "matchMorph", frames: P12.S38T.out, props: { fromPath: S38T_PLATE_PATH, toPath: S39_LABEL_PATH, fromColor: "#6A3414", toColor: "#F2EEFF", rim: "#FFE9A6" } },
+      },
+      {
+        id: "S39-seven",
+        durationInFrames: P12.S39.duration,
+        node: <S39Seven />,
+        out: { kind: "zDive", frames: P12.S39.out, props: { focusX: S39_BOARD_FOCUS.x, focusY: S39_BOARD_FOCUS.y, openX: 0.45, openY: 0.45, depth: 12, rim: "#E2368F" } },
+      },
+      {
+        id: "S40-seven-red-dwarfs",
+        durationInFrames: P12.S40.duration,
+        node: <S40SevenRedDwarfs />,
+        out: { kind: "matchMorph", frames: P12.S40.out, props: { fromPath: S40_STAR_PATH, toPath: S41_MARBLE_PATH, fromColor: "#E8402A", toColor: "#E8402A", rim: "#FFC56A" } },
+      },
+      {
+        id: "S41-built-to-last",
+        durationInFrames: P12.S41.duration,
+        node: <S41BuiltToLast />,
+        out: { kind: "whip", frames: P12.S41.out, props: { direction: "right", slabColors: ["#7A2A8A", "#FFE36A", "#1E0C66"] } },
+      },
+      { id: "S42-a-closer-look", durationInFrames: P12.S42.duration, node: <S42ACloserLook /> },
+    ]}
+  />
+);
+
+/** the red marble at S41's first frame (centre, r 189) */
+const S41_MARBLE_PATH = "M 771 540 A 189 189 0 1 0 1149 540 A 189 189 0 1 0 771 540 Z";
+
+/** Part 12 composition (same global-time trick as Part 2). */
+export const WarmStarsPart12: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P12.start} durationInFrames={P12.start + P12.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("warm-stars/voiceover-amp.wav")}>
+        <Sequence from={P12.start} durationInFrames={P12.total} name="part-12">
+          <Part12Scenes />
+        </Sequence>
+        <Audio src={staticFile("warm-stars/voiceover.mp3")} />
+        <Part12Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>

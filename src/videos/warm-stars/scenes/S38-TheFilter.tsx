@@ -14,8 +14,8 @@ import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { TactileStage, DepthLayer, KineticWrapper, ImpactBurst, Glow, springAt, springTrack, breathe, rand } from "../../../components/hybrid-kit";
 import { Chip } from "../props/space";
-import { TRAY, CHUTE_SIDE, chuteTop, chuteEnd, TrayBody, TrayLip, Chute, Pillars, Outlet, Pellet, SieveDefs, type Kind } from "../props/sieve";
-import { P11, W11 } from "../cues";
+import { TRAY, CHUTE_SIDE, chuteTop, chuteEnd, TrayBody, TrayLip, Chute, Pillars, Outlet, Pellet, SieveDefs, OUTLET, type Kind } from "../props/sieve";
+import { P11, W11, W12 } from "../cues";
 
 const o = P11.S38.offset;
 const L = (g: number) => g - o;
@@ -88,11 +88,38 @@ const starAt = (k: number, f: number): StarAt | null => {
         const a = chuteTop(i), b = chuteEnd(i);
         return { group: i, mode: "chute", x: a.x + (b.x - a.x) * v, y: a.y - 40 + (b.y - a.y) * v, o: v > 0.7 ? (1 - v) / 0.3 : 1, s: 1 };
       }
+      if (i === last && f >= DRAIN + (k % 10) * 1.5) {
+        // Part 12: the survivors sink through dish 3's holes into the funnel
+        const u = (f - DRAIN - (k % 10) * 1.5) / 14;
+        if (u > 1) return null;
+        return { group: i, mode: "sit", x: h.x, y: h.y + 30 * u, o: 1 - u, s: 1 - 0.5 * u };
+      }
       return { group: i, mode: "sit", x: h.x, y: h.y, o: 1, s: squash };
     }
   }
   return null;
 };
+
+// ─── Part 12 tail: "5,000,000 stars went in, seven came out." ─────────────────
+const DRAIN = L(W12.seven) - 24;
+const HATCH = L(W12.seven) - 8;
+/** the catch plate under the outlet and the seven slots on it */
+const PLATE = { x: 960, y: 2440, w: 600, h: 120 };
+const SLOT = (j: number) => ({ x: PLATE.x + (j - 3) * 76, y: PLATE.y - 6 });
+const OUT_AT = (j: number) => HATCH + 10 + j * 5;
+const OUT_FALL = 24;
+const END_CAM = C(-0.05, 960, 2420);
+/** the plate on screen at S38's last frame — Part 12's morph starts here */
+export const S38T_PLATE_PATH = (() => {
+  const s = Math.exp(0.9 * END_CAM.push);
+  const X = (x: number) => 960 - END_CAM.x + s * (x - 960);
+  const Y = (y: number) => 540 - END_CAM.y + s * (y - 540);
+  const x0 = X(PLATE.x - PLATE.w / 2), x1 = X(PLATE.x + PLATE.w / 2), y0 = Y(PLATE.y - PLATE.h / 2), y1 = Y(PLATE.y + PLATE.h / 2);
+  const r = 40 * s;
+  return `M ${x0 + r} ${y0} L ${x1 - r} ${y0} Q ${x1} ${y0} ${x1} ${y0 + r} L ${x1} ${y1 - r} Q ${x1} ${y1} ${x1 - r} ${y1} L ${x0 + r} ${y1} Q ${x0} ${y1} ${x0} ${y1 - r} L ${x0} ${y0 + r} Q ${x0} ${y0} ${x0 + r} ${y0} Z`;
+})();
+/** falling-stream streaks through the whole tower while "5,000,000 stars went in" */
+const STREAKS = Array.from({ length: 54 }, (_, i) => ({ x: rand(`s38f-x${i}`, -0.75, 0.75), ph: rand(`s38f-p${i}`, 0, 1), tier: i % 3, v: rand(`s38f-v${i}`, 0.8, 1.2) }));
 
 export const S38TheFilter: React.FC = () => {
   const frame = useCurrentFrame();
@@ -109,7 +136,13 @@ export const S38TheFilter: React.FC = () => {
     { frame: L(W11.out1) - 14, value: C(0.08, 960, 470), preset: "TACTILE_WEIGHT" as const },
     { frame: L(W11.out2) - 16, value: C(0.08, 960, 1130), preset: "TACTILE_WEIGHT" as const },
     { frame: L(W11.out3) + 2, value: C(0.08, 960, 1800), preset: "TACTILE_WEIGHT" as const },
+    // Part 12: crane up and out to the whole tower, then drop to the outlet and the catch plate
+    { frame: L(W12.fiveM) - 24, value: C(-1.0, 960, 900), preset: "TACTILE_WEIGHT" as const },
+    { frame: L(W12.seven) - 10, value: END_CAM, preset: "TACTILE_WEIGHT" as const },
   ]);
+  const open = Math.min(1.08, sp(HATCH, "SNAPPY_POP"));
+  const flowOn = Math.max(0, Math.min(1, (frame - (L(W12.fiveM) - 10)) / 16)) * Math.max(0, Math.min(1, (L(W12.seven) - 10 - frame) / 16));
+  const plateIn = sp(L(W12.went) - 6, "HEAVY_SLAM");
 
   const pellet = (k: number, x: number, y: number, s: number) => {
     const kind = KINDS[k];
@@ -154,7 +187,18 @@ export const S38TheFilter: React.FC = () => {
         <svg width={1920} height={1080} style={SVG}>
           <SieveDefs />
           <Pillars />
-          <Outlet frame={frame} />
+          <Outlet frame={frame} open={open} />
+          {flowOn > 0.001
+            ? STREAKS.map((q, i) => {
+                // tier 0 pours in from above dish 1; tiers 1/2 fall between the dishes (behind the next dish's floor)
+                const y0 = q.tier === 0 ? -520 : TRAY.ys[q.tier - 1] + 40;
+                const y1 = TRAY.ys[q.tier];
+                const t = ((frame * 0.05 * q.v + q.ph) % 1 + 1) % 1;
+                const y = y0 + (y1 - y0) * t * t;
+                const x = TRAY.x + q.x * TRAY.rx * (q.tier === 0 ? 0.55 : 0.8);
+                return <line key={i} x1={x} y1={y - 46} x2={x} y2={y} stroke="#FFF3C8" strokeWidth={9} strokeLinecap="round" opacity={0.75 * flowOn} />;
+              })
+            : null}
           {[0, 1, 2].map((i) => {
             const t = trayIn(i);
             if (t <= 0.01) return null;
@@ -168,14 +212,63 @@ export const S38TheFilter: React.FC = () => {
                 </g>
                 {stars.map(({ k, at }) => (at && at.group === i && at.mode === "fall" ? pellet(k, at.x, at.y, 1) : null))}
                 <g transform={rot}>
-                  {stars.map(({ k, at }) => (at && at.group === i && at.mode === "sit" ? pellet(k, TRAY.x + at.x, TRAY.ys[i] + at.y, at.s) : null))}
+                  {stars.map(({ k, at }) => (at && at.group === i && at.mode === "sit" ? <g key={`s${k}`} opacity={at.o}>{pellet(k, TRAY.x + at.x, TRAY.ys[i] + at.y, at.s)}</g> : null))}
                   <TrayLip i={i} />
                 </g>
                 {stars.map(({ k, at }) => (at && at.group === i && at.mode === "chute" ? <g key={`c${k}`} opacity={at.o}>{pellet(k, at.x, at.y, 1)}</g> : null))}
               </g>
             );
           })}
+          {/* rejects spilling off the chute ends while the stream runs */}
+          {flowOn > 0.001
+            ? [0, 1, 2].flatMap((i) =>
+                Array.from({ length: 6 }, (_, j) => {
+                  const e = chuteEnd(i);
+                  const t = ((frame * 0.035 + j / 6) % 1 + 1) % 1;
+                  return <circle key={`sp${i}-${j}`} cx={e.x + CHUTE_SIDE[i] * 160 * t} cy={e.y - 20 + 260 * t * t} r={11} fill="#FFC56A" opacity={0.7 * flowOn * (1 - t)} />;
+                }),
+              )
+            : null}
+          {/* the catch plate and the seven that come out */}
+          {plateIn > 0.01 ? (
+            <g transform={`translate(0 ${(1 - Math.min(1, plateIn)) * 300})`} opacity={Math.min(1, plateIn * 2)}>
+              <rect x={PLATE.x - PLATE.w / 2 - 40} y={PLATE.y + 50} width={PLATE.w + 80} height={600} fill="#2A0E14" />
+              <ellipse cx={PLATE.x} cy={PLATE.y + 70} rx={PLATE.w * 0.62} ry={40} fill="#12040A" opacity={0.6} />
+              <rect x={PLATE.x - PLATE.w / 2} y={PLATE.y - PLATE.h / 2} width={PLATE.w} height={PLATE.h} rx={40} fill="#6A3414" />
+              <rect x={PLATE.x - PLATE.w / 2 + 14} y={PLATE.y - PLATE.h / 2 + 12} width={PLATE.w - 28} height={PLATE.h - 34} rx={30} fill="#3A0E1C" />
+              <rect x={PLATE.x - PLATE.w / 2} y={PLATE.y - PLATE.h / 2} width={PLATE.w} height={12} rx={6} fill="#FFD08A" opacity={0.6} />
+              {Array.from({ length: 7 }, (_, j) => (
+                <ellipse key={j} cx={SLOT(j).x} cy={SLOT(j).y + 18} rx={26} ry={9} fill="#1E0610" />
+              ))}
+            </g>
+          ) : null}
+          {Array.from({ length: 7 }, (_, j) => {
+            const t = frame - OUT_AT(j);
+            if (t < 0) return null;
+            const s = SLOT(j);
+            const from = { x: OUTLET.x, y: OUTLET.y + 20 };
+            const u = Math.min(1, t / OUT_FALL);
+            const x = from.x + (s.x - from.x) * (1 - (1 - u) * (1 - u));
+            const y = from.y + (s.y - from.y) * u * u;
+            const land = t - OUT_FALL;
+            const sq = land > 0 ? 1 + 0.25 * Math.exp(-land / 5) * Math.cos(land / 1.6) : 1;
+            const warm = land > 0 ? Math.min(1, land / 20) : 0;
+            return (
+              <g key={`o${j}`}>
+                <circle cx={x} cy={y} r={44} fill="#FF6A3A" opacity={0.3 * warm * (0.85 + 0.15 * Math.sin(frame / 7 + j))} />
+                <Pellet x={x} y={y} kind="clean" hi={0} tag={0} frame={frame} k={100 + j} s={1.25 * sq} />
+              </g>
+            );
+          })}
         </svg>
+        {Array.from({ length: 7 }, (_, j) => (
+          <ImpactBurst key={`ob${j}`} at={OUT_AT(j) + OUT_FALL} x={SLOT(j).x} y={SLOT(j).y + 14} color="#FFE9A6" dust="#FF8A3A" radius={110} particles={6} flatten={0.35} seed={`s38o${j}`} />
+        ))}
+        <KineticWrapper delay={L(W12.out) - 6} preset="HEAVY_SLAM" style={{ left: PLATE.x + PLATE.w / 2 + 40, top: PLATE.y - 10 }} origin="0% 50%" from={{ x: -30, y: 0 }}>
+          <div style={{ transform: "translate(0, -50%)" }}>
+            <Chip text={`${Math.max(0, Math.min(7, Array.from({ length: 7 }, (_, j) => frame >= OUT_AT(j) + OUT_FALL).filter(Boolean).length))} out`} size={64} color="#2A0E1E" bg="#FFC56A" style={{ textTransform: "none" }} />
+          </div>
+        </KineticWrapper>
         {[0, 1, 2].map((i) => (
           <ImpactBurst key={i} at={L(W11.built) - 8 + (2 - i) * 5 + 8} x={TRAY.x} y={TRAY.ys[i] + 20} color="#FFC56A" dust="#FF8A3A" radius={560} particles={14} flatten={0.25} seed={`s38t${i}`} />
         ))}
@@ -192,6 +285,14 @@ export const S38TheFilter: React.FC = () => {
         {chip(L(W11.blended) - 6, "✗ blended", 1770, 900, "right")}
         {chip(L(W11.noisy) - 6, "✗ noisy", 1770, 980, "right")}
         {chip(L(W11.boring) - 6, "✗ boring explanation", 150, 1490, "left")}
+      </DepthLayer>
+      {/* Part 12: the input count, pinned to the screen while the whole tower is in view */}
+      <DepthLayer depth="overlayFx" parallax={0}>
+        <KineticWrapper delay={L(W12.fiveM) - 6} exitAt={L(W12.seven) - 4} preset="HEAVY_SLAM" style={{ left: 960, top: 96 }} origin="50% 50%" from={{ x: 0, y: -40 }}>
+          <div style={{ transform: "translate(-50%, -50%)" }}>
+            <Chip text="5,000,000 in ↓" size={58} color="#2A0E1E" bg="#FFE9A6" style={{ textTransform: "none" }} />
+          </div>
+        </KineticWrapper>
       </DepthLayer>
     </TactileStage>
   );
