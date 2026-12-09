@@ -8,7 +8,7 @@
  */
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { TactileStage, DepthLayer, ExperiencerCharacter, Glow, POSES, springTrack, breathe, useCharacterDrive, type CharacterLook, type PoseKey, type PoseParams } from "../../../components/hybrid-kit";
+import { TactileStage, DepthLayer, ExperiencerCharacter, Glow, POSES, springTrack, breathe, useCharacterDrive, type CharacterLook, type PoseKey, type PoseParams, type SpringKey } from "../../../components/hybrid-kit";
 import { LabWall, Chair, Radio, DeskStuff, Desk, Headphones, ThermalCam, leadPoints, LEAD_AT, CAM_REST } from "../props/homelab";
 import { BoardIdeas } from "../props/scifi";
 import { P5, W5 } from "../cues";
@@ -32,33 +32,40 @@ export const S16_WINDOW_PATH = rr(WIN_SCREEN.x - (WIN.w * S_BG0) / 2, WIN_SCREEN
 const ARMS_DOWN = { armL: 8, foreL: 30, armR: 8, foreR: 30 };
 const SKY: PoseParams = { ...POSES.thinking, lean: -3, headTurn: 0.35, headTilt: -10, brow: 0.55, browAngle: 0.45, eyeOpen: 0.95, smile: -0.05, ...ARMS_DOWN };
 
+/** S16's timing, exported so Part 6 (S17) continues the same shot without a pop (shift keys by −duration). */
+const TW = W5.wasteful - P5.S16.offset;
+export const S16_ARMS_DOWN = ARMS_DOWN;
+export const S16_REACTIONS: PoseKey[] = [
+  { frame: 0, pose: SKY },
+  { frame: 18, pose: { ...SKY, shrug: 0.55, headTilt: -14, eyeOpen: 0.8 } }, // the in-breath
+  { frame: 44, pose: { ...SKY, shrug: -0.35, headTurn: 0.1, headTilt: 6, eyeOpen: 0.55, brow: 0.2, browAngle: 0.6, smile: -0.25 } }, // the sigh
+  { frame: TW - 4, pose: { ...POSES.idle, ...ARMS_DOWN, lean: -1, headTurn: 0.05, headTilt: 8, brow: 0.05, browAngle: 0.55, eyeOpen: 0.62, smile: -0.35, shrug: -0.2 } },
+];
+export const S16_CAM_KEYS: SpringKey<{ x: number; y: number; push: number }>[] = [
+  { frame: 0, value: { x: CAM0.x, y: CAM0.y, push: P0 } },
+  { frame: 4, value: { x: 70, y: 10, push: 0.14 }, preset: "TACTILE_WEIGHT" },
+  { frame: TW + 10, value: { x: 40, y: 20, push: 0.2 }, preset: "TACTILE_WEIGHT" },
+];
+/** slow "unimpressed" head shake after the word (S16-local frame) */
+export const s16Shake = (frame: number) => {
+  const sh = frame - (W5.wastefulEnd - P5.S16.offset - 4);
+  return sh > 0 ? 0.16 * Math.sin(sh / 4.5) * Math.exp(-sh / 30) : 0;
+};
+export const s16LookAt = (frame: number) => (frame < 40 ? { x: 0.55, y: -0.85 } : frame < TW - 8 ? { x: 0.2, y: -0.1 } : { x: 0.05, y: 0.15 });
+
 export const S16Wasteful: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const o = P5.S16.offset;
-  const L = (g: number) => g - o;
-  const tw = L(W5.wasteful);
 
-  const reactions: PoseKey[] = [
-    { frame: 0, pose: SKY },
-    { frame: 18, pose: { ...SKY, shrug: 0.55, headTilt: -14, eyeOpen: 0.8 } }, // the in-breath
-    { frame: 44, pose: { ...SKY, shrug: -0.35, headTurn: 0.1, headTilt: 6, eyeOpen: 0.55, brow: 0.2, browAngle: 0.6, smile: -0.25 } }, // the sigh
-    { frame: tw - 4, pose: { ...POSES.idle, ...ARMS_DOWN, lean: -1, headTurn: 0.05, headTilt: 8, brow: 0.05, browAngle: 0.55, eyeOpen: 0.62, smile: -0.35, shrug: -0.2 } },
-  ];
-  const raw = useCharacterDrive("viewer", reactions, o);
-  // slow "unimpressed" head shake after the word
-  const sh = frame - (L(W5.wastefulEnd) - 4);
-  const shake = sh > 0 ? 0.16 * Math.sin(sh / 4.5) * Math.exp(-sh / 30) : 0;
+  const raw = useCharacterDrive("viewer", S16_REACTIONS, o);
+  const shake = s16Shake(frame);
   const pose = { ...raw.pose, headTurn: raw.pose.headTurn + shake };
   const drive = { ...raw, pose };
   const pts = leadPoints(pose, LEAD_AT.x, LEAD_AT.y, LEAD_AT.h);
-  const lookAt = frame < 40 ? { x: 0.55, y: -0.85 } : frame < tw - 8 ? { x: 0.2, y: -0.1 } : { x: 0.05, y: 0.15 };
+  const lookAt = s16LookAt(frame);
 
-  const cam = springTrack(frame, fps, [
-    { frame: 0, value: { x: CAM0.x, y: CAM0.y, push: P0 } },
-    { frame: 4, value: { x: 70, y: 10, push: 0.14 }, preset: "TACTILE_WEIGHT" },
-    { frame: tw + 10, value: { x: 40, y: 20, push: 0.2 }, preset: "TACTILE_WEIGHT" },
-  ]);
+  const cam = springTrack(frame, fps, S16_CAM_KEYS);
 
   // sigh puff
   const pf = interpolate(frame, [40, 76], [0, 1], clamp);

@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5 } from "./cues";
+import { P1, P2, P3, P4, P5, P6 } from "./cues";
 import { S01NineHundredLightYears } from "./scenes/S01-NineHundredLightYears";
 import { S02MirrorOne } from "./scenes/S02-MirrorOne";
 import { S03TenThousandYears } from "./scenes/S03-TenThousandYears";
@@ -29,6 +29,10 @@ import { S14ThreeTypes } from "./scenes/S14-ThreeTypes";
 import { S15FliesOff, S15_EARTH_PATH } from "./scenes/S15-FliesOff";
 import { S16Wasteful, S16_WINDOW_PATH } from "./scenes/S16-Wasteful";
 import { Part5Sound } from "./sound/Part5Sound";
+import { S17InBetweenScores, S17_BEAD_FOCUS } from "./scenes/S17-InBetweenScores";
+import { S18FiveHundredBulbs, S18_STAR_PATH } from "./scenes/S18-FiveHundredBulbs";
+import { S19MeAgain, S19_STAR_PATH } from "./scenes/S19-MeAgain";
+import { Part6Sound } from "./sound/Part6Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -212,6 +216,42 @@ export const WarmStarsPart5: React.FC<{ timeline: Timeline | null }> = ({ timeli
         </Sequence>
         <Audio src={staticFile("warm-stars/voiceover.mp3")} />
         <Part5Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 6: S17 (her lab, tape measure; continues S16) → zDive(Earth bead) → S18 (500 bulbs → Type II star) → matchMorph(star → red star in her window) → S19. */
+export const Part6Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S17-in-between-scores",
+        durationInFrames: P6.S17.duration,
+        node: <S17InBetweenScores />,
+        out: { kind: "zDive", frames: P6.S17.out, props: { focusX: S17_BEAD_FOCUS.x, focusY: S17_BEAD_FOCUS.y, openX: 0.5, openY: 0.5, depth: 11, rim: "#7FE0FF" } },
+      },
+      {
+        id: "S18-five-hundred-bulbs",
+        durationInFrames: P6.S18.duration,
+        node: <S18FiveHundredBulbs />,
+        out: { kind: "matchMorph", frames: P6.S18.out, props: { fromPath: S18_STAR_PATH, toPath: S19_STAR_PATH, fromColor: "#FF6A3A", toColor: "#E8402A", rim: "#FFB27A" } },
+      },
+      { id: "S19-me-again", durationInFrames: P6.S19.duration, node: <S19MeAgain /> },
+    ]}
+  />
+);
+
+/** Part 6 composition (same global-time trick as Part 2). */
+export const WarmStarsPart6: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P6.start} durationInFrames={P6.start + P6.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("warm-stars/voiceover-amp.wav")}>
+        <Sequence from={P6.start} durationInFrames={P6.total} name="part-6">
+          <Part6Scenes />
+        </Sequence>
+        <Audio src={staticFile("warm-stars/voiceover.mp3")} />
+        <Part6Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
