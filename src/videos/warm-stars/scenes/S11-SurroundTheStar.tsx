@@ -39,9 +39,9 @@ export const S11SurroundTheStar: React.FC = () => {
 
   // ring by ring, each collector on its own spring (3–5 frame cascade between rings)
   const t0 = L(W4.surround) - 4;
-  const arrive = (ri: number, k: number) => springAt(frame, fps, "SNAPPY_POP", t0 + ri * 5 + Math.floor((k / RINGS[ri].n) * 16));
+  const arrive = (ri: number, k: number) => springAt(frame, fps, "SNAPPY_POP", t0 + ri * 4 + Math.floor((k / RINGS[ri].n) * 16));
   const cs = collectors(frame, arrive, frame / 140);
-  const ringLit = RINGS.map((_, ri) => prog(L(W4.captured) - 10 + ri * 4, L(W4.captured) + 4 + ri * 4));
+  const ringLit = RINGS.map((_, ri) => prog(L(W4.captured) - 12 + ri * 3, L(W4.captured) + 2 + ri * 3));
   const ghost = interpolate(frame, [0, 12, L(W4.surround) + 10, L(W4.collectors)], [0.4, 0.7, 0.7, 0], clamp);
   const vis = 1 - 0.62 * prog(L(W4.and), L(W4.energy2) + 30);
   const spokes = interpolate(frame, [L(W4.and), L(W4.and) + 16, L(W4.come), L(W4.come) + 20], [0, 1, 1, 0], clamp);

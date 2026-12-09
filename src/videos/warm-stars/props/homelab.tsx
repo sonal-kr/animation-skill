@@ -172,7 +172,8 @@ export const Chair: React.FC<{ x: number }> = ({ x }) => (
 );
 
 // ─── radio receiver with the dark SIGNAL light ───────────────────────────────
-export const Radio: React.FC<{ frame: number; staticAmp: number; signal?: number }> = ({ frame, staticAmp, signal = 0 }) => {
+export const Radio: React.FC<{ frame: number; staticAmp: number; signal?: number; antennaTilt?: number }> = ({ frame, staticAmp, signal = 0, antennaTilt }) => {
+  const ant = antennaTilt === undefined ? { x: -30, y: -196 } : { x: -198 * Math.sin((antennaTilt * Math.PI) / 180), y: -198 * Math.cos((antennaTilt * Math.PI) / 180) };
   const x0 = 360;
   const y0 = 630;
   const w = 330;
@@ -184,8 +185,8 @@ export const Radio: React.FC<{ frame: number; staticAmp: number; signal?: number
   return (
     <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
       {/* antenna */}
-      <path d={`M ${x0 + 40} ${y0 + 6} L ${x0 + 10} ${y0 - 190}`} stroke="#B9B2E6" strokeWidth={6} strokeLinecap="round" />
-      <circle cx={x0 + 10} cy={y0 - 192} r={8} fill="#E9E4FF" />
+      <path d={`M ${x0 + 40} ${y0 + 6} L ${x0 + 40 + ant.x} ${y0 + 6 + ant.y}`} stroke="#B9B2E6" strokeWidth={6} strokeLinecap="round" />
+      <circle cx={x0 + 40 + ant.x} cy={y0 + 4 + ant.y} r={8} fill="#E9E4FF" />
       <rect x={x0} y={y0} width={w} height={h} rx={26} fill="#E9E4FF" />
       <rect x={x0} y={y0} width={w} height={16} rx={8} fill="#FFFFFF" opacity={0.6} />
       <rect x={x0 + w - 18} y={y0 + 10} width={14} height={h - 20} rx={7} fill="#C2B8F0" />

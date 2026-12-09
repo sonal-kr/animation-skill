@@ -358,7 +358,7 @@ export const Page: React.FC<{
 }> = ({ typed, star, hatch, planet, rays, dots, warm, ring, spark, frame }) => {
   const dash = (d: string, t: number) => {
     const L = strokeLen(d);
-    return { strokeDasharray: `${L} ${L}`, strokeDashoffset: L * (1 - Math.max(0, Math.min(1, t))) };
+    return { strokeDasharray: `${L} ${L}`, strokeDashoffset: L * (1 - Math.max(0, Math.min(1, t))), opacity: t <= 0.001 ? 0 : undefined };
   };
   return (
     <svg width={1920} height={2400} style={SVG}>
@@ -436,22 +436,26 @@ export const Page: React.FC<{
 /** The pencil + hand that draws the sketch: tip at (x, y), `lift` 0 (on paper) .. 1 (raised). */
 export const Pencil: React.FC<{ x: number; y: number; lift: number }> = ({ x, y, lift }) => (
   <svg width={1920} height={1080} style={SVG}>
-    <g transform={`translate(${x + lift * 10} ${y - lift * 14}) rotate(-38)`}>
-      <ellipse cx={8 + lift * 20} cy={24 + lift * 26} rx={14} ry={6} fill="#2A1008" opacity={0.18 * (1 - lift * 0.5)} transform="rotate(38)" />
-      <path d="M 0 0 L 14 -30 L -14 -30 Z" fill="#F2D2A6" />
-      <path d="M 0 0 L 5 -11 L -5 -11 Z" fill="#3A3444" />
-      <rect x={-14} y={-330} width={28} height={300} fill="#FFC72C" />
-      <rect x={-14} y={-330} width={9} height={300} fill="#FFE07A" />
-      <rect x={5} y={-330} width={9} height={300} fill="#E0A410" />
-      <rect x={-15} y={-372} width={30} height={44} rx={4} fill="#C9C0AA" />
-      <rect x={-15} y={-400} width={30} height={30} rx={10} fill="#E9839A" />
-      {/* hand + tweed cuff */}
-      <ellipse cx={4} cy={-150} rx={58} ry={46} fill="#E4A98A" />
-      <ellipse cx={-14} cy={-168} rx={28} ry={14} fill="#F6C8AE" opacity={0.7} />
-      <rect x={-34} y={-128} width={22} height={58} rx={11} fill="#E4A98A" transform="rotate(-10 -23 -128)" />
-      <rect x={-56} y={-230} width={120} height={46} rx={20} fill="#F2E8D2" />
-      <rect x={-70} y={-700} width={150} height={490} rx={60} fill="#6B4A3A" />
-      <rect x={-46} y={-700} width={40} height={490} rx={20} fill="#8A6650" opacity={0.6} />
+    <ellipse cx={x + 40 + lift * 40} cy={y + 10 + lift * 30} rx={70} ry={26} fill="#2A1008" opacity={0.12 * (1 - lift * 0.5)} />
+    <g transform={`translate(${x + lift * 10} ${y - lift * 16}) rotate(32)`}>
+      {/* sleeve + cuff, coming in from the upper right, behind the pencil */}
+      <path d="M 70 -150 L 210 -560 L 330 -520 L 150 -110 Z" fill="#6B4A3A" />
+      <path d="M 96 -150 L 236 -556 L 262 -546 L 120 -140 Z" fill="#8A6650" opacity={0.6} />
+      <rect x={58} y={-172} width={112} height={44} rx={18} fill="#F2E8D2" transform="rotate(20 114 -150)" />
+      {/* pencil */}
+      <path d="M 0 0 L 11 -26 L -11 -26 Z" fill="#F2D2A6" />
+      <path d="M 0 0 L 4 -9 L -4 -9 Z" fill="#3A3444" />
+      <rect x={-11} y={-250} width={22} height={224} fill="#FFC72C" />
+      <rect x={-11} y={-250} width={7} height={224} fill="#FFE07A" />
+      <rect x={4} y={-250} width={7} height={224} fill="#E0A410" />
+      <rect x={-12} y={-282} width={24} height={34} rx={3} fill="#C9C0AA" />
+      <rect x={-12} y={-304} width={24} height={24} rx={8} fill="#E9839A" />
+      {/* hand: palm to the right of the pencil, two fingers + thumb gripping near the tip */}
+      <ellipse cx={58} cy={-104} rx={56} ry={46} fill="#E4A98A" />
+      <ellipse cx={44} cy={-122} rx={26} ry={13} fill="#F6C8AE" opacity={0.7} />
+      <rect x={-2} y={-96} width={52} height={20} rx={10} fill="#E4A98A" transform="rotate(-18 24 -86)" />
+      <rect x={2} y={-70} width={50} height={19} rx={9.5} fill="#D9937A" transform="rotate(-28 26 -60)" />
+      <ellipse cx={-14} cy={-78} rx={12} ry={22} fill="#E4A98A" transform="rotate(24 -14 -78)" />
     </g>
   </svg>
 );

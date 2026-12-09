@@ -271,3 +271,38 @@ Fingerprints: S07 `labViolet · eye-level medium push · home lab desk + dark re
 Ledger: S07 shares 1 with S04 (mode) · S08 shares 1 with S02 (mode) · S09 shares 1 with S03 (mode), ≤ 1 with S06–S08 ✅
 Sound: bed 3 "Warm Signal" (soft keys + receiver static in the lab; warm swell + camera click on "Their heat"; pizzicato
 steps for phone / laptop / you, tiny sting on the wave; pad opens on the pull-out; warm chord on "heat light").
+
+## Part 4 arc (116.48 – 156.92 s · global 6989 – 9415 · comp `WarmStars-P4`) — built directly (user: no storyboard review)
+Part 3 approved 2026-12-09. Cut at the 0.39 s pause after "…that much power?" (156.72 → 157.11).
+Through-line: an **idea on paper (1960) → made real in space → traced back to a 1937 novel → her question about the seven stars**.
+A visual motif carries it: the **dashed ring** Dyson pencils round the star becomes the collectors' orbit, then the warm rings
+she imagines round the seven circled stars on her whiteboard.
+
+| scene | frames (global) | seconds | emotion | world mode | camera grammar | exit |
+|---|---|---|---|---|---|---|
+| S10 A Wild Idea | 6989 – 7752 | 116.48 – 129.20 | nostalgic → spark | lavaHeat (sepia lamp shift) | tabletop pull-back → page slam, macro on paper | zDive(pencil star) |
+| S11 Surround the Star | 7716 – 8306 | 128.60 – 138.43 | awe → warm reveal | voidNight (solar gold) | orbital wide pull-out | matchMorph(IR ball → book-cover star) |
+| S12 From Sci-Fi | 8274 – 9415 | 137.90 – 156.92 | amused → curious, open question | labViolet | cover insert → medium → rising push to whiteboard | hold on the whiteboard → Part 5 |
+
+Self-critique (rounds, rejected versions in brackets):
+- **S10** [a lecture-hall chalkboard: reads "physicist" but loses "short paper"; a journal page floating in a void: cold, no
+  year] → a 1960 study at night. Typewriter, globe, slide rule, calendar make "1960" readable in a second; the paper is
+  literally the hero. The IR Earth cools into a desk globe with the **same continents**, so Part 3 → 4 is one continuous
+  object. No face for Dyson (a real person): only tweed cuffs and hands. Round 2 fix: byline text is unreadable at front-view
+  size → name chip on "physicist"; page slams to full frame before the sketch so pencil lines read. Round 3: the sketch needed
+  a hand → a pencil follows every stroke tip (no lines appearing by themselves).
+- **S11** [reuse Part 1's red-star mirrors: would spend the later "back to our alien engineer" payoff; a solid shell: wrong,
+  the script later explains shells fail] → a sun-like star with tilted orbit rings of separate collectors, same gold-panel
+  language as Part 1's mirrors. Back-half panels show their lit face, front-half their dark back: reads as 3D and as
+  "catching light". The infrared glow uses Part 3's single heat code, revealed as a sweep from the star.
+- **S12** [a library or bookshop: breaks the home-lab rule; a window push: repeats S09] → her home lab, reading the old novel
+  (a found object fits a curious hobbyist). "Not a lab" is a struck-out LAB tag, so the gag never contradicts her lab set.
+  "It happens more than you'd think" = two retro idea cards landing on her real phone and laptop. Ends on her whiteboard:
+  the seven stars from Part 2 get warm swarm rings + ⚡? — physically sets up Part 5's ranking of civilizations "by energy",
+  which can be drawn on the same board.
+
+Fingerprints: see layout-ledger (S10 lavaHeat · tabletop pull-back → page slam · S11 voidNight · orbital wide · S12 labViolet ·
+insert → medium → board push). S10 vs S08 share mode only; S11 vs S09 share mode only; S12 vs S07 share mode + set (rule).
+Sound: bed 4 "Paper Sun" (warm keys + clockwork pizzicato for typing/sketching; bell spark on "idea"; shimmer as collectors
+lock in; warm chord on "infrared glow"; home-lab keys; unresolved suspended chord + rising bells on the question).
+Part 5 should open on the whiteboard (lightning bolt + "?"; seven warm-ringed stars) for "In 1964, a Soviet astronomer…".

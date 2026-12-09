@@ -23,3 +23,13 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - warm-stars · S04 · labViolet · orbital wide → lab wide · orbit telescope + lab wall screen · centre/low · zDive(warm star on wall screen)
 - warm-stars · S05 · magentaPlasma · isometric cutaway · station module over Earth + ALIENS? dial · left-third/mid · whip(day slabs)
 - warm-stars · S06 · dayBloom · tracking side-scroll · dish row → silent transmitter · left-third/low · matchMorph(dark lamp)
+
+<!-- warm-stars (video 2), part 3 -->
+- warm-stars · S07 · labViolet · eye-level medium push · home lab desk + dark receiver light · right-third/mid · zDive(thermal camera screen)
+- warm-stars · S08 · lavaHeat · through-frame POV · thermal viewfinder sweep of the lab · moving-centre/mid · matchMorph(warm glow→window)
+- warm-stars · S09 · voidNight · rising pull-out → split-plane · glowing Earth under a sliding IR lens · low-centre/curved · hold(IR glow)
+
+<!-- warm-stars (video 2), part 4 -->
+- warm-stars · S10 · lavaHeat · tabletop pull-back → page slam (macro on paper) · 1960 study, typewriter page + pencil sketch · right-third/low · zDive(pencil star)
+- warm-stars · S11 · voidNight · orbital wide pull-out · sun-like star + tilted collector rings, IR sweep · centre/none · matchMorph(IR ball→book-cover star)
+- warm-stars · S12 · labViolet · cover insert → medium → rising push to whiteboard · home lab, 1937 novel + idea cards + board rings · centre → left-third/mid · hold(whiteboard ?)

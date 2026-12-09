@@ -32,7 +32,7 @@ const CUES: Cue[] = [
   { at: W4.star - 6, src: A("sfx-pencil.wav"), vol: 0.12, len: 34 },
   { at: P4.S11.offset - 2, src: A("sfx-whoosh.wav"), vol: 0.3 },
   // S11 · the swarm
-  ...Array.from({ length: 7 }, (_, i) => ({ at: W4.surround - 4 + i * 5, src: S(i % 2 ? "tick-2.wav" : "tick-1.wav"), vol: 0.13 })),
+  ...Array.from({ length: 7 }, (_, i) => ({ at: W4.surround - 4 + i * 8, src: S(i % 2 ? "tick-2.wav" : "tick-1.wav"), vol: 0.13 })),
   { at: W4.collectors - 2, src: S("pop-2.wav"), vol: 0.18 },
   { at: W4.and, src: A("sfx-scan.wav"), vol: 0.1 },
   { at: W4.captured, src: A("sfx-chime.wav"), vol: 0.08 },

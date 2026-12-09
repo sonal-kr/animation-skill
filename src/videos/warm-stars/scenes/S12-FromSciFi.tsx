@@ -29,8 +29,8 @@ const READ: PoseParams = { ...POSES.idle, lean: 2, headTilt: 5, headTurn: 0, bro
 const ARMS_READ = { armL: 26, foreL: 142, armR: 26, foreR: 142 };
 const ARMS_LOW = { armL: 22, foreL: 122, armR: 22, foreR: 122 };
 const ARMS_DOWN = { armL: 8, foreL: 30, armR: 8, foreR: 30 };
-/** the book sits with its lower side edges in her hands */
-const bookAt = (mid: { x: number; y: number }) => ({ x: mid.x, y: mid.y - 62 });
+/** the book rests on the desk edge, held up by her hands at its sides (her face stays clear) */
+const bookAt = (mid: { x: number; y: number }) => ({ x: mid.x, y: mid.y + 42 });
 const P0 = leadPoints(READ, LEAD_AT.x, LEAD_AT.y, LEAD_AT.h);
 const MID0 = { x: (P0.handL.x + P0.handR.x) / 2, y: (P0.handL.y + P0.handR.y) / 2 };
 const ART0 = { x: bookAt(MID0).x + BOOK.art.dx, y: bookAt(MID0).y + BOOK.art.dy };
@@ -92,7 +92,7 @@ export const S12FromSciFi: React.FC = () => {
     { frame: L(W4.bigger) - 6, value: { x: WB_CAM.x, y: WB_CAM.y, push: WB_PUSH }, preset: "TACTILE_WEIGHT" },
     { frame: L(W4.power), value: { x: WB_CAM.x * 1.02, y: WB_CAM.y * 1.02, push: WB_PUSH + 0.04 }, preset: "TACTILE_WEIGHT" },
   ]);
-  const dof = Math.max(0, Math.min(1, (cam.push - 0.35) / 0.6));
+  const dof = 1 - prog(L(W4.novel) - 4, L(W4.novel) + 36);
 
   // ── chips + cards + board ────────────────────────────────────────────────────
   const strike = prog(L(W4.lab) + 4, L(W4.lab) + 16);
@@ -117,9 +117,9 @@ export const S12FromSciFi: React.FC = () => {
         <Headphones head={pts.head} headR={pts.headR} tilt={pts.tilt} down={1} neck={pts.neck} />
         <Glow x={1215} y={700} radius={90} color="#2FD5C8" core="#DFFFFB" intensity={0.18 + 0.4 * laptopLit} halo={2.4} />
         <PulpBook x={book.x} y={book.y} tilt={bookTilt} frame={frame} />
-        <Thumbs a={{ x: book.x - BOOK.w / 2 + 6, y: mid.y - 22 }} b={{ x: book.x + BOOK.w / 2 - 6, y: mid.y - 22 }} />
+        <Thumbs a={{ x: book.x - BOOK.w / 2 + 6, y: mid.y - 4 }} b={{ x: book.x + BOOK.w / 2 - 6, y: mid.y - 4 }} />
         <Desk />
-        <Radio frame={frame} staticAmp={0.3} />
+        <Radio frame={frame} staticAmp={0.3} antennaTilt={45} />
         <DeskStuff frame={frame} />
         <ThermalCam x={CAM_REST.x} y={CAM_REST.y} s={0.46} rot={-12} />
         {phoneLit > 0.01 ? <Glow x={1563} y={818} radius={50} color="#2FD5C8" core="#E8FFFB" intensity={0.7 * phoneLit} halo={2.5} /> : null}

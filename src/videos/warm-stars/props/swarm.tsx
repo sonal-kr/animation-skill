@@ -9,15 +9,17 @@ import { rand } from "../../../components/hybrid-kit";
 import { g } from "./thermal";
 
 export const SUN = { x: 960, y: 540, r: 104 };
-export const RINGS = [
-  { r: 196, flat: 0.34, tilt: -18, n: 26, w: 0.006 },
-  { r: 232, flat: 0.62, tilt: 24, n: 30, w: -0.005 },
-  { r: 266, flat: 0.2, tilt: 6, n: 34, w: 0.0045 },
-  { r: 300, flat: 0.84, tilt: -40, n: 36, w: -0.004 },
-  { r: 334, flat: 0.46, tilt: 52, n: 40, w: 0.0035 },
-  { r: 366, flat: 0.28, tilt: -66, n: 42, w: -0.003 },
-  { r: 398, flat: 0.7, tilt: 78, n: 46, w: 0.0028 },
-];
+/** 14 orbit rings of similar size at spread tilts: together they read as a shell-shaped cloud (a swarm), not an atom */
+export const RINGS = Array.from({ length: 14 }, (_, i) => {
+  const r = 252 + ((i * 37) % 80);
+  return {
+    r,
+    flat: 0.12 + ((i * 0.61) % 0.86),
+    tilt: -90 + (i * 180) / 14 + rand("rt" + i, -6, 6),
+    n: Math.round((2 * Math.PI * r) / 50),
+    w: (i % 2 ? -1 : 1) * (0.0028 + 0.0016 * ((i * 3) % 4)),
+  };
+});
 const SVG: React.CSSProperties = { position: "absolute", left: 0, top: 0, overflow: "visible" };
 
 export type Collector = { ring: number; k: number; x: number; y: number; front: boolean; s: number; rot: number; face: number; ox: number; oy: number };
@@ -33,8 +35,9 @@ export function collectors(frame: number, arrive: (ring: number, k: number) => n
     const th0 = rand(`ring-${ri}`, 0, Math.PI * 2);
     for (let k = 0; k < R.n; k++) {
       const th = th0 + (k / R.n) * Math.PI * 2 + R.w * frame;
-      const lx = Math.cos(th) * R.r;
-      const ly = Math.sin(th) * R.r * flat;
+      const rr = R.r + rand("rj" + ri + "-" + k, -16, 16);
+      const lx = Math.cos(th) * rr;
+      const ly = Math.sin(th) * rr * flat;
       const tx = lx * ct - ly * st;
       const ty = lx * st + ly * ct;
       // tangent for panel orientation
@@ -64,8 +67,8 @@ export function collectors(frame: number, arrive: (ring: number, k: number) => n
 
 /** One collector panel. `lit` 0..1 = catching light, `heat` = draw as grey temperature instead. */
 export const Panel: React.FC<{ c: Collector; lit: number; o: number; heat?: number }> = ({ c, lit, o, heat }) => {
-  const w = 26 * c.s;
-  const h = 13 * c.s * c.face;
+  const w = 22 * c.s;
+  const h = 11 * c.s * c.face;
   if (heat !== undefined) {
     return <rect x={c.x - w / 2} y={c.y - h / 2} width={w} height={Math.max(4, h)} rx={h / 2} fill={g(heat)} opacity={o} transform={`rotate(${c.rot} ${c.x} ${c.y})`} />;
   }
@@ -108,7 +111,6 @@ export const SunStar: React.FC<{ frame: number; vis: number }> = ({ frame, vis }
         const d = Math.sqrt(rand(`gr-d${i}`, 0.02, 0.9)) * SUN.r;
         return <circle key={i} cx={SUN.x + Math.cos(a) * d} cy={SUN.y + Math.sin(a) * d * 0.95} r={rand(`gr-r${i}`, 6, 16)} fill="#FFF6D0" opacity={0.25 + 0.15 * Math.sin(frame / 13 + i)} />;
       })}
-      <circle cx={SUN.x + SUN.r * 0.5} cy={SUN.y + SUN.r * 0.55} r={SUN.r * 0.95} fill="#C9501A" opacity={0.25} />
     </g>
     {/* dimming: a cool veil as less light escapes */}
     <circle cx={SUN.x} cy={SUN.y} r={SUN.r} fill="#3A1A30" opacity={0.55 * (1 - vis)} />

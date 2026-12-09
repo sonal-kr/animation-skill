@@ -11,7 +11,7 @@ import { WB, STARS, CIRCLED } from "./homelab";
 import { FONT } from "./space";
 
 const SVG: React.CSSProperties = { position: "absolute", left: 0, top: 0, overflow: "visible" };
-export const BOOK = { w: 250, h: 330, art: { dx: 0, dy: -28, r: 64 } };
+export const BOOK = { w: 210, h: 256, art: { dx: 0, dy: -22, r: 52 } };
 
 /** The hardback, front cover toward us, centred at (x, y). `tilt` deg, `s` scale. */
 export const PulpBook: React.FC<{ x: number; y: number; s?: number; tilt?: number; frame: number }> = ({ x, y, s = 1, tilt = 0, frame }) => {
@@ -28,6 +28,9 @@ export const PulpBook: React.FC<{ x: number; y: number; s?: number; tilt?: numbe
           <stop offset="0.5" stopColor="#FFC94A" />
           <stop offset="1" stopColor="#F07A2A" />
         </radialGradient>
+        <clipPath id="pb-cover">
+          <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={12} />
+        </clipPath>
         <clipPath id="pb-art">
           <circle cx={art.dx} cy={art.dy} r={art.r} />
         </clipPath>
@@ -42,9 +45,11 @@ export const PulpBook: React.FC<{ x: number; y: number; s?: number; tilt?: numbe
         <rect x={-w / 2 + 24} y={-h / 2} width={6} height={h} fill="#2A6A7A" />
         <rect x={-w / 2} y={-h / 2} width={w} height={12} rx={6} fill="#3A8A96" opacity={0.6} />
         {/* sunburst behind the art */}
+        <g clipPath="url(#pb-cover)">
         {Array.from({ length: 16 }, (_, i) => (
           <path key={i} d={`M ${art.dx} ${art.dy} L ${art.dx + Math.cos((i / 16) * Math.PI * 2) * 150} ${art.dy + Math.sin((i / 16) * Math.PI * 2) * 150} L ${art.dx + Math.cos((i / 16 + 0.025) * Math.PI * 2) * 150} ${art.dy + Math.sin((i / 16 + 0.025) * Math.PI * 2) * 150} Z`} fill="#E08A2A" opacity={0.16} />
         ))}
+        </g>
         {/* the painted art: a star wrapped in rings */}
         <circle cx={art.dx} cy={art.dy} r={art.r + 6} fill="#E8C878" />
         <circle cx={art.dx} cy={art.dy} r={art.r} fill="url(#pb-sky)" />
@@ -58,10 +63,10 @@ export const PulpBook: React.FC<{ x: number; y: number; s?: number; tilt?: numbe
           ))}
         </g>
         {/* title / author blocks (abstract lettering, no words) */}
-        <rect x={-88} y={-h / 2 + 22} width={176} height={20} rx={10} fill="#F2E4C4" />
-        <rect x={-60} y={-h / 2 + 48} width={120} height={12} rx={6} fill="#F2E4C4" opacity={0.7} />
-        <rect x={-w / 2 + 30} y={h / 2 - 70} width={w - 30} height={40} fill="#C9501A" />
-        <rect x={-62} y={h / 2 - 58} width={124} height={14} rx={7} fill="#F2E4C4" />
+        <rect x={-74} y={-h / 2 + 18} width={148} height={18} rx={9} fill="#F2E4C4" />
+        <rect x={-50} y={-h / 2 + 42} width={100} height={10} rx={5} fill="#F2E4C4" opacity={0.7} />
+        <rect x={-w / 2 + 30} y={h / 2 - 56} width={w - 30} height={32} fill="#C9501A" />
+        <rect x={-50} y={h / 2 - 46} width={100} height={12} rx={6} fill="#F2E4C4" />
         {/* wear */}
         <path d={`M ${w / 2 - 30} ${-h / 2} L ${w / 2} ${-h / 2 + 30} L ${w / 2} ${-h / 2 + 12} Q ${w / 2} ${-h / 2} ${w / 2 - 12} ${-h / 2} Z`} fill="#3A8A96" opacity={0.7} />
         <rect x={-w / 2 + 40} y={h / 2 - 20} width={70} height={6} rx={3} fill="#0B2E3A" opacity={0.6} />
