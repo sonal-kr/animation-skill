@@ -207,12 +207,12 @@ export const galaxyPath = (x: number, y: number, r: number, rot = 0) => {
 export const HOTDOG = { len: 210, h: 70 };
 
 /** a hot dog in a bun (horizontal), centred on (x, y); `bite` 0..1 takes a bite out of the right end */
-export const HotDog: React.FC<{ x: number; y: number; s?: number; rot?: number; bite?: number }> = ({ x, y, s = 1, rot = 0, bite = 0 }) => {
+export const HotDog: React.FC<{ x: number; y: number; s?: number; rot?: number; bite?: number; flip?: boolean }> = ({ x, y, s = 1, rot = 0, bite = 0, flip = false }) => {
   const L = HOTDOG.len / 2;
   const cut = bite * 26;
   return (
     <svg width={1920} height={1080} style={SVG}>
-      <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+      <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${flip ? -s : s} ${s})`}>
         {/* back of the bun */}
         <path d={`M ${-L + 14} -2 Q ${-L} -34 ${-L + 40} -36 L ${L - 40 - cut} -36 Q ${L - cut} -34 ${L - 14 - cut} -2 Z`} fill="#D98A44" />
         {/* sausage */}

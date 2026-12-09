@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13 } from "./cues";
+import { P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13, P14 } from "./cues";
 import { S01NineHundredLightYears } from "./scenes/S01-NineHundredLightYears";
 import { S02MirrorOne } from "./scenes/S02-MirrorOne";
 import { S03TenThousandYears } from "./scenes/S03-TenThousandYears";
@@ -66,6 +66,13 @@ import { S45BuriedInDust, S45_APERTURE_PATH } from "./scenes/S45-BuriedInDust";
 import { S46BillionsBehind, S46_GALAXY_PATH } from "./scenes/S46-BillionsBehind";
 import { S47ASingleDot } from "./scenes/S47-ASingleDot";
 import { Part13Sound } from "./sound/Part13Sound";
+import { S48ProbeLaunched, S48_SCREEN_PATH, S48_TOY_PATH } from "./scenes/S48-ProbeLaunched";
+import { S49SmallRedCalm, S49_PROBE_PATH } from "./scenes/S49-SmallRedCalm";
+import { S50LookPastIt, S50_GALAXY_PATH } from "./scenes/S50-LookPastIt";
+import { S51NotAliens, S51_DOG_PATH } from "./scenes/S51-NotAliens";
+import { S52RadioDidTheTrip, S52_SKY_FOCUS } from "./scenes/S52-RadioDidTheTrip";
+import { S53SeveralMore } from "./scenes/S53-SeveralMore";
+import { Part14Sound } from "./sound/Part14Sound";
 import { Part12Sound } from "./sound/Part12Sound";
 import { Part11Sound } from "./sound/Part11Sound";
 
@@ -634,6 +641,78 @@ export const WarmStarsPart13: React.FC<{ timeline: Timeline | null }> = ({ timel
         </Sequence>
         <Audio src={staticFile("warm-stars/voiceover.mp3")} />
         <Part13Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** S47's sensor window at its final camera (push 0.26, y −10): the match-morph into her laptop screen starts here */
+const S47T_SENSOR_PATH = (() => {
+  const s = Math.exp(0.9 * 0.26);
+  const cx = 960, cy = 540 + 10 + s * (520 - 540), h = 380 * s, r = 6 * s;
+  const x0 = cx - h, x1 = cx + h, y0 = cy - h, y1 = cy + h;
+  return `M ${x0 + r} ${y0} L ${x1 - r} ${y0} Q ${x1} ${y0} ${x1} ${y0 + r} L ${x1} ${y1 - r} Q ${x1} ${y1} ${x1 - r} ${y1} L ${x0 + r} ${y1} Q ${x0} ${y1} ${x0} ${y1 - r} L ${x0} ${y0 + r} Q ${x0} ${y0} ${x0 + r} ${y0} Z`;
+})();
+
+/** Part 14: S47 tail (the catalogue card for G, "Imagine you could fly out there…") → matchMorph(sensor → her laptop screen) → S48 (her lab: the toy probe, "Okay, probe launched, coming up on candidate G") → matchMorph(toy → the real probe) → S49 (chase cam past G: small, red, calm; no mirrors, no swarm) → whip(left) → S50 (the probe camera looks past it: a galaxy blazing in infrared) → matchMorph(galaxy → her hot dog) → S51 ("Not aliens. Just a really, really far away galaxy." + bite) → whip(right) → S52 (radio telescopes did that trip for us) → zDive(G in the sky) → S53 (radio source behind G, active black hole; papers 2025/2026: several more). */
+export const Part14Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S47-tail",
+        durationInFrames: P14.S47T.duration,
+        node: (
+          <Sequence from={-P13.S47.duration} name="S47-continued">
+            <S47ASingleDot />
+          </Sequence>
+        ),
+        out: { kind: "matchMorph", frames: P14.S47T.out, props: { fromPath: S47T_SENSOR_PATH, toPath: S48_SCREEN_PATH, fromColor: "#12062A", toColor: "#12062A", rim: "#FFC56A" } },
+      },
+      {
+        id: "S48-probe-launched",
+        durationInFrames: P14.S48.duration,
+        node: <S48ProbeLaunched />,
+        out: { kind: "matchMorph", frames: P14.S48.out, props: { fromPath: S48_TOY_PATH, toPath: S49_PROBE_PATH, fromColor: "#E9B23A", toColor: "#E9B23A", rim: "#A8FFF8" } },
+      },
+      {
+        id: "S49-small-red-calm",
+        durationInFrames: P14.S49.duration,
+        node: <S49SmallRedCalm />,
+        out: { kind: "whip", frames: P14.S49.out, props: { direction: "left", slabColors: ["#2A1580", "#A8FFF8", "#05040F"] } },
+      },
+      {
+        id: "S50-look-past-it",
+        durationInFrames: P14.S50.duration,
+        node: <S50LookPastIt />,
+        out: { kind: "matchMorph", frames: P14.S50.out, props: { fromPath: S50_GALAXY_PATH, toPath: S51_DOG_PATH, fromColor: "#FF9A3A", toColor: "#E9A55A", rim: "#FFE9A6" } },
+      },
+      {
+        id: "S51-not-aliens",
+        durationInFrames: P14.S51.duration,
+        node: <S51NotAliens />,
+        out: { kind: "whip", frames: P14.S51.out, props: { direction: "right", slabColors: ["#5A4BB0", "#FFE0B0", "#4FA8E8"] } },
+      },
+      {
+        id: "S52-radio-did-the-trip",
+        durationInFrames: P14.S52.duration,
+        node: <S52RadioDidTheTrip />,
+        out: { kind: "zDive", frames: P14.S52.out, props: { focusX: S52_SKY_FOCUS.x, focusY: S52_SKY_FOCUS.y, openX: 0.5, openY: 0.5, depth: 12, rim: "#7FF5EA" } },
+      },
+      { id: "S53-several-more", durationInFrames: P14.S53.duration, node: <S53SeveralMore /> },
+    ]}
+  />
+);
+
+/** Part 14 composition (same global-time trick as Part 2). */
+export const WarmStarsPart14: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P14.start} durationInFrames={P14.start + P14.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("warm-stars/voiceover-amp.wav")}>
+        <Sequence from={P14.start} durationInFrames={P14.total} name="part-14">
+          <Part14Scenes />
+        </Sequence>
+        <Audio src={staticFile("warm-stars/voiceover.mp3")} />
+        <Part14Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
