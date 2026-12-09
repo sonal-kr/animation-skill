@@ -49,7 +49,7 @@ export const S01NineHundredLightYears: React.FC = () => {
   const speedB = (f: number) => interpolate(f, [196, 212, 226, 330, 385, 420], [0, 0.45, 0.34, 0.34, 0.03, 0.01], clamp);
   const speed = speedB(frame);
   const distB = distanceAt(Math.min(frame, 430), 196, speedB);
-  const rideOpacity = swing * interpolate(frame, [380, 425], [1, 0], clamp);
+  const rideOpacity = swing * interpolate(frame, [372, 398], [1, 0], clamp);
   const rideGlow = interpolate(frame, [198, 214, 368, 392], [0, 1, 1, 0], clamp);
   const head =
     frame < 336
@@ -58,7 +58,7 @@ export const S01NineHundredLightYears: React.FC = () => {
   const jk = Math.floor(frame / 2);
   const jitter = Math.min(1, speed / 0.34) * 2.2;
   const shakeB = { x: rand(`jx-${jk}`, -1, 1) * jitter, y: rand(`jy-${jk}`, -1, 1) * jitter };
-  const starsStatic = 1 - interpolate(frame, [196, 204, 392, 420], [0, 1, 1, 0], clamp);
+  const starsStatic = 1 - interpolate(frame, [196, 204, 370, 396], [0, 1, 1, 0], clamp);
   const count = Math.round(900 * Easing.out(Easing.cubic)(interpolate(frame, [L(W.nine), L(W.nine) + 84], [0, 1], clamp)));
 
   // ── phase C: the red dwarf, then the orbit ───────────────────────────────────
@@ -102,7 +102,7 @@ export const S01NineHundredLightYears: React.FC = () => {
           <EarthMarble x={960} y={540} r={earthR} spin={frame * 0.0015} />
         </div>
         <div style={{ position: "absolute", inset: 0, transform: `translate(${(1 - swing) * 1300 + shakeB.x}px, ${shakeB.y}px)` }}>
-          <WarpField cx={VP.x} cy={VP.y} dist={distB} speed={speed} opacity={swing * (1 - starsStatic)} seed="s01wb" count={260} />
+          <WarpField cx={VP.x} cy={VP.y} dist={distB} speed={speed} opacity={0.8 * swing * (1 - starsStatic)} seed="s01wb" count={180} />
           <LightRide cx={VP.x} cy={VP.y} dist={distB} speed={speed} frame={frame} head={head} glow={rideGlow} opacity={rideOpacity} />
           <ImpactBurst at={200} x={VP.x} y={VP.y} color="#A8FFE0" dust="#FFFDF6" radius={420} flatten={0.9} particles={16} seed="lightspeed" />
         </div>

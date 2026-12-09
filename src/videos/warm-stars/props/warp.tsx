@@ -61,12 +61,12 @@ export const WarpField: React.FC<{
 
 type Passer = { d0: number; X: number; Y: number; R: number; color: string; core: string; kind: "star" | "cloud" };
 const PASSERS: Passer[] = [
-  { d0: 3, X: 2.9, Y: -1.7, R: 0.1, color: "#9FD8FF", core: "#F4FBFF", kind: "star" },
+  { d0: 3, X: 2.9, Y: -1.7, R: 0.2, color: "#9FD8FF", core: "#F4FBFF", kind: "star" },
   { d0: 8, X: -3.1, Y: 0.4, R: 2.8, color: "#7A3FE0", core: "#7A3FE0", kind: "cloud" },
-  { d0: 13, X: -3.3, Y: -2.3, R: 0.13, color: "#FFB27A", core: "#FFF3E0", kind: "star" },
+  { d0: 13, X: -3.3, Y: -2.3, R: 0.26, color: "#FFB27A", core: "#FFF3E0", kind: "star" },
   { d0: 19, X: 3.4, Y: -0.3, R: 2.4, color: "#E3164E", core: "#E3164E", kind: "cloud" },
-  { d0: 24, X: 2.5, Y: 2.0, R: 0.09, color: "#FFF3E6", core: "#FFFFFF", kind: "star" },
-  { d0: 33, X: -2.2, Y: -2.6, R: 0.11, color: "#C9A8FF", core: "#FBF7FF", kind: "star" },
+  { d0: 24, X: 2.5, Y: 2.0, R: 0.18, color: "#FFF3E6", core: "#FFFFFF", kind: "star" },
+  { d0: 33, X: -2.2, Y: -2.6, R: 0.2, color: "#C9A8FF", core: "#FBF7FF", kind: "star" },
 ];
 
 /**
@@ -90,7 +90,7 @@ export const LightRide: React.FC<{
   const BY = 1.35;
   const nx = -0.68;
   const ny = 0.73;
-  const amp = 0.2;
+  const amp = 0.3;
   const k = 2.3;
   const phase = frame * 0.42;
   const beamPt = (z: number) => {
@@ -105,10 +105,10 @@ export const LightRide: React.FC<{
     const a = beamPt(za);
     const b = beamPt(zb);
     const t = i / N; // 0 near camera → 1 at the wavefront
-    segs.push({ a, b, w: Math.min(26, Math.max(2, (0.016 * F) / za)), t });
+    segs.push({ a, b, w: Math.min(34, Math.max(3.5, (0.028 * F) / za)), t });
   }
   const H = beamPt(head);
-  const headR = Math.min(60, (0.05 * F) / head) * (1 + 0.08 * Math.sin(frame * 0.5));
+  const headR = Math.min(90, (0.085 * F) / head) * (1 + 0.08 * Math.sin(frame * 0.5));
   const speedN = Math.min(1, Math.abs(speed) / 0.34);
   return (
     <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, opacity, overflow: "visible" }}>
@@ -125,8 +125,8 @@ export const LightRide: React.FC<{
               </>
             ) : (
               <>
-                <stop offset="0" stopColor={p.color} stopOpacity={0.3} />
-                <stop offset="0.55" stopColor={p.color} stopOpacity={0.14} />
+                <stop offset="0" stopColor={p.color} stopOpacity={0.42} />
+                <stop offset="0.55" stopColor={p.color} stopOpacity={0.2} />
                 <stop offset="1" stopColor={p.color} stopOpacity={0} />
               </>
             )}
@@ -139,7 +139,7 @@ export const LightRide: React.FC<{
           <stop offset="0.62" stopColor="#FFB21E" stopOpacity={0.16} />
           <stop offset="1" stopColor="#FFB21E" stopOpacity={0} />
         </radialGradient>
-        <radialGradient id="ride-edge" cx="50%" cy="50%" r="75%">
+        <radialGradient id="ride-edge" gradientUnits="userSpaceOnUse" cx={cx} cy={cy} r={1250}>
           <stop offset="0.55" stopColor="#34E8F5" stopOpacity={0} />
           <stop offset="1" stopColor="#34E8F5" stopOpacity={0.22} />
         </radialGradient>
@@ -178,7 +178,7 @@ export const LightRide: React.FC<{
           const r = (p.R * F) / z;
           return <circle key={i} cx={at.x} cy={at.y} r={r} fill={`url(#pass-${i})`} opacity={fade} />;
         }
-        const r = Math.min(260, (p.R * F) / z) * 4;
+        const r = Math.min(420, (p.R * F) / z) * 4;
         const tail = P(p.X, p.Y, Math.min(D + NEAR, z + Math.max(0.05, speed) * 9));
         return (
           <g key={i} opacity={fade}>
@@ -208,10 +208,10 @@ export const LightRide: React.FC<{
 
       {/* the light wave: soft glow, then the bright core, brightening toward the wavefront */}
       {segs.map((s, i) => (
-        <line key={`g${i}`} x1={s.a.x} y1={s.a.y} x2={s.b.x} y2={s.b.y} stroke={rgba("#34E8F5", (0.08 + 0.2 * s.t) * glow)} strokeWidth={s.w * 3.2} strokeLinecap="round" />
+        <line key={`g${i}`} x1={s.a.x} y1={s.a.y} x2={s.b.x} y2={s.b.y} stroke={rgba("#34E8F5", (0.12 + 0.3 * s.t) * glow)} strokeWidth={s.w * 3.4} strokeLinecap="round" />
       ))}
       {segs.map((s, i) => (
-        <line key={`c${i}`} x1={s.a.x} y1={s.a.y} x2={s.b.x} y2={s.b.y} stroke={mix("#A8FFE0", "#FFFDF6", s.t)} strokeOpacity={(0.35 + 0.65 * s.t) * glow} strokeWidth={s.w} strokeLinecap="round" />
+        <line key={`c${i}`} x1={s.a.x} y1={s.a.y} x2={s.b.x} y2={s.b.y} stroke={mix("#A8FFE0", "#FFFDF6", s.t)} strokeOpacity={(0.55 + 0.45 * s.t) * glow} strokeWidth={s.w} strokeLinecap="round" />
       ))}
 
       {/* the wavefront we are chasing */}
@@ -219,7 +219,7 @@ export const LightRide: React.FC<{
       <circle cx={H.x} cy={H.y} r={headR * 0.55} fill="#FFFFFF" opacity={glow} />
 
       {/* speed glow at the frame edges */}
-      <rect x={0} y={0} width={1920} height={1080} fill="url(#ride-edge)" opacity={speedN} />
+      <rect x={-1500} y={-1200} width={4920} height={3480} fill="url(#ride-edge)" opacity={speedN} />
     </svg>
   );
 };
