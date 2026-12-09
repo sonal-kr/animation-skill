@@ -9,8 +9,12 @@ import { TrussWing } from "./orbit";
 
 /** Main module (frame px). */
 export const MOD = { x0: 150, x1: 1770, cy: 560, r: 330 };
-/** The cut-away opening in the main module's near wall. */
-export const CUT = { x0: 300, x1: 1620, y0: 300, y1: 820, r: 54 };
+/** The cut-away: the near half of the main module removed between two ring cuts. */
+export const CUT = { x0: 300, x1: 1620, y0: 250, y1: 870, ring: 56 };
+/** Station-wide transform about this pivot (pulls the camera back so the whole station reads). */
+export const STATION_PIVOT = { x: 960, y: 560 };
+export const STATION_SCALE = 0.78;
+export const stationPoint = (p: { x: number; y: number }) => ({ x: STATION_PIVOT.x + (p.x - STATION_PIVOT.x) * STATION_SCALE, y: STATION_PIVOT.y + (p.y - STATION_PIVOT.y) * STATION_SCALE });
 export const DECK_Y = 772;
 /** Where the screen and the dial are mounted on the back wall (CSS translate of their local planes). */
 export const SCREEN_AT = "translate(870px, 320px)";
@@ -59,8 +63,8 @@ const Cylinder: React.FC<{ x0: number; x1: number; cy: number; r: number; tag: s
 /** Everything of the station behind the main module: truss + wings, other modules, nodes, radiators. */
 export const StationBehind: React.FC<{ frame: number }> = ({ frame }) => (
   <>
-    <TrussWing a={{ x: 960, y: 150 }} b={{ x: -260, y: 150 }} wing={320} frame={frame} />
-    <TrussWing a={{ x: 960, y: 150 }} b={{ x: 2180, y: 150 }} wing={320} frame={frame} flip />
+    <TrussWing a={{ x: 960, y: 150 }} b={{ x: -120, y: 150 }} wing={360} frame={frame} />
+    <TrussWing a={{ x: 960, y: 150 }} b={{ x: 2040, y: 150 }} wing={360} frame={frame} flip />
     <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
       {/* a module rising behind the truss */}
       <g transform="translate(640 160) rotate(-90)">
@@ -100,19 +104,22 @@ export const LeftNode: React.FC = () => (
 
 /** The main module: hull, the cut-away opening with its thickness, and the curved interior behind it. */
 export const MainModule: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
-  const { x0, x1, y0, y1, r } = CUT;
-  const hole = `M ${x0 + r} ${y0} H ${x1 - r} Q ${x1} ${y0} ${x1} ${y0 + r} V ${y1 - r} Q ${x1} ${y1} ${x1 - r} ${y1} H ${x0 + r} Q ${x0} ${y1} ${x0} ${y1 - r} V ${y0 + r} Q ${x0} ${y0} ${x0 + r} ${y0} Z`;
+  const { x0, x1, y0, y1, ring } = CUT;
+  const ry = (y1 - y0) / 2;
+  const cy = (y0 + y1) / 2;
+  const hole = `M ${x0} ${y0} H ${x1} A ${ring} ${ry} 0 0 1 ${x1} ${y1} H ${x0} A ${ring} ${ry} 0 0 1 ${x0} ${y0} Z`;
   const ribs = Array.from({ length: 7 }, (_, i) => x0 + 110 + i * 185);
   const lamp = 0.75 + 0.25 * breathe(frame, fps, 4, "stnlamp");
   return (
     <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
       <defs>
         <linearGradient id={`${id}-in`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2A0838" />
-          <stop offset="0.16" stopColor="#4A1270" />
-          <stop offset="0.55" stopColor="#7A2AAE" />
-          <stop offset="0.9" stopColor="#5A1A86" />
-          <stop offset="1" stopColor="#3A0A3E" />
+          <stop offset="0" stopColor="#1E0630" />
+          <stop offset="0.12" stopColor="#3A0A52" />
+          <stop offset="0.3" stopColor="#6A1E9E" />
+          <stop offset="0.6" stopColor="#7A2AAE" />
+          <stop offset="0.8" stopColor="#4A1270" />
+          <stop offset="1" stopColor="#1E0630" />
         </linearGradient>
         <clipPath id={`${id}-hole`}>
           <path d={hole} />
@@ -123,7 +130,7 @@ export const MainModule: React.FC<{ frame: number; fps: number }> = ({ frame, fp
       <g clipPath={`url(#${id}-hole)`}>
         <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} fill={`url(#${id}-in)`} />
         {/* ceiling light strip */}
-        <rect x={x0 + 60} y={y0 + 22} width={x1 - x0 - 120} height={14} rx={7} fill="#FFE9F6" opacity={0.55 * lamp} />
+        <rect x={x0 + 60} y={y0 + 60} width={x1 - x0 - 120} height={14} rx={7} fill="#FFE9F6" opacity={0.55 * lamp} />
         {/* ribs: rings of the cylinder seen from inside (curve toward us at top and bottom) */}
         {ribs.map((x) => (
           <g key={x}>
@@ -134,8 +141,8 @@ export const MainModule: React.FC<{ frame: number; fps: number }> = ({ frame, fp
         {/* padded panels between the ribs */}
         {ribs.slice(0, -1).map((x, i) => (
           <g key={`pp${i}`}>
-            <rect x={x + 8} y={y0 + 70} width={150} height={170} rx={22} fill="#8A3BBF" opacity={0.28} />
-            <rect x={x + 8} y={y0 + 260} width={150} height={170} rx={22} fill="#8A3BBF" opacity={0.22} />
+            <rect x={x + 8} y={y0 + 110} width={150} height={190} rx={22} fill="#8A3BBF" opacity={0.28} />
+            <rect x={x + 8} y={y0 + 318} width={150} height={150} rx={22} fill="#8A3BBF" opacity={0.22} />
           </g>
         ))}
         {/* handrail + cable run */}
@@ -155,8 +162,12 @@ export const MainModule: React.FC<{ frame: number; fps: number }> = ({ frame, fp
           <circle cx={1550} cy={404} r={1.6} fill="#FFFDF6" />
         </g>
         {/* deck */}
-        <rect x={x0} y={DECK_Y} width={x1 - x0} height={y1 - DECK_Y} fill="#3A0A3E" />
+        <rect x={x0} y={DECK_Y} width={x1 - x0} height={y1 - DECK_Y} fill="#2A0838" />
         <rect x={x0} y={DECK_Y} width={x1 - x0} height={10} fill="#C23BE8" opacity={0.5} />
+        {/* under-deck stowage */}
+        {Array.from({ length: 9 }, (_, i) => (
+          <rect key={`st${i}`} x={x0 + 50 + i * 140} y={DECK_Y + 34} width={112} height={44} rx={14} fill={i % 3 === 1 ? "#4A1270" : "#3A0A52"} />
+        ))}
         {Array.from({ length: 12 }, (_, i) => (
           <rect key={`d${i}`} x={x0 + 40 + i * 110} y={DECK_Y + 18} width={80} height={6} rx={3} fill="#6A1E9E" opacity={0.7} />
         ))}
@@ -165,13 +176,21 @@ export const MainModule: React.FC<{ frame: number; fps: number }> = ({ frame, fp
         <rect x={990} y={672} width={410} height={18} rx={9} fill="#8A3BFF" opacity={0.7} />
         <rect x={1030} y={700} width={90} height={14} rx={7} fill="#2FD5F5" opacity={0.6} />
         <rect x={1300} y={640} width={34} height={36} rx={9} fill="#FFE36A" />
-        {/* soft shadow where the hull wall curves toward us */}
-        <rect x={x0} y={y0} width={x1 - x0} height={46} fill={rgba("#12042A", 0.45)} />
+        {/* soft shade where the wall curves toward us, top and bottom */}
+        <rect x={x0} y={y0} width={x1 - x0} height={50} fill={rgba("#12042A", 0.45)} />
+        <rect x={x0} y={y1 - 30} width={x1 - x0} height={30} fill={rgba("#12042A", 0.45)} />
       </g>
-      {/* cut edge: the hull's thickness around the opening */}
-      <path d={hole} fill="none" stroke="#8A7EA8" strokeWidth={30} />
-      <path d={hole} fill="none" stroke="#F7F3FC" strokeWidth={14} />
-      <path d={hole} fill="none" stroke="#FFFFFF" strokeWidth={4} opacity={0.8} transform="translate(-3 -3)" />
+      {/* cut faces along the top and bottom (the hull's thickness, seen edge-on) */}
+      <rect x={x0} y={y0 - 12} width={x1 - x0} height={16} rx={8} fill="#F7F3FC" />
+      <rect x={x0} y={y1 - 4} width={x1 - x0} height={16} rx={8} fill="#B9AFC9" />
+      {/* the two ring cuts: cross-sections of the cylinder wall */}
+      {[x0, x1].map((x) => (
+        <g key={x}>
+          <ellipse cx={x} cy={cy} rx={ring} ry={ry + 6} fill="none" stroke="#8A7EA8" strokeWidth={30} />
+          <ellipse cx={x} cy={cy} rx={ring} ry={ry + 6} fill="none" stroke="#F2ECFA" strokeWidth={16} />
+          <ellipse cx={x - 4} cy={cy - 4} rx={ring} ry={ry + 6} fill="none" stroke="#FFFFFF" strokeWidth={3} opacity={0.7} />
+        </g>
+      ))}
     </svg>
   );
 };

@@ -14,7 +14,7 @@ import {
 } from "../../../components/hybrid-kit";
 import { WallScreen, AliensDial, StoryCard, PlasmaNight } from "../props/room";
 import { EarthLimb } from "../props/orbit";
-import { StationBehind, LeftNode, MainModule, RobotArm, SCREEN_AT, DIAL_AT, SCREEN_C, DIAL_C, DECK_Y } from "../props/station";
+import { StationBehind, LeftNode, MainModule, RobotArm, SCREEN_AT, DIAL_AT, SCREEN_C, DIAL_C, DECK_Y, STATION_PIVOT, STATION_SCALE, stationPoint } from "../props/station";
 import { W2, P2 } from "../cues";
 import { LEAD } from "../lead";
 
@@ -33,7 +33,7 @@ export const S05MaybeNot: React.FC = () => {
   const { fps } = useVideoConfig();
   const o = P2.S05.offset;
   const L = (g: number) => g - o;
-  const sc = SCREEN_C;
+  const sc = stationPoint(SCREEN_C); // frame position of the screen (cards fly out of it)
 
   // ── dial needle ────────────────────────────────────────────────────────────
   const needleTrack = springTrack(frame, fps, [
@@ -65,7 +65,7 @@ export const S05MaybeNot: React.FC = () => {
   // the station drifts slowly; Earth scrolls underneath (orbit)
   const drift = { x: -frame * 0.05, rot: -0.5 + frame * 0.001 };
   const float = 10 + 8 * breathe(frame, fps, 3.2, "float");
-  const stationT = `translateX(${drift.x}px) rotate(${drift.rot}deg)`;
+  const stationT = `translateX(${drift.x}px) rotate(${drift.rot}deg) scale(${STATION_SCALE})`;
 
   return (
     <TactileStage mode="magentaPlasma" camera={{ ...cam, roll: cam.roll + 0.3 * breathe(frame, fps, 8, "s05roll") }} baseColor="#1A0838" palette={{ shadow: "#12042A", accents: ["#FF3DF0", "#FFE36A", "#2FD5F5"] }} vignette={0.45}>
@@ -74,17 +74,17 @@ export const S05MaybeNot: React.FC = () => {
         <EarthLimb cx={960} cy={2720} r={1950} drift={frame * 1.1} id="s05earth" night={0.5} />
       </DepthLayer>
       <DepthLayer depth="background" parallax={0.85}>
-        <div style={{ position: "absolute", inset: 0, transform: stationT, transformOrigin: "960px 560px" }}>
+        <div style={{ position: "absolute", inset: 0, transform: stationT, transformOrigin: `${STATION_PIVOT.x}px ${STATION_PIVOT.y}px` }}>
           <StationBehind frame={frame} />
           <LeftNode />
         </div>
       </DepthLayer>
 
       <DepthLayer depth="subject">
-        <div style={{ position: "absolute", inset: 0, transform: stationT, transformOrigin: "960px 560px" }}>
+        <div style={{ position: "absolute", inset: 0, transform: stationT, transformOrigin: `${STATION_PIVOT.x}px ${STATION_PIVOT.y}px` }}>
         <MainModule frame={frame} fps={fps} />
         <WallScreen frame={frame} fps={fps} glow={1} placement={SCREEN_AT} />
-        <Glow x={sc.x} y={sc.y} radius={70} color="#FF8A3A" core="#FFE9D6" intensity={0.3} halo={2.6} />
+        <Glow x={SCREEN_C.x} y={SCREEN_C.y} radius={70} color="#FF8A3A" core="#FFE9D6" intensity={0.3} halo={2.6} />
         <AliensDial needle={needle} yes={yes} placement={DIAL_AT} />
         {yes > 0.01 ? <Glow x={dialC.x} y={dialC.y - 60} radius={120} color="#FF3DF0" core="#FFFFFF" intensity={0.4 * yes} halo={2.4} /> : null}
         <ImpactBurst at={L(W2.aliens) + 6} x={dialC.x + 60} y={dialC.y - 120} color="#FF3DF0" radius={160} particles={12} seed="dialyes" />
@@ -113,7 +113,9 @@ export const S05MaybeNot: React.FC = () => {
         </div>
       </DepthLayer>
       <DepthLayer depth="foreground" parallax={1.3}>
-        <RobotArm frame={frame} />
+        <div style={{ position: "absolute", inset: 0, transform: "translate(-120px, 90px) scale(0.8)", transformOrigin: "0 1080px" }}>
+          <RobotArm frame={frame} />
+        </div>
       </DepthLayer>
 
       <DepthLayer depth="overlayFx" parallax={1.2}>
