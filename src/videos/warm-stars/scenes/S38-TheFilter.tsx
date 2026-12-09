@@ -118,7 +118,7 @@ export const S38TheFilter: React.FC = () => {
     const hi = kind === "clean" || kind === "boring" ? 0 : hiOn * gone;
     const tag = kind === "boring" ? Math.min(1.08, sp(HI.boring + REJ_IDX[k] * 4)) : 0;
     const swell = kind === "young" ? Math.min(1, sp(L(W11.wrapped) - 6)) * 0.5 : 0;
-    return <Pellet key={k} x={x} y={y} kind={kind} hi={hi + swell} tag={tag} tagText={TAGS[REJ_IDX[k] % 3]} tagSide={REJ_IDX[k] % 2 ? -1 : 1} frame={frame} k={k} s={s} />;
+    return <Pellet key={k} x={x} y={y} kind={kind} hi={hi + swell} tag={tag} tagText={TAGS[REJ_IDX[k] % 3]} tagSide={REJ_IDX[k] % 2 ? -1 : 1} tagLift={REJ_IDX[k] % 4 >= 2 ? 56 : 0} frame={frame} k={k} s={s} />;
   };
 
   const chip = (at: number, text: string, left: number, top: number, align: "left" | "right", bg = "#E0303A", color = "#FFF3DE") => (

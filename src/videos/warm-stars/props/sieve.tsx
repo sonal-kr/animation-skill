@@ -106,7 +106,7 @@ export const Outlet: React.FC<{ frame: number }> = ({ frame }) => {
 export type Kind = "clean" | "young" | "blurry" | "blended" | "noisy" | "boring";
 
 /** one star pellet; `hi` 0..1 highlight (it is being picked out); `tag` 0..1 the "boring" tag */
-export const Pellet: React.FC<{ x: number; y: number; kind: Kind; hi: number; tag: number; tagText?: string; tagSide?: number; frame: number; k: number; s?: number }> = ({ x, y, kind, hi, tag, tagText = "", tagSide = 1, frame, k, s = 1 }) => {
+export const Pellet: React.FC<{ x: number; y: number; kind: Kind; hi: number; tag: number; tagText?: string; tagSide?: number; tagLift?: number; frame: number; k: number; s?: number }> = ({ x, y, kind, hi, tag, tagText = "", tagSide = 1, tagLift = 0, frame, k, s = 1 }) => {
   const R = 19 * s * (1 + 0.5 * Math.min(1, hi));
   const tw = 0.8 + 0.2 * Math.sin(frame / 8 + k * 1.9);
   const jx = kind === "noisy" ? 6 * Math.sin(frame * 2.7 + k) : 0;
@@ -141,8 +141,8 @@ export const Pellet: React.FC<{ x: number; y: number; kind: Kind; hi: number; ta
       )}
       {kind === "noisy" ? <circle cx={cx} cy={cy} r={R * 1.7} fill="none" stroke="#FFF3C8" strokeWidth={3} strokeDasharray="3 7" strokeDashoffset={frame * 3} opacity={0.7} /> : null}
       {tag > 0.01 ? (
-        <g transform={`translate(${cx + 10 * tagSide} ${cy - 14}) scale(${tag})`}>
-          <line x1={0} y1={0} x2={30 * tagSide} y2={-44} stroke="#C8B8A8" strokeWidth={3} />
+        <g transform={`translate(${cx + 10 * tagSide} ${cy - 14 - tagLift}) scale(${tag})`}>
+          <line x1={0} y1={tagLift} x2={30 * tagSide} y2={-44} stroke="#C8B8A8" strokeWidth={3} />
           <rect x={tagSide > 0 ? 0 : -(tagText.length * 17 + 30)} y={-82} width={tagText.length * 17 + 30} height={40} rx={12} fill="#C8C0D0" />
           <text x={tagSide > 0 ? 15 : -(tagText.length * 17 + 15)} y={-53} fontFamily={FONT} fontWeight={900} fontSize={24} fill="#5A5068">
             {tagText}
