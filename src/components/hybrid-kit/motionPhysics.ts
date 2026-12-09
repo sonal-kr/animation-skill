@@ -146,6 +146,10 @@ export function threePhaseEntry(o: EntryOptions): EntryState {
       return { scale: 1 + 0.06 * t, x: -dir.x * pullPx * t, y: -dir.y * pullPx * t, rotate: 0, opacity: 1, phase: 1, snap: 0 };
     }
     const s = springAt(local, fps, preset, a);
+    // once the exit spring has reached its target it stays gone (no ghost while the spring rings)
+    let gone = false;
+    for (let f = Math.ceil(a); f <= local && !gone; f++) gone = springAt(f, fps, preset, a) >= 1;
+    if (gone) return { scale: 0.6, x: from.x, y: from.y, rotate: fromRotate, opacity: 0, phase: 3, snap: 1 };
     return {
       scale: interpolate(s, [0, 1], [1.06, 0.6], { extrapolateRight: "clamp" }),
       x: interpolate(s, [0, 1], [-dir.x * pullPx, from.x]),

@@ -62,8 +62,8 @@ export const S12FromSciFi: React.FC = () => {
     { frame: L(W4.vSo) - 10, pose: { ...READ, smile: 0.85, headTilt: -4, brow: 0.55, eyeOpen: 0.9 } },
     { frame: L(W4.it) + 6, pose: { ...READ, smile: 0.6, headTurn: 0.35, headTilt: 3, brow: 0.6 } },
     { frame: L(W4.but), pose: { ...READ, ...POSES.curious, headTurn: 0, armL: 22, foreL: 122, armR: 22, foreR: 122 } },
-    { frame: L(W4.bigger) - 10, pose: { ...POSES.curious, lean: -3, headTurn: -0.55, headTilt: -6, brow: 0.7, browAngle: 0.15, eyeOpen: 1.1, smile: 0.15, ...ARMS_DOWN } },
-    { frame: L(W4.who), pose: { ...POSES.thinking, lean: -3, headTurn: -0.5, headTilt: -8, brow: 0.8, smile: 0.1, ...ARMS_DOWN } },
+    { frame: L(W4.bigger) - 10, pose: { ...POSES.curious, lean: -3, headTurn: -0.55, headTilt: -6, brow: 0.8, browAngle: 0.35, eyeOpen: 1.1, smile: 0.15, ...ARMS_DOWN } },
+    { frame: L(W4.who), pose: { ...POSES.thinking, lean: -3, headTurn: -0.5, headTilt: -8, brow: 0.9, browAngle: 0.35, eyeOpen: 1.12, smile: 0.2, ...ARMS_DOWN } },
   ];
   const raw = useCharacterDrive("viewer", reactions, o);
   const arms = springTrack(frame, fps, [
@@ -119,7 +119,7 @@ export const S12FromSciFi: React.FC = () => {
         <PulpBook x={book.x} y={book.y} tilt={bookTilt} frame={frame} />
         <Thumbs a={{ x: book.x - BOOK.w / 2 + 6, y: mid.y - 4 }} b={{ x: book.x + BOOK.w / 2 - 6, y: mid.y - 4 }} />
         <Desk />
-        <Radio frame={frame} staticAmp={0.3} antennaTilt={45} />
+        <Radio frame={frame} staticAmp={0.3} antennaTilt={62} />
         <DeskStuff frame={frame} />
         <ThermalCam x={CAM_REST.x} y={CAM_REST.y} s={0.46} rot={-12} />
         {phoneLit > 0.01 ? <Glow x={1563} y={818} radius={50} color="#2FD5C8" core="#E8FFFB" intensity={0.7 * phoneLit} halo={2.5} /> : null}
