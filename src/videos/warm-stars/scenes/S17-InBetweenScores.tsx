@@ -102,6 +102,7 @@ export const S17InBetweenScores: React.FC = () => {
     : { x: 1, y: 0.35 };
 
   const cam = springTrack(frame, fps, CAM_KEYS);
+  const leafOut = springAt(frame, fps, "TACTILE_WEIGHT", L(W6.where) - 10);
   const chipAt = (wx: number, wy: number) => ({ left: wx, top: wy });
 
   return (
@@ -147,7 +148,7 @@ export const S17InBetweenScores: React.FC = () => {
         </KineticWrapper>
       </DepthLayer>
       <DepthLayer depth="foreground" parallax={1.25}>
-        <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+        <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", transform: `translate(${leafOut * 300}px, ${leafOut * 460}px)` }}>
           {[0, 1, 2].map((k) => (
             <ellipse key={k} cx={1860 - k * 70} cy={1040 - k * 40} rx={70} ry={150} fill={k === 1 ? "#1A1248" : "#120C34"} transform={`rotate(${40 - k * 30 + 2 * Math.sin((frame + SHIFT) / 50 + k)} ${1860 - k * 70} ${1080})`} />
           ))}

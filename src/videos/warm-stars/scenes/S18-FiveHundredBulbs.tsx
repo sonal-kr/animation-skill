@@ -25,7 +25,7 @@ const CAM_KEYS = [
   { frame: 0, value: K(1.55, 0, 300) },
   { frame: L(W6.power) - 10, value: K(1.2, 0, 220), preset: "TACTILE_WEIGHT" as const },
   { frame: L(W6.onEarth) - 8, value: K(0.82, 0, -40), preset: "TACTILE_WEIGHT" as const },
-  { frame: L(W6.type1) - 4, value: K(0.036, BOARD.x0 + BOARD.w / 2, BOARD.y0 + BOARD.h / 2 - 900), preset: "TACTILE_WEIGHT" as const },
+  { frame: L(W6.type1) - 4, value: K(0.034, BOARD.x0 + BOARD.w / 2, BOARD.y0 + BOARD.h / 2 - 1500), preset: "TACTILE_WEIGHT" as const },
   { frame: L(W6.far) - 20, value: K(0.0085, 60000, 400), preset: "TACTILE_WEIGHT" as const },
   { frame: L(W6.lets), value: K(0.0094, STAR2.x, STAR2.y), preset: "TACTILE_WEIGHT" as const },
 ];
@@ -90,7 +90,7 @@ export const S18FiveHundredBulbs: React.FC = () => {
   const showChipsNear = z > 0.3;
   const st = toScreen(STAR2.x, STAR2.y);
   const sr = STAR2.r * z * Math.min(1, rise);
-  const boardTop = toScreen(BOARD.x0 + BOARD.w / 2, BOARD.y0 - 600);
+  const boardTop = toScreen(BOARD.x0 + BOARD.w / 2, BOARD.y0 + BOARD.h + 900);
 
   return (
     <TactileStage mode="voidNight" camera={{ x: 0, y: 0, push: 0, roll: 0.3 * breathe(frame, fps, 9, "s18roll") }} baseColor="#07061C" palette={{ shadow: "#05040F", accents: ["#FFB45A", "#7FE0FF", "#E2368F"] }} vignette={0.55}>
@@ -141,11 +141,11 @@ export const S18FiveHundredBulbs: React.FC = () => {
             <Chip text="us" size={30} color="#2A0E44" bg="#7FE0FF" />
           </KineticWrapper>
         ) : null}
-        <KineticWrapper delay={L(W6.x500)} exitAt={tOff} preset="HEAVY_SLAM" style={{ left: 1580, top: 470 }} origin="50% 50%" from={{ x: 0, y: 40 }}>
-          <Chip text="× 500" size={74} color="#2A0E44" bg="#FFE36A" />
+        <KineticWrapper delay={L(W6.x500)} exitAt={tOff} preset="HEAVY_SLAM" style={{ left: 1560, top: 480 }} origin="50% 50%" from={{ x: 0, y: 40 }}>
+          <Chip text="× 500" size={62} color="#2A0E44" bg="#FFE36A" />
         </KineticWrapper>
         {frame > L(W6.far) - 20 ? (
-          <KineticWrapper delay={L(W6.far) - 6} exitAt={L(W6.lets) + 4} preset="SNAPPY_POP" style={{ left: boardTop.x - 80, top: boardTop.y - 70 }} origin="50% 100%" from={{ x: 0, y: 20 }}>
+          <KineticWrapper delay={L(W6.far) - 6} exitAt={L(W6.lets) + 4} preset="SNAPPY_POP" style={{ left: boardTop.x - 62, top: boardTop.y }} origin="50% 0%" from={{ x: 0, y: -20 }}>
             <Chip text="type I" size={30} color="#FFF3F8" bg="#E2368F" />
           </KineticWrapper>
         ) : null}

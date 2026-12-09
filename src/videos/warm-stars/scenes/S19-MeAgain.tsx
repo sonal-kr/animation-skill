@@ -10,7 +10,7 @@
  */
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { TactileStage, DepthLayer, ExperiencerCharacter, KineticWrapper, Glow, POSES, springTrack, breathe, useCharacterDrive, type CharacterLook, type PoseKey, type PoseParams } from "../../../components/hybrid-kit";
+import { TactileStage, DepthLayer, ExperiencerCharacter, KineticWrapper, Glow, POSES, springAt, springTrack, breathe, useCharacterDrive, type CharacterLook, type PoseKey, type PoseParams } from "../../../components/hybrid-kit";
 import { LabWall, Chair, Radio, DeskStuff, Desk, Headphones, ThermalCam, leadPoints, LEAD_AT, CAM_REST } from "../props/homelab";
 import { BoardIdeas } from "../props/scifi";
 import { AlienWindow, AWIN, RED_STAR } from "../props/alienwindow";
@@ -52,13 +52,18 @@ export const S19MeAgain: React.FC = () => {
     { frame: L(W6.mirrors) - 6, pose: BACK },
     { frame: L(W6.billions) - 6, pose: WIDE },
   ];
-  const drive = useCharacterDrive("viewer", reactions, o);
-  const pts = leadPoints(drive.pose, LEAD_AT.x, LEAD_AT.y, LEAD_AT.h);
+  const raw = useCharacterDrive("viewer", reactions, o);
+  // her line is a gesture of her own (hand to her chest), not the generic talking arm
+  const meW = springAt(frame, fps, "SNAPPY_POP", L(W6.me) - 14) - springAt(frame, fps, "TACTILE_WEIGHT", L(W6.you) + 4);
+  const arm = (k: "armL" | "foreL" | "armR" | "foreR") => raw.pose[k] + (ME[k] - raw.pose[k]) * Math.max(0, Math.min(1, meW));
+  const pose = { ...raw.pose, armL: arm("armL"), foreL: arm("foreL"), armR: arm("armR"), foreR: arm("foreR") };
+  const drive = { ...raw, pose };
+  const pts = leadPoints(pose, LEAD_AT.x, LEAD_AT.y, LEAD_AT.h);
   const lookAt = frame < L(W6.me) - 14 ? { x: 0.7, y: -0.5 } : frame < L(W6.mirrors) - 6 ? { x: 0, y: 0.05 } : { x: 0.75, y: -0.45 };
 
   const cam = springTrack(frame, fps, [
     { frame: 0, value: { x: CAM0.x, y: CAM0.y, push: P0 } },
-    { frame: 16, value: { x: 230, y: 49, push: P0 }, preset: "TACTILE_WEIGHT" },
+    { frame: 34, value: { x: 260, y: 90, push: 0.72 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W6.billions) - 10, value: { x: 420, y: -60, push: 0.78 }, preset: "TACTILE_WEIGHT" },
   ]);
 
