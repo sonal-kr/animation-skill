@@ -27,8 +27,8 @@ const SKIN = skin("peach");
 
 const LEAN: PoseParams = { ...POSES.curious, lean: 9, headTilt: 8, headTurn: 0.3, brow: 0.95, browAngle: 0.05, eyeOpen: 1.3, pupil: 0.9, smile: 0.1, armL: 20, foreL: 150, armR: 30, foreR: 30 };
 const UP: PoseParams = { ...POSES.shocked, lean: -3, smile: 0.75, jaw: 0.45, eyeOpen: 1.3, browAngle: 0.1 };
-const GRAB: PoseParams = { ...POSES.idle, lean: 4, headTilt: -3, headTurn: 0.3, brow: 0.95, browAngle: -0.2, eyeOpen: 1.25, smile: 0.9, jaw: 0.3, armL: 38, foreL: 150, armR: 45, foreR: -60 };
-const POINT: PoseParams = { ...POSES.pointing, headTilt: -5, headTurn: 0.1, brow: 1, browAngle: -0.25, eyeOpen: 1.25, smile: 1, jaw: 0.45, armL: 38, foreL: 150, armR: 90, foreR: 20 };
+const GRAB: PoseParams = { ...POSES.idle, lean: 4, headTilt: -3, headTurn: 0.3, brow: 1, browAngle: 0.12, eyeOpen: 1.25, smile: 0.9, jaw: 0.3, armL: 38, foreL: 150, armR: 45, foreR: -60 };
+const POINT: PoseParams = { ...POSES.pointing, headTilt: -5, headTurn: 0.1, brow: 1, browAngle: 0.1, eyeOpen: 1.25, smile: 1, jaw: 0.45, armL: 38, foreL: 150, armR: 90, foreR: 20 };
 
 export const S34ThatsTheOne: React.FC = () => {
   const frame = useCurrentFrame();
@@ -42,8 +42,12 @@ export const S34ThatsTheOne: React.FC = () => {
     { frame: L(W10.thats2) - 6, pose: POINT },
   ];
   const raw = useCharacterDrive("viewer", reactions, o);
-  const arms = springTrack(frame, fps, reactions.map((r) => ({ frame: r.frame, value: { armL: (r.pose as PoseParams).armL, foreL: (r.pose as PoseParams).foreL, armR: (r.pose as PoseParams).armR, foreR: (r.pose as PoseParams).foreR }, preset: "SNAPPY_POP" as const })));
-  const pose: PoseParams = { ...raw.pose, ...arms };
+  // her own gestures and face on her line (not the generic talking arms / lowered talking brows)
+  const arms = springTrack(frame, fps, reactions.map((r) => {
+    const q = r.pose as PoseParams;
+    return { frame: r.frame, value: { armL: q.armL, foreL: q.foreL, armR: q.armR, foreR: q.foreR, brow: q.brow, browAngle: q.browAngle, eyeOpen: q.eyeOpen }, preset: "SNAPPY_POP" as const };
+  }));
+  const pose: PoseParams = { ...raw.pose, ...arms, brow: arms.brow + (raw.pose.brow - POSES.talking.brow) * 0.3 };
   const drive = { ...raw, pose };
 
   // she shoots up out of the chair
