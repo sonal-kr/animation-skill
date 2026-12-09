@@ -62,16 +62,16 @@ export const Spots: React.FC<{ on: number[]; frame: number }> = ({ on, frame }) 
 
 /** glossy stage floor with reflections (subject plane) */
 export const StageFloor: React.FC<{ rise: number[]; on: number[] }> = ({ rise, on }) => (
-  <svg width={3600} height={1400} style={{ ...SVG, left: -840, top: 0 }}>
+  <svg width={9000} height={1400} style={{ ...SVG, left: -4000, top: 0 }}>
     <defs>
       <linearGradient id="pd-floor" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor="#4A1460" />
         <stop offset="1" stopColor="#1A0630" />
       </linearGradient>
     </defs>
-    <g transform="translate(840 0)">
-      <rect x={-840} y={FLOOR_Y} width={3600} height={500} fill="url(#pd-floor)" />
-      <rect x={-840} y={FLOOR_Y} width={3600} height={10} fill="#C04AB0" opacity={0.6} />
+    <g transform="translate(4000 0)">
+      <rect x={-4000} y={FLOOR_Y} width={9000} height={500} fill="url(#pd-floor)" />
+      <rect x={-4000} y={FLOOR_Y} width={9000} height={10} fill="#C04AB0" opacity={0.6} />
       {STEPS.map((s, i) => (
         <g key={i}>
           <ellipse cx={s.cx} cy={FLOOR_Y + 30} rx={s.w * 0.9} ry={34} fill="#FFC2EC" opacity={0.16 * on[i]} />

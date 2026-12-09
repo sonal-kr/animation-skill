@@ -306,3 +306,49 @@ insert → medium → board push). S10 vs S08 share mode only; S11 vs S09 share 
 Sound: bed 4 "Paper Sun" (warm keys + clockwork pizzicato for typing/sketching; bell spark on "idea"; shimmer as collectors
 lock in; warm chord on "infrared glow"; home-lab keys; unresolved suspended chord + rising bells on the question).
 Part 5 should open on the whiteboard (lightning bolt + "?"; seven warm-ringed stars) for "In 1964, a Soviet astronomer…".
+
+## Part 5 arc (156.92 – 198.20 s · global 9415 – 11892 · comp `WarmStars-P5`) — built directly (user: no storyboard review)
+Part 4 approved 2026-12-09. Cut in the 0.51 s pause after the lead's "Wasteful." (197.95 → 198.46); Part 6 opens in her
+home lab on "And where are we? Carl Sagan…" (S16's set continues).
+Through-line: **a ranking**. Her whiteboard's ⚡? becomes a 1964 rank board that settles on ENERGY ⚡ → the ranks become a
+podium whose steps grow absurdly (I · II · III) → our own Sun's output, almost all of it wasted → her deadpan "Wasteful."
+
+| scene | frames (global) | seconds | emotion | world mode | camera grammar | exit |
+|---|---|---|---|---|---|---|
+| S13 Rank by Energy | 9415 – 10204 | 156.92 – 170.07 | wintry curiosity → comic rejection → punch | voidNight (snow blue) → phosphor-teal room | pull-back from a lit window → push through it (through-frame) | zDive(⚡ tile) |
+| S14 Three Types | 10168 – 11023 | 169.47 – 183.72 | escalation → awe at scale | magentaPlasma (stage) | worm's-eye tilt-up after rising steps → huge pull-back | whip(left, solar slabs) |
+| S15 Flies Off | 10995 – 11800 | 183.25 – 196.67 | grandeur → smallness → loss | lavaHeat (solar fire) | ride-along with the light → big pull-back | matchMorph(Earth speck → her lab window) |
+| S16 Wasteful | 11768 – 11892 (→ Part 6) | 196.13 – 198.20 | deadpan sigh | labViolet | window insert → pull-back to medium | (continues in Part 6) |
+
+Self-critique (rounds, rejected versions in brackets):
+- **S13** [a 1964 chalkboard with a hand writing the ranking: repeats S10's hand-on-paper; a podium straight away: loses
+  the "not by art, kindness, follower count" joke] → a mechanical split-flap board (period-true, tactile, clacks): the
+  criterion flaps ART → KINDNESS → FOLLOWERS, each stamped ✗, then a hand slams the lever: ENERGY ⚡, ranks I · II · III,
+  golden bars. Round 2: "1964 / Soviet / astronomer" needs a place → a snowy radio observatory at night (no flags or
+  stereotypes; Kardashev never shown, only a wool sleeve on the lever). Round 3: Part 4 ends on her whiteboard → the board
+  becomes the observatory's lit window, and the camera later pushes back through that same window (round trip).
+  Round 4 (stills): ✗ must sit on the word, not the empty tiles; the final push must keep I · II · III in view.
+- **S14** [a powers-of-ten zoom-out planet → star → galaxy: repeats S09's rising pull-out and puts 3 space scenes in a
+  row] → the ranking literally becomes a podium on a stage. Heights grow absurdly so "the jumps are enormous" is a camera
+  move, not a caption: the camera races up step III past the curtains into starry space, then pulls back to show tiny I,
+  big II, colossal III with × 2 billion and × 100 billion arrows (Type I ≈ 2×10¹⁷ W, II ≈ 4×10²⁶ W, III ≈ 10³⁷ W).
+  Each step's prop restates its type: a planet tiled with collectors catching its sun's beams, a star wrapped in collectors
+  (Part 1/4 language), a galaxy whose stars turn warm.
+- **S15** [Sun centre + Earth dot + fraction text: static, numbers do the work; a pouring-tap metaphor: mixes images] →
+  ride along with the light: it pours off the Sun in every direction; we travel with it to a speck of Earth where only the
+  few lanes that meet its disc stop; pull back and nearly everything streams off the frame. Required number shown:
+  ≈ 4 × 10²⁶ W. Wide shot labels Earth (ring + chip) so the morph into her window reads.
+- **S16** [her lamp-off gag: the lamp is out of her reach in the persistent set] → she has been looking up at the night
+  sky, sighs (shoulders up, down, a breath puff) and deadpans the word; slow head shake. Home-lab rule kept; whiteboard
+  still carries Part 4's rings, ⚡ and ?.
+
+Fingerprints: S13 `voidNight · pull-back → through-window push · 1964 snow observatory + split-flap rank board · left-third → centre/none · zDive(⚡ tile)`
+· S14 `magentaPlasma · worm's-eye tilt-up → huge pull-back · stage podium of three types · centre → left-centre/low · whip(solar slabs)`
+· S15 `lavaHeat · ride-along with light → pull-back · boiling Sun + light lanes + speck Earth · left-third → right/none · matchMorph(Earth→window)`
+· S16 `labViolet · window insert → medium · home lab, sigh at the desk · centre/mid · continues (Part 6)`.
+S14 shares grammar family with S02 (worm's-eye, 12 scenes back); S16 shares mode + set with S12 (home-lab rule).
+Sound: bed 5 "Ranked" (`scripts/compose-warm-stars-audio-p5.mjs`): cold pad + music-box line in the snow; ticking plucks
+under the flaps; brassy stab + bells on "energy"; one chord stab + timpani per type, each a step higher; riser to the
+galaxy; low hit on "enormous"; warm swell + pouring shimmer for the Sun; one small pluck for Earth's catch; receding
+high bells on "flies off into space"; two deflating notes after "Wasteful." SFX: wind, flap clatter, stamp, lever,
+spotlight switches, step booms, ticks, riser, whooshes, roar, ping, swell, glass.

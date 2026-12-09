@@ -33,3 +33,9 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - warm-stars · S10 · lavaHeat · tabletop pull-back → page slam (macro on paper) · 1960 study, typewriter page + pencil sketch · right-third/low · zDive(pencil star)
 - warm-stars · S11 · voidNight · orbital wide pull-out · sun-like star + tilted collector rings, IR sweep · centre/none · matchMorph(IR ball→book-cover star)
 - warm-stars · S12 · labViolet · cover insert → medium → rising push to whiteboard · home lab, 1937 novel + idea cards + board rings · centre → left-third/mid · hold(whiteboard ?)
+
+<!-- warm-stars (video 2), part 5 -->
+- warm-stars · S13 · voidNight · pull-back → through-window push · 1964 snow observatory + split-flap rank board · left-third → centre/none · zDive(⚡ tile)
+- warm-stars · S14 · magentaPlasma · worm's-eye tilt-up → huge pull-back · stage podium of three types · centre → left-centre/low · whip(solar slabs)
+- warm-stars · S15 · lavaHeat · ride-along with light → pull-back · boiling Sun + light lanes + speck Earth · left-third → right/none · matchMorph(Earth→window)
+- warm-stars · S16 · labViolet · window insert → medium · home lab, sigh at the desk · centre/mid · continues (Part 6)

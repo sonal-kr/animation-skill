@@ -55,7 +55,7 @@ export const S15FliesOff: React.FC = () => {
   const d = Math.max(0, frame - t0) * 15 + 0.6 * fl * fl;
   const stretch = prog(L(W5.flies), L(W5.flies) + 30);
   const flare = Math.min(1.1, springAt(frame, fps, "HEAVY_SLAM", L(W5.pours) - 4)) * (1 - 0.5 * prog(L(W5.earth) - 20, L(W5.earth) + 20)) + 0.6 * stretch;
-  const lanesO = prog(L(W5.earth) - 60, L(W5.earth) - 20) * (1 - prog(L(W5.flies) + 10, L(W5.flies) + 50) * 0.6);
+  const lanesO = prog(L(W5.earth) - 60, L(W5.earth) - 20) * (1 - prog(L(W5.nearly) - 8, L(W5.nearly) + 40) * 0.85);
   const ringO = prog(L(W5.nearly) + 20, L(W5.nearly) + 40);
   const earthS = toScreen(EARTH5.x, EARTH5.y);
   const streak = Math.min(1, Math.abs(vx) / 45);

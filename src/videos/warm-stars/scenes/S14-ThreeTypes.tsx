@@ -24,7 +24,7 @@ const centre = (wx: number, wy: number, push: number) => {
 const PLANET = { x: STEPS[0].cx, y: topOf(0) - 70, r: 60 };
 const STAR = { x: STEPS[1].cx, y: topOf(1) - 150, r: 72 };
 const GAL = { x: STEPS[2].cx, y: topOf(2) - 260, r: 240 };
-const WIDE = { x: 1500, y: -1450, push: -1.68 };
+const WIDE = { x: 1500, y: -1455, push: -1.71 };
 
 export const S14ThreeTypes: React.FC = () => {
   const frame = useCurrentFrame();

@@ -31,8 +31,8 @@ const S_IN = 1920 / OBS_WIN.w;
 const IN = { x: 960 + (OBS_WIN.x - 960) * S_IN, y: 540 + (OBS_WIN.y - 540) * S_IN, push: Math.log(S_IN) / 0.9 };
 
 // interior: final push onto the ⚡ tile
-const BOLT_S = 0.35;
-const BOLT_SCREEN = { x: 1180, y: 390 };
+const BOLT_S = 0.1;
+const BOLT_SCREEN = { x: 1420, y: 330 };
 const BOLT_CAM = camFor(BOLT_AT.x, BOLT_AT.y, BOLT_SCREEN.x, BOLT_SCREEN.y, Math.exp(BOLT_S * 0.9));
 export const S13_BOLT_FOCUS = { x: BOLT_SCREEN.x / 1920, y: BOLT_SCREEN.y / 1080 };
 
@@ -159,7 +159,7 @@ export const S13RankByEnergy: React.FC = () => {
           </div>
         </DepthLayer>
         <DepthLayer depth="overlayFx" parallax={0}>
-          <Snowfall frame={frame} opacity={1 - inside} />
+          <Snowfall frame={frame} opacity={1 - prog(L(W5.found) - 24, L(W5.found) - 4)} />
           <KineticWrapper delay={L(W5.y1964)} exitAt={L(W5.found) - 30} preset="HEAVY_SLAM" style={{ left: 120, top: 96 }} origin="0% 100%" impacts={[L(W5.y1964) + 8]}>
             <Chip text="1964" color="#0A1430" bg="#F4F8FF" size={76} />
           </KineticWrapper>

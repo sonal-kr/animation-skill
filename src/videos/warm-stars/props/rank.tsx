@@ -120,11 +120,10 @@ export const Observatory: React.FC<{ frame: number; children?: React.ReactNode; 
         </g>
       </svg>
       {/* the interior, seen through the window (exactly the interior frame, scaled) */}
-      <div style={{ position: "absolute", left: w.x, top: w.y, width: w.w, height: w.h, overflow: "hidden", borderRadius: 6 }}>
+      <div style={{ position: "absolute", left: w.x, top: w.y, width: w.w, height: w.h, overflow: "hidden", borderRadius: 6 * winGlow }}>
         <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transformOrigin: "0 0", transform: `scale(${w.w / 1920})` }}>{children}</div>
         <div style={{ position: "absolute", inset: 0, background: "#FFD58A", opacity: 0.18 * winGlow * (0.9 + 0.1 * Math.sin(frame / 9)) }} />
       </div>
-      {/* mullion cross (fades as we pass through) */}
     </>
   );
 };
@@ -403,7 +402,7 @@ export const RankBoard: React.FC<{
       {/* the red ✗ stamp over the rejected criterion */}
       {stamp > 0.01 ? (
         <svg width={1920} height={1080} style={SVG}>
-          <g transform={`translate(${TILE.x0 + (9 * (TILE.w + TILE.gap)) / 2 - 5} ${TILE.y0 + TILE.h / 2}) rotate(${-8 + stampIdx * 7}) scale(${stamp})`} opacity={Math.min(1, stamp * 1.4)}>
+          <g transform={`translate(${TILE.x0 + ([3, 8, 9][stampIdx] * (TILE.w + TILE.gap)) / 2 - 5} ${TILE.y0 + TILE.h / 2}) rotate(${-8 + stampIdx * 7}) scale(${stamp * [0.85, 1.6, 1.8][stampIdx]} ${stamp})`} opacity={Math.min(1, stamp * 1.4)}>
             <path d="M -110 -80 L 110 80 M 110 -80 L -110 80" stroke="#E8323A" strokeWidth={34} strokeLinecap="round" />
             <path d="M -110 -80 L 110 80 M 110 -80 L -110 80" stroke="#FF7A6A" strokeWidth={10} strokeLinecap="round" opacity={0.6} transform="translate(-4 -6)" />
           </g>
