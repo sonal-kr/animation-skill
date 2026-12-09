@@ -214,13 +214,15 @@ export const Radio: React.FC<{ frame: number; staticAmp: number; signal?: number
 };
 
 // ─── laptop (lid back to us), mug, phone, lamp ────────────────────────────────
-export const DeskStuff: React.FC<{ frame: number; noMug?: boolean }> = ({ frame, noMug = false }) => (
+export const DeskStuff: React.FC<{ frame: number; noMug?: boolean; noLaptop?: boolean }> = ({ frame, noMug = false, noLaptop = false }) => (
   <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
     {/* laptop lid back */}
+    {noLaptop ? null : (<>
     <path d={`M 1070 ${DESK_Y} L 1090 640 Q 1092 626 1106 626 L 1324 626 Q 1338 626 1340 640 L 1360 ${DESK_Y} Z`} fill="#C9BFF5" />
     <path d={`M 1090 640 Q 1092 626 1106 626 L 1324 626 Q 1338 626 1340 640 L 1342 652 L 1088 652 Z`} fill="#E9E4FF" opacity={0.8} />
     <circle cx={1215} cy={724} r={22} fill="#B3A4F5" />
     <rect x={1160} y={770} width={50} height={26} rx={8} fill="#FFC72C" transform="rotate(-8 1185 783)" />
+    </>)}
     {/* mug + steam */}
     {noMug ? null : (<>
     <rect x={1400} y={760} width={66} height={72} rx={14} fill="#2FD5C8" />

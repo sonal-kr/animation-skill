@@ -145,14 +145,14 @@ export const irasAperture = (x: number, y: number, s: number, rot: number) => {
 
 // ─── the all-sky infrared map ─────────────────────────────────────────────────
 export const MAP = { x: 900, y: 450, rx: 640, ry: 320 };
-const SOURCES = Array.from({ length: 300 }, (_, i) => {
+export const SOURCES = Array.from({ length: 300 }, (_, i) => {
   // more sources near the galactic plane
   const u = rand(`ms-u${i}`, -1, 1);
   const lat = Math.sign(u) * Math.pow(Math.abs(u), 1.8);
   const lon = rand(`ms-l${i}`, -1, 1);
   return { lon, lat, r: rand(`ms-r${i}`, 1.6, 4.2), c: i % 7 === 0 ? "#FFF3B0" : i % 3 === 0 ? "#FF9A3A" : "#F5B3E8" };
 });
-const toMap = (lon: number, lat: number) => ({ x: MAP.x + lon * MAP.rx * Math.sqrt(1 - lat * lat), y: MAP.y - lat * MAP.ry });
+export const toMap = (lon: number, lat: number) => ({ x: MAP.x + lon * MAP.rx * Math.sqrt(1 - lat * lat), y: MAP.y - lat * MAP.ry });
 
 /** `paint` 0..1: the scan sweep (left → right) that has painted the map so far */
 export const SkyMap: React.FC<{ frame: number; paint: number; o: number }> = ({ frame, paint, o }) => {

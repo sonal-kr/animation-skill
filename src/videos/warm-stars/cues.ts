@@ -778,3 +778,114 @@ export const W9 = {
   sky: f(368.77),
   skyEnd: f(369.41),
 } as const;
+
+/**
+ * Part 10 layout (global frames): Part 10 runs 22176–25005 (369.60–416.75 s), cut in the 0.25 s pause after her
+ * "Okay, that's it, that's the one!" (Part 11 opens on the narrator's "It wasn't."). Opens on Part 9's last frame
+ * (S30 keeps running: the IRAS all-sky map) → zDive(28, one source dot) → S31 (one researcher flicks through an
+ * endless card drawer of a quarter of a million IRAS sources; a handful flagged odd, all stamped ✗) → whip(26, right)
+ * → S32 (WISE wipes the blurry sky sharp; 100,000 galaxies checked for Type III empires: nothing, at least none that
+ * big) → zDive(30, the shrunken galaxy's last dot) → S33 (2015, Tabby's star: a chart recorder traces dips of up to
+ * 22%, something huge passes in front) → whip(26, left) → S34 (her lab: she spins her laptop round, "that's the one!").
+ */
+export const P10 = {
+  start: 22176,
+  S30T: { offset: 22176, duration: 110, out: 28 },
+  S31: { offset: 22258, duration: 600, out: 26 },
+  S32: { offset: 22832, duration: 1020, out: 30 },
+  S33: { offset: 23822, duration: 1004, out: 26 },
+  S34: { offset: 24800, duration: 205 },
+  total: 2829,
+} as const;
+
+/** Part 10 word onsets (global frames) */
+export const W10 = {
+  // S30 tail
+  years: f(369.81),
+  later: f(370.21),
+  laterEnd: f(370.53),
+  one: f(370.82),
+  researcher: f(371.22),
+  // S31 · the card drawer
+  went: f(371.78),
+  through: f(372.1),
+  quarter: f(372.74),
+  million: f(373.46),
+  millionEnd: f(373.78),
+  sources: f(374.18),
+  sourcesEnd: f(374.82),
+  looking: f(374.9),
+  dyson: f(375.38),
+  spheres: f(375.86),
+  spheresEnd: f(376.66),
+  handful: f(377.06),
+  odd: f(377.86),
+  oddEnd: f(378.58),
+  none: f(378.9),
+  convincing: f(379.54),
+  convincingEnd: f(380.34),
+  // S32 · WISE, 100,000 galaxies
+  then: f(380.74),
+  came: f(381.06),
+  wise: f(381.46),
+  wiseEnd: f(382.34),
+  sharper: f(382.58),
+  infrared: f(383.06),
+  telescope: f(383.62),
+  telescopeEnd: f(384.26),
+  one2: f(384.76),
+  team: f(385.08),
+  check: f(385.96),
+  hundredK: f(386.76),
+  entire: f(387.73),
+  galaxies: f(388.29),
+  galaxiesEnd: f(389.08),
+  type: f(389.81),
+  three: f(390.13),
+  empires: f(390.44),
+  empiresEnd: f(391.4),
+  nothing: f(392.04),
+  nothingEnd: f(392.85),
+  no: f(393.08),
+  galaxyWide: f(393.4),
+  empires2: f(394.29),
+  empires2End: f(395.25),
+  atLeast: f(395.4),
+  none2: f(395.96),
+  that: f(396.37),
+  big: f(396.6),
+  bigEnd: f(396.85),
+  // S33 · Tabby's star
+  then2: f(397.5),
+  y2015: f(398.3),
+  y2015End: f(399.34),
+  things: f(399.5),
+  exciting: f(400.3),
+  excitingEnd: f(401.1),
+  aStar: f(401.42),
+  tabbys: f(402.46),
+  star: f(403.1),
+  started: f(403.5),
+  something: f(404.38),
+  explain: f(405.58),
+  explainEnd: f(406.22),
+  every: f(406.62),
+  often: f(407.18),
+  light: f(408.06),
+  dropped: f(408.46),
+  upTo: f(409.18),
+  pct: f(409.58),
+  pctEnd: f(410.54),
+  something2: f(411.12),
+  huge: f(411.75),
+  passing: f(412.39),
+  front: f(413.27),
+  itEnd: f(414.07),
+  // S34 · her line
+  okay: f(414.07),
+  thats: f(414.71),
+  it2: f(415.12),
+  thats2: f(415.51),
+  one3: f(416.07),
+  oneEnd: f(416.63),
+} as const;

@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, P6, P7, P8, P9 } from "./cues";
+import { P1, P2, P3, P4, P5, P6, P7, P8, P9, P10 } from "./cues";
 import { S01NineHundredLightYears } from "./scenes/S01-NineHundredLightYears";
 import { S02MirrorOne } from "./scenes/S02-MirrorOne";
 import { S03TenThousandYears } from "./scenes/S03-TenThousandYears";
@@ -47,6 +47,11 @@ import { S27Tail, S27T_YOU_PATH, S28LikeMe, S28_BUST_PATH } from "./scenes/S28-L
 import { S29StarWithAFever, S29_HALO_PATH } from "./scenes/S29-StarWithAFever";
 import { S30TheFingerprint, S30_PRINT_PATH } from "./scenes/S30-TheFingerprint";
 import { Part9Sound } from "./sound/Part9Sound";
+import { S30Tail, S30T_FOCUS, S31QuarterMillion } from "./scenes/S31-QuarterMillion";
+import { S32HundredThousandGalaxies, S32_DOT_FOCUS } from "./scenes/S32-HundredThousandGalaxies";
+import { S33TabbysStar } from "./scenes/S33-TabbysStar";
+import { S34ThatsTheOne } from "./scenes/S34-ThatsTheOne";
+import { Part10Sound } from "./sound/Part10Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -400,6 +405,54 @@ export const WarmStarsPart9: React.FC<{ timeline: Timeline | null }> = ({ timeli
         </Sequence>
         <Audio src={staticFile("warm-stars/voiceover.mp3")} />
         <Part9Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 10: S30 tail (the IRAS map) → zDive(one source) → S31 (the card drawer, a quarter of a million sources) → whip(right) → S32 (WISE; 100,000 galaxies; nothing that big) → zDive(the last dot) → S33 (Tabby's star, the chart recorder, −22 %, something huge) → whip(left) → S34 (her lab: "that's the one!"). */
+export const Part10Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S30-tail",
+        durationInFrames: P10.S30T.duration,
+        node: <S30Tail />,
+        out: { kind: "zDive", frames: P10.S30T.out, props: { focusX: S30T_FOCUS.x, focusY: S30T_FOCUS.y, openX: 0.45, openY: 0.45, depth: 12, rim: "#FFC56A" } },
+      },
+      {
+        id: "S31-quarter-million",
+        durationInFrames: P10.S31.duration,
+        node: <S31QuarterMillion />,
+        out: { kind: "whip", frames: P10.S31.out, props: { direction: "right", slabColors: ["#7A3A22", "#2FD5C8", "#10062A"] } },
+      },
+      {
+        id: "S32-hundred-thousand-galaxies",
+        durationInFrames: P10.S32.duration,
+        node: <S32HundredThousandGalaxies />,
+        out: { kind: "zDive", frames: P10.S32.out, props: { focusX: S32_DOT_FOCUS.x, focusY: S32_DOT_FOCUS.y, openX: 0.5, openY: 0.33, depth: 12, rim: "#FFE9A6" } },
+      },
+      {
+        id: "S33-tabbys-star",
+        durationInFrames: P10.S33.duration,
+        node: <S33TabbysStar />,
+        out: { kind: "whip", frames: P10.S33.out, props: { direction: "left", slabColors: ["#3A1A80", "#FFE9A6", "#1E1650"] } },
+      },
+      { id: "S34-thats-the-one", durationInFrames: P10.S34.duration, node: <S34ThatsTheOne /> },
+    ]}
+  />
+);
+
+/** Part 10 composition (same global-time trick as Part 2). */
+export const WarmStarsPart10: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P10.start} durationInFrames={P10.start + P10.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("warm-stars/voiceover-amp.wav")}>
+        <Sequence from={P10.start} durationInFrames={P10.total} name="part-10">
+          <Part10Scenes />
+        </Sequence>
+        <Audio src={staticFile("warm-stars/voiceover.mp3")} />
+        <Part10Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
