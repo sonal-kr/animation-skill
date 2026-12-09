@@ -50,3 +50,9 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - warm-stars · S21 · labViolet · exterior reverse angle through her window glass, slow push · her home lab seen from outside on the alien world, sky reflected in the glass · left-centre/low · zDive(reflected planet)
 - warm-stars · S22 · lavaHeat · surface side-view tracking → stepped log pull-back to orbit · self-copying factory diorama → planet eaten into a gold mirror band (40-tick bar) · centre → right/curved · matchMorph(star→star)
 - warm-stars · S23 · magentaPlasma · front view → cutaway section, dolly toward the gap · clamshell solid shell → drifting cross-section ring → shards · centre/none · continues (Part 8)
+
+<!-- warm-stars (video 2), part 8 -->
+- warm-stars · S24 · magentaPlasma · slow pull-back round the star → descent to her horizon · shell shards → collectors on their own orbits, candle-and-moths, time-lapse swarm over her domes · centre → upper-centre/curved · zDive(her lit lab window)
+- warm-stars · S25 · labViolet · crane down from the window to her and back up · home lab, finished swarm in the window, lights on + battery ∞ · right-third → centre/mid · matchMorph(window star → far dim dot)
+- warm-stars · S26 · voidNight · telescope eyepiece POV + magnifier callout · dim dot among neighbour stars, swarm catching visible waves, VISIBLE bar · centre/none · zDive(magnifier)
+- warm-stars · S27 · lavaHeat · macro on one collector → pull-back down into a graph · sail collector, heat waves, kelvin thermometer, glow curve peaking at 10 µm · left-third → centre/low · continues (Part 9)

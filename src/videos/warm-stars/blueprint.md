@@ -440,3 +440,56 @@ three plucks for small · rocky · close, a falling crack for the plan; a hangin
 thumping factory groove whose ostinato doubles in density; 40 rising plucks that speed up; a bright chord on the trillion;
 then a low ominous pad, a diminished stab on "bad idea", accelerating ticks during the drift, and falling bells for the
 shards. SFX: whooshes, scan, ding, pops, servo, rail zaps, ticks, riser, chime, clang, buzzer, tink, boom, roar, shatter.
+
+## Part 8 arc (283.88 – 329.90 s · global 17033 – 19794 · comp `WarmStars-P8`) — built directly (user: no storyboard review)
+Part 7 approved 2026-12-09. Cut in the 0.55 s pause after "…a wavelength of about 10 micrometers." (329.63 → 330.18);
+Part 9 opens on "And here's the fun part: you glow at almost exactly that wavelength too" — the 10 µm peak can morph
+into her thermal camera / her own glow (Part 3's language), then her line "So an alien megastructure would glow like me…".
+Through-line: **the right design, its reward, and its fingerprint**. The shell's shards become the swarm → years later it
+fills her sky → her world is powered → but seen from far away the star is too dim → because every collector turns the
+light into room-temperature heat → which glows at 10 µm.
+S24 starts on S23's last frame: it replays S23's camera, roll and shard maths (`shardAt` in props/shell.tsx, t = frame + 93).
+
+| scene | frames (global) | seconds | emotion | world mode | camera grammar | exit |
+|---|---|---|---|---|---|---|
+| S24 Cloud of Moths | 17033 – 17925 | 283.88 – 298.75 | relief → wonder → playful → awe | magentaPlasma | slow pull-back round the star → descent to her horizon | zDive(her lit lab window on the horizon) |
+| S25 Powered for Good | 17895 – 18339 | 298.25 – 305.65 | contentment → joy → a flicker of doubt | labViolet (warm) | crane down from the window to her → rise back to the star | matchMorph(her window's star → a far dim dot) |
+| S26 Too Dim | 18311 – 18894 | 305.18 – 314.90 | puzzlement → explanation → verdict | voidNight | far-away telescope eyepiece POV + magnifier callout | zDive(the magnifier) |
+| S27 Room-Temperature Glow | 18860 – 19794 (→ Part 9) | 314.33 – 329.90 | curiosity → "not scorching" gag → discovery | lavaHeat | macro on one collector → pull-back and down into a graph | (continues in Part 9) |
+
+Self-critique (rounds, rejected versions in brackets):
+- **S24** [a fresh swarm built from nothing: throws away the shell's shards Part 7 left drifting; S11's 14-ring swarm again:
+  repeats Part 4] → the shards themselves pop into gold two-wing collectors and swing onto orbits of their own (the point:
+  separate, each free), the orbits draw on "each in its own orbit". The simile is shown, briefly and literally: a wax candle
+  rises under the star, the star becomes its flame, the collectors flutter — then it sinks as the years run. "Covers a big
+  piece of the sky" needs a sky: the camera drops to her horizon (domes, windows lighting up) under a swarm-filled sky, and
+  her own lit window gives the dive a real object.
+- **S25** [narrator over the space wide: "your world is bright, warm" needs a person to feel it; a new location: breaks
+  the home-lab rule] → her lab (S19's set) with S19's dotted outlines now solid gold, wider orbits filled. The beats are
+  physical: lights pop on (bright), she leans back eyes half closed in a warm wash (warm), fists up as a battery fills
+  (powered), ∞ slams onto it (for good). New grammar for the set: a crane from the window down to her and back up, ending on
+  S19's exact window framing so the morph source is the same star.
+- **S26** [a brightness graph: abstract, nobody is "far away"; S11's IR sweep: Part 4 already did the whole-swarm heat view]
+  → a stranger's telescope eyepiece: her star is just one dot among ordinary neighbours. "Strange?" first, the reason
+  second (a magnifier bubble: short colourful visible waves leaving the star, most stopped by collectors in sparks, a few
+  escaping), the verdict last (the dot fades inside a dashed "should be" ring, the VISIBLE bar drains, TOO DIM).
+- **S27** [a thermometer alone: says "warm" but not "infrared 10 µm"; a spectrum strip like S09: no peak, no number] → one
+  collector up close: short waves in on the gold face, gold pulses down a cable (energy used), long lazy waves out the back
+  (heat) — wavelength becomes visible as wave length. A kelvin thermometer does the "not scorching" gag (shoots to 1500 K, ✗,
+  drops to ~300 K, a band for "a few hundred"). Then the camera drops onto a log wavelength axis: a faint dashed starlight
+  curve near 1 µm and the warm ~300 K curve rising over the infrared, its peak lit with a dashed drop to 10 (Wien:
+  2898 µm·K / 300 K ≈ 9.7 µm). Round 2 (stills): the chip's uppercase turned "µm" into "MM" → no uppercase on that chip; a
+  narrow gold slab read as a pillar → a broad sail face with cells; thermometer band hid "room temp" → outlined band, chip
+  below the bulb; the thermometer fades before the final framing so the 10 µm peak is the one focal point.
+
+Fingerprints: S24 `magentaPlasma · slow pull-back → descent to a horizon · shards → collectors on their own orbits, candle, time-lapse swarm over domes · centre → upper-centre/curved · zDive(her lit window)`
+· S25 `labViolet · crane down from the window and back up · home lab, filled swarm sky, lights + battery ∞ · right-third → centre/mid · matchMorph(window star → far dot)`
+· S26 `voidNight · telescope eyepiece POV + magnifier callout · dim dot among neighbours, swarm catching visible waves, VISIBLE bar · centre/none · zDive(magnifier)`
+· S27 `lavaHeat · macro on one collector → pull-back down into a graph · sail collector, heat waves, kelvin thermometer, glow curve peaking at 10 µm · left-third → centre/low · continues (Part 9)`.
+S24 shares mode with S23 only; S25 shares mode + set with S19/S21 (home-lab rule), never their grammar; S26, S27 share nothing with S24/S25.
+Sound: bed 8 "Moths" (`scripts/compose-warm-stars-audio-p8.mjs`): from the shell's A minor into open F; fluttering high
+plucks for the moths; a warm C chord + bell for the candle; a speeding arpeggio for the thousands of years; a wide swell as
+the swarm fills the sky; warm C with a bright lift on "powered" and a bell on "for good"; a thin E-sus for "far away"; a
+cold high pad, a tritone bell on "strange", falling plucks as it dims; a low warm pad for heat, a rising run to "scorching"
+and a let-down, a settled F for room temperature, then a slow climb that blooms on "10 micrometers". SFX: whooshes, pops,
+ticks, flutter (new), swell, riser, chime, ping, glass, switch, hum, scan, tink, slide, stamp, buzzer, ding.
