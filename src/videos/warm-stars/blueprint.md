@@ -217,8 +217,8 @@ with beard (lab coat), ginger man in a yellow sweater who points at the screen.
 **Metaphor (revised again 2026-12-09, user: "a station must be big cylindrical canisters"):** a space station of big
 cylindrical modules (main module + node + modules leaving up, up-left and right, truss with blue solar wings, radiators)
 drifting slowly over Earth; the main module is sliced open between two ring cuts so we see the lead floating inside,
-with the dial and the wall screen on the curved back wall (props/station.tsx). Rejected: the two-wall iso room (read as
-two walls floating in space, not a station); the warm star on the wall screen; an "ALIENS?" dial whose needle is the
+with the dial and the wall screen on the curved back wall (props/station.tsx). Rejected: the two-wall iso room (it read as
+two walls floating in space, not a station). On the back wall: the warm star on the wall screen; an "ALIENS?" dial whose needle is the
 narrator's tone; three story cards pop out of the screen and stack into one.
 **Beats:** 2997 lead jumps (shocked), speaks; 3098 needle slams YES + sparks · 3150 → MAYBE, 3241 → NO, lead deflates ·
 3329 / 3430 / 3531 cards pop · 3733 cards stack, needle wobbles, seal slams · whip right.
