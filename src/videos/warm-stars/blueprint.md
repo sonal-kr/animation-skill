@@ -214,8 +214,11 @@ with beard (lab coat), ginger man in a yellow sweater who points at the screen.
 
 ### S05 · Maybe Not
 **Core idea:** probably not aliens, but how we found them, what they are and what they'd see of us is a stranger story.
-**Metaphor (revised 2026-12-09):** isometric cutaway of a space-station module (padded walls, rails, porthole, trusses +
-solar wings) drifting slowly while Earth scrolls by underneath; the lead floats gently inside; the warm star on the wall screen; an "ALIENS?" dial whose needle is the
+**Metaphor (revised again 2026-12-09, user: "a station must be big cylindrical canisters"):** a space station of big
+cylindrical modules (main module + node + modules leaving up, up-left and right, truss with blue solar wings, radiators)
+drifting slowly over Earth; the main module is sliced open between two ring cuts so we see the lead floating inside,
+with the dial and the wall screen on the curved back wall (props/station.tsx). Rejected: the two-wall iso room (read as
+two walls floating in space, not a station); the warm star on the wall screen; an "ALIENS?" dial whose needle is the
 narrator's tone; three story cards pop out of the screen and stack into one.
 **Beats:** 2997 lead jumps (shocked), speaks; 3098 needle slams YES + sparks · 3150 → MAYBE, 3241 → NO, lead deflates ·
 3329 / 3430 / 3531 cards pop · 3733 cards stack, needle wobbles, seal slams · whip right.
@@ -493,3 +496,59 @@ the swarm fills the sky; warm C with a bright lift on "powered" and a bell on "f
 cold high pad, a tritone bell on "strange", falling plucks as it dims; a low warm pad for heat, a rising run to "scorching"
 and a let-down, a settled F for room temperature, then a slow climb that blooms on "10 micrometers". SFX: whooshes, pops,
 ticks, flutter (new), swell, riser, chime, ping, glass, switch, hum, scan, tink, slide, stamp, buzzer, ding.
+
+## Part 9 arc (329.90 – 369.60 s · global 19794 – 22176 · comp `WarmStars-P9`) — built directly (user: no storyboard review)
+Part 8 approved 2026-12-09. Cut in the 0.40 s pause after "…a space telescope called IRAS mapped the infrared sky."
+(369.41 → 369.81); Part 10 opens on "Years later, one researcher went through about a quarter of a million of its
+sources…" — the IRAS map's dots are those sources (and the fingerprint card in the corner is what he was looking for).
+Through-line: **you share the swarm's glow → so a swarm is a star with a fever → that's the fingerprint → the hunt begins**.
+S27 keeps running as the tail (`Sequence from={-P8.S27.duration}`), so Part 9 starts on Part 8's last frame.
+
+| scene | frames (global) | seconds | emotion | world mode | camera grammar | exit |
+|---|---|---|---|---|---|---|
+| S27 tail | 19794 – 20148 | 329.90 – 335.80 | playful → "no way" | lavaHeat | (S27's graph) lean into the peak | matchMorph(lavender "you" hump → her glowing bust) |
+| S28 Like Me? | 20118 – 20654 | 335.30 – 344.23 | laugh → delight → cosy | labViolet (warm accents) | morph arrival close → stepped pull-back to a three-glow medium | whip(up, heat-colour slabs) |
+| S29 A Star With a Fever | 20628 – 21510 | 343.80 – 358.50 | sci-fi glamour → deflation → diagnosis | magentaPlasma | the frame becomes the camera (HUD clamps) → IR wipe → pull-back to one star | matchMorph(fever halo → fingerprint) |
+| S30 The Fingerprint | 21478 – 22176 (→ Part 10) | 357.97 – 369.60 | "that's it" → patient hunt → history | voidNight | morph-landing insert → card to the corner → search hops + decades rail → IRAS slam, map paints | (continues in Part 10) |
+
+Self-critique (rounds, rejected versions in brackets):
+- **S27 tail** [cut straight to her: loses the "almost exactly" — the claim is a comparison, and the graph is already on
+  screen; a person icon on the axis: abstract] → keep S27's graph and add a second, lavender curve for a ~310 K body: it
+  rises and peaks at ≈ 9.4 µm, a hair from the swarm's 10 µm (Wien 2898 / 310). Lavender = her top, so the next move —
+  the lavender hump morphing into her silhouette — reads as "this curve is you".
+- **S28** [the graph pulled back out of her laptop screen: the laptop faces her, so it needs a reverse angle and a back-view
+  rig; a thermal-viewfinder tour of the room: S08 did exactly that] → front view of her lab, back to the night-city window
+  of Part 3 (she is "you" here, not the alien engineer). She glows (warm aura + the SAME long waves as S27's collector — one
+  period, one gradient — so "same wavelength" is shown, not labelled). Her line gets her own gestures: she looks down at
+  her glowing self, laughs, lifts a tiny swarm on her palm ("an alien megastructure… would glow"), hand to chest ("like
+  me?"). The narrator's list is a cascade of three glows: her, her dog popping up beside her chair with paws on the desk
+  (the dog lived only in thermal in S08; now in colour), and the coffee mug she is holding (hottest, steaming). Round 2:
+  hands at desk height are hidden by the radio and laptop (they sit between us and her) → mug at chin height, palm raised
+  above the laptop line, dog in the gap right of her shoulder.
+- **S29** [her thermal camera pointed out of her window: a handheld can't see a swarm 1,000 light-years away; S26's
+  eyepiece again: same grammar two scenes back; a doctor-and-patient star with a face: breaks the toy-machine style] →
+  the swarm as people picture it (gold rings, glints, blinking beacons, a sweep of light), then the frame itself becomes
+  the infrared camera: HUD brackets slam on, IR badge, warm-up bar. On "wouldn't" the infrared image wipes down the frame
+  — the glitter simply isn't in it, only heat bands — and the camera pulls back to one star. "Fever" is literal hospital
+  language: a fever thermometer shoots red, the HUD flashes FEVER, the halo throbs. "Too dim / warm glow it shouldn't
+  have" are two vital signs (VISIBLE under its mark, INFRARED far over), plus the core shrinking inside a dashed "normal"
+  ring and the halo swelling.
+- **S30** [a spectrum with a dip and a bump: correct but abstract, and the video already spent S27 on graphs; a detective
+  wall with red string: too much new set for 4 s] → the fever halo's heat bands become fingerprint ridges round the star
+  (same shape language, so "that's the fingerprint" is seen as a transformation, not a cut-in), on an evidence card with
+  "too dim · too warm". The card flies to the corner and stays: it is what every later search looks for. "Hunting" is a
+  reticle hopping star to star leaving ✗s; "decades" a rail 1980s → 2020s; "1980s" lights; IRAS (cylinder telescope, angled
+  sunshade, gold-foil bus, tall solar panel) slams in over Earth's limb with "IRAS · 1983"; on "mapped the infrared sky" it
+  swings aside and its scan line paints the all-sky oval — Milky Way blazing, the zodiacal S, hundreds of sources.
+
+Fingerprints: S28 `labViolet · morph arrival close → stepped pull-back to a three-glow medium · her + dog + coffee radiating the collector's heat waves, palm swarm · centre → centre-right triad/mid · whip(up)`
+· S29 `magentaPlasma · frame-becomes-camera HUD clamp → IR wipe → pull-back to one star · glittering swarm → feverish heat-band star, fever thermometer, VISIBLE/INFRARED vitals · centre/none · matchMorph(fever halo → fingerprint)`
+· S30 `voidNight · insert → card to corner → search hops + decades rail → satellite slam with a map painting behind · fingerprint card, IRAS over Earth's limb, all-sky infrared oval · centre → right-low/curved · continues (Part 10)`.
+S28 shares mode + set with S25 (home-lab rule), never its grammar; S29, S30 share nothing with S26–S28 beyond a mode.
+Sound: bed 9 "Fever" (`scripts/compose-warm-stars-audio-p9.mjs`): Part 8's bloom chord, a little hop for "the fun part",
+a lavender bell and a near-unison pair of bells for "almost exactly"; a light bouncing C under her laugh, a rising
+question on "like me?", one warm pluck each for you · dog · coffee; a glittering high arpeggio that thins out on
+"wouldn't", a low warm pad for infrared, soft pulse thumps and a tritone bell for the fever, falling plucks for "too dim"
+and a rising run for the warm glow; then a walking low line for the hunt and a retro square-wave arpeggio for the 1980s,
+blooming on "mapped the infrared sky". SFX: whooshes, pops, swell, ping, impacts, tink, servo, chime, scan, beep (new,
+the fever alarm), slide, riser, pencil, stamp, ticks, ding.

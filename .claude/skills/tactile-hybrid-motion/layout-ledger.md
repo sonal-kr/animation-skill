@@ -21,7 +21,7 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 
 <!-- warm-stars (video 2), part 2 -->
 - warm-stars · S04 · labViolet · orbital wide → lab wide · orbit telescope + lab wall screen · centre/low · zDive(warm star on wall screen)
-- warm-stars · S05 · magentaPlasma · isometric cutaway · station module over Earth + ALIENS? dial · left-third/mid · whip(day slabs)
+- warm-stars · S05 · magentaPlasma · cylinder cutaway · cylindrical station over Earth + ALIENS? dial · centre-left/low · whip(day slabs)
 - warm-stars · S06 · dayBloom · tracking side-scroll · dish row → silent transmitter · left-third/low · matchMorph(dark lamp)
 
 <!-- warm-stars (video 2), part 3 -->
@@ -56,3 +56,8 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - warm-stars · S25 · labViolet · crane down from the window to her and back up · home lab, finished swarm in the window, lights on + battery ∞ · right-third → centre/mid · matchMorph(window star → far dim dot)
 - warm-stars · S26 · voidNight · telescope eyepiece POV + magnifier callout · dim dot among neighbour stars, swarm catching visible waves, VISIBLE bar · centre/none · zDive(magnifier)
 - warm-stars · S27 · lavaHeat · macro on one collector → pull-back down into a graph · sail collector, heat waves, kelvin thermometer, glow curve peaking at 10 µm · left-third → centre/low · continues (Part 9)
+
+<!-- warm-stars (video 2), part 9 -->
+- warm-stars · S28 · labViolet · morph arrival close → stepped pull-back to a three-glow medium · her + dog + coffee radiating the collector's heat waves, palm swarm · centre → centre-right triad/mid · whip(up)
+- warm-stars · S29 · magentaPlasma · frame-becomes-camera HUD clamp → IR wipe → pull-back to one star · glittering swarm → feverish heat-band star, fever thermometer, VISIBLE/INFRARED vitals · centre/none · matchMorph(fever halo→fingerprint)
+- warm-stars · S30 · voidNight · insert → card to corner → search hops + decades rail → satellite slam, map paints behind · fingerprint card, IRAS over Earth's limb, all-sky infrared oval · centre → right-low/curved · continues (Part 10)
