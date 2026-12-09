@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, P6, P7 } from "./cues";
+import { P1, P2, P3, P4, P5, P6, P7, P8 } from "./cues";
 import { S01NineHundredLightYears } from "./scenes/S01-NineHundredLightYears";
 import { S02MirrorOne } from "./scenes/S02-MirrorOne";
 import { S03TenThousandYears } from "./scenes/S03-TenThousandYears";
@@ -38,6 +38,11 @@ import { S21TheWholePlanet, S21_PLANET_FOCUS } from "./scenes/S21-TheWholePlanet
 import { S22DoubleIt, S22_STAR_PATH } from "./scenes/S22-DoubleIt";
 import { S23BadIdea } from "./scenes/S23-BadIdea";
 import { Part7Sound } from "./sound/Part7Sound";
+import { S24CloudOfMoths, S24_WIN_FOCUS } from "./scenes/S24-CloudOfMoths";
+import { S25PoweredForGood, S25_STAR_PATH } from "./scenes/S25-PoweredForGood";
+import { S26TooDim, S26_DOT_PATH, S26_MAG_FOCUS } from "./scenes/S26-TooDim";
+import { S27RoomTemperatureGlow } from "./scenes/S27-RoomTemperatureGlow";
+import { Part8Sound } from "./sound/Part8Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -307,6 +312,48 @@ export const WarmStarsPart7: React.FC<{ timeline: Timeline | null }> = ({ timeli
         </Sequence>
         <Audio src={staticFile("warm-stars/voiceover.mp3")} />
         <Part7Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 8: S24 (continues S23: shards → collectors → candle → time-lapse → her horizon) → zDive(her lit window) → S25 (her lab, powered for good) → matchMorph(her window's star → a far dim dot) → S26 (the eyepiece: too dim) → zDive(the magnifier) → S27 (one collector: heat, room temperature, 10 µm). */
+export const Part8Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S24-cloud-of-moths",
+        durationInFrames: P8.S24.duration,
+        node: <S24CloudOfMoths />,
+        out: { kind: "zDive", frames: P8.S24.out, props: { focusX: S24_WIN_FOCUS.x, focusY: S24_WIN_FOCUS.y, openX: 0.5, openY: 0.44, depth: 12, rim: "#FFC56A" } },
+      },
+      {
+        id: "S25-powered-for-good",
+        durationInFrames: P8.S25.duration,
+        node: <S25PoweredForGood />,
+        out: { kind: "matchMorph", frames: P8.S25.out, props: { fromPath: S25_STAR_PATH, toPath: S26_DOT_PATH, fromColor: "#E8402A", toColor: "#FF6A3A", rim: "#FFB27A" } },
+      },
+      {
+        id: "S26-too-dim",
+        durationInFrames: P8.S26.duration,
+        node: <S26TooDim />,
+        out: { kind: "zDive", frames: P8.S26.out, props: { focusX: S26_MAG_FOCUS.x, focusY: S26_MAG_FOCUS.y, openX: 0.52, openY: 0.5, depth: 11, rim: "#D8CCFF" } },
+      },
+      { id: "S27-room-temperature-glow", durationInFrames: P8.S27.duration, node: <S27RoomTemperatureGlow /> },
+    ]}
+  />
+);
+
+/** Part 8 composition (same global-time trick as Part 2). */
+export const WarmStarsPart8: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P8.start} durationInFrames={P8.start + P8.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("warm-stars/voiceover-amp.wav")}>
+        <Sequence from={P8.start} durationInFrames={P8.total} name="part-8">
+          <Part8Scenes />
+        </Sequence>
+        <Audio src={staticFile("warm-stars/voiceover.mp3")} />
+        <Part8Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>

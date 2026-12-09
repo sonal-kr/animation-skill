@@ -111,6 +111,26 @@ export const Shards: React.FC<{ cx: number; cy: number; t: number }> = ({ cx, cy
   );
 };
 
+/** One shard's pose `t` frames after the break: the same maths as `Shards`, so Part 8 can pick them up
+ *  exactly where Part 7 leaves them. Returns its path (unmoved), offset, spin and mid point. */
+export const SHARD_N = 26;
+export function shardAt(cx: number, cy: number, i: number, t: number) {
+  const N = SHARD_N;
+  const R0 = RS;
+  const R1 = RS + TH;
+  const a0 = (i / N) * Math.PI * 2 + rand(`sd-a${i}`, -0.04, 0.04);
+  const a1 = ((i + 1) / N) * Math.PI * 2 + rand(`sd-b${i}`, -0.04, 0.04);
+  const am = (a0 + a1) / 2;
+  const speed = rand(`sd-s${i}`, 0.6, 1.3) * (1 + 0.8 * Math.max(0, Math.cos(am)));
+  const d = speed * (220 * (1 - Math.exp(-t / 26)) + t * 0.35);
+  const rot = rand(`sd-r${i}`, -1, 1) * (40 * (1 - Math.exp(-t / 30)) + t * 0.12);
+  const p = (a: number, r: number) => `${cx + Math.cos(a) * r} ${cy + Math.sin(a) * r}`;
+  const path = `M ${p(a0, R0)} L ${p(a0, R1)} A ${R1} ${R1} 0 0 1 ${p(a1, R1)} L ${p(a1, R0)} A ${R0} ${R0} 0 0 0 ${p(a0, R0)} Z`;
+  const mx = cx + Math.cos(am) * (R0 + TH / 2);
+  const my = cy + Math.sin(am) * (R0 + TH / 2);
+  return { path, ox: Math.cos(am) * d, oy: Math.sin(am) * d, rot, mx, my, am };
+}
+
 /** centre markers: the star's (gold +) and the shell's (teal ○) */
 export const Markers: React.FC<{ star: { x: number; y: number }; shell: { x: number; y: number }; o: number }> = ({ star, shell, o }) =>
   o <= 0.01 ? null : (
