@@ -40,7 +40,7 @@ const MOUTH = domeMouth(1);
 export const S54_FOCUS = { x: 0.5, y: 0.5 };
 
 const ARMS = { armL: 8, foreL: 30, armR: 8, foreR: 30 };
-const DONE: PoseParams = { ...POSES.relieved, armL: 165, foreL: 150, armR: 165, foreR: 150, lean: -6, headTilt: -8, headTurn: 0.1, eyeOpen: 0.55, smile: 0.75, brow: 0.3, browAngle: 0.1 };
+const DONE: PoseParams = { ...POSES.relieved, ...ARMS, lean: -7, headTilt: -10, headTurn: 0.1, eyeOpen: 0.5, smile: 0.8, brow: 0.35, browAngle: 0.15 };
 const CURIOUS: PoseParams = { ...POSES.curious, lean: 3, headTilt: 8, headTurn: 0.35, brow: 0.7, browAngle: 0.25, eyeOpen: 1.1, smile: 0.2 };
 const LOOK: PoseParams = { ...POSES.idle, ...ARMS, lean: 5, headTilt: -10, headTurn: 0.5, brow: 0.8, browAngle: 0.3, eyeOpen: 1.15, smile: 0.25 };
 const TAP: PoseParams = { ...POSES.idle, armL: 10, foreL: 20, armR: 62, foreR: 18, lean: 6, headTilt: 2, headTurn: 0.4, brow: 0.55, browAngle: -0.15, eyeOpen: 1.0, smile: 0.55 };
@@ -97,7 +97,7 @@ export const S54AnyoneOutThere: React.FC = () => {
     { frame: 18, value: C(0.16, 1090, 590), preset: "TACTILE_WEIGHT" },
     { frame: L(W15.and) - 6, value: C(0.3, 1020, 600), preset: "TACTILE_WEIGHT" },
     { frame: L(W15.is) - 8, value: C(0.36, 1170, 520), preset: "TACTILE_WEIGHT" },
-    { frame: L(W15.best) - 4, value: CB(1.35, MOUTH.x - 30, MOUTH.y + 10), preset: "TACTILE_WEIGHT" },
+    { frame: L(W15.point) + 8, value: CB(1.35, MOUTH.x - 20, MOUTH.y + 20), preset: "TACTILE_WEIGHT" },
   ]);
 
   const fill = interpolate(frame, [0, L(W15.done) + 4], [0.86, 1], clamp);

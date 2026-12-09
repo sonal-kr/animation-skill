@@ -61,7 +61,7 @@ export const S58EarthLooksEmpty: React.FC = () => {
           </g>
           {/* Earth: a pale-blue dot beside the star */}
           {earthPop > 0.01 ? (
-            <g transform={`translate(${star.x + 92} ${star.y - 26}) scale(${earthPop})`}>
+            <g transform={`translate(${star.x + 170} ${star.y - 50}) scale(${earthPop})`}>
               <circle r={22} fill="#7FB8FF" opacity={0.25} />
               <circle r={9} fill="#7FB8FF" />
               <text x={20} y={-18} fontFamily={FONT} fontWeight={900} fontSize={34} fill="#CFE6FF">
@@ -103,7 +103,7 @@ export const S58EarthLooksEmpty: React.FC = () => {
       </DepthLayer>
       <DepthLayer depth="overlayFx" parallax={0}>
         {stamp > 0.01 ? (
-          <div style={{ position: "absolute", left: 790, top: 560, transform: `translate(-50%, -50%) rotate(-9deg) scale(${2.2 - 1.2 * Math.min(1, stamp)})`, opacity: Math.min(1, stamp * 2), fontFamily: FONT, fontWeight: 900, fontSize: 150, letterSpacing: "0.12em", color: "#E0303A", border: "14px solid #E0303A", borderRadius: 30, padding: "0 50px", background: "rgba(255,243,222,0.12)", textShadow: "0 0 30px rgba(224,48,58,0.4)" }}>
+          <div style={{ position: "absolute", left: 790, top: 790, transform: `translate(-50%, -50%) rotate(-9deg) scale(${2.2 - 1.2 * Math.min(1, stamp)})`, opacity: Math.min(1, stamp * 2), fontFamily: FONT, fontWeight: 900, fontSize: 120, letterSpacing: "0.12em", color: "#E0303A", border: "14px solid #E0303A", borderRadius: 30, padding: "0 50px", background: "rgba(255,243,222,0.12)", textShadow: "0 0 30px rgba(224,48,58,0.4)" }}>
             EMPTY
           </div>
         ) : null}

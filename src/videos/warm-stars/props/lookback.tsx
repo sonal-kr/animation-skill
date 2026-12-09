@@ -79,7 +79,7 @@ export const SightCone: React.FC<{ a: { x: number; y: number }; b: { x: number; 
 
 // ─── her best telescope: an observatory on the skyline in her window ──────────
 /** in background-layer coords (same space as AlienWindow) */
-export const DOME = { x: AWIN.x + AWIN.w - 96, y: AWIN.y + AWIN.h - 30, r: 54 };
+export const DOME = { x: AWIN.x + 150, y: AWIN.y + AWIN.h - 26, r: 66 };
 /** where the tube's mouth ends up (for the camera / zDive), for a given aim 0..1 */
 export const domeMouth = (aim: number) => {
   const a = ((-20 - 45 * aim) * Math.PI) / 180;
@@ -223,7 +223,7 @@ export const TileGrid: React.FC<{ frame: number; gold: number; grid: number; hot
           <circle cx={x} cy={y} r={r} />
         </clipPath>
         <pattern id="te-grid" x={x} y={y} width={TILE} height={TILE} patternUnits="userSpaceOnUse">
-          <rect x={0} y={0} width={TILE} height={TILE} fill="none" stroke="#3A1A08" strokeWidth={stroke} opacity={0.65} />
+          <rect x={0} y={0} width={TILE} height={TILE} fill="none" stroke="#FFD24A" strokeWidth={stroke} opacity={0.85} />
         </pattern>
         <radialGradient id="te-gold" cx="30%" cy="35%" r="80%">
           <stop offset="0" stopColor="#FFF3B0" />
@@ -232,7 +232,7 @@ export const TileGrid: React.FC<{ frame: number; gold: number; grid: number; hot
         </radialGradient>
       </defs>
       <g clipPath="url(#te-disc)">
-        <circle cx={x} cy={y} r={r} fill="url(#te-gold)" opacity={0.62 * gold} />
+        <circle cx={x} cy={y} r={r} fill="url(#te-gold)" opacity={0.2 * gold} />
         {grid > 0.01 ? <rect x={x - r} y={y - r} width={2 * r} height={2 * r} fill="url(#te-grid)" opacity={grid} /> : null}
       </g>
       {hot > 0.01 ? (

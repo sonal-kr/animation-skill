@@ -34,7 +34,7 @@ const P0 = 1.33;
 export const S56_STAR_PATH = circlePath(960, 540, STAR.r * Math.exp(0.9 * P0));
 export const S56_FOCUS = { x: 0.5, y: 0.5 };
 
-const EAGER: PoseParams = { ...POSES.idle, armL: 34, foreL: 118, armR: 34, foreR: 118, lean: 7, headTilt: 4, headTurn: 0.3, brow: 0.6, browAngle: -0.35, eyeOpen: 1.0, smile: 0.8 };
+const EAGER: PoseParams = { ...POSES.idle, armL: 34, foreL: 118, armR: 34, foreR: 118, lean: 7, headTilt: 4, headTurn: 0.3, brow: 0.7, browAngle: -0.1, eyeOpen: 1.05, smile: 0.85 };
 const SQUINT: PoseParams = { ...POSES.idle, armL: 12, foreL: 40, armR: 40, foreR: 60, lean: 9, headTilt: 6, headTurn: 0.45, brow: 0.2, browAngle: -0.2, eyeOpen: 0.6, smile: 0.2 };
 
 export const S56LetsSee: React.FC = () => {
@@ -87,7 +87,7 @@ export const S56LetsSee: React.FC = () => {
         </OpenLaptop>
       </DepthLayer>
       <DepthLayer depth="overlayFx" parallax={0}>
-        <KineticWrapper delay={L(W15.normal) - 4} preset="HEAVY_SLAM" style={{ left: 960, top: 170 }} origin="50% 50%" from={{ x: 0, y: -30 }}>
+        <KineticWrapper delay={L(W15.normal) - 4} preset="HEAVY_SLAM" style={{ left: 960, top: 960 }} origin="50% 50%">
           <div style={{ transform: "translate(-50%, -50%)" }}>
             <Chip text="a normal star" size={50} color="#2A0E44" bg="#FFE36A" style={{ textTransform: "none" }} />
           </div>

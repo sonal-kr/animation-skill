@@ -27,7 +27,7 @@ const C3 = { x: -2600, y: 560 };
 /** the Sun on screen at the end (morph source) */
 export const S57_SUN_PATH = circlePath(960 + (SUN.x - C3.x) * K3, 540 + (SUN.y - C3.y) * K3, SUN.r * K3);
 /** 3.828 × 10^26 W, with humanity's 2 × 10^13 W landing at index 17 */
-const DIGITS = "382,800,000,000,020,000,000,000,000 W";
+const DIGITS = "382,800,000,000,020,000,000,000,000 W";
 const HI_AT = 17;
 
 export const S57ARoundingError: React.FC = () => {
@@ -99,14 +99,14 @@ export const S57ARoundingError: React.FC = () => {
             </svg>
           ) : null}
           <EarthMarble x={TEARTH.x} y={TEARTH.y} r={TEARTH.r} spin={frame * 0.0006} />
-          <TileGrid frame={frame} gold={1} grid={gridO} hot={1} stroke={Math.min(1.2, 1.4 / K)} />
+          <TileGrid frame={frame} gold={1} grid={gridO} hot={1} stroke={Math.min(0.5, 1.3 / K)} />
         </div>
         {/* a ring round the one red tile once it's tiny */}
         {pin > 0.01 ? (
           <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: pin }}>
             <circle cx={hotS.x} cy={hotS.y} r={Math.max(26, TILE * K * 2.2)} fill="none" stroke="#FFF3DE" strokeWidth={5} />
             <line x1={hotS.x - 30} y1={hotS.y - 30} x2={hotS.x - 130} y2={hotS.y - 150} stroke="#FFF3DE" strokeWidth={5} strokeLinecap="round" />
-            <text x={hotS.x - 140} y={hotS.y - 166} textAnchor="end" fontFamily={FONT} fontWeight={900} fontSize={38} fill="#FFF3DE">
+            <text x={hotS.x - 140} y={hotS.y - 166} textAnchor="end" fontFamily={FONT} fontWeight={900} fontSize={48} fill="#FFF3DE">
               us
             </text>
           </svg>
@@ -130,7 +130,7 @@ export const S57ARoundingError: React.FC = () => {
             <LongNumber digits={DIGITS} hiAt={HI_AT} hi={1} add={add} round={round} size={50} color="#FFF3DE" />
           </div>
         ) : null}
-        <KineticWrapper delay={L(W15.error) - 4} preset="HEAVY_SLAM" style={{ left: 1420, top: 790 }} origin="50% 50%">
+        <KineticWrapper delay={L(W15.error) - 4} preset="HEAVY_SLAM" style={{ left: 1440, top: 700 }} origin="50% 50%">
           <div style={{ transform: "translate(-50%, -50%) rotate(-8deg)", fontFamily: FONT, fontWeight: 900, fontSize: 52, letterSpacing: "0.06em", textTransform: "uppercase", color: "#E0303A", border: "7px solid #E0303A", borderRadius: 16, padding: "4px 24px", background: "rgba(255,243,222,0.92)" }}>
             rounding error
           </div>

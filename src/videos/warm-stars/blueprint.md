@@ -856,3 +856,63 @@ on "there", an accelerating rise under the crash zoom and a shimmering C-major b
 "Not aliens", a lazy swung bass and a "chomp" button; a bright Bb add9 daylight pad with a ripple as the dishes turn; a
 cool D-minor(9) wash with sonar pings, a sparkle for the jets, page stabs for 2025 / 2026, three bells for the galaxies,
 ending on an unresolved suspended chord for Part 15. SFX: library + existing synthesized ones (servo, scan, ping, …).
+
+## Part 15 arc (594.90 – 640.52 s · global 35694 – 38431 · comp `WarmStars-P15`) — built directly (user: no storyboard review)
+Part 14 approved 2026-12-09. Cut in the 0.31 s pause after "…By our own test, Earth looks empty." (640.36 → 640.67);
+Part 16 opens on her "So they'd scroll right past us?" (her catalogue card for our Sun, stamped EMPTY, is on screen).
+Through-line: **an honest open question (three still warm, probably natural) → reverse the search (her telescope,
+our Sun) → the numbers (one tile in 10,000; a rounding error next to the Sun) → the verdict (by our own test, empty)**.
+S53 keeps running as the tail (`Sequence from={-P14.S53.duration}`; S53 got Part 15 keys, all after its Part 14 end, and
+its map transforms only switch on after that frame, so Part 14 renders unchanged).
+
+| scene | frames (global) | seconds | emotion | world mode | camera grammar | exit |
+|---|---|---|---|---|---|---|
+| S53 tail | 35694 – 36590 | 594.90 – 609.83 | honest doubt → play | voidNight | drift onto the three → pull back to Sun + her star → push into her star | zDive(her star) |
+| S54 Anyone Out There | 36564 – 37064 | 609.40 – 617.73 | content → curious → mischief | labViolet | tight on her red star → pull back wide → small push → push past her onto the dome | zDive(telescope mouth) |
+| S55 A Small Yellow Star | 37038 – 37282 | 617.30 – 621.37 | search → find → warmth | voidNight | POV fast slew (streaks) braking → lock → slow push | matchMorph(yellow star → laptop star) |
+| S56 Let's See | 37258 – 37466 | 620.97 – 624.43 | glee → squint | labViolet | locked on laptop → snap pull back → push into the screen | zDive(laptop) |
+| S57 A Rounding Error | 37440 – 38100 | 624.00 – 635.00 | tiny → tinier → comic | lavaHeat | one continuous log-zoom out (×56 → ×0.1) | matchMorph(Sun → card star) |
+| S58 Earth Looks Empty | 38076 – 38431 (→ Part 16) | 634.60 – 640.52 | verdict | magentaPlasma | locked-off card, slow push | (continues in Part 16) |
+
+Self-critique (rounds, rejected versions in brackets):
+- **S53 tail** [a new "unexplained" scene: throws away the map the audience just learned; a big "?" over the map:
+  generic] → stay on S40's map: the explained four dim, the camera drifts onto the three, their halos swell, a "?"
+  pops on each; "probably something natural we haven't spotted yet" is a magnifier that sweeps them and finds
+  nothing; the second "Probably." is the chip wobbling like a shrug. "Flip the telescope around" is literal and
+  readable: a brass telescope pops on the Sun aimed at the three (cyan cone), tumbles end over end along an arc to HER
+  star ~900 light years out (the number from Part 1, bracketed) and lands aimed back at the Sun (coral cone). [Rejected:
+  spinning the telescope in place — a 180° turn on the Sun only points it at empty sky, not "them looking at us".]
+- **S54** [S25's crane down/up again; an exterior of her house (S21)] → open tight on her red star with the finished
+  swarm, pull back: laptop SWARM 100 %, hands behind her head ("done"); hand to chin ("curious"); she leans to the
+  window ("anyone else out there?"); she taps the laptop and out on the skyline an observatory dome turns, its shutters
+  part and a tube rises — her best telescope lives in her window, so the home-lab rule holds.
+- **S55** [S50's round probe viewfinder + crash zoom: same grammar a part ago] → her own lavender HUD and a fast slew:
+  a field of mostly red stars (red dwarfs are three in four) streaks past and brakes on the one small yellow star;
+  brackets close, YELLOW · SMALL, then "ours".
+- **S56** [her line over the telescope view: home-lab rule; a plain seated reaction] → the star morphs onto her
+  laptop, snap pull back to her leaning in, rubbing her hands, grinning (own arm/brow track during her line); a scan
+  line and "a normal star" tag, she squints; push back into the screen.
+- **S57** [a bar chart 20 trillion vs 174 quadrillion: unreadable bars; a pie chart: a sliver no one can see] → one
+  continuous zoom out: a single red tile → one tile of 10,000 equal tiles of sunlight over Earth's disc (tile size set
+  so the disc holds exactly 10,000) → Earth a dot beside the Sun. "Rounding error" is literal: the Sun's output as a
+  27-digit number, our 20 trillion rolls in as a red "2" deep in the zeros and rounds back to 0. Note: real figures put
+  our heat at ≈ 0.012–0.016 % of the sunlight reaching Earth, a touch above the voiceover's "less than a hundredth of a
+  percent", so the chip says "≈ 0.01 %" (honest, and still matches the voice).
+- **S58** [stamp EMPTY on Earth itself: we never see Earth at that distance] → HER catalogue card for the small yellow
+  star with S40's dashed "expected" ring and no halo; her readout ✗ swarm · none, ✗ warm glow · none; "by our own test"
+  = S30's fingerprint card slides over the star — no match; "Earth" pops as a pale-blue dot, then EMPTY slams across.
+
+Fingerprints: S54 `labViolet · tight window → pull back → push past her into the window · alien-sky window (swarm done), laptop SWARM 100 %, observatory dome on the skyline · centre-left/right · zDive(telescope)`
+· S55 `voidNight · POV slew braking → lock → push · lavender HUD frame, red star field, small yellow star, brackets · centre/none · matchMorph(star → laptop)`
+· S56 `labViolet · laptop lock → snap pull back → push into screen · laptop SunCard + scan, hand rub · centre-right/mid · zDive`
+· S57 `lavaHeat · continuous log-zoom out · 10,000-tile sunlit Earth, red tile "us", Sun + light, 27-digit number, stamp · centre → left/bottom · matchMorph(Sun → card star)`
+· S58 `magentaPlasma · locked-off card, slow push · SunCard ×2.6, her readout ✗✗, fingerprint template, Earth dot, EMPTY stamp · centre-left/right · continues (Part 16)`.
+S54 and S56 share mode + set (home-lab rule), never grammar; S53 tail and S55 share voidNight and nothing else (map zoom vs POV slew).
+Sound: bed 15 "Looking Back" (`scripts/compose-warm-stars-audio-p15.mjs`): Part 14's open Gsus sinks into an unsettled
+E-minor(add9), three bells for the "?" tags, a questioning rising pluck for "probably" and a wobbling one for the
+second; a tumbling run under the flip landing on bright D major; a settled A-major glow for "swarm done", A-lydian for
+"curious", a lonely high bell for "anyone out there", stepped plucks as the dome turns; a braking run, a lock ping and
+a warm C-major chord + bell for "ours"; a bouncy pizzicato for her line and a flat C chord for "normal"; a tight single
+red-note pulse for the tile, widening fifths for the pull back, a huge E-major chord for the Sun and a comic descending
+pluck for "rounding error"; two dull low "nope" notes, an open fifth for "our own test", a soft thud and an unresolved
+A-minor(add9) left open for Part 16. SFX: library + existing synthesized ones; no new files.

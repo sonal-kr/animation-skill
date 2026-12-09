@@ -103,7 +103,7 @@ export const S53SeveralMore: React.FC = () => {
   const scopeAng = ang0 + (450 - ang0) * fp;
   const lift = Math.sin(fp * Math.PI);
   const rad = (scopeAng * Math.PI) / 180;
-  const sit = 44 * (1 - lift);
+  const sit = 76 * (1 - lift);
   const scope = { x: sunS.x + (herS.x - sunS.x) * fp + 170 * lift + Math.cos(rad) * sit, y: sunS.y + (herS.y - sunS.y) * fp + Math.sin(rad) * sit };
   const coneOut = interpolate(frame, [L(W15.so), L(W15.so) + 24, L(W15.flip) - 6, L(W15.flip) + 8], [0, 1, 1, 0], clamp);
   const coneBack = interpolate(frame, [L(W15.aroundEnd) - 4, L(W15.back) + 14], [0, 1], clamp);
@@ -207,7 +207,7 @@ export const S53SeveralMore: React.FC = () => {
               <>
                 <line x1={sunS.x - 104} y1={herS.y} x2={sunS.x - 76} y2={herS.y} stroke="#D8CCFF" strokeWidth={4} strokeLinecap="round" />
                 <line x1={sunS.x - 104} y1={sunS.y} x2={sunS.x - 76} y2={sunS.y} stroke="#D8CCFF" strokeWidth={4} strokeLinecap="round" />
-                <text x={sunS.x - 112} y={(sunS.y + herS.y) / 2 + 12} textAnchor="end" fontFamily={FONT} fontWeight={900} fontSize={34} fill="#D8CCFF">
+                <text x={sunS.x - 112} y={herS.y + 56} textAnchor="end" fontFamily={FONT} fontWeight={900} fontSize={34} fill="#D8CCFF">
                   900 light years
                 </text>
               </>
