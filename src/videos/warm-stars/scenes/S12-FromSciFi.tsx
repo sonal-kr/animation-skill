@@ -119,7 +119,7 @@ export const S12FromSciFi: React.FC = () => {
         <PulpBook x={book.x} y={book.y} tilt={bookTilt} frame={frame} />
         <Thumbs a={{ x: book.x - BOOK.w / 2 + 6, y: mid.y - 4 }} b={{ x: book.x + BOOK.w / 2 - 6, y: mid.y - 4 }} />
         <Desk />
-        <Radio frame={frame} staticAmp={0.3} antennaTilt={62} />
+        <Radio frame={frame} staticAmp={0.3} antennaTilt={70} />
         <DeskStuff frame={frame} />
         <ThermalCam x={CAM_REST.x} y={CAM_REST.y} s={0.46} rot={-12} />
         {phoneLit > 0.01 ? <Glow x={1563} y={818} radius={50} color="#2FD5C8" core="#E8FFFB" intensity={0.7 * phoneLit} halo={2.5} /> : null}
