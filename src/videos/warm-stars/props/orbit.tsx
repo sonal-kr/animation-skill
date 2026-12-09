@@ -121,7 +121,7 @@ export const TrussWing: React.FC<{ a: { x: number; y: number }; b: { x: number; 
   const dy = b.y - a.y;
   const len = Math.hypot(dx, dy);
   const ang = (Math.atan2(dy, dx) * 180) / Math.PI;
-  const panel = "#2A1270";
+  const panel = "#2F4FC8";
   return (
     <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
       <g transform={`translate(${a.x} ${a.y}) rotate(${ang})`}>
@@ -135,10 +135,10 @@ export const TrussWing: React.FC<{ a: { x: number; y: number }; b: { x: number; 
           <g key={sd} transform={`translate(${len - 140} ${sd * 30})`}>
             <rect x={0} y={sd > 0 ? 0 : -wing} width={120} height={wing} rx={12} fill={panel} />
             {Array.from({ length: Math.floor(wing / 34) }, (_, i) => (
-              <line key={i} x1={6} x2={114} y1={(sd > 0 ? 0 : -wing) + 17 + i * 34} y2={(sd > 0 ? 0 : -wing) + 17 + i * 34} stroke="#6A3BE0" strokeWidth={4} opacity={0.8} />
+              <line key={i} x1={6} x2={114} y1={(sd > 0 ? 0 : -wing) + 17 + i * 34} y2={(sd > 0 ? 0 : -wing) + 17 + i * 34} stroke="#8FB4FF" strokeWidth={4} opacity={0.75} />
             ))}
-            <line x1={60} x2={60} y1={sd > 0 ? 4 : -wing + 4} y2={sd > 0 ? wing - 4 : -4} stroke="#6A3BE0" strokeWidth={4} opacity={0.8} />
-            <rect x={8} y={(sd > 0 ? 0 : -wing) + 8} width={40} height={wing - 16} rx={10} fill="#8A5BF0" opacity={0.18 + 0.08 * Math.sin(frame / 40 + sd + (flip ? 2 : 0))} />
+            <line x1={60} x2={60} y1={sd > 0 ? 4 : -wing + 4} y2={sd > 0 ? wing - 4 : -4} stroke="#8FB4FF" strokeWidth={4} opacity={0.75} />
+            <rect x={8} y={(sd > 0 ? 0 : -wing) + 8} width={40} height={wing - 16} rx={10} fill="#BFD4FF" opacity={0.16 + 0.08 * Math.sin(frame / 40 + sd + (flip ? 2 : 0))} />
           </g>
         ))}
       </g>
