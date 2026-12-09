@@ -173,7 +173,7 @@ export const LightRide: React.FC<{
         const z = D + NEAR - (dist - p.d0);
         if (dist < p.d0 || z <= 0.35 || z > D + NEAR) return null;
         const at = P(p.X, p.Y, z);
-        const fade = Math.min(1, (D + NEAR - z) / 2.4) * Math.min(1, (z - 0.35) / 0.35);
+        const fade = Math.min(1, (D + NEAR - z) / 2.4) * Math.min(1, (z - 0.45) / (p.kind === "star" ? 0.9 : 0.5));
         if (p.kind === "cloud") {
           const r = (p.R * F) / z;
           return <circle key={i} cx={at.x} cy={at.y} r={r} fill={`url(#pass-${i})`} opacity={fade} />;
@@ -182,7 +182,7 @@ export const LightRide: React.FC<{
         const tail = P(p.X, p.Y, Math.min(D + NEAR, z + Math.max(0.05, speed) * 9));
         return (
           <g key={i} opacity={fade}>
-            <line x1={at.x} y1={at.y} x2={tail.x} y2={tail.y} stroke={rgba(p.color, 0.55)} strokeWidth={Math.max(3, r * 0.2)} strokeLinecap="round" />
+            <line x1={at.x} y1={at.y} x2={tail.x} y2={tail.y} stroke={rgba(p.color, 0.4)} strokeWidth={Math.min(10, Math.max(3, r * 0.08))} strokeLinecap="round" />
             <circle cx={at.x} cy={at.y} r={r} fill={`url(#pass-${i})`} />
           </g>
         );
