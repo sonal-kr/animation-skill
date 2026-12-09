@@ -518,13 +518,12 @@ Self-critique (rounds, rejected versions in brackets):
   the lavender hump morphing into her silhouette — reads as "this curve is you".
 - **S28** [the graph pulled back out of her laptop screen: the laptop faces her, so it needs a reverse angle and a back-view
   rig; a thermal-viewfinder tour of the room: S08 did exactly that] → front view of her lab, back to the night-city window
-  of Part 3 (she is "you" here, not the alien engineer). She glows (warm aura + the SAME long waves as S27's collector — one
-  period, one gradient — so "same wavelength" is shown, not labelled). Her line gets her own gestures: she looks down at
+  of Part 3 (she is "you" here, not the alien engineer). She glows (a warm outline glow + heat ripples, with one chip: "all glow at ≈ 10 µm"). Her line gets her own gestures: she looks down at
   her glowing self, laughs, lifts a tiny swarm on her palm ("an alien megastructure… would glow"), hand to chest ("like
   me?"). The narrator's list is a cascade of three glows: her, her dog popping up beside her chair with paws on the desk
   (the dog lived only in thermal in S08; now in colour), and the coffee mug she is holding (hottest, steaming). Round 2:
   hands at desk height are hidden by the radio and laptop (they sit between us and her) → mug at chin height, palm raised
-  above the laptop line, dog in the gap right of her shoulder.
+  above the laptop line, dog in the gap right of her shoulder. Round 3 (stills): wavy rays off her head read as hair/noodles → heat **ripples** pulsing out behind each glower (Part 3's heat language) plus a glow hugging her outline; the long raised reach → a waiter's palm (elbow out, forearm up); chip moved off the whiteboard to the bare wall above her.
 - **S29** [her thermal camera pointed out of her window: a handheld can't see a swarm 1,000 light-years away; S26's
   eyepiece again: same grammar two scenes back; a doctor-and-patient star with a face: breaks the toy-machine style] →
   the swarm as people picture it (gold rings, glints, blinking beacons, a sweep of light), then the frame itself becomes
@@ -532,7 +531,7 @@ Self-critique (rounds, rejected versions in brackets):
   — the glitter simply isn't in it, only heat bands — and the camera pulls back to one star. "Fever" is literal hospital
   language: a fever thermometer shoots red, the HUD flashes FEVER, the halo throbs. "Too dim / warm glow it shouldn't
   have" are two vital signs (VISIBLE under its mark, INFRARED far over), plus the core shrinking inside a dashed "normal"
-  ring and the halo swelling.
+  ring and the halo swelling. Round 2 (stills): the rings read as a bead necklace → four denser rings of bigger collectors, brighter glints, a gold haze; the heat bands were lumpy → rounder.
 - **S30** [a spectrum with a dip and a bump: correct but abstract, and the video already spent S27 on graphs; a detective
   wall with red string: too much new set for 4 s] → the fever halo's heat bands become fingerprint ridges round the star
   (same shape language, so "that's the fingerprint" is seen as a transformation, not a cut-in), on an evidence card with
@@ -541,7 +540,7 @@ Self-critique (rounds, rejected versions in brackets):
   sunshade, gold-foil bus, tall solar panel) slams in over Earth's limb with "IRAS · 1983"; on "mapped the infrared sky" it
   swings aside and its scan line paints the all-sky oval — Milky Way blazing, the zodiacal S, hundreds of sources.
 
-Fingerprints: S28 `labViolet · morph arrival close → stepped pull-back to a three-glow medium · her + dog + coffee radiating the collector's heat waves, palm swarm · centre → centre-right triad/mid · whip(up)`
+Fingerprints: S28 `labViolet · morph arrival close → stepped pull-back to a three-glow medium · her + dog + coffee glowing with heat ripples, palm swarm · centre → centre-right triad/mid · whip(up)`
 · S29 `magentaPlasma · frame-becomes-camera HUD clamp → IR wipe → pull-back to one star · glittering swarm → feverish heat-band star, fever thermometer, VISIBLE/INFRARED vitals · centre/none · matchMorph(fever halo → fingerprint)`
 · S30 `voidNight · insert → card to corner → search hops + decades rail → satellite slam with a map painting behind · fingerprint card, IRAS over Earth's limb, all-sky infrared oval · centre → right-low/curved · continues (Part 10)`.
 S28 shares mode + set with S25 (home-lab rule), never its grammar; S29, S30 share nothing with S26–S28 beyond a mode.

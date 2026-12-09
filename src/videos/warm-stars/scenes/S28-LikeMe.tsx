@@ -160,6 +160,9 @@ export const S28_BUST_PATH = (() => {
 })();
 
 const DOG = { x: 1018, y: 744 };
+/** the warm outline glow every glower gets (0..1) */
+const glowF = (g: number) =>
+  g <= 0.01 ? "none" : `drop-shadow(0 0 ${10 + 8 * g}px rgba(255,170,80,${(0.35 + 0.5 * g).toFixed(3)})) drop-shadow(0 0 ${26 + 20 * g}px rgba(240,78,90,${(0.25 + 0.45 * g).toFixed(3)}))`;
 const SKIN = skin("peach");
 
 export const S28LikeMe: React.FC = () => {
@@ -225,7 +228,7 @@ export const S28LikeMe: React.FC = () => {
         <HeatRipples cx={LEAD_AT.x} cy={pts.neck.y + 10} r0={150} r1={470} frame={frame} o={0.75 * herRays} squash={0.92} />
         <Chair x={LEAD_AT.x} />
         <Glow x={LEAD_AT.x} y={pts.neck.y + 30} radius={150} color="#F04E5A" core="#FFB45A" intensity={0.35 + 0.45 * herGlow} halo={2.4} />
-        <div style={{ position: "absolute", inset: 0, filter: `drop-shadow(0 0 ${10 + 8 * herGlow}px rgba(255,170,80,${(0.35 + 0.5 * herGlow).toFixed(3)})) drop-shadow(0 0 ${26 + 20 * herGlow}px rgba(240,78,90,${(0.25 + 0.45 * herGlow).toFixed(3)}))` }}>
+        <div style={{ position: "absolute", inset: 0, filter: glowF(herGlow) }}>
           <ExperiencerCharacter id="viewer" x={LEAD_AT.x} y={LEAD_AT.y} height={LEAD_AT.h} look={LEAD as CharacterLook} rim="#FF9A3A" drive={drive} lookAt={lookAt} />
         </div>
         <Headphones head={pts.head} headR={pts.headR} tilt={pts.tilt} down={1} neck={pts.neck} />
@@ -235,7 +238,9 @@ export const S28LikeMe: React.FC = () => {
         {/* her dog, behind the desk beside her chair */}
         {dogGlow > 0.01 ? <Glow x={DOG.x} y={DOG.y + 10} radius={90} color="#F04E5A" core="#FFB45A" intensity={0.3 + 0.4 * dogGlow} halo={2.2} /> : null}
         <HeatRipples cx={DOG.x} cy={DOG.y} r0={70} r1={250} frame={frame + 20} o={0.8 * dogGlow} width={6} />
-        {pop > 0.01 ? <DogHead x={DOG.x} y={DOG.y} s={0.95} pop={Math.min(1.08, pop)} tilt={dogTilt} earLag={earLag} tongue={prog(L(W9.dog) + 10, L(W9.dog) + 24)} blink={dogBlink} /> : null}
+        <div style={{ position: "absolute", inset: 0, filter: glowF(dogGlow) }}>
+          {pop > 0.01 ? <DogHead x={DOG.x} y={DOG.y} s={0.95} pop={Math.min(1.08, pop)} tilt={dogTilt} earLag={earLag} tongue={prog(L(W9.dog) + 10, L(W9.dog) + 24)} blink={dogBlink} /> : null}
+        </div>
         <Desk />
         <Radio frame={frame} staticAmp={0.15} antennaTilt={70} />
         <DeskStuff frame={frame} noMug />
@@ -243,12 +248,13 @@ export const S28LikeMe: React.FC = () => {
         <DogPaws x={DOG.x} deskY={DESK_Y} s={0.95} pop={pop} />
         {/* her mug, held up; her hand over it */}
         <Glow x={mug.x} y={mug.y} radius={70} color="#FF9A3A" core="#FFF3B0" intensity={0.25 + 0.6 * mugGlow * (0.85 + 0.15 * Math.sin(frame / 8))} halo={2.4} />
-        <HandMug x={mug.x} y={mug.y} s={0.78} frame={frame} heat={mugGlow} />
+        <div style={{ position: "absolute", inset: 0, filter: glowF(0.4 + 0.6 * mugGlow) }}>
+          <HandMug x={mug.x} y={mug.y} s={0.78} frame={frame} heat={mugGlow} />
+        </div>
         <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
           <circle cx={pts.handL.x} cy={pts.handL.y} r={pts.scale * 16} fill={SKIN.base} />
           <circle cx={pts.handL.x - 4} cy={pts.handL.y - 4} r={pts.scale * 7} fill={SKIN.light} opacity={0.6} />
         </svg>
-                <HeatRipples cx={mug.x} cy={mug.y} r0={50} r1={150} frame={frame + 40} o={0.85 * prog(L(W9.warm) - 8, L(W9.warm) + 12)} width={5} count={2} period={60} />
       </DepthLayer>
       <DepthLayer depth="overlayFx" parallax={0}>
         <KineticWrapper delay={L(W9.like2) - 2} preset="SNAPPY_POP" style={{ left: 880, top: 112 }} origin="50% 50%" from={{ x: 0, y: -20 }}>
