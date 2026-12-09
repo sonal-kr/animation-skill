@@ -85,9 +85,9 @@ export const ReplyPaper: React.FC<{ s: number; fig: number; stamp: number; frame
         {/* the stamp */}
         {st > 0.01 ? (
           <g transform={`translate(10 -30) rotate(-9) scale(${2.2 - 1.2 * st})`} opacity={clamp01(st * 2)}>
-            <rect x={-230} y={-52} width={460} height={104} rx={20} fill="none" stroke="#E0303A" strokeWidth={10} />
+            <rect x={-250} y={-52} width={500} height={104} rx={20} fill="none" stroke="#E0303A" strokeWidth={10} />
             <text x={0} y={17} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={50} fill="#E0303A" letterSpacing="0.05em">
-              ⚠ SNEAKY PROBLEM
+              SNEAKY PROBLEM
             </text>
           </g>
         ) : null}
@@ -136,7 +136,7 @@ export const LetterTag: React.FC<{ x: number; y: number; s: number; text: string
  * blazing core. `heat` 0..1 shifts it to the heat colour code (blazing in infrared); `r` = half length.
  * Drawn inside an <svg>; use <HotDogGalaxySvg> for a standalone layer.
  */
-export const HotDogGalaxy: React.FC<{ x: number; y: number; r: number; rot?: number; heat?: number; o?: number; id: string; frame?: number }> = ({ x, y, r, rot = 0, heat = 0, o = 1, id, frame = 0 }) => {
+export const HotDogGalaxy: React.FC<{ x: number; y: number; r: number; rot?: number; heat?: number; o?: number; id: string; frame?: number; coreO?: number }> = ({ x, y, r, rot = 0, heat = 0, o = 1, id, frame = 0, coreO = 1 }) => {
   if (r < 0.5 || o <= 0.01) return null;
   const disc = mix("#F2A65A", HEAT_STOPS[5], heat);
   const discEdge = mix("#C9683A", HEAT_STOPS[4], heat);
@@ -153,6 +153,11 @@ export const HotDogGalaxy: React.FC<{ x: number; y: number; r: number; rot?: num
           <stop offset="0" stopColor={halo} stopOpacity={0.55 + 0.3 * heat} />
           <stop offset="0.55" stopColor={halo} stopOpacity={0.18 + 0.15 * heat} />
           <stop offset="1" stopColor={halo} stopOpacity={0} />
+        </radialGradient>
+        <radialGradient id={`${id}-core`}>
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity={0.9} />
+          <stop offset="0.35" stopColor={core} stopOpacity={0.75} />
+          <stop offset="1" stopColor={core} stopOpacity={0} />
         </radialGradient>
         <radialGradient id={`${id}-disc`} cx="50%" cy="45%" r="55%">
           <stop offset="0" stopColor={core} />
@@ -180,8 +185,7 @@ export const HotDogGalaxy: React.FC<{ x: number; y: number; r: number; rot?: num
         opacity={0.6}
       />
       {/* the buried core peeks through */}
-      <ellipse rx={r * 0.16} ry={ry * 0.5} fill={core} opacity={0.55 + 0.45 * heat} />
-      <ellipse rx={r * 0.07} ry={ry * 0.26} fill="#FFFFFF" opacity={0.4 + 0.6 * heat} />
+      <ellipse rx={r * 0.2} ry={ry * 0.62} fill={`url(#${id}-core)`} opacity={(0.55 + 0.45 * heat) * coreO} />
     </g>
   );
 };

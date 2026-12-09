@@ -76,7 +76,16 @@ const BROWNS = ["#4A1E18", "#5E2A1E", "#6E3424", "#3A1614"];
 export const DustCocoon: React.FC<{ arrive: (i: number) => number; frame: number; mode: "color" | "vis" | "heat"; glow?: number }> = ({ arrive, frame, mode, glow = 0 }) => {
   const R = COCOON_R;
   return (
-    <svg width={1920} height={1080} style={SVG}>
+    <svg width={1920} height={1080} style={{ ...SVG, filter: mode === "heat" ? "blur(3px)" : "blur(1.6px)" }}>
+      {mode !== "heat" ? (
+        <defs>
+          <radialGradient id={`bc-haze-${mode}`}>
+            <stop offset="0" stopColor={mode === "vis" ? "#170C10" : "#5E2A1E"} stopOpacity={0.9} />
+            <stop offset="1" stopColor={mode === "vis" ? "#170C10" : "#5E2A1E"} stopOpacity={0} />
+          </radialGradient>
+        </defs>
+      ) : null}
+      {mode !== "heat" ? <ellipse cx={CORE.x} cy={CORE.y} rx={R * 1.5 * Math.min(1, arrive(10))} ry={R * 1.3 * Math.min(1, arrive(10))} fill={`url(#bc-haze-${mode})`} /> : null}
       {mode === "heat" ? (
         <defs>
           <radialGradient id="bc-heat">

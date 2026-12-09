@@ -37,7 +37,7 @@ const FIELD: Gal[] = Array.from({ length: 120 }, (_, i) => {
 const DOGS_AROUND: Gal[] = [
   { X: -620, Y: -300, Z: 3500, r: 130, rot: 18, tilt: 1, kind: 0, hue: 0, dog: true, late: false },
   { X: 700, Y: 260, Z: 3700, r: 120, rot: -22, tilt: 1, kind: 0, hue: 0, dog: true, late: false },
-  { X: 520, Y: -360, Z: 4600, r: 140, rot: 8, tilt: 1, kind: 0, hue: 0, dog: true, late: false },
+  { X: 900, Y: -420, Z: 4600, r: 140, rot: 8, tilt: 1, kind: 0, hue: 0, dog: true, late: false },
   { X: -760, Y: 330, Z: 4300, r: 140, rot: -10, tilt: 1, kind: 0, hue: 0, dog: true, late: false },
   { X: -60, Y: 700, Z: 5200, r: 150, rot: 26, tilt: 1, kind: 0, hue: 0, dog: true, late: false },
   { X: 1500, Y: -120, Z: 5600, r: 160, rot: -30, tilt: 1, kind: 0, hue: 0, dog: true, late: false },

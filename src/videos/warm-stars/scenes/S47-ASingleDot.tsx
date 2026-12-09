@@ -135,7 +135,7 @@ export const S47ASingleDot: React.FC = () => {
                   </radialGradient>
                 </defs>
                 {halo > 0.01 ? <circle cx={960} cy={540} r={haloR * pulse} fill="url(#s47-halo)" opacity={Math.min(1, halo * 1.4)} /> : null}
-                {ghost > 0.01 ? <HotDogGalaxy id="s47ghost" x={968} y={534} r={250} rot={-6} heat={0.3} o={0.22 * ghost} frame={frame} /> : null}
+                {ghost > 0.01 ? <HotDogGalaxy id="s47ghost" x={968} y={534} r={250} rot={-6} heat={0.3} o={0.16 * ghost} frame={frame} /> : null}
               </svg>
               <RedDwarf x={960} y={540} r={70} glow={0.7} id="s47cat" />
               {ring > 0.01 ? (
@@ -166,12 +166,12 @@ export const S47ASingleDot: React.FC = () => {
         ) : null}
       </DepthLayer>
       <DepthLayer depth="overlayFx" parallax={0}>
-        <KineticWrapper delay={L(W13.star) - 6} exitAt={L(W13.blur) + 10} preset="HEAVY_SLAM" style={{ left: 470, top: 360 }} origin="100% 50%">
+        <KineticWrapper delay={L(W13.star) - 6} exitAt={L(W13.blur) + 10} preset="HEAVY_SLAM" style={{ left: 640, top: 380 }} origin="100% 50%">
           <div style={{ transform: "translate(-100%, -50%)" }}>
             <Chip text="star · ≤ 1,000 ly" size={36} color="#1E0C66" bg="#FFC56A" style={{ textTransform: "none" }} />
           </div>
         </KineticWrapper>
-        <KineticWrapper delay={L(W13.galaxy) - 6} exitAt={L(W13.blur) + 14} preset="HEAVY_SLAM" style={{ left: 1450, top: 690 }} origin="0% 50%">
+        <KineticWrapper delay={L(W13.galaxy) - 6} exitAt={L(W13.blur) + 14} preset="HEAVY_SLAM" style={{ left: 1300, top: 720 }} origin="0% 50%">
           <div style={{ transform: "translate(0, -50%)", display: "flex", alignItems: "center", gap: 12 }}>
             <HotDogTag size={30} />
             <Chip text="billions of ly" size={32} color="#FFE9A6" bg="rgba(30,12,102,0.9)" style={{ textTransform: "none" }} />

@@ -11,8 +11,8 @@
  * Exit: zDive(the lined-up pair) → S47.
  */
 import React from "react";
-import { useCurrentFrame, useVideoConfig } from "remotion";
-import { TactileStage, DepthLayer, KineticWrapper, Glow, springAt, springTrack, rand } from "../../../components/hybrid-kit";
+import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { TactileStage, DepthLayer, KineticWrapper, Glow, springAt, rand } from "../../../components/hybrid-kit";
 import { Chip, RedDwarf, EarthMarble, FONT } from "../props/space";
 import { HotDogGalaxy, HotDogTag, LetterTag, galaxyPath } from "../props/hotdogs";
 import { P13, W13 } from "../cues";
@@ -50,18 +50,23 @@ const SKY = Array.from({ length: 320 }, (_, i) => {
   return { q: { x: Math.cos(th) * w * R, y: u * R * 0.7, z: 2600 + Math.sin(th) * w * R }, r: rand(`s46r${i}`, 0.8, 2.4) };
 });
 const LINE = Array.from({ length: 110 }, (_, i) => -400 + i * 60);
+/** near-field dust along the way (parallax while trucking) */
+const NEAR = Array.from({ length: 170 }, (_, i) => ({ q: { x: rand(`s46nx${i}`, -700, 900), y: rand(`s46ny${i}`, -760, 760), z: rand(`s46nz${i}`, 900, 5800) }, r: rand(`s46nr${i}`, 1, 2.6) }));
 
 export const S46BillionsBehind: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const keys = [
-    { frame: 0, value: START },
-    { frame: L(W13.picture), value: { ...START, dist: 1700 }, preset: "TACTILE_WEIGHT" as const },
-    { frame: L(W13.billions) - 6, value: { zp: STAR.z, dist: 1250, phi: -90 }, preset: "TACTILE_WEIGHT" as const },
-    { frame: L(W13.starsEnd) - 14, value: WIDE, preset: "TACTILE_WEIGHT" as const },
-  ];
-  const side = springTrack(frame, fps, keys);
-  const side1 = springTrack(Math.max(0, frame - 1), fps, keys);
+  // side-on: drift, then a long eased truck along the line (the whole of "billions of light years behind"), then pull back
+  const sideAt = (fr: number): Cam => {
+    const drift = Math.min(1, springAt(fr, fps, "TACTILE_WEIGHT", L(W13.picture)));
+    const t = interpolate(fr, [L(W13.billions) - 8, L(W13.seven) - 2], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
+    const pb = Math.min(1, springAt(fr, fps, "TACTILE_WEIGHT", L(W13.starsEnd) - 14));
+    const zp = START.zp + (STAR.z - START.zp) * t;
+    const dist = START.dist + 150 * drift + (1250 - START.dist - 150 * drift) * t;
+    return { zp: zp + (WIDE.zp - zp) * pb, dist: dist + (WIDE.dist - dist) * pb, phi: -90 };
+  };
+  const side = sideAt(frame);
+  const side1 = sideAt(Math.max(0, frame - 1));
   const u = Math.min(1, springAt(frame, fps, "TACTILE_WEIGHT", L(W13.earth) - 4));
   const lerp = (a: number, b: number) => a + (b - a) * u;
   const cam: Cam = { zp: lerp(side.zp, END.zp), dist: lerp(side.dist, END.dist), phi: lerp(side.phi, END.phi) };
@@ -100,6 +105,15 @@ export const S46BillionsBehind: React.FC = () => {
             if (!p || p.x < -20 || p.x > 1940 || p.y < -20 || p.y > 1100) return null;
             return <circle key={i} cx={p.x} cy={p.y} r={s.r} fill="#E4DEFF" opacity={0.45 + 0.3 * Math.sin(frame / 22 + i)} />;
           })}
+          {u < 0.98
+            ? NEAR.map((n, i) => {
+                const p = project(n.q, cam);
+                if (!p || p.x < -80 || p.x > 2000 || p.y < -40 || p.y > 1120) return null;
+                const len = Math.min(120, speed * 1.6 * p.k * (cam.dist / F));
+                const w = Math.max(1.2, n.r * p.k * 1.4);
+                return len > 3 ? <line key={"n" + i} x1={p.x - len / 2} y1={p.y} x2={p.x + len / 2} y2={p.y} stroke="#D8CCFF" strokeWidth={w} strokeLinecap="round" opacity={0.35 * (1 - u)} /> : <circle key={"n" + i} cx={p.x} cy={p.y} r={w} fill="#D8CCFF" opacity={0.35 * (1 - u)} />;
+              })
+            : null}
           {/* the dotted sight line (dots smear into dashes at speed) */}
           {LINE.map((z, i) => {
             const p = project({ x: 0, y: 0, z }, cam);
@@ -164,10 +178,12 @@ export const S46BillionsBehind: React.FC = () => {
         {frame < L(W13.earth) + 20 ? (
           <>
             <KineticWrapper delay={L(W13.seven) - 6} exitAt={L(W13.earth) + 6} preset="HEAVY_SLAM" style={tagAt(star, -(star ? STAR.r * star.k : 0) - 58)} origin="50% 100%">
-              <div style={{ transform: "translate(-50%, -50%)", display: "flex", alignItems: "center", gap: 14 }}>
-                <svg width={68} height={68} style={{ position: "relative" }}>
-                  <LetterTag x={34} y={34} s={1} text="G" />
-                </svg>
+              <svg width={68} height={68} style={{ position: "relative", transform: "translate(-50%, -50%)" }}>
+                <LetterTag x={34} y={34} s={1} text="G" />
+              </svg>
+            </KineticWrapper>
+            <KineticWrapper delay={L(W13.seven) - 2} exitAt={L(W13.from) - 6} preset="HEAVY_SLAM" style={tagAt(star, -(star ? STAR.r * star.k : 0) - 58)} origin="0% 100%">
+              <div style={{ transform: "translate(50px, -50%)" }}>
                 <Chip text="one of our seven" size={34} color="#1E0C66" bg="#FFE9A6" style={{ textTransform: "none" }} />
               </div>
             </KineticWrapper>

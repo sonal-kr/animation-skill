@@ -14,7 +14,7 @@ import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { TactileStage, DepthLayer, KineticWrapper, springAt, springTrack, rand } from "../../../components/hybrid-kit";
 import { Chip } from "../props/space";
-import { ThermalDefs, HEAT_CSS, g as grey } from "../props/thermal";
+import { ThermalDefs, g as grey } from "../props/thermal";
 import { HotDogGalaxy } from "../props/hotdogs";
 import { BlackHole, DustCocoon, WheelMetal, Housing, windowAt, AP, WIN_R, WHEEL, CORE } from "../props/buried";
 import { P13, W13 } from "../cues";
@@ -70,7 +70,7 @@ export const S45BuriedInDust: React.FC = () => {
           <ellipse cx={CORE.x} cy={CORE.y} rx={760} ry={300} fill="url(#s45-gh)" />
         </>
       ) : (
-        <HotDogGalaxy id="s45gal" x={CORE.x} y={CORE.y} r={700} frame={frame} />
+        <HotDogGalaxy id="s45gal" x={CORE.x} y={CORE.y} r={700} frame={frame} coreO={0.35} />
       )}
     </svg>
   );
@@ -134,7 +134,7 @@ export const S45BuriedInDust: React.FC = () => {
         </KineticWrapper>
         <KineticWrapper delay={L(W13.blazing) - 2} preset="HEAVY_SLAM" style={{ left: 960, top: 1000 }} origin="50% 50%" impacts={[L(W13.infrared) + 4]}>
           <div style={{ transform: "translate(-50%, -50%)" }}>
-            <Chip text="infrared · blazing" size={44} color="#1E0A0E" bg={HEAT_CSS("90deg")} style={{ textTransform: "none" }} />
+            <Chip text="infrared · blazing" size={44} color="#2A0A14" bg="#FF9A3A" style={{ textTransform: "none" }} />
           </div>
         </KineticWrapper>
       </DepthLayer>

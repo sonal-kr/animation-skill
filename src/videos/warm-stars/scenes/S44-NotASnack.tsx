@@ -37,7 +37,7 @@ const BITE: PoseParams = { ...POSES.idle, armL: 14, foreL: 40, armR: 32, foreR: 
 const FREEZE: PoseParams = { ...BITE, armR: 34, foreR: 138, headTilt: 3, brow: 0.9, browAngle: 0.3, eyeOpen: 1.2, smile: 0.1, jaw: 0.1 };
 const ASK: PoseParams = { ...FREEZE, armR: 48, foreR: 118, lean: 1, headTilt: -9, headTurn: 0, brow: 1.05, browAngle: 0.6, eyeOpen: 1.3, smile: -0.15, jaw: 0.1 };
 const PUZZLE: PoseParams = { ...ASK, armR: 40, foreR: 128, headTilt: 8, headTurn: 0.2, brow: 0.85, browAngle: 0.5, eyeOpen: 1.1, smile: 0 };
-const SHEEPISH: PoseParams = { ...PUZZLE, armR: 22, foreR: 66, lean: 2, headTilt: 10, headTurn: -0.25, brow: 0.7, browAngle: 0.55, eyeOpen: 0.85, smile: 0.7, shrug: 0.4 };
+const SHEEPISH: PoseParams = { ...PUZZLE, armR: 10, foreR: 18, lean: 2, headTilt: 10, headTurn: -0.25, brow: 0.7, browAngle: 0.55, eyeOpen: 0.85, smile: 0.7, shrug: 0.4 };
 
 /** the hot dog on screen at S44's first frame (camera CAM0) — the match-morph lands here */
 const CAM0 = C(0.18, 910, 640);
@@ -99,7 +99,7 @@ export const S44NotASnack: React.FC = () => {
   // her own arm + brows on her line (not the generic talking arm / lowered talking brows)
   const own = springTrack(frame, fps, reactions.map((r) => {
     const q = r.pose as PoseParams;
-    return { frame: r.frame, value: { armL: q.armL, foreL: q.foreL, armR: q.armR, foreR: q.foreR, brow: q.brow, browAngle: q.browAngle, eyeOpen: q.eyeOpen }, preset: "SNAPPY_POP" as const };
+    return { frame: r.frame, value: { armL: q.armL, foreL: q.foreL, armR: q.armR, foreR: q.foreR, brow: q.brow, browAngle: q.browAngle, eyeOpen: q.eyeOpen, smile: q.smile }, preset: "SNAPPY_POP" as const };
   }));
   const pose: PoseParams = { ...raw.pose, ...own };
   const drive = { ...raw, pose };
