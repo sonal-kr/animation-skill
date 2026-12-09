@@ -104,7 +104,7 @@ export const S54AnyoneOutThere: React.FC = () => {
   const tele = prog(L(W15.point) + 2, L(W15.point) + 12);
   const turn = prog(L(W15.point) - 6, L(W15.best) + 16);
   const open = prog(L(W15.point) + 4, L(W15.best) + 8);
-  const aim = prog(L(W15.best) - 4, L(W15.telescope2) + 8);
+  const aim = prog(L(W15.point) + 10, L(W15.best) + 16);
 
   return (
     <TactileStage mode="labViolet" camera={{ ...cam, roll: 0.25 * breathe(frame, fps, 7, "s54roll") }} baseColor="#1E1650" palette={{ shadow: "#120C34", accents: ["#FF6A4A", "#2FD5C8", "#FFC56A"] }} vignette={0.5}>
