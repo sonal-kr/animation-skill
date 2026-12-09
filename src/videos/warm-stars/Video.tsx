@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3 } from "./cues";
+import { P1, P2, P3, P4 } from "./cues";
 import { S01NineHundredLightYears } from "./scenes/S01-NineHundredLightYears";
 import { S02MirrorOne } from "./scenes/S02-MirrorOne";
 import { S03TenThousandYears } from "./scenes/S03-TenThousandYears";
@@ -20,6 +20,10 @@ import { S07NotTalking, S07_LENS_FOCUS } from "./scenes/S07-NotTalking";
 import { S08CantHide, S08_HEAD_PATH } from "./scenes/S08-CantHide";
 import { S09TheBiggerItGlows, S09_WINDOW_PATH } from "./scenes/S09-TheBiggerItGlows";
 import { Part3Sound } from "./sound/Part3Sound";
+import { S10AWildIdea, S10_STAR_FOCUS } from "./scenes/S10-AWildIdea";
+import { S11SurroundTheStar, S11_BALL_PATH } from "./scenes/S11-SurroundTheStar";
+import { S12FromSciFi, S12_ART_PATH } from "./scenes/S12-FromSciFi";
+import { Part4Sound } from "./sound/Part4Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -125,6 +129,42 @@ export const WarmStarsPart3: React.FC<{ timeline: Timeline | null }> = ({ timeli
         </Sequence>
         <Audio src={staticFile("warm-stars/voiceover.mp3")} />
         <Part3Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 4: S10 (1960 study) → zDive into the pencil star → S11 (swarm) → matchMorph(IR ball → book-cover star) → S12. */
+export const Part4Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S10-a-wild-idea",
+        durationInFrames: P4.S10.duration,
+        node: <S10AWildIdea />,
+        out: { kind: "zDive", frames: P4.S10.out, props: { focusX: S10_STAR_FOCUS.x, focusY: S10_STAR_FOCUS.y, openX: 0.5, openY: 0.5, depth: 11, rim: "#FFC94A" } },
+      },
+      {
+        id: "S11-surround-the-star",
+        durationInFrames: P4.S11.duration,
+        node: <S11SurroundTheStar />,
+        out: { kind: "matchMorph", frames: P4.S11.out, props: { fromPath: S11_BALL_PATH, toPath: S12_ART_PATH, fromColor: "#FF9A3A", toColor: "#14485A", rim: "#FFC94A" } },
+      },
+      { id: "S12-from-sci-fi", durationInFrames: P4.S12.duration, node: <S12FromSciFi /> },
+    ]}
+  />
+);
+
+/** Part 4 composition (same global-time trick as Part 2). */
+export const WarmStarsPart4: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P4.start} durationInFrames={P4.start + P4.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("warm-stars/voiceover-amp.wav")}>
+        <Sequence from={P4.start} durationInFrames={P4.total} name="part-4">
+          <Part4Scenes />
+        </Sequence>
+        <Audio src={staticFile("warm-stars/voiceover.mp3")} />
+        <Part4Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>

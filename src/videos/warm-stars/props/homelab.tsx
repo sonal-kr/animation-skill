@@ -42,8 +42,10 @@ export function leadPoints(pose: PoseParams, x: number, y: number, height: numbe
 }
 
 // ─── back wall ────────────────────────────────────────────────────────────────
-const STARS = Array.from({ length: 46 }, (_, i) => ({ x: rand(`wb-x${i}`, 0.05, 0.95), y: rand(`wb-y${i}`, 0.1, 0.9), r: rand(`wb-r${i}`, 1.5, 3.6) }));
-const CIRCLED = [3, 9, 14, 21, 27, 33, 40];
+export const STARS = Array.from({ length: 46 }, (_, i) => ({ x: rand(`wb-x${i}`, 0.05, 0.95), y: rand(`wb-y${i}`, 0.1, 0.9), r: rand(`wb-r${i}`, 1.5, 3.6) }));
+export const CIRCLED = [3, 9, 14, 21, 27, 33, 40];
+/** whiteboard rect (background-layer coords) */
+export const WB = { x: 150, y: 170, w: 500, h: 330 };
 const BLDG = Array.from({ length: 14 }, (_, i) => ({ w: rand(`bw${i}`, 34, 70), h: rand(`bh${i}`, 60, 230) }));
 
 export const LabWall: React.FC<{ frame: number }> = ({ frame }) => {

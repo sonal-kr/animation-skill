@@ -216,3 +216,82 @@ export const W3 = {
   light: f(115.72),
   end: f(116.28),
 } as const;
+
+/**
+ * Part 4 layout (global frames): Part 4 runs 6989–9415 (116.48–156.92 s).
+ * Opens on Part 3's last frame (infrared Earth) frozen and morphed into a 1960 desk globe.
+ * S10 → zDive(36, the pencil star on the paper) → S11 → matchMorph(32, infrared swarm → book-cover star) → S12.
+ */
+export const P4 = {
+  start: 6989,
+  S10: { offset: 6989, duration: 763, out: 36 },
+  S11: { offset: 7716, duration: 590, out: 32 },
+  S12: { offset: 8274, duration: 1141 },
+  total: 2426,
+} as const;
+
+/** Part 4 word onsets (global frames) */
+export const W4 = {
+  // S10 · 1960 study
+  in: f(116.68),
+  y1960: f(116.92),
+  physicist: f(118.2),
+  freeman: f(119.08),
+  dyson: f(119.64),
+  wrote: f(120.12),
+  short: f(120.6),
+  paper: f(120.92),
+  wild: f(121.72),
+  idea: f(122.2),
+  ideaEnd: f(122.92),
+  if: f(123.16),
+  civilization: f(123.56),
+  growing: f(124.76),
+  growingEnd: f(125.08),
+  oneDay: f(125.59),
+  need: f(126.56),
+  all: f(126.88),
+  energy: f(127.36),
+  star: f(128.16),
+  starEnd: f(128.8),
+  // S11 · the swarm
+  so: f(129.12),
+  surround: f(129.92),
+  collectors: f(131.19),
+  collectorsEnd: f(132.16),
+  and: f(132.31),
+  captured: f(133.03),
+  energy2: f(133.51),
+  come: f(134.64),
+  out: f(135.03),
+  warm: f(136.16),
+  infrared: f(136.64),
+  glow: f(137.44),
+  glowEnd: f(137.84),
+  // S12 · her home lab, the 1937 novel
+  he: f(138.42),
+  admitted: f(139.06),
+  not: f(141.22),
+  lab: f(141.7),
+  labEnd: f(142.26),
+  science: f(142.58),
+  novel: f(143.46),
+  y1937: f(144.1),
+  y1937End: f(145.54),
+  vSo: f(145.86),
+  vScience: f(147.22),
+  vSciFi: f(148.26),
+  vEnd: f(149.22),
+  it: f(149.3),
+  more: f(149.86),
+  think: f(150.74),
+  thinkEnd: f(151.22),
+  but: f(151.62),
+  bigger: f(152.58),
+  questionEnd: f(153.3),
+  who: f(154.07),
+  need2: f(155.03),
+  much: f(155.75),
+  power: f(156.16),
+  powerEnd: f(156.72),
+} as const;

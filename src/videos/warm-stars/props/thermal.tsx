@@ -273,7 +273,7 @@ const CLUSTERS = Array.from({ length: 34 }, (_, i) => {
   const d = Math.sqrt(rand(`ed${i}`, 0.02, 0.82));
   return { x: EARTH.x + Math.cos(a) * d * EARTH.r, y: EARTH.y + Math.sin(a) * d * EARTH.r * 0.92, s: rand(`es${i}`, 0.4, 1), born: rand(`eb${i}`, 0, 0.8) };
 });
-const LAND = [
+export const LAND = [
   "M 740 330 C 800 250, 930 260, 980 320 C 1030 380, 960 430, 900 460 C 840 490, 760 470, 730 420 Z",
   "M 1040 470 C 1100 440, 1190 470, 1200 540 C 1210 620, 1130 680, 1080 650 C 1030 620, 1000 520, 1040 470 Z",
   "M 760 560 C 820 540, 880 580, 870 640 C 860 700, 790 720, 760 680 C 730 640, 720 580, 760 560 Z",
