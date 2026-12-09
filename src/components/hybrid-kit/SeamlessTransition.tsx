@@ -26,7 +26,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
  * third and spends the rest settling, so the move reads as a cut), the preset's time axis is scaled so it FIRST
  * reaches 1 at `arriveAt` of the duration; the remainder is its overshoot/settle (presentations clamp at 1).
  */
-export function physicsTiming(preset: SpringPreset, durationInFrames: number, arriveAt = 0.8): TransitionTiming {
+export function physicsTiming(preset: SpringPreset, durationInFrames: number, arriveAt = 0.8, latch = false): TransitionTiming {
   const config = { ...SPRINGS[preset], overshootClamping: false };
   const firstArrival = (fps: number) => {
     for (let f = 1; f < fps * 3; f++) if (spring({ frame: f, fps, config }) >= 1) return f;
@@ -36,6 +36,8 @@ export function physicsTiming(preset: SpringPreset, durationInFrames: number, ar
     getDurationInFrames: () => durationInFrames,
     getProgress: ({ frame, fps }) => {
       const k = firstArrival(fps) / (durationInFrames * arriveAt); // time-scale factor
+      // once arrived, hold at 1: a settle dip below 1 would bring a morph's travelling shape back as a ghost
+      if (latch && frame >= durationInFrames * arriveAt) return 1;
       return Math.min(1, spring({ frame, fps: fps / k, config }));
     },
   };
@@ -43,7 +45,7 @@ export function physicsTiming(preset: SpringPreset, durationInFrames: number, ar
 /** Camera-weight timing for dives and whips. */
 export const heavyTiming = (durationInFrames = 40) => physicsTiming("TACTILE_WEIGHT", durationInFrames);
 /** Slam timing for match-morphs — the shape lands with weight. */
-export const slamTiming = (durationInFrames = 32) => physicsTiming("HEAVY_SLAM", durationInFrames);
+export const slamTiming = (durationInFrames = 32) => physicsTiming("HEAVY_SLAM", durationInFrames, 0.8, true);
 
 // ─── Z-axis camera dive ────────────────────────────────────────────────────────
 export type ZDiveProps = {

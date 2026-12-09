@@ -46,8 +46,8 @@ export const S39_BOARD_FOCUS = (() => {
 })();
 
 const TOWARD: PoseParams = { ...POSES.curious, lean: 4, headTilt: 6, headTurn: -0.35, brow: 0.7, browAngle: 0.15, eyeOpen: 1.1, smile: 0.2, armL: 18, foreL: 120, armR: 22, foreR: 70 };
-const POINT: PoseParams = { ...TOWARD, lean: -2, headTilt: -5, headTurn: -0.3, brow: 1.0, browAngle: -0.05, eyeOpen: 1.25, smile: 0.6, armL: 34, foreL: 135 };
-const HOLD: PoseParams = { ...POINT, headTilt: 4, brow: 0.85, browAngle: 0, eyeOpen: 1.1, smile: 0.75, armL: 24, foreL: 140 };
+const POINT: PoseParams = { ...TOWARD, lean: -2, headTilt: -5, headTurn: -0.3, brow: 1.05, browAngle: 0.1, eyeOpen: 1.28, smile: 0.9, jaw: 0.3, armL: 34, foreL: 135 };
+const HOLD: PoseParams = { ...POINT, headTilt: 4, brow: 0.95, browAngle: 0.1, eyeOpen: 1.15, smile: 0.85, armL: 24, foreL: 140 };
 
 export const S39Seven: React.FC = () => {
   const frame = useCurrentFrame();
@@ -62,7 +62,7 @@ export const S39Seven: React.FC = () => {
   // her own arm + awed brows on her line (not the generic talking arms / lowered talking brows)
   const own = springTrack(frame, fps, reactions.map((r) => {
     const q = r.pose as PoseParams;
-    return { frame: r.frame, value: { armL: q.armL, foreL: q.foreL, armR: q.armR, foreR: q.foreR, brow: q.brow, browAngle: q.browAngle, eyeOpen: q.eyeOpen }, preset: "SNAPPY_POP" as const };
+    return { frame: r.frame, value: { armL: q.armL, foreL: q.foreL, armR: q.armR, foreR: q.foreR, brow: q.brow, browAngle: q.browAngle, eyeOpen: q.eyeOpen, smile: q.smile }, preset: "SNAPPY_POP" as const };
   }));
   const pose: PoseParams = { ...raw.pose, ...own };
   const drive = { ...raw, pose };
