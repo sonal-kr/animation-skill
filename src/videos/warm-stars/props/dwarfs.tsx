@@ -82,7 +82,7 @@ export const SunMark: React.FC<{ s: number; frame: number }> = ({ s, frame }) =>
 /** per-dwarf infrared: dashed "expected" ring and the actual warm halo (`ir` 0..1+ grows it past the ring) */
 export const IrHalo: React.FC<{ x: number; y: number; expect: number; ir: number; frame: number; k: number }> = ({ x, y, expect, ir, frame, k }) => {
   const pulse = 1 + 0.06 * Math.sin(frame / 8 + k * 1.3);
-  const R = 30 + 34 * ir;
+  const R = 30 + 50 * ir;
   return (
     <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
       <defs>
@@ -128,11 +128,11 @@ export const SixSlices: React.FC<{ on: number[]; fill: number; frame: number }> 
 );
 
 /** the swarm wedge: collector panels on orbits just above the star, packed into the covered slice */
-export const WEDGE_PANELS = Array.from({ length: 46 }, (_, i) => ({
+export const WEDGE_PANELS = Array.from({ length: 90 }, (_, i) => ({
   a: rand(`wp-a${i}`, SLICE.a0 + 3, SLICE.a1 - 3),
   r: rand(`wp-r${i}`, CLOSE.r * 0.25, CLOSE.r + 34),
   w: rand(`wp-w${i}`, 0.06, 0.16),
-  arrive: i * 1.4 + rand(`wp-t${i}`, 0, 6),
+  arrive: i * 0.8 + rand(`wp-t${i}`, 0, 6),
 }));
 
 export const WedgeSwarm: React.FC<{ frame: number; at: number; o: number }> = ({ frame, at, o }) => (
@@ -150,7 +150,7 @@ export const WedgeSwarm: React.FC<{ frame: number; at: number; o: number }> = ({
       const x = CLOSE.x + Math.cos(a) * r;
       const y = CLOSE.y + Math.sin(a) * r;
       const rot = (a * 180) / Math.PI + 90;
-      const w = inDisc ? 30 : 26, h = inDisc ? 16 * (1 - (p.r / CLOSE.r) * 0.6) : 10;
+      const w = inDisc ? 40 : 34, h = inDisc ? 22 * (1 - (p.r / CLOSE.r) * 0.55) : 13;
       return (
         <g key={i} transform={`rotate(${rot} ${x} ${y})`} opacity={Math.min(1, u * 2)}>
           <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={Math.min(5, h / 2)} fill={inDisc ? "#C98A2A" : "#FFE27A"} />

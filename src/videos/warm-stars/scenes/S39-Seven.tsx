@@ -2,7 +2,7 @@
  * S39 · Seven (global 28066–28178, offset 28066)
  * labViolet · her HOME LAB (night-city window, she is "you") · insert on the whiteboard label → lateral pan to her.
  * The catch plate of S38 morphs into her whiteboard's "7 / 5,000,000" label (on her wall since Part 3). The camera
- * slides right off the label to her at the desk, turned toward the board. "Seven.": she points at the board, brows up,
+ * slides right off the label to her at the desk, turned toward the board. "Seven.": she leans back, hand to her chin, brows up,
  * a slow amazed smile, and the seven marker circles pulse one after another.
  * Exit: zDive(the seven circled stars) → S40 (the seven red dwarfs on the map).
  */
@@ -46,8 +46,8 @@ export const S39_BOARD_FOCUS = (() => {
 })();
 
 const TOWARD: PoseParams = { ...POSES.curious, lean: 4, headTilt: 6, headTurn: -0.35, brow: 0.7, browAngle: 0.15, eyeOpen: 1.1, smile: 0.2, armL: 18, foreL: 120, armR: 22, foreR: 70 };
-const POINT: PoseParams = { ...TOWARD, lean: 1, headTilt: -5, headTurn: -0.3, brow: 1.0, browAngle: 0.3, eyeOpen: 1.22, smile: 0.55, armL: 95, foreL: 0 };
-const HOLD: PoseParams = { ...POINT, headTilt: 4, brow: 0.85, eyeOpen: 1.1, smile: 0.7, armL: 70, foreL: 30 };
+const POINT: PoseParams = { ...TOWARD, lean: -2, headTilt: -5, headTurn: -0.3, brow: 1.0, browAngle: -0.05, eyeOpen: 1.25, smile: 0.6, armL: 34, foreL: 135 };
+const HOLD: PoseParams = { ...POINT, headTilt: 4, brow: 0.85, browAngle: 0, eyeOpen: 1.1, smile: 0.75, armL: 24, foreL: 140 };
 
 export const S39Seven: React.FC = () => {
   const frame = useCurrentFrame();

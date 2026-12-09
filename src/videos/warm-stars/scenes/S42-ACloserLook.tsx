@@ -76,9 +76,9 @@ export const S42ACloserLook: React.FC = () => {
   const shake = frame > postAt(0) ? 4 * Math.sin(frame * 1.7) * Math.max(0, 1 - ((frame - postAt(0)) % 6) / 6) * Math.min(1, (frame - postAt(0)) / 40) : 0;
   const cam = springTrack(frame, fps, [
     { frame: 0, value: { x: 0, y: -70, push: 0.34 } },
-    { frame: 10, value: { x: -20, y: -20, push: 0.14 }, preset: "TACTILE_WEIGHT" as const },
-    { frame: L(W12.never) - 10, value: { x: 10, y: -20, push: 0.18 }, preset: "TACTILE_WEIGHT" as const },
-    { frame: L(W12.these) - 10, value: { x: 20, y: -60, push: 0.3 }, preset: "TACTILE_WEIGHT" as const },
+    { frame: 10, value: { x: -20, y: -10, push: 0.08 }, preset: "TACTILE_WEIGHT" as const },
+    { frame: L(W12.never) - 10, value: { x: 10, y: -10, push: 0.06 }, preset: "TACTILE_WEIGHT" as const },
+    { frame: L(W12.these) - 10, value: { x: 20, y: -40, push: 0.16 }, preset: "TACTILE_WEIGHT" as const },
     { frame: L(W12.internet) - 10, value: { x: 0, y: 0, push: 0.02 }, preset: "TACTILE_WEIGHT" as const },
   ]);
 
@@ -130,12 +130,12 @@ export const S42ACloserLook: React.FC = () => {
             <Chip text="the 2024 team: careful" size={44} color="#A8FFF8" bg="rgba(30,12,102,0.9)" style={{ textTransform: "none" }} />
           </div>
         </KineticWrapper>
-        <KineticWrapper delay={L(W12.aliensEnd) - 18} exitAt={L(W12.said2) + 4} preset="HEAVY_SLAM" style={{ left: WALL_CENTRE.x, top: 660 }} origin="50% 50%">
+        <KineticWrapper delay={L(W12.aliensEnd) - 18} exitAt={L(W12.said2) + 4} preset="HEAVY_SLAM" style={{ left: WALL_CENTRE.x, top: 560 }} origin="50% 50%">
           <div style={{ transform: "translate(-50%, -50%)" }}>
             <Chip text="✗ never said “aliens”" size={50} color="#FFF3DE" bg="#E0303A" style={{ textTransform: "none" }} />
           </div>
         </KineticWrapper>
-        <KineticWrapper delay={L(W12.deserve) - 8} exitAt={postAt(3)} preset="HEAVY_SLAM" style={{ left: WALL_CENTRE.x, top: 660 }} origin="50% 50%">
+        <KineticWrapper delay={L(W12.deserve) - 8} exitAt={postAt(3)} preset="HEAVY_SLAM" style={{ left: WALL_CENTRE.x, top: 560 }} origin="50% 50%">
           <div style={{ transform: "translate(-50%, -50%)" }}>
             <Chip text="“these stars deserve a closer look”" size={50} color="#1E0C66" bg="#A8FFF8" style={{ textTransform: "none" }} />
           </div>

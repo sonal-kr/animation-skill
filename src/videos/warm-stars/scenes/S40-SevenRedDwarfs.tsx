@@ -107,9 +107,9 @@ export const S40SevenRedDwarfs: React.FC = () => {
       <DepthLayer depth="overlayFx" parallax={0}>
         {chip(L(W12.dwarfs) - 6, L(W12.if) - 4, "7 red dwarfs", 110, 96, "left", "#E8402A", "#FFF3DE", 48)}
         {chip(L(W12.thousand) - 2, L(W12.if) - 4, "≈ 1,000 light years", tickEnd.x - 20, tickEnd.y + 52, "right", "#2FD5C8", "#07051A")}
-        {chip(L(W12.glowing) + 6, L(W12.if) - 4, "expected", DWARFS[HERO].x - 70, DWARFS[HERO].y - 110, "right", "#F2EEFF", "#2A1E7A", 34)}
-        {chip(L(W12.more) - 2, L(W12.if) - 4, "measured: too warm", DWARFS[HERO].x - 70, DWARFS[HERO].y + 112, "right", "#FF6A3A", "#FFF3DE", 34)}
-        {chip(L(W12.sixth) - 4, P12.S40.duration + 40, "up to ~1/6 covered", 1330, 300, "left", "#FFC56A", "#2A0E1E", 52)}
+        {chip(L(W12.glowing) + 6, L(W12.if) - 4, "expected", DWARFS[HERO].x + 70, DWARFS[HERO].y - 70, "left", "#F2EEFF", "#2A1E7A", 34)}
+        {chip(L(W12.more) - 2, L(W12.if) - 4, "measured: too warm", DWARFS[HERO].x + 70, DWARFS[HERO].y + 74, "left", "#FF6A3A", "#FFF3DE", 34)}
+        {chip(L(W12.sixth) - 4, P12.S40.duration + 40, "up to ~1/6 covered", 1230, 250, "left", "#FFC56A", "#2A0E1E", 52)}
       </DepthLayer>
     </TactileStage>
   );

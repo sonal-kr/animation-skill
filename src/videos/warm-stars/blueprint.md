@@ -661,3 +661,64 @@ two flat equal notes for "the same way", a scattering twinkle for the dust, a ca
 under her line (+ sfx-puff); anvil rings and a heavy pulse in the forge, three rising bells for the crucibles (+
 sfx-pour), a big open chord on 5,000,000; a mechanical tick and a falling three-note "out" on each "out with" (+
 sfx-sieve), ending on a suspended chord for Part 12 to resolve.
+
+## Part 12 arc (463.80 – 506.80 s · global 27828 – 30408 · comp `WarmStars-P12`) — built directly (user: no storyboard review)
+Part 11 approved 2026-12-09. Cut in the 0.5 s pause after "…But the internet did not wait." (506.66 → 507.17);
+Part 13 opens on "Within weeks, other astronomers pointed out a sneaky problem: the universe is full of galaxies called
+hot dogs" → her "Hot dogs?".
+Through-line: **the payoff (seven out of five million) → who they are (red dwarfs, close, too warm, maybe 1/6 covered)
+→ why that's plausible (common, long-lived: a home that lasts) → the careful team vs the internet**.
+S38 keeps running as the tail (`Sequence from={-P11.S38.duration}`; S38 got the Part 12 keys, all after its Part 11
+end, so Part 11 renders unchanged).
+
+| scene | frames (global) | seconds | emotion | world mode | camera grammar | exit |
+|---|---|---|---|---|---|---|
+| S38 tail | 27828 – 28092 | 463.80 – 468.20 | payoff | lavaHeat | crane up and out to the whole tower → drop to the outlet | matchMorph(catch plate → her whiteboard label) |
+| S39 Seven | 28066 – 28178 | 467.77 – 469.63 | awe | labViolet | insert on the whiteboard label → lateral pan to her | zDive(the seven circled stars) |
+| S40 Seven Red Dwarfs | 28152 – 29012 | 469.20 – 483.53 | discovery → suspicion → "what if" | voidNight | top-down map → manual dive onto one star → six-slice close-up | matchMorph(star disc → red marble) |
+| S41 Built to Last | 28984 – 29864 | 483.07 – 497.73 | reasoning → wonder → warmth | magentaPlasma | front-on shelf → pull-out up rising candles → push onto one flame | whip(right) |
+| S42 A Closer Look | 29836 – 30408 (→ Part 13) | 497.27 – 506.80 | restraint → chaos | labViolet | whip arrival on the wall screen → dolly back between consoles → shake | (continues in Part 13) |
+
+Self-critique (rounds, rejected versions in brackets):
+- **S38 tail** [cut to a counter "5,000,000 → 7": throws away the machine we built; keep the camera on dish 3 and just
+  open the hatch: "went in" would have nothing to show] → crane all the way up and out so the whole tower is one picture,
+  a stream runs through every tier while rejects spill off the three chutes ("5,000,000 in ↓" pinned on screen); on
+  "seven" the flow stops, the survivors sink through dish 3, the outlet hatch swings open and exactly seven pellets drop
+  one by one onto a catch plate, each landing with a squash and a warm glow; a "7 out" chip counts them. Round 2: the
+  remaining survivors vanish inside the funnel (nobody counts 15 → 7 in a wide), the camera ends on the plate so the
+  plate can morph.
+- **S39** [her line over the plate: home-lab rule; another seat-bound reaction like S36: same beat twice] → the plate
+  morphs into the "7 / 5,000,000" label that has been on her whiteboard since Part 3 — the board finally pays off. The
+  camera slides off the label to her; on "Seven." she leans back, hand to her chin, brows up, a slow amazed smile, and the seven
+  marker circles pulse one after another.
+- **S40** [a 3D galaxy fly-through: too slow for 14 s and the "1,000 light years" scale gets lost; a table of seven
+  names: text-heavy] → a top-down neighbourhood map whose seven red stars sit in the **same pattern** as her board, so the
+  dive lands seamlessly; the Sun at the centre and a cyan 1,000-ly ring make "nearby" concrete. "More than it should" is
+  a comparison, not a word: a dashed white "expected" ring on each, then a warm halo swells past it ("measured: too
+  warm"). "If … a swarm": the map dives into one star; "one sixth" is a six-slice ring and a swarm wedge filling one
+  slice (gold), "up to ~1/6 covered". Round 2: the camera ends locked so the star's disc can morph exactly.
+- **S41** [a pie chart for 3 in 4: flat; S18's bulb grid: a repeat; a clock for lifetimes: abstract] → stars as
+  marbles on a shelf (a galaxy of mostly red dots blooms behind for "most common"), three red + one yellow slam down for
+  "three out of every four"; "burn for trillions of years" becomes a candle race — every marble rides up on its own wax
+  column, the yellow stops short, burns down and gutters out with smoke ("Sun-like: ~10 billion years"), the red ones
+  climb far out of the old frame as the camera pulls out. "A home that lasts" — the camera rises to the first red flame,
+  which swells into a red dwarf; a little domed planet with a lit window swings into orbit (Part 1's alien world circled
+  "a small, dim, red star"); "pick" = a gold ring snaps round it.
+- **S42** [a headline montage only: loses "the team was careful"; a press conference podium: a new cast for 9 s] →
+  back to the same three astronomers from Part 2 (they *are* the 2024 team) at the same wall screen, now showing the
+  seven. "Never said aliens": a neon "ALIENS?" flickers on, the bearded astronomer shakes his head, a red strike.
+  "Deserve a closer look": a magnifier glides over one candidate, the quote below. "The internet did not wait": generic
+  post bubbles with cartoon alien avatars (no real platform marks) slam in from every edge, the team recoils.
+
+Fingerprints: S39 `labViolet · whiteboard-label insert → lateral pan to her · home lab, board label + seven circles pulse, hand-to-chin awe · left board → centre-right/mid · zDive(circled stars)`
+· S40 `voidNight · top-down neighbourhood map → manual dive → six-slice close-up · Sun, 1,000-ly ring, seven red dwarfs with expected rings + IR halos, swarm wedge 1/6 · centre ring → centre/none · matchMorph(star → marble)`
+· S41 `magentaPlasma · front-on shelf → candle-rise pull-out → push onto one flame · red galaxy, star marbles, wax candles (yellow gutters out), domed home planet, pick ring · row low → upper-left/low · whip(right)`
+· S42 `labViolet · whip arrival on wall screen → dolly back between consoles → shake · astronomy lab, the three astronomers, struck "ALIENS?", magnifier, alien-avatar post bubbles · centre screen + foreground pair/low · continues (Part 13)`.
+S39 shares mode + set with S36 (home-lab rule), never its grammar; S42 shares the S04 lab set and cast, not its grammar.
+Sound: bed 12 "Seven" (`scripts/compose-warm-stars-audio-p12.mjs`): Part 11's suspended Bb + mechanical tick carry on
+with a rising run under "5,000,000 went in", resolving to a wide F major on "seven" with seven bright bells as they drop;
+a hush and one low bell for her "Seven."; a spacious D minor for the map with seven pizzicato pops, a cool arpeggio for
+the ring, a warm swell for "more than it should", flutter + gold chord for the swarm; a gentle 3/4 sway in F for the
+candles with a long rising line for "trillions", a sagging note as the yellow candle goes out (+ sfx-snuff), a homey
+resolution and bell on "pick"; a tiptoeing staccato for the careful team, a sour stab under "aliens", then a giddy
+ostinato with notification blips (+ sfx-notify) for the internet, left open for Part 13.

@@ -73,9 +73,9 @@ export const S41BuiltToLast: React.FC = () => {
   ]);
 
   const orbitAng = -1.2 + (frame - L(W12.home)) * 0.028;
-  const hp = homePos(hero.x, hero.y, 250, orbitAng);
+  const hp = homePos(hero.x, hero.y, 300, orbitAng);
   const planetX = hp.x + (1 - Math.min(1, planetIn)) * 700;
-  const planet = planetIn > 0.01 ? <HomePlanet x={planetX} y={hp.y} r={30 * Math.min(1.08, planetIn)} light={hero} frame={frame} /> : null;
+  const planet = planetIn > 0.01 ? <HomePlanet x={planetX} y={hp.y} r={44 * Math.min(1.08, planetIn)} light={hero} frame={frame} /> : null;
 
   return (
     <TactileStage mode="magentaPlasma" camera={{ ...cam, roll: 0.3 * breathe(frame, fps, 8, "s41roll") }} baseColor="#1A0630" palette={{ shadow: "#12041E", accents: ["#FF5A4A", "#FFE36A", "#E2368F"] }} vignette={0.5}>

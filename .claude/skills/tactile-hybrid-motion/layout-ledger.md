@@ -73,3 +73,9 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - warm-stars · S36 · labViolet · locked-off deadpan wide → lean to the whiteboard · home lab, laptop slapped shut, dust puff · centre/mid · zDive(circled stars)
 - warm-stars · S37 · lavaHeat · hearth-level close → pull-back → tracking dolly right → push down · forge, anvil + hammer, bronze plaque, three crucibles pouring into a star mould · left-third → right-centre/low · whip(down)
 - warm-stars · S38 · lavaHeat · vertical crane: tower wide → descend dish by dish · three-tier brass sieve, reject chutes, flavoured star pellets · centre/stacked · continues (Part 12)
+
+<!-- warm-stars (video 2), part 12 -->
+- warm-stars · S39 · labViolet · whiteboard-label insert → lateral pan to her · home lab, board label + seven circles pulse, hand-to-chin awe · left board → centre-right/mid · zDive(circled stars)
+- warm-stars · S40 · voidNight · top-down neighbourhood map → manual dive → six-slice close-up · Sun, 1,000-ly ring, seven red dwarfs with expected rings + IR halos, swarm wedge 1/6 · centre ring → centre/none · matchMorph(star→marble)
+- warm-stars · S41 · magentaPlasma · front-on shelf → candle-rise pull-out → push onto one flame · red galaxy, star marbles, wax candles (yellow gutters out), domed home planet, pick ring · row low → upper-left/low · whip(right)
+- warm-stars · S42 · labViolet · whip arrival on wall screen → dolly back between consoles → shake · astronomy lab, three astronomers, struck "ALIENS?", magnifier, alien-avatar post bubbles · centre screen + foreground pair/low · continues (Part 13)

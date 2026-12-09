@@ -41,7 +41,7 @@ export const RedGalaxy: React.FC<{ frame: number; o: number; twinkle: number; cx
         const fl = d.red ? 1 + 0.6 * twinkle * (0.5 + 0.5 * Math.sin(frame / 6 + d.ph)) : 1;
         return <circle key={i} cx={d.x} cy={d.y} r={d.s * fl} fill={d.red ? "#FF5A4A" : "#FFF3C8"} opacity={d.red ? 0.85 : 0.75} />;
       })}
-      <circle r={70} fill="#FFF3E6" opacity={0.7} />
+      <circle r={70} fill="#FFD0A0" opacity={0.75} />
     </g>
   </svg>
 );

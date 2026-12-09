@@ -104,8 +104,8 @@ const starAt = (k: number, f: number): StarAt | null => {
 const DRAIN = L(W12.seven) - 24;
 const HATCH = L(W12.seven) - 8;
 /** the catch plate under the outlet and the seven slots on it */
-const PLATE = { x: 960, y: 2440, w: 600, h: 120 };
-const SLOT = (j: number) => ({ x: PLATE.x + (j - 3) * 76, y: PLATE.y - 6 });
+const PLATE = { x: 960, y: 2440, w: 680, h: 120 };
+const SLOT = (j: number) => ({ x: PLATE.x + (j - 3) * 86, y: PLATE.y - 6 });
 const OUT_AT = (j: number) => HATCH + 10 + j * 5;
 const OUT_FALL = 24;
 const END_CAM = C(-0.05, 960, 2420);
@@ -255,7 +255,7 @@ export const S38TheFilter: React.FC = () => {
             const warm = land > 0 ? Math.min(1, land / 20) : 0;
             return (
               <g key={`o${j}`}>
-                <circle cx={x} cy={y} r={44} fill="#FF6A3A" opacity={0.3 * warm * (0.85 + 0.15 * Math.sin(frame / 7 + j))} />
+                <circle cx={x} cy={y} r={36} fill="#FF6A3A" opacity={0.3 * warm * (0.85 + 0.15 * Math.sin(frame / 7 + j))} />
                 <Pellet x={x} y={y} kind="clean" hi={0} tag={0} frame={frame} k={100 + j} s={1.25 * sq} />
               </g>
             );
