@@ -22,13 +22,13 @@ const C = (p: number, wx: number, wy: number) => {
   const s = Math.exp(0.9 * p);
   return { x: s * (wx - 960), y: s * (wy - 540), push: p };
 };
-const LAP = { x: 1215, y: 712 };
+const LAP = { x: 1170, y: 712 };
 const SKIN = skin("peach");
 
 const LEAN: PoseParams = { ...POSES.curious, lean: 9, headTilt: 8, headTurn: 0.3, brow: 0.95, browAngle: 0.35, eyeOpen: 1.3, pupil: 0.9, smile: 0.1, armL: 20, foreL: 150, armR: 30, foreR: 30 };
 const UP: PoseParams = { ...POSES.shocked, lean: -3, smile: 0.75, jaw: 0.45, eyeOpen: 1.3, browAngle: 0.1 };
-const GRAB: PoseParams = { ...POSES.idle, lean: 4, headTilt: -3, headTurn: 0.3, brow: 0.6, eyeOpen: 1.2, smile: 0.85, armL: 38, foreL: 150, armR: 45, foreR: -60 };
-const POINT: PoseParams = { ...POSES.pointing, headTilt: -5, headTurn: 0.1, brow: 0.35, eyeOpen: 1.2, smile: 1, armL: 38, foreL: 150 };
+const GRAB: PoseParams = { ...POSES.idle, lean: 4, headTilt: -3, headTurn: 0.3, brow: 0.95, browAngle: 0.3, eyeOpen: 1.25, smile: 0.9, jaw: 0.3, armL: 38, foreL: 150, armR: 45, foreR: -60 };
+const POINT: PoseParams = { ...POSES.pointing, headTilt: -5, headTurn: 0.1, brow: 1, browAngle: 0.35, eyeOpen: 1.25, smile: 1, jaw: 0.45, armL: 38, foreL: 150, armR: 90, foreR: 20 };
 
 export const S34ThatsTheOne: React.FC = () => {
   const frame = useCurrentFrame();

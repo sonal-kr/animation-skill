@@ -36,7 +36,8 @@ export const S32HundredThousandGalaxies: React.FC = () => {
     { frame: L(W10.telescope) - 6, value: { x: 420 }, preset: "TACTILE_WEIGHT" as const },
     { frame: L(W10.telescopeEnd) + 4, value: { x: -260 }, preset: "TACTILE_WEIGHT" as const },
   ]);
-  const wise = { x: wipe + 150, y: 250 + 8 * Math.sin(frame / 30), s: 0.6, rot: -8 + 2 * Math.sin(frame / 45) };
+  const gone = springAt(frame, fps, "TACTILE_WEIGHT", L(W10.telescopeEnd) + 10);
+  const wise = { x: wipe + 150 - 900 * gone, y: 250 + 8 * Math.sin(frame / 30), s: 0.6, rot: -8 + 2 * Math.sin(frame / 45) };
 
   // pull back into the deep field + the checked sweep
   const back = springAt(frame, fps, "TACTILE_WEIGHT", L(W10.one2) - 10);

@@ -74,7 +74,7 @@ const CardFace: React.FC<{ k: number; odd: number; flag: number; dead: number; d
       ))}
       {/* the odd flag */}
       {flag > 0.01 ? (
-        <g transform={`translate(${W - 40} -30) scale(${flag})`}>
+        <g transform={`translate(${120 + (k % 5) * 130} -30) scale(${flag})`}>
           <path d="M 0 0 L 0 -130" stroke="#5A2A1A" strokeWidth={10} strokeLinecap="round" />
           <path d="M 0 -130 L 120 -104 L 0 -74 Z" fill={dead > 0.5 ? "#8A7A8A" : "#FF9A3A"} />
           <text x={42} y={-92} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={42} fill="#2A0E1E">
@@ -107,7 +107,7 @@ export const CardDrawer: React.FC<{ n: number; frame: number; odd: OddCard[]; co
     const z = k - n;
     const c = cardAt(z);
     const o = odd.find((d) => d.k === k);
-    const lift = o ? o.rise * 0.62 * c.h : 0;
+    const lift = o ? o.rise * 0.5 * c.h : 0;
     const fog = Math.min(1, Math.max(0, (z - 8) / 30));
     cards.push(
       <g key={k} transform={`translate(${c.x - c.w / 2} ${c.y - c.h - lift}) scale(${c.s})`} opacity={1 - 0.85 * fog}>
@@ -121,12 +121,14 @@ export const CardDrawer: React.FC<{ n: number; frame: number; odd: OddCard[]; co
   const th = (p * Math.PI) / 2;
   const topY = c0.y - c0.h * Math.cos(th) + c0.h * 0.75 * Math.sin(th);
   const topW = c0.w * (1 + 0.45 * Math.sin(th));
-  const fall = (
-    <g opacity={Math.max(0, 1 - Math.max(0, p - 0.75) * 4)}>
-      <path d={`M ${c0.x - c0.w / 2} ${c0.y} L ${c0.x + c0.w / 2} ${c0.y} L ${c0.x + topW / 2} ${topY} L ${c0.x - topW / 2} ${topY} Z`} fill={p > 0.5 ? "#F0DCC0" : "#FFF3DE"} />
-      <line x1={c0.x - topW / 2 + 30} y1={topY + (c0.y - topY) * 0.18} x2={c0.x + topW / 2 - 30} y2={topY + (c0.y - topY) * 0.18} stroke="#F04E5A" strokeWidth={5} opacity={0.5} />
-    </g>
-  );
+  const fh = c0.y - topY;
+  const fallO = Math.max(0, 1 - Math.max(0, p - 0.3) * 3.2);
+  const fall =
+    fh > 4 && fallO > 0.01 ? (
+      <g opacity={fallO} transform={`translate(${c0.x} ${c0.y}) scale(${(c0.w + topW) / 2 / NEAR.w} ${fh / NEAR.h}) translate(${-NEAR.w / 2} ${-NEAR.h})`}>
+        <CardFace k={k0} odd={0} flag={0} dead={0} detail frame={frame} />
+      </g>
+    ) : null;
   // drawer walls + floor
   const near = cardAt(-0.6);
   const far = cardAt(count);
@@ -149,11 +151,11 @@ export const CardDrawer: React.FC<{ n: number; frame: number; odd: OddCard[]; co
       <path d={`M ${near.x - half(near)} ${near.y} L ${far.x - half(far)} ${far.y} L ${far.x + half(far)} ${far.y} L ${near.x + half(near)} ${near.y} Z`} fill="#4A1E14" />
       {/* far (right) wall: behind the cards */}
       <path d={`M ${near.x + half(near)} ${near.y} L ${far.x + half(far)} ${far.y} L ${far.x + half(far)} ${far.y - wallH(far)} L ${near.x + half(near)} ${near.y - wallH(near)} Z`} fill="#6A3020" />
-      {cards}
-      {/* left wall: in front of the cards' left edges */}
+      {/* left wall (behind the stack: nearer cards hide its deeper part) */}
       <path d={`M ${near.x - half(near)} ${near.y} L ${far.x - half(far)} ${far.y} L ${far.x - half(far)} ${far.y - wallH(far)} L ${near.x - half(near)} ${near.y - wallH(near)} Z`} fill="url(#cd-wall)" />
       <path d={`M ${near.x - half(near)} ${near.y - wallH(near)} L ${far.x - half(far)} ${far.y - wallH(far)}`} stroke="#E8A066" strokeWidth={8} strokeLinecap="round" />
       <path d={`M ${near.x + half(near)} ${near.y - wallH(near)} L ${far.x + half(far)} ${far.y - wallH(far)}`} stroke="#C97A42" strokeWidth={6} strokeLinecap="round" />
+      {cards}
       {fall}
       {/* drawer front panel with brass label holder + handle */}
       <g>

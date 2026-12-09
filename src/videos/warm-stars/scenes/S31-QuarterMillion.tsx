@@ -75,7 +75,7 @@ const N_AT: number[] = (() => {
   return out;
 })();
 const N_STOP = N_AT[P10.S31.duration];
-const ODD_K = [2, 4, 6, 9, 12].map((d) => Math.ceil(N_STOP) + d);
+const ODD_K = [1, 3, 5, 8, 11].map((d) => Math.ceil(N_STOP) + d);
 
 export const S31QuarterMillion: React.FC = () => {
   const frame = useCurrentFrame();
@@ -91,7 +91,7 @@ export const S31QuarterMillion: React.FC = () => {
   // the five odd cards
   const odd: OddCard[] = ODD_K.map((k, i) => {
     const rise = springAt(frame, fps, "SNAPPY_POP", L(W10.handful) - 6 + i * 4);
-    const sink = springAt(frame, fps, "TACTILE_WEIGHT", L(W10.none) + 16 + i * 7);
+    const sink = springAt(frame, fps, "TACTILE_WEIGHT", L(W10.convincing) + 6 + i * 5);
     return {
       k,
       rise: Math.max(0, rise - sink),

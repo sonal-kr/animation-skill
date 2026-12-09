@@ -551,3 +551,55 @@ question on "like me?", one warm pluck each for you · dog · coffee; a glitteri
 and a rising run for the warm glow; then a walking low line for the hunt and a retro square-wave arpeggio for the 1980s,
 blooming on "mapped the infrared sky". SFX: whooshes, pops, swell, ping, impacts, tink, servo, chime, scan, beep (new,
 the fever alarm), slide, riser, pencil, stamp, ticks, ding.
+
+## Part 10 arc (369.60 – 416.75 s · global 22176 – 25005 · comp `WarmStars-P10`) — built directly (user: no storyboard review)
+Parts 1, 2 and 9 approved 2026-12-09. Cut in the 0.25 s pause after her "Okay, that's it, that's the one!" (416.63 →
+416.88); Part 11 opens on the narrator's "It wasn't." (stronger in blue than in red → dust) — best played on her face in
+S34's exact shot (deflation), then out to the star.
+Through-line: **the hunt, decade by decade: a quarter of a million sources (nothing) → 100,000 galaxies (nothing that
+big) → one star that does something no one can explain → her "that's the one!"**.
+S30 keeps running as the tail (`Sequence from={-P9.S30.duration}`), so Part 10 starts on Part 9's last frame.
+
+| scene | frames (global) | seconds | emotion | world mode | camera grammar | exit |
+|---|---|---|---|---|---|---|
+| S30 tail | 22176 – 22286 | 369.60 – 371.43 | patience | voidNight | (S30's map) lean into one source | zDive(that source dot) |
+| S31 A Quarter of a Million | 22258 – 22858 | 370.97 – 380.97 | diligence → hope → letdown | lavaHeat | low oblique macro over an endless card drawer | whip(right) |
+| S32 A Hundred Thousand Galaxies | 22832 – 23852 | 380.53 – 397.53 | upgrade → scale → deadpan "nothing" → wry | magentaPlasma | fly-across sharpening wipe → deep-field pull-back → wanted card collapses to a dot | zDive(the dot) |
+| S33 Tabby's Star | 23822 – 24826 | 397.03 – 413.77 | excitement → mystery → suspense | voidNight | front-on star over a scrolling chart recorder → push-in as a shape crosses | whip(left) |
+| S34 That's the One | 24800 – 25005 (→ Part 11) | 413.33 – 416.75 | eureka | labViolet | whip arrival on a lean-in → crash-zoom | (continues in Part 11) |
+
+Self-critique (rounds, rejected versions in brackets):
+- **S31** [a funnel/sieve sorting dots: that is exactly the 2024 Hephaistos filter, two parts away — save it; a CRT
+  scrolling rows: flat, no physical "going through"] → a card-catalogue drawer that never ends (cards fade into the dark
+  at the vanishing point): every card one source (catalogue code, a dot, four bars for IRAS's 12 · 25 · 60 · 100 µm).
+  "Went through" is literal: the front card keeps falling toward us; a chrome tally counter does the number. The
+  fingerprint card S30 parked in the corner swings in as the template ("Dyson sphere?"). "A handful looked odd": five
+  cards spring up with orange "?" flags; "none were convincing": a red ✗ stamp each and they sink back.
+- **S32** [WISE slamming over Earth's limb: repeats S30's satellite slam beat for beat; a grid of galaxy thumbnails: S18's
+  bulb board again] → "sharper" is shown, not said: one sky drawn twice, IRAS's soft blobs and WISE's crisp points, split
+  by a wipe line WISE drags across. Then the camera pulls back into a crowded deep field and a cyan ring ticks off every
+  galaxy (≈ 100,000). Type III gets a wanted card: one spiral repainted in heat colours (S14's "a whole galaxy").
+  "Nothing" = a red found: 0; "no galaxy-wide empires" = ✗; "at least none that big" = the galaxy collapses into one
+  tiny star ("smaller ones?") — which is where the next scene starts.
+- **S33** [a heart-monitor trace: S29 already did vital signs; a graph on a wall screen in her lab: the star itself must be
+  the hero] → the star big and front-on, a chrome chart recorder below it (a light-meter beam joins them) whose pen
+  draws the brightness on scrolling paper. 2015 slams, the REC lamp blinks on "exciting", a luggage tag names it. The dips
+  are real events on the paper (they scroll away with three "?" riding on the first), the star darkens with each, the
+  deepest is bracketed −22 %. "Something huge was passing in front of it": a huge ragged "?" silhouette slides over the
+  star and the pen dives with it.
+- **S34** [her line over the space shot: she has to be in her lab (home-lab rule); a 3-s whiteboard scribble: too busy]
+  → whip into her lab, she is already leaning at her laptop; on "Okay" she shoots up out of her chair; "that's it" — she
+  spins the laptop round to face us (the same dips, −22 %); "that's the one!" — a finger jab, a crash-zoom, a ring burst.
+  New grammar for the set: whip arrival + crash-zoom.
+
+Fingerprints: S31 `lavaHeat · low oblique macro over an endless card drawer · catalogue cards, tally counter, fingerprint template, flagged ✗ cards · left-centre + right counter/low · whip(right)`
+· S32 `magentaPlasma · fly-across sharpening wipe → deep-field pull-back → wanted-card collapse · WISE, blurry/sharp sky, galaxy field + check sweep, Type III heat galaxy · centre → right-third/none · zDive(dot)`
+· S33 `voidNight · front-on star over a scrolling chart recorder → push-in · Tabby's star, name tag, pen trace with dips (−22 %), ragged ? shape · upper-centre + low ribbon/none · whip(left)`
+· S34 `labViolet · whip arrival → crash-zoom · home lab, she spins her laptop round (light curve) · centre-right/mid · continues (Part 11)`.
+S34 shares mode + set with S28 (home-lab rule), never its grammar; S31–S33 share nothing with S28–S30 beyond a mode.
+Sound: bed 10 "Archive" (`scripts/compose-warm-stars-audio-p10.mjs`): Part 9's C bloom fading into A minor; a ticking
+searching pluck line under the card riffle (new sfx-riffle.wav), a lift on "a quarter of a million", a hanging "?" figure
+for the handful and three falling plucks for "none"; a cool shimmer for WISE, a wide pad + gentle tally for the galaxies,
+a heat chord for Type III, a hollow thump on "Nothing", a wry two-note answer; for 2015 a pulse that quickens on
+"exciting", a tritone pad with a falling pair on every dip, a deep rising swell under "something huge"; then a bright
+run and a big C chord with bells on "that's the one!".

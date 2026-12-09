@@ -12,7 +12,7 @@ const SVG: React.CSSProperties = { position: "absolute", left: 0, top: 0, overfl
 
 // ─── layout ───────────────────────────────────────────────────────────────────
 export const STAR = { x: 960, y: 350, r: 170 };
-export const PAPER = { y0: 740, y1: 1010, base: 800, scale: 800, penX: 1500, v: 3.2 };
+export const PAPER = { y0: 740, y1: 1010, base: 800, scale: 800, penX: 1380, v: 3.2 };
 
 // ─── brightness ───────────────────────────────────────────────────────────────
 export type Dip = { c: number; w: number; d: number };
@@ -25,7 +25,7 @@ export const brightness = (f: number, dips: Dip[], shapeX: (f: number) => number
   const sx = shapeX(f);
   const u = (sx - STAR.x) / 380;
   const transit = 0.2 * Math.exp(-u * u);
-  const noise = 0.004 * Math.sin(f / 3.1) + 0.003 * Math.sin(f / 1.7 + 2);
+  const noise = 0.002 * Math.sin(f / 3.1) + 0.0015 * Math.sin(f / 1.7 + 2);
   return 1 - dips.reduce((a, d) => a + dipAt(f, d), 0) - transit + noise;
 };
 
@@ -37,15 +37,15 @@ export const FStar: React.FC<{ frame: number; b: number }> = ({ frame, b }) => {
     <svg width={1920} height={1080} style={SVG}>
       <defs>
         <radialGradient id="fs-glow">
-          <stop offset="0" stopColor="#FFF3C8" stopOpacity={0.55 * (0.4 + 0.6 * k)} />
-          <stop offset="0.4" stopColor="#FFC96A" stopOpacity={0.22 * (0.4 + 0.6 * k)} />
+          <stop offset="0" stopColor="#FFF3C8" stopOpacity={0.9 * (0.4 + 0.6 * k)} />
+          <stop offset="0.4" stopColor="#FFB04A" stopOpacity={0.4 * (0.4 + 0.6 * k)} />
           <stop offset="1" stopColor="#FF9A3A" stopOpacity="0" />
         </radialGradient>
         <radialGradient id="fs-body" cx="0.42" cy="0.38" r="0.7">
           <stop offset="0" stopColor="#FFFFFF" />
-          <stop offset="0.45" stopColor="#FFF2C2" />
-          <stop offset="0.85" stopColor="#FFD27A" />
-          <stop offset="1" stopColor="#FFB04A" />
+          <stop offset="0.35" stopColor="#FFEDA8" />
+          <stop offset="0.8" stopColor="#FFC24A" />
+          <stop offset="1" stopColor="#FF9A2A" />
         </radialGradient>
       </defs>
       <circle cx={x} cy={y} r={r * 3.2} fill="url(#fs-glow)" />
@@ -53,7 +53,7 @@ export const FStar: React.FC<{ frame: number; b: number }> = ({ frame, b }) => {
       {Array.from({ length: 16 }, (_, i) => {
         const a = (i / 16) * Math.PI * 2 + frame / 400;
         const len = r * (1.25 + 0.12 * Math.sin(frame / 20 + i * 1.7));
-        return <line key={i} x1={x + Math.cos(a) * r * 0.9} y1={y + Math.sin(a) * r * 0.9} x2={x + Math.cos(a) * len} y2={y + Math.sin(a) * len} stroke="#FFE9A6" strokeWidth={14} strokeLinecap="round" opacity={0.35 * (0.5 + 0.5 * k)} />;
+        return <line key={i} x1={x + Math.cos(a) * r * 0.9} y1={y + Math.sin(a) * r * 0.9} x2={x + Math.cos(a) * len} y2={y + Math.sin(a) * len} stroke="#FFC96A" strokeWidth={16} strokeLinecap="round" opacity={0.75 * (0.4 + 0.6 * k)} />;
       })}
       <circle cx={x} cy={y} r={r} fill="url(#fs-body)" />
       {/* granulation */}
@@ -64,7 +64,7 @@ export const FStar: React.FC<{ frame: number; b: number }> = ({ frame, b }) => {
       })}
       <path d={`M ${x - r * 0.62} ${y - r * 0.35} A ${r * 0.75} ${r * 0.75} 0 0 1 ${x - r * 0.1} ${y - r * 0.72}`} stroke="#FFFFFF" strokeWidth={12} strokeLinecap="round" fill="none" opacity={0.55} />
       {/* the dimming veil */}
-      <circle cx={x} cy={y} r={r + 1} fill="#3A1A40" opacity={Math.min(0.75, (1 - b) * 2.6)} />
+      <circle cx={x} cy={y} r={r + 1} fill="#3A1A40" opacity={Math.min(0.55, (1 - b) * 1.9)} />
     </svg>
   );
 };
