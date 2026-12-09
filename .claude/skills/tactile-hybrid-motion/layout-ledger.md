@@ -39,3 +39,8 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - warm-stars · S14 · magentaPlasma · worm's-eye tilt-up → huge pull-back · stage podium of three types · centre → left-centre/low · whip(solar slabs)
 - warm-stars · S15 · lavaHeat · ride-along with light → pull-back · boiling Sun + light lanes + speck Earth · left-third → right/none · matchMorph(Earth→window)
 - warm-stars · S16 · labViolet · window insert → medium · home lab, sigh at the desk · centre/mid · continues (Part 6)
+
+<!-- warm-stars (video 2), part 6 -->
+- warm-stars · S17 · labViolet · medium → tabletop push onto the desk edge · home lab, tape measure as the civilization scale (0 · decimals · I) · left-third → right-third/low · zDive(Earth bead at 0.73)
+- warm-stars · S18 · voidNight · tiny-planet close-up → two-stage log pull-back → push onto a star · night Earth feeding one bulb → 25×20 board of 500 bulbs → Type II star · centre → left/none · matchMorph(star→red star in her window)
+- warm-stars · S19 · labViolet · window insert → lateral pan into a two-plane rack-focus · home lab with the alien sky in the window, gold mirrors + dotted swarm-to-build · left-third + right-third/mid · continues (Part 7, through the window)

@@ -101,7 +101,7 @@ export const S18FiveHundredBulbs: React.FC = () => {
         <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
           <BulbDefs />
           <g transform={`translate(960 540) scale(${z}) translate(${-cx} ${-cy})`}>
-            <BoardPlate o={plate} header={header} />
+            <BoardPlate o={plate} header={header * Math.max(0, Math.min(1, (z - 0.014) / 0.01))} />
             {plate > 0.01
               ? CELLS.map((q, i) => {
                   const p = Math.min(1.08, springAt(frame, fps, "SNAPPY_POP", tB + q.d * 1.6));

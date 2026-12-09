@@ -352,3 +352,42 @@ under the flaps; brassy stab + bells on "energy"; one chord stab + timpani per t
 galaxy; low hit on "enormous"; warm swell + pouring shimmer for the Sun; one small pluck for Earth's catch; receding
 high bells on "flies off into space"; two deflating notes after "Wasteful." SFX: wind, flap clatter, stamp, lever,
 spotlight switches, step booms, ticks, riser, whooshes, roar, ping, swell, glass.
+
+## Part 6 arc (198.20 – 240.52 s · global 11892 – 14431 · comp `WarmStars-P6`) — built directly (user: no storyboard review)
+Part 5 approved 2026-12-09. Cut in the 0.53 s pause after "…you need billions more." (240.27 → 240.78); Part 7 opens on
+"So you look around your solar system for raw material…" and can push through her window into the alien system.
+Through-line: **a measurement**. Where are we on the scale? (a tape measure) → how far is the next mark really? (one bulb
+vs 500) → and the one after that? (a star) → so how would anyone do it? Back to the alien engineer, in her own lab.
+S17 starts exactly on S16's last frame: it replays S16's camera and pose keys shifted by −124 frames (exported from S16).
+
+| scene | frames (global) | seconds | emotion | world mode | camera grammar | exit |
+|---|---|---|---|---|---|---|
+| S17 In-Between Scores | 11892 – 12836 | 198.20 – 213.93 | curiosity → "nearly!" → indignant → shock | labViolet | medium → tabletop push → medium-close | zDive(Earth bead at 0.73) |
+| S18 Five Hundred Bulbs | 12796 – 13992 | 213.27 – 233.20 | pride → humbled → awe → question | voidNight | tiny-planet close-up → log pull-back ×2 → push to star | matchMorph(star → red star in her window) |
+| S19 Me Again | 13960 – 14431 (→ Part 7) | 232.67 – 240.52 | double-take → resigned grin → wide-eyed | labViolet, crimson window light | window insert → lateral pan, two-plane rack focus | (continues in Part 7) |
+
+Self-critique (rounds, rejected versions in brackets):
+- **S17** [her whiteboard with a drawn scale: the board was the hero of S12 and S13 already; a fuel gauge on her radio: reads
+  "where are we" but can't show "not even close"] → a chunky tape measure (tactile, belongs on a hobbyist's desk). "In-between
+  scores" are literally the ticks between 0 and I; an Earth bead slides to 0.73 and looks a finger's width from I, which makes
+  her "Hold on…" natural. "Not even close" is physical: the I end snaps away off-frame — the scale is logarithmic, the last
+  0.27 is ×500. Round 2 (stills): the foreground leaves hid the I end → they swing out as the camera goes to the tape.
+- **S18** [Earth's night lights rising into a bar: S09 and S15 already used a glowing / speck Earth; a jar of energy: watts are
+  a rate, a jar is a stock] → a bulb: power you *use* is light. A tiny planet's plant, traffic and phones feed one bulb
+  ("together", ≈ 20 trillion W); the pull-back makes it one socket of a 25 × 20 board, the 499 others light in a ripple from
+  ours (× 500) and go dark again ("that far away"). A second pull-back leaves the board a speck by a star with dashed, unbuilt
+  collectors (Type II?). The star cooling to red = "back to our alien engineer". Round 2 (stills): × 500 chip and board
+  header fit inside frame; the wide shot's "type I" label sits under the board so it doesn't stack on "us".
+- **S19** [cutting back to Part 1's launch ridge: breaks the home-lab rule] → the same lab, but the window now shows the alien
+  world (red dwarf, dome skyline, her first gold mirrors): the "imagine" device, so she *is* the engineer without leaving home.
+  Two-plane rack focus gives "Me again?" a close double-take, then hands the eye back to the window for "your mirrors work"
+  (they glint one by one) and "billions more" (the sky fills with dotted outlines of the swarm to build). Round 2 (stills):
+  her line used the generic talking arm → her own hand-to-chest "me?"; the pan waits for the morph to land.
+
+Fingerprints: see layout-ledger (S17 labViolet · tabletop push · tape measure · S18 voidNight · log pull-back · 500 bulbs ·
+S19 labViolet · two-plane rack focus · alien window). S17/S19 share mode + set with S16 (home-lab rule), never their grammar.
+Sound: bed 6 "Scale" (`scripts/compose-warm-stars-audio-p6.mjs`): soft lab keys; nine climbing bells for the decimals; a
+hopeful sus chord on 0.73; a comic slide-whistle on "not even close"; three plucks for plant · car · phone; a warm swell when
+the bulb lights; a fast shimmer as 499 bulbs light; falling bells for "that far away"; a suspended chord for Type II; A minor
+for the alien world; question/answer plucks for "Me again?" / "You again."; seven glint bells; a widening pad into Part 7.
+SFX: case thud, tape zip, hook click, ticks, bead pop, ding, slide whistle, bulb switch + hum, whooshes, chime, boom, swell, glass, pings.
