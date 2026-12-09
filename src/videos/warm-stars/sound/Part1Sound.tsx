@@ -16,6 +16,12 @@ const fire = W.away + 4; // rocket lifts off
 const CUES: Cue[] = [
   { at: W.notOnEarth - 33, src: A("sfx-whoosh.wav"), vol: 0.45 },
   { at: 196 - 20, src: A("sfx-whoosh.wav"), vol: 0.28 },
+  { at: 200, src: S("impact-soft-2.wav"), vol: 0.3 }, // light-speed punch
+  // stars flying past on the light ride
+  { at: 236 - 14, src: A("sfx-whoosh.wav"), vol: 0.13 },
+  { at: 266 - 14, src: A("sfx-whoosh.wav"), vol: 0.13 },
+  { at: 298 - 14, src: A("sfx-whoosh.wav"), vol: 0.13 },
+  { at: 325 - 14, src: A("sfx-whoosh.wav"), vol: 0.11 },
   { at: W.onAWorld + 4, src: A("sfx-boom.wav"), vol: 0.5 },
   { at: W.theyNeed + 10, src: S("impact-soft-1.wav"), vol: 0.5 },
   { at: W.wayMore + 26, src: S("pop-1.wav"), vol: 0.55 },

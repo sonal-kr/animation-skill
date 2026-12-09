@@ -7,7 +7,8 @@
 import React from "react";
 import { interpolate, Easing, useCurrentFrame, useVideoConfig } from "remotion";
 import { TactileStage, DepthLayer, KineticWrapper, ImpactBurst, Glow, springAt, springTrack, impactReaction, breathe, rand } from "../../../components/hybrid-kit";
-import { Starfield, EarthMarble, RedDwarf, LightRoad, Chip } from "../props/space";
+import { Starfield, EarthMarble, RedDwarf, Chip } from "../props/space";
+import { WarpField, LightRide, distanceAt } from "../props/warp";
 import { EnergyGauge } from "../props/planet";
 import { HomeWorld3D, Atmosphere } from "../props/homeworld";
 import { SystemExtras } from "../props/systemS01";
@@ -37,12 +38,27 @@ export const S01NineHundredLightYears: React.FC = () => {
   const pull = springAt(frame, fps, "TACTILE_WEIGHT", L(W.notOnEarth));
   const earthR = lerp(interpolate(frame, [0, L(W.notOnEarth)], [285, 250], clamp), 7, pull);
   const swing = springAt(frame, fps, "TACTILE_WEIGHT", 196);
-  const warpIn = interpolate(frame, [L(W.notOnEarth), 150, 196, 214], [0, 1, 0.7, 0], clamp);
-  const warpOut = interpolate(frame, [200, 232, 360, 405], [0, 1, 1, 0], clamp);
+  const warpInAt = (f: number) => interpolate(f, [L(W.notOnEarth), 150, 196, 214], [0, 1, 0.7, 0], clamp);
+  const warpIn = warpInAt(frame);
+  // flying backward away from Earth: stars recede and converge
+  const speedA = (f: number) => -0.2 * warpInAt(f);
+  const distA = distanceAt(Math.min(frame, 216), L(W.notOnEarth), speedA);
 
-  // ── phase B: light road + counter ────────────────────────────────────────────
-  const roadOpacity = swing * interpolate(frame, [380, 432], [1, 0], clamp);
-  const travel = Math.max(0, frame - 196) * 0.014 * interpolate(frame, [330, 420], [1, 0.25], clamp);
+  // ── phase B: riding a beam of light to the red dwarf + counter ───────────────
+  // light-speed punch at 196 (overshoot), cruise, then brake as the red dwarf arrives
+  const speedB = (f: number) => interpolate(f, [196, 212, 226, 330, 385, 420], [0, 0.45, 0.34, 0.34, 0.03, 0.01], clamp);
+  const speed = speedB(frame);
+  const distB = distanceAt(Math.min(frame, 430), 196, speedB);
+  const rideOpacity = swing * interpolate(frame, [380, 425], [1, 0], clamp);
+  const rideGlow = interpolate(frame, [198, 214, 368, 392], [0, 1, 1, 0], clamp);
+  const head =
+    frame < 336
+      ? interpolate(frame, [196, 234], [0.7, 3.2], { ...clamp, easing: Easing.out(Easing.cubic) }) + 0.18 * Math.sin(frame / 11) * interpolate(frame, [226, 250], [0, 1], clamp)
+      : interpolate(frame, [336, 372], [3.2 + 0.18 * Math.sin(336 / 11), 10], { ...clamp, easing: Easing.in(Easing.cubic) });
+  const jk = Math.floor(frame / 2);
+  const jitter = Math.min(1, speed / 0.34) * 2.2;
+  const shakeB = { x: rand(`jx-${jk}`, -1, 1) * jitter, y: rand(`jy-${jk}`, -1, 1) * jitter };
+  const starsStatic = 1 - interpolate(frame, [196, 204, 392, 420], [0, 1, 1, 0], clamp);
   const count = Math.round(900 * Easing.out(Easing.cubic)(interpolate(frame, [L(W.nine), L(W.nine) + 84], [0, 1], clamp)));
 
   // ── phase C: the red dwarf, then the orbit ───────────────────────────────────
@@ -69,8 +85,9 @@ export const S01NineHundredLightYears: React.FC = () => {
     <TactileStage mode="voidNight" camera={cam} palette={{ accents: ["#FF5A1A", "#34E8F5", "#FF2BD6", "#8CFF2A", "#FFB27A"] }}>
       <DepthLayer depth="farSky">
         <div style={{ position: "absolute", inset: 0, background: "radial-gradient(90% 80% at 62% 42%, #1A1250 0%, #0C0A2A 55%, #05040F 100%)" }} />
-        <Starfield warp={warpIn} dir={-1} opacity={1 - swing * 0.6} seed="s01a" />
-        <Starfield warp={warpOut} dir={1} cx={VP.x} cy={VP.y} opacity={swing} seed="s01b" />
+        <Starfield opacity={(1 - swing * 0.6) * (1 - Math.min(1, warpIn * 3))} seed="s01a" />
+        <WarpField cx={960} cy={540} dist={distA} speed={speedA(frame)} opacity={(1 - swing) * Math.min(1, warpIn * 3)} seed="s01wa" />
+        <Starfield cx={VP.x} cy={VP.y} opacity={swing * starsStatic} seed="s01b" />
       </DepthLayer>
 
       <DepthLayer depth="background">
@@ -84,8 +101,10 @@ export const S01NineHundredLightYears: React.FC = () => {
         <div style={{ position: "absolute", inset: 0, transform: `translateX(${-swing * 1300}px)`, opacity: 1 - swing }}>
           <EarthMarble x={960} y={540} r={earthR} spin={frame * 0.0015} />
         </div>
-        <div style={{ position: "absolute", inset: 0, transform: `translateX(${(1 - swing) * 1300}px)` }}>
-          <LightRoad vx={VP.x} vy={VP.y} travel={travel} opacity={roadOpacity} />
+        <div style={{ position: "absolute", inset: 0, transform: `translate(${(1 - swing) * 1300 + shakeB.x}px, ${shakeB.y}px)` }}>
+          <WarpField cx={VP.x} cy={VP.y} dist={distB} speed={speed} opacity={swing * (1 - starsStatic)} seed="s01wb" count={260} />
+          <LightRide cx={VP.x} cy={VP.y} dist={distB} speed={speed} frame={frame} head={head} glow={rideGlow} opacity={rideOpacity} />
+          <ImpactBurst at={200} x={VP.x} y={VP.y} color="#A8FFE0" dust="#FFFDF6" radius={420} flatten={0.9} particles={16} seed="lightspeed" />
         </div>
         <SystemExtras frame={frame} star={VP} home={P} homeAng={theta} push={push} appear={L(W.onAWorld) + 14} />
       </DepthLayer>
