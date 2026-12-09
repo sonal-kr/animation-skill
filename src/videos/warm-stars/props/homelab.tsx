@@ -214,7 +214,7 @@ export const Radio: React.FC<{ frame: number; staticAmp: number; signal?: number
 };
 
 // ─── laptop (lid back to us), mug, phone, lamp ────────────────────────────────
-export const DeskStuff: React.FC<{ frame: number }> = ({ frame }) => (
+export const DeskStuff: React.FC<{ frame: number; noMug?: boolean }> = ({ frame, noMug = false }) => (
   <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
     {/* laptop lid back */}
     <path d={`M 1070 ${DESK_Y} L 1090 640 Q 1092 626 1106 626 L 1324 626 Q 1338 626 1340 640 L 1360 ${DESK_Y} Z`} fill="#C9BFF5" />
@@ -222,6 +222,7 @@ export const DeskStuff: React.FC<{ frame: number }> = ({ frame }) => (
     <circle cx={1215} cy={724} r={22} fill="#B3A4F5" />
     <rect x={1160} y={770} width={50} height={26} rx={8} fill="#FFC72C" transform="rotate(-8 1185 783)" />
     {/* mug + steam */}
+    {noMug ? null : (<>
     <rect x={1400} y={760} width={66} height={72} rx={14} fill="#2FD5C8" />
     <rect x={1400} y={760} width={66} height={12} rx={6} fill="#7FF0E2" />
     <path d="M 1466 778 q 26 4 22 26 q -4 16 -22 14" stroke="#2FD5C8" strokeWidth={10} fill="none" strokeLinecap="round" />
@@ -229,6 +230,7 @@ export const DeskStuff: React.FC<{ frame: number }> = ({ frame }) => (
       const t = ((frame / 90 + k * 0.5) % 1);
       return <path key={k} d={`M ${1420 + k * 24} ${752 - t * 60} q 10 -14 0 -28 q -10 -14 0 -28`} stroke="#FFFDF6" strokeWidth={5} fill="none" strokeLinecap="round" opacity={Math.sin(t * Math.PI) * 0.4} />;
     })}
+    </>)}
     {/* phone lying flat */}
     <path d={`M 1505 ${DESK_Y + 2} L 1515 ${DESK_Y - 12} L 1612 ${DESK_Y - 12} L 1622 ${DESK_Y + 2} Z`} fill="#14103A" />
     <path d={`M 1520 ${DESK_Y - 4} L 1526 ${DESK_Y - 10} L 1600 ${DESK_Y - 10} L 1606 ${DESK_Y - 4} Z`} fill="#3A2E80" />

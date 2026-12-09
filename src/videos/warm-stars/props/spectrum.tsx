@@ -164,11 +164,11 @@ export const Thermometer: React.FC<{ T: number; o: number; x: number; band: numb
 };
 
 // ─── the glow curve ────────────────────────────────────────────────────────────
-const LMIN = 0.3;
-const LMAX = 30;
+export const LMIN = 0.3;
+export const LMAX = 30;
 export const xOfL = (um: number) => GRAPH.x0 + ((Math.log10(um) - Math.log10(LMIN)) / (Math.log10(LMAX) - Math.log10(LMIN))) * GRAPH.w;
-const planck = (um: number, T: number) => Math.pow(um, -5) / (Math.exp(14388 / (um * T)) - 1);
-const curve = (T: number, height: number, cut = 1) => {
+export const planck = (um: number, T: number) => Math.pow(um, -5) / (Math.exp(14388 / (um * T)) - 1);
+export const curve = (T: number, height: number, cut = 1) => {
   const peak = planck(2898 / T, T);
   const n = 140;
   const pts: string[] = [];

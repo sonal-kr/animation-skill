@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, P6, P7, P8 } from "./cues";
+import { P1, P2, P3, P4, P5, P6, P7, P8, P9 } from "./cues";
 import { S01NineHundredLightYears } from "./scenes/S01-NineHundredLightYears";
 import { S02MirrorOne } from "./scenes/S02-MirrorOne";
 import { S03TenThousandYears } from "./scenes/S03-TenThousandYears";
@@ -43,6 +43,10 @@ import { S25PoweredForGood, S25_STAR_PATH } from "./scenes/S25-PoweredForGood";
 import { S26TooDim, S26_DOT_PATH, S26_MAG_FOCUS } from "./scenes/S26-TooDim";
 import { S27RoomTemperatureGlow } from "./scenes/S27-RoomTemperatureGlow";
 import { Part8Sound } from "./sound/Part8Sound";
+import { S27Tail, S27T_YOU_PATH, S28LikeMe, S28_BUST_PATH } from "./scenes/S28-LikeMe";
+import { S29StarWithAFever, S29_HALO_PATH } from "./scenes/S29-StarWithAFever";
+import { S30TheFingerprint, S30_PRINT_PATH } from "./scenes/S30-TheFingerprint";
+import { Part9Sound } from "./sound/Part9Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -354,6 +358,48 @@ export const WarmStarsPart8: React.FC<{ timeline: Timeline | null }> = ({ timeli
         </Sequence>
         <Audio src={staticFile("warm-stars/voiceover.mp3")} />
         <Part8Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 9: S27 tail (the "you" curve) → matchMorph(the lavender hump → her glowing bust) → S28 (her lab: "…like me?"; her, her dog, her coffee) → whip(up) → S29 (through an infrared camera: a star with a fever) → matchMorph(the fever halo → a fingerprint) → S30 (the fingerprint, decades of hunting, IRAS maps the infrared sky). */
+export const Part9Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S27-tail",
+        durationInFrames: P9.S27T.duration,
+        node: <S27Tail />,
+        out: { kind: "matchMorph", frames: P9.S27T.out, props: { fromPath: S27T_YOU_PATH, toPath: S28_BUST_PATH, fromColor: "#D8CCFF", toColor: "#FF9A3A", rim: "#FFF3B0" } },
+      },
+      {
+        id: "S28-like-me",
+        durationInFrames: P9.S28.duration,
+        node: <S28LikeMe />,
+        out: { kind: "whip", frames: P9.S28.out, props: { direction: "up", slabColors: ["#561890", "#F04E5A", "#2A1238"] } },
+      },
+      {
+        id: "S29-star-with-a-fever",
+        durationInFrames: P9.S29.duration,
+        node: <S29StarWithAFever />,
+        out: { kind: "matchMorph", frames: P9.S29.out, props: { fromPath: S29_HALO_PATH, toPath: S30_PRINT_PATH, fromColor: "#AE2A8E", toColor: "#3A1250", rim: "#FFC56A" } },
+      },
+      { id: "S30-the-fingerprint", durationInFrames: P9.S30.duration, node: <S30TheFingerprint /> },
+    ]}
+  />
+);
+
+/** Part 9 composition (same global-time trick as Part 2). */
+export const WarmStarsPart9: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P9.start} durationInFrames={P9.start + P9.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("warm-stars/voiceover-amp.wav")}>
+        <Sequence from={P9.start} durationInFrames={P9.total} name="part-9">
+          <Part9Scenes />
+        </Sequence>
+        <Audio src={staticFile("warm-stars/voiceover.mp3")} />
+        <Part9Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>

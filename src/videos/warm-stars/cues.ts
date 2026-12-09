@@ -680,3 +680,101 @@ export const W8 = {
   micrometers: f(328.99),
   micrometersEnd: f(329.63),
 } as const;
+
+/**
+ * Part 9 layout (global frames): Part 9 runs 19794–22176 (329.90–369.60 s), cut in the 0.40 s pause after
+ * "…a space telescope called IRAS mapped the infrared sky." Opens exactly where Part 8 ends (S27 keeps running:
+ * the 10 µm peak) → S27 tail (a lavender "you" curve rises and peaks at ≈ 9.4 µm, almost on top of it) →
+ * matchMorph(30, the "you" hump → her glowing silhouette) → S28 (her lab: "So an alien megastructure would
+ * glow… like me?"; she, her dog and her coffee all radiate the same waves) → whip(26, up) → S29 (through an
+ * infrared camera: no glittering machine, a star with a fever) → matchMorph(32, the fever halo → a fingerprint) →
+ * S30 (the fingerprint; hunted for decades; 1980s IRAS maps the infrared sky; hold for Part 10's "Years later…").
+ */
+export const P9 = {
+  start: 19794,
+  S27T: { offset: 19794, duration: 354, out: 30 },
+  S28: { offset: 20118, duration: 536, out: 26 },
+  S29: { offset: 20628, duration: 882, out: 32 },
+  S30: { offset: 21478, duration: 698 },
+  total: 2382,
+} as const;
+
+/** Part 9 word onsets (global frames) */
+export const W9 = {
+  // S27 tail · the "you" curve
+  and: f(330.18),
+  fun: f(330.98),
+  part: f(331.3),
+  partEnd: f(331.86),
+  you: f(332.01),
+  glow: f(332.34),
+  almost: f(332.98),
+  exactly: f(333.38),
+  wavelength: f(334.34),
+  too: f(334.9),
+  tooEnd: f(335.54),
+  // S28 · her line, then the narrator's list
+  so: f(335.86),
+  alien: f(336.98),
+  mega: f(337.38),
+  megaEnd: f(338.18),
+  glow2: f(338.42),
+  like: f(339.06),
+  me: f(339.46),
+  meEnd: f(340.1),
+  like2: f(340.1),
+  you2: f(340.5),
+  your: f(341.22),
+  dog: f(341.46),
+  dogEnd: f(342.1),
+  and2: f(342.25),
+  warm: f(342.57),
+  cup: f(342.98),
+  coffee: f(343.46),
+  coffeeEnd: f(343.69),
+  // S29 · a star with a fever
+  through: f(344.44),
+  infrared: f(345.0),
+  camera: f(345.48),
+  cameraEnd: f(346.28),
+  dyson: f(346.52),
+  swarm: f(347.0),
+  wouldnt: f(347.56),
+  glittering: f(348.6),
+  machine: f(349.08),
+  machineEnd: f(349.8),
+  it: f(350.12),
+  star: f(351.16),
+  fever: f(352.12),
+  feverEnd: f(352.84),
+  aStar: f(353.16),
+  little: f(354.44),
+  too2: f(354.76),
+  dim: f(355.08),
+  dimEnd: f(355.72),
+  with: f(355.72),
+  warm2: f(356.2),
+  glow3: f(356.52),
+  shouldnt: f(357.24),
+  have: f(357.64),
+  haveEnd: f(357.88),
+  // S30 · the fingerprint, decades, IRAS
+  thats: f(358.62),
+  fingerprint: f(359.33),
+  fingerprintEnd: f(360.29),
+  and3: f(360.38),
+  hunting: f(361.01),
+  decades: f(362.13),
+  decadesEnd: f(362.94),
+  in: f(363.33),
+  nineteen: f(363.74),
+  eighties: f(364.06),
+  space: f(365.1),
+  telescope: f(365.41),
+  iras: f(366.45),
+  irasEnd: f(367.5),
+  mapped: f(367.5),
+  infrared2: f(368.21),
+  sky: f(368.77),
+  skyEnd: f(369.41),
+} as const;
