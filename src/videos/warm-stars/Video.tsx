@@ -86,7 +86,7 @@ export const Part2Scenes: React.FC = () => (
         id: "S04-five-million-stars",
         durationInFrames: P2.S04.duration,
         node: <S04FiveMillionStars />,
-        out: { kind: "zDive", frames: P2.S04.out, props: { focusX: 0.5, focusY: 0.5, openX: 0.594, openY: 0.562, depth: 10, rim: "#FF8A3A" } },
+        out: { kind: "zDive", frames: P2.S04.out, props: { focusX: 0.5, focusY: 0.5, openX: 0.622, openY: 0.463, depth: 10, rim: "#FF8A3A" } },
       },
       {
         id: "S05-maybe-not",

@@ -1,10 +1,10 @@
 /**
- * Warm Stars — S05 props: an isometric cutaway space-station module (magentaPlasma, cosy interior),
+ * Warm Stars — S05 props (the station itself is in station.tsx): wall-plane helpers,
  * the wall screen showing the warm candidate, the "ALIENS?" dial, and the three story cards.
  * Isometric axes: a → down-left, b → down-right (from the back floor corner), h → up.
  */
 import React from "react";
-import { rand, breathe, rgba, shade, light, Glow } from "../../../components/hybrid-kit";
+import { rand, breathe, rgba, Glow } from "../../../components/hybrid-kit";
 import { FONT } from "./space";
 
 export const BF = { x: 860, y: 700 };
@@ -14,7 +14,8 @@ export const RIGHT_LEN = 720;
 const COS = 0.866;
 
 export const iso = (a: number, b: number, h = 0) => ({ x: BF.x - a * COS + b * COS, y: BF.y + a * 0.5 + b * 0.5 - h });
-const pts = (p: { x: number; y: number }[]) => p.map((q) => `${q.x},${q.y}`).join(" ");
+/** the screen's rectangle in its local plane */
+export const SCREEN = { u0: 90, u1: 560, y0: 40, y1: 320 };
 
 /** CSS transform placing a local 2D plane (X right, Y down from the wall top) on a wall. */
 export const rightWallMatrix = () => `matrix(${COS}, 0.5, 0, 1, ${BF.x}, ${BF.y - WALL_H})`;
@@ -22,104 +23,14 @@ export const leftWallMatrix = () => {
   const lt = iso(LEFT_LEN, 0, WALL_H);
   return `matrix(${COS}, -0.5, 0, 1, ${lt.x}, ${lt.y})`;
 };
-/** screen centre in frame px */
-export const SCREEN = { u0: 90, u1: 560, y0: 40, y1: 320 };
-export const screenCentre = () => {
-  const u = (SCREEN.u0 + SCREEN.u1) / 2;
-  const y = (SCREEN.y0 + SCREEN.y1) / 2;
-  return { x: BF.x + COS * u, y: BF.y - WALL_H + 0.5 * u + y };
-};
-
-/** Iso box (top + two front faces), light from top-left. */
-const Box: React.FC<{ a0: number; a1: number; b0: number; b1: number; h: number; color: string; z?: number }> = ({ a0, a1, b0, b1, h, color, z = 0 }) => (
-  <>
-    <polygon points={pts([iso(a1, b0, z), iso(a1, b1, z), iso(a1, b1, z + h), iso(a1, b0, z + h)])} fill={light(color, 0.03)} />
-    <polygon points={pts([iso(a0, b1, z), iso(a1, b1, z), iso(a1, b1, z + h), iso(a0, b1, z + h)])} fill={shade(color, 0.06)} />
-    <polygon points={pts([iso(a0, b0, z + h), iso(a1, b0, z + h), iso(a1, b1, z + h), iso(a0, b1, z + h)])} fill={light(color, 0.1)} />
-  </>
-);
-
-/** Station module shell: hull underside, floor, two padded walls with cut hull edges, rails, porthole, desk, shelf. */
-export const RoomShell: React.FC<{ frame: number }> = ({ frame }) => {
-  const T = 26; // wall thickness
-  const BT = iso(0, 0, WALL_H);
-  const LT = iso(LEFT_LEN, 0, WALL_H);
-  const RT = iso(0, RIGHT_LEN, WALL_H);
-  return (
-    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
-      {/* pressure hull under the floor (the cut shows its thickness) */}
-      <polygon points={pts([iso(LEFT_LEN + 24, -24), iso(LEFT_LEN + 24, RIGHT_LEN + 24), iso(-24, RIGHT_LEN + 24), iso(-24, -24)])} fill="#8A7EA8" transform="translate(0 56)" />
-      <polygon points={pts([iso(LEFT_LEN + 24, -24), iso(LEFT_LEN + 24, RIGHT_LEN + 24), iso(-24, RIGHT_LEN + 24), iso(-24, -24)])} fill="#D8D0E8" transform="translate(0 30)" />
-      {/* floor */}
-      <polygon points={pts([iso(0, 0), iso(LEFT_LEN, 0), iso(LEFT_LEN, RIGHT_LEN), iso(0, RIGHT_LEN)])} fill="#3A0A3E" />
-      {Array.from({ length: 8 }, (_, i) => (
-        <line key={`fa${i}`} x1={iso(i * 80, 0).x} y1={iso(i * 80, 0).y} x2={iso(i * 80, RIGHT_LEN).x} y2={iso(i * 80, RIGHT_LEN).y} stroke="#4A1250" strokeWidth={3} />
-      ))}
-      {Array.from({ length: 9 }, (_, i) => (
-        <line key={`fb${i}`} x1={iso(0, i * 80).x} y1={iso(0, i * 80).y} x2={iso(LEFT_LEN, i * 80).x} y2={iso(LEFT_LEN, i * 80).y} stroke="#4A1250" strokeWidth={3} />
-      ))}
-      {/* rug */}
-      <ellipse cx={iso(330, 330).x} cy={iso(330, 330).y} rx={250} ry={125} fill="#6A1E9E" />
-      <ellipse cx={iso(330, 330).x} cy={iso(330, 330).y} rx={200} ry={98} fill="none" stroke="#C23BE8" strokeWidth={6} strokeDasharray="4 16" strokeLinecap="round" />
-      {/* left wall (lit) */}
-      <polygon points={pts([iso(0, 0), iso(LEFT_LEN, 0), LT, BT])} fill="#6A1E9E" />
-      <polygon points={pts([iso(0, 0), iso(LEFT_LEN, 0), iso(LEFT_LEN, 0, 60), iso(0, 0, 60)])} fill="#4A1270" />
-      {/* right wall (shade) */}
-      <polygon points={pts([iso(0, 0), iso(0, RIGHT_LEN), RT, BT])} fill="#4A1270" />
-      <polygon points={pts([iso(0, 0), iso(0, RIGHT_LEN), iso(0, RIGHT_LEN, 60), iso(0, 0, 60)])} fill="#3A0A3E" />
-      {/* cut edges (wall tops + ends) */}
-      <polygon points={pts([LT, BT, { x: BT.x, y: BT.y - T * 1.2 }, { x: LT.x - T, y: LT.y - T * 0.6 }])} fill="#F2ECFA" />
-      <polygon points={pts([BT, RT, { x: RT.x + T, y: RT.y - T * 0.6 }, { x: BT.x, y: BT.y - T * 1.2 }])} fill="#D8D0E8" />
-      <polygon points={pts([iso(LEFT_LEN, 0), LT, { x: LT.x - T, y: LT.y - T * 0.6 }, { x: iso(LEFT_LEN, 0).x - T, y: iso(LEFT_LEN, 0).y - T * 0.6 }])} fill="#B9AFC9" />
-      <polygon points={pts([iso(0, RIGHT_LEN), RT, { x: RT.x + T, y: RT.y - T * 0.6 }, { x: iso(0, RIGHT_LEN).x + T, y: iso(0, RIGHT_LEN).y - T * 0.6 }])} fill="#8A7EA8" />
-      {/* padded wall panels */}
-      {Array.from({ length: 5 }, (_, i) =>
-        [0, 1].map((r) => {
-          const a0 = 30 + i * 122;
-          const h0 = 40 + r * 190;
-          return <polygon key={`pl${i}${r}`} points={pts([iso(a0, 0, h0), iso(a0 + 104, 0, h0), iso(a0 + 104, 0, h0 + 170), iso(a0, 0, h0 + 170)])} fill="#7A2AAE" opacity={0.55} />;
-        }),
-      )}
-      {Array.from({ length: 6 }, (_, i) =>
-        [0, 1].map((r) => {
-          const b0 = 20 + i * 116;
-          const h0 = 40 + r * 190;
-          return <polygon key={`pr${i}${r}`} points={pts([iso(0, b0, h0), iso(0, b0 + 98, h0), iso(0, b0 + 98, h0 + 170), iso(0, b0, h0 + 170)])} fill="#5A1A86" opacity={0.5} />;
-        }),
-      )}
-      {/* handrails */}
-      <line x1={iso(40, 0, 205).x} y1={iso(40, 0, 205).y} x2={iso(600, 0, 205).x} y2={iso(600, 0, 205).y} stroke="#FFC93A" strokeWidth={10} strokeLinecap="round" />
-      <line x1={iso(0, 590, 120).x} y1={iso(0, 590, 120).y} x2={iso(0, 700, 120).x} y2={iso(0, 700, 120).y} stroke="#FFC93A" strokeWidth={10} strokeLinecap="round" />
-      {/* porthole on the right wall: Earth below */}
-      <ellipse cx={iso(0, 650, 290).x} cy={iso(0, 650, 290).y} rx={44} ry={60} fill="#D8D0E8" transform={`rotate(-14 ${iso(0, 650, 290).x} ${iso(0, 650, 290).y})`} />
-      <ellipse cx={iso(0, 650, 290).x} cy={iso(0, 650, 290).y} rx={33} ry={47} fill="#0C0A2A" transform={`rotate(-14 ${iso(0, 650, 290).x} ${iso(0, 650, 290).y})`} />
-      <ellipse cx={iso(0, 650, 290).x + 6} cy={iso(0, 650, 290).y + 30} rx={34} ry={20} fill="#3B8CE8" opacity={0.9} />
-      {/* cable run along the floor seam */}
-      <path d={`M ${iso(600, 0, 6).x} ${iso(600, 0, 6).y} L ${iso(0, 0, 6).x} ${iso(0, 0, 6).y} L ${iso(0, 110, 6).x} ${iso(0, 110, 6).y}`} stroke="#2FD5F5" strokeWidth={6} strokeLinecap="round" fill="none" opacity={0.6} />
-      {/* screen glow pooled on the floor */}
-      <ellipse cx={iso(150, 330).x} cy={iso(150, 330).y} rx={260} ry={90} fill={rgba("#FF8A3A", 0.1 + 0.03 * Math.sin(frame / 11))} />
-      {/* desk under the screen */}
-      <Box a0={0} a1={120} b0={120} b1={540} h={150} color="#2A0A4A" />
-      <Box a0={20} a1={70} b0={430} b1={500} h={40} z={150} color="#8A3BFF" />
-      {/* mug */}
-      <Box a0={60} a1={90} b0={190} b1={220} h={34} z={150} color="#FFE36A" />
-      {/* shelf with jars on the left wall */}
-      {[0, 1, 2].map((i) => (
-        <Box key={i} a0={500 - i * 56} a1={540 - i * 56} b0={0} b1={40} h={40 + i * 10} z={300} color={["#2FD5F5", "#FF3DF0", "#FFE36A"][i]} />
-      ))}
-      <polygon points={pts([iso(560, 0, 300), iso(360, 0, 300), iso(360, 50, 300), iso(560, 50, 300)])} fill="#2A0A4A" />
-    </svg>
-  );
-};
-
 /** The wall screen content (local plane), showing the warm candidate with its faint ghost rings. */
-export const WallScreen: React.FC<{ frame: number; fps: number; glow: number }> = ({ frame, fps, glow }) => {
+export const WallScreen: React.FC<{ frame: number; fps: number; glow: number; placement?: string }> = ({ frame, fps, glow, placement }) => {
   const { u0, u1, y0, y1 } = SCREEN;
   const cx = (u0 + u1) / 2;
   const cy = (y0 + y1) / 2;
   const b = 0.8 + 0.2 * breathe(frame, fps, 1.8, "ws");
   return (
-    <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: rightWallMatrix() }}>
+    <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: placement ?? rightWallMatrix() }}>
       <svg width={RIGHT_LEN} height={WALL_H} style={{ overflow: "visible" }}>
         <defs>
           <radialGradient id="ws-g" cx="50%" cy="50%" r="60%">
@@ -157,7 +68,7 @@ export const WallScreen: React.FC<{ frame: number; fps: number; glow: number }> 
 };
 
 /** "ALIENS?" dial on the left wall. needle: −90 (NO) … +90 (YES). */
-export const AliensDial: React.FC<{ needle: number; yes: number }> = ({ needle, yes }) => {
+export const AliensDial: React.FC<{ needle: number; yes: number; placement?: string }> = ({ needle, yes, placement }) => {
   const c = { x: 300, y: 270 };
   const R = 150;
   const arc = (a0: number, a1: number) => {
@@ -172,7 +83,7 @@ export const AliensDial: React.FC<{ needle: number; yes: number }> = ({ needle, 
     [32, 88, "#FF3DF0", "YES"],
   ];
   return (
-    <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: leftWallMatrix() }}>
+    <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "0 0", transform: placement ?? leftWallMatrix() }}>
       <svg width={LEFT_LEN} height={WALL_H} style={{ overflow: "visible" }}>
         <rect x={c.x - 205} y={44} width={410} height={290} rx={40} fill="#2A0838" />
         <rect x={c.x - 205} y={44} width={410} height={290} rx={40} fill="none" stroke="#C23BE8" strokeWidth={5} opacity={0.5} />
