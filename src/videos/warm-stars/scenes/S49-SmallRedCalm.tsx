@@ -85,7 +85,7 @@ export const S49SmallRedCalm: React.FC = () => {
       </DepthLayer>
       <DepthLayer depth="midground" parallax={0.6}>
         {/* candidate G */}
-        <RedDwarf x={star.x} y={star.y} r={star.r} glow={0.85} id="s49g" />
+        <RedDwarf x={star.x} y={star.y} r={star.r} glow={0.85} id="s49g" loops={0.3} />
         {scanO > 0.01
           ? (
             <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: scanO }}>

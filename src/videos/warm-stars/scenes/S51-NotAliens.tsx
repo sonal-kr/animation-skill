@@ -71,7 +71,9 @@ export const S51NotAliens: React.FC = () => {
   const pose: PoseParams = { ...raw.pose, ...own, ...(after ? { jaw: openWide + chew } : {}) };
   const drive = { ...raw, pose };
   const pts = leadPoints(pose, LEAD_AT.x, LEAD_AT.y, LEAD_AT.h);
-  const dog = { x: pts.handR.x + DOG_OFF.x, y: pts.handR.y + DOG_OFF.y };
+  // during the bite the snack is pushed right up to her mouth
+  const toMouth = interpolate(frame, [L(W14.galaxy2) - 6, L(W14.galaxy2End) - 4, L(W14.galaxy2End) + 8, L(W14.galaxy2End) + 26], [0, 1, 1, 0], clamp);
+  const dog = { x: pts.handR.x + DOG_OFF.x - 52 * toMouth, y: pts.handR.y + DOG_OFF.y - 8 * toMouth };
   const bite = interpolate(frame, [L(W14.galaxy2End) + 2, L(W14.galaxy2End) + 6], [0, 1], clamp);
 
   const lookAt =

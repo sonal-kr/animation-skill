@@ -126,7 +126,8 @@ export const EarthMarble: React.FC<{ x: number; y: number; r: number; spin?: num
 };
 
 /** The red dwarf: concentric layers, soft and a little dim. `heat` 0..1 shifts it redder. */
-export const RedDwarf: React.FC<{ x: number; y: number; r: number; glow?: number; heat?: number; id?: string }> = ({ x, y, r, glow = 1, heat = 0, id = "rd" }) => {
+/** `loops` 0..1 scales the prominence loops (1 = default; lower = a calmer star) */
+export const RedDwarf: React.FC<{ x: number; y: number; r: number; glow?: number; heat?: number; id?: string; loops?: number }> = ({ x, y, r, glow = 1, heat = 0, id = "rd", loops = 1 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const body = mix("#FF8A3A", "#E8402A", heat);
@@ -152,11 +153,11 @@ export const RedDwarf: React.FC<{ x: number; y: number; r: number; glow?: number
           return <circle key={i} cx={x + Math.cos(a) * d} cy={y + Math.sin(a) * d} r={r * rand(`${id}-s${i}`, 0.08, 0.16)} fill={light(body, 0.05)} opacity={0.35} />;
         })}
         {/* prominence loops arcing off the limb */}
-        {r > 40
+        {r > 40 && loops > 0.01
           ? [0.4, 1.9, 3.3, 4.9].map((a0, i) => {
               const a = a0 + Math.sin(frame * 0.01 + i) * 0.08;
               const span = 0.28 + 0.06 * Math.sin(frame * 0.02 + i * 2);
-              const h = r * (0.32 + 0.1 * Math.sin(frame * 0.03 + i * 1.7));
+              const h = r * (0.32 + 0.1 * Math.sin(frame * 0.03 + i * 1.7)) * (0.35 + 0.65 * loops);
               const p1 = { x: x + Math.cos(a - span) * r, y: y + Math.sin(a - span) * r };
               const p2 = { x: x + Math.cos(a + span) * r, y: y + Math.sin(a + span) * r };
               const cpt = { x: x + Math.cos(a) * (r + h * 2), y: y + Math.sin(a) * (r + h * 2) };

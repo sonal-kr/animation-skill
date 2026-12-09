@@ -101,7 +101,7 @@ export const S48ProbeLaunched: React.FC = () => {
     held < 1 ? 0 : interpolate(frame, [L(W14.launched) - 16, L(W14.launched) + 4, L(W14.coming)], [0, -24, 0], clamp) + 7 * Math.sin(frame / 14) * glide * (1 - interpolate(frame, [L(W14.g), L(W14.gEnd) - 4], [0, 1], clamp));
   // the whoosh trail while it swoops
   const trailO = interpolate(frame, [L(W14.launched) - 14, L(W14.launched) - 4, L(W14.launchedEnd) + 4, L(W14.launchedEnd) + 22], [0, 1, 1, 0], clamp);
-  const trail = trailO > 0.01 ? Array.from({ length: 16 }, (_, k) => inHand(Math.max(0, frame - k * 1.5))) : [];
+  const trail = trailO > 0.01 ? Array.from({ length: 16 }, (_, k) => inHand(Math.max(0, frame - k * 2.5))) : [];
 
   const lookAt =
     frame < L(W14.check) - 6 ? { x: 0.55, y: 0.75 } : frame < L(W14.okay) - 12 ? { x: 0, y: 0 } : frame < L(W14.launched) - 16 ? { x: 0.6, y: 0.8 } : frame < L(W14.coming) - 2 ? { x: 0.5, y: -0.85 } : { x: 0.9, y: 0.15 };

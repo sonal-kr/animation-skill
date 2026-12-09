@@ -76,9 +76,9 @@ export const S50LookPastIt: React.FC = () => {
       </DepthLayer>
       <DepthLayer depth="subject" parallax={0}>
         {/* the star we just passed, sliding out of view */}
-        {starX > -500 ? <RedDwarf x={starX} y={VIEW.y + 40} r={300} glow={0.8} id="s50g" /> : null}
+        {starX > -500 ? <RedDwarf x={starX} y={VIEW.y + 40} r={300} glow={0.8} id="s50g" loops={0.3} /> : null}
         {/* the distant galaxy: a speck, then the crash zoom, then blazing in infrared */}
-        <Glow x={VIEW.x} y={VIEW.y} radius={Math.max(8, galR * 0.75)} color={ir > 0.5 ? "#FF6A3A" : "#C9A8FF"} core={ir > 0.5 ? "#FFE9A6" : "#FFFFFF"} intensity={(0.25 + 0.6 * ir * blaze) * speck} halo={2} />
+        <Glow x={VIEW.x} y={VIEW.y} radius={Math.max(26, galR * 0.75)} color={ir > 0.5 ? "#FF6A3A" : "#C9A8FF"} core={ir > 0.5 ? "#FFE9A6" : "#FFFFFF"} intensity={(0.25 + 0.35 * (1 - zt) + 0.6 * ir * blaze) * speck} halo={2} />
         <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
           <HotDogGalaxy id="s50gal" x={VIEW.x} y={VIEW.y} r={galR} rot={GAL.rot} heat={ir * Math.min(1, blaze)} o={speck * (0.55 + 0.45 * Math.max(zt, ir))} frame={frame} />
         </svg>
@@ -92,7 +92,7 @@ export const S50LookPastIt: React.FC = () => {
         </KineticWrapper>
         <KineticWrapper delay={L(W14.infrared) - 2} preset="HEAVY_SLAM" style={{ left: 470, top: 240 }} origin="100% 50%" impacts={[L(W14.infraredEnd) - 10]}>
           <div style={{ transform: "translate(-100%, -50%)" }}>
-            <Chip text="blazing in infrared" size={40} color="#1E0A0E" bg="#FFC56A" style={{ textTransform: "none" }} />
+            <Chip text="blazing in infrared" size={36} color="#1E0A0E" bg="#FFC56A" style={{ textTransform: "none" }} />
           </div>
         </KineticWrapper>
       </DepthLayer>

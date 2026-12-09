@@ -104,7 +104,7 @@ export const S52RadioDidTheTrip: React.FC = () => {
                   const yoke = { x: d.x, y: d.y - 280 * d.s };
                   const p = { x: SKYPT.x + (yoke.x - SKYPT.x) * t, y: SKYPT.y + (yoke.y - SKYPT.y) * t };
                   const ang = (Math.atan2(yoke.y - SKYPT.y, yoke.x - SKYPT.x) * 180) / Math.PI;
-                  return <path key={`${i}-${k}`} d="M 0 -26 A 26 26 0 0 1 0 26" transform={`translate(${p.x} ${p.y}) rotate(${ang}) scale(${0.6 + 0.8 * t})`} stroke="#1FA8B8" strokeWidth={6} fill="none" strokeLinecap="round" opacity={waves * Math.sin(t * Math.PI) * 0.9} />;
+                  return <path key={`${i}-${k}`} d="M -6 -30 Q 12 0 -6 30" transform={`translate(${p.x} ${p.y}) rotate(${ang}) scale(${0.6 + 0.8 * t})`} stroke="#1FA8B8" strokeWidth={6} fill="none" strokeLinecap="round" opacity={waves * Math.sin(t * Math.PI) * 0.9} />;
                 }),
               )
             : null}

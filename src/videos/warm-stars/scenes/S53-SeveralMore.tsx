@@ -39,7 +39,7 @@ export const S53SeveralMore: React.FC = () => {
   const g = DWARFS[G];
   const focus = { x: g.x + (SUN_AT.x - g.x) * zo, y: g.y + (SUN_AT.y - g.y) * zo };
   // "right behind it": a small truck, only on the near layer (the star), the far source stays put
-  const truck = interpolate(frame, [L(W14.right) - 6, L(W14.behind) + 10, L(W14.behindEnd) + 10, L(W14.distant) + 16], [0, 1, 1, 0], { ...clamp, easing: Easing.inOut(Easing.quad) });
+  const truck = interpolate(frame, [L(W14.right) - 6, L(W14.behind) + 10, L(W14.papers) - 20, L(W14.papers) + 20], [0, 1, 1, 0], { ...clamp, easing: Easing.inOut(Easing.quad) });
   const P = (x: number, y: number, near = false) => ({ x: 960 + (x - focus.x) * Z + (near ? -150 * truck : 0), y: 540 + (y - focus.y) * Z });
 
   const contour = interpolate(frame, [L(W14.radio2) - 6, L(W14.source) + 30], [0, 1], clamp);
