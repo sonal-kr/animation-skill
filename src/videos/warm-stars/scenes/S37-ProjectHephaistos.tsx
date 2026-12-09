@@ -72,7 +72,7 @@ export const S37ProjectHephaistos: React.FC = () => {
     { frame: 0, value: C(0.3, 790, 640) },
     { frame: L(W11.team) - 12, value: C(0.0, 820, 520), preset: "TACTILE_WEIGHT" as const },
     { frame: L(W11.combined) - 14, value: C(0.0, 1980, 500), preset: "TACTILE_WEIGHT" as const },
-    { frame: L(W11.about) - 14, value: C(0.3, 1980, 790), preset: "TACTILE_WEIGHT" as const },
+    { frame: L(W11.about) - 14, value: C(0.3, 1980, 830), preset: "TACTILE_WEIGHT" as const },
   ]);
   const shake = 5 * hit * Math.sin(frame * 2.3);
 

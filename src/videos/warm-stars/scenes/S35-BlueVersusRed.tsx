@@ -106,7 +106,7 @@ export const S35BlueVersusRed: React.FC = () => {
         <Gauge y={LANE.redY} value={tR} color="#E8383A" label="RED" pulse={pulseAt(L(W11.red) - 4)} mark={OBS.red} markO={markO} ok={okR} />
         {eqS > 0.01 ? (
           <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
-            <g transform={`translate(1610 516) scale(${eqS})`}>
+            <g transform={`translate(1395 530) scale(${eqS})`}>
               <circle r={44} fill="#FFF6EA" />
               <rect x={-24} y={-14} width={48} height={9} rx={4.5} fill="#3A1E5A" />
               <rect x={-24} y={6} width={48} height={9} rx={4.5} fill="#3A1E5A" />

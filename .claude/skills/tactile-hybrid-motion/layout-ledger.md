@@ -67,3 +67,9 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - warm-stars · S32 · magentaPlasma · fly-across sharpening wipe → deep-field pull-back → wanted-card collapse · WISE, blurry/sharp sky, galaxy field + check sweep, Type III heat galaxy · centre → right-third/none · zDive(dot)
 - warm-stars · S33 · voidNight · front-on star over a scrolling chart recorder → push-in · Tabby's star, name tag, pen trace with dips, ragged ? shape · upper-centre + low ribbon/none · whip(left)
 - warm-stars · S34 · labViolet · whip arrival → crash-zoom · home lab, she spins her laptop round (light curve) · centre-right/mid · continues (Part 11)
+
+<!-- warm-stars (video 2), part 11 -->
+- warm-stars · S35 · magentaPlasma · side-on light bench → push onto the obstacle · star, blue/red wave lanes, needle gauges, ?→mirror→dust obstacle · left star + right gauges/low · matchMorph(dust cloud→laptop screen)
+- warm-stars · S36 · labViolet · locked-off deadpan wide → lean to the whiteboard · home lab, laptop slapped shut, dust puff · centre/mid · zDive(circled stars)
+- warm-stars · S37 · lavaHeat · hearth-level close → pull-back → tracking dolly right → push down · forge, anvil + hammer, bronze plaque, three crucibles pouring into a star mould · left-third → right-centre/low · whip(down)
+- warm-stars · S38 · lavaHeat · vertical crane: tower wide → descend dish by dish · three-tier brass sieve, reject chutes, flavoured star pellets · centre/stacked · continues (Part 12)

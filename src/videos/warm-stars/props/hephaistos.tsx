@@ -295,6 +295,8 @@ export const Mould: React.FC<{ frame: number; fill: number; mix: number; stars: 
         <g>
           <rect x={x - w / 2 - 6} y={lvl} width={w + 12} height={top + h - 6 - lvl} rx={12} fill="url(#md-melt)" opacity={0.95} />
           <rect x={x - w / 2 - 6} y={lvl} width={w + 12} height={top + h - 6 - lvl} rx={12} fill="#FFE9A6" opacity={0.88 * mix} />
+          {/* as the stars set, the melt cools to a deep ember so they shine out of it */}
+          <rect x={x - w / 2 - 6} y={lvl} width={w + 12} height={top + h - 6 - lvl} rx={12} fill="#6A2414" opacity={0.85 * Math.min(1, stars * 1.6)} />
           <rect x={x - w / 2 + 10} y={lvl + 4} width={w - 20} height={6} rx={3} fill="#FFFFFF" opacity={0.55 + 0.2 * Math.sin(frame / 6)} />
         </g>
       ) : null}
@@ -304,7 +306,7 @@ export const Mould: React.FC<{ frame: number; fill: number; mix: number; stars: 
       {stars > 0.01
         ? PELLETS.map(({ r, c }, i) => {
             const px = x - w / 2 + 30 + c * ((w - 60) / 25) + (r % 2 ? 16 : 0);
-            const py = lvl - 6 - r * 30 - 6;
+            const py = lvl + 18 + r * 24;
             const order = Math.abs(c - 12.5) / 12.5 * 0.7 + r * 0.1;
             const s = Math.max(0, Math.min(1.08, (stars - order * 0.6) * 3));
             if (s <= 0.01) return null;

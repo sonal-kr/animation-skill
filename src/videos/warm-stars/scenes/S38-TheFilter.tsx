@@ -118,7 +118,7 @@ export const S38TheFilter: React.FC = () => {
     const hi = kind === "clean" || kind === "boring" ? 0 : hiOn * gone;
     const tag = kind === "boring" ? Math.min(1.08, sp(HI.boring + REJ_IDX[k] * 4)) : 0;
     const swell = kind === "young" ? Math.min(1, sp(L(W11.wrapped) - 6)) * 0.5 : 0;
-    return <Pellet key={k} x={x} y={y} kind={kind} hi={hi + swell} tag={tag} tagText={TAGS[REJ_IDX[k] % 3]} frame={frame} k={k} s={s} />;
+    return <Pellet key={k} x={x} y={y} kind={kind} hi={hi + swell} tag={tag} tagText={TAGS[REJ_IDX[k] % 3]} tagSide={REJ_IDX[k] % 2 ? -1 : 1} frame={frame} k={k} s={s} />;
   };
 
   const chip = (at: number, text: string, left: number, top: number, align: "left" | "right", bg = "#E0303A", color = "#FFF3DE") => (
@@ -186,12 +186,12 @@ export const S38TheFilter: React.FC = () => {
             <Chip text="FILTER" size={64} color="#2A0E1E" bg="#FFC56A" style={{ letterSpacing: "0.3em" }} />
           </div>
         </KineticWrapper>
-        {chip(L(W11.young) - 6, "✗ young stars", 70, 210, "left")}
-        {chip(L(W11.natural) - 6, "wrapped in natural dust", 70, 290, "left", "#B88A6A", "#2A0E1E")}
-        {chip(L(W11.blurry) - 6, "✗ blurry", 1850, 820, "right")}
-        {chip(L(W11.blended) - 6, "✗ blended", 1850, 900, "right")}
-        {chip(L(W11.noisy) - 6, "✗ noisy", 1850, 980, "right")}
-        {chip(L(W11.boring) - 6, "✗ boring explanation", 70, 1490, "left")}
+        {chip(L(W11.young) - 6, "✗ young stars", 150, 210, "left")}
+        {chip(L(W11.natural) - 6, "wrapped in natural dust", 150, 290, "left", "#B88A6A", "#2A0E1E")}
+        {chip(L(W11.blurry) - 6, "✗ blurry", 1770, 820, "right")}
+        {chip(L(W11.blended) - 6, "✗ blended", 1770, 900, "right")}
+        {chip(L(W11.noisy) - 6, "✗ noisy", 1770, 980, "right")}
+        {chip(L(W11.boring) - 6, "✗ boring explanation", 150, 1490, "left")}
       </DepthLayer>
     </TactileStage>
   );

@@ -106,15 +106,20 @@ export const Outlet: React.FC<{ frame: number }> = ({ frame }) => {
 export type Kind = "clean" | "young" | "blurry" | "blended" | "noisy" | "boring";
 
 /** one star pellet; `hi` 0..1 highlight (it is being picked out); `tag` 0..1 the "boring" tag */
-export const Pellet: React.FC<{ x: number; y: number; kind: Kind; hi: number; tag: number; tagText?: string; frame: number; k: number; s?: number }> = ({ x, y, kind, hi, tag, tagText = "", frame, k, s = 1 }) => {
-  const R = 16 * s * (1 + 0.3 * hi);
+export const Pellet: React.FC<{ x: number; y: number; kind: Kind; hi: number; tag: number; tagText?: string; tagSide?: number; frame: number; k: number; s?: number }> = ({ x, y, kind, hi, tag, tagText = "", tagSide = 1, frame, k, s = 1 }) => {
+  const R = 19 * s * (1 + 0.5 * Math.min(1, hi));
   const tw = 0.8 + 0.2 * Math.sin(frame / 8 + k * 1.9);
-  const jx = kind === "noisy" ? 4 * Math.sin(frame * 2.7 + k) : 0;
-  const jy = kind === "noisy" ? 4 * Math.cos(frame * 3.1 + k * 2) : 0;
+  const jx = kind === "noisy" ? 6 * Math.sin(frame * 2.7 + k) : 0;
+  const jy = kind === "noisy" ? 6 * Math.cos(frame * 3.1 + k * 2) : 0;
   const cx = x + jx, cy = y + jy;
   return (
     <g>
-      {hi > 0.01 ? <circle cx={cx} cy={cy} r={R * 2.6} fill="none" stroke="#FF6A2A" strokeWidth={6} opacity={hi * (0.6 + 0.4 * Math.sin(frame / 4))} /> : null}
+      {hi > 0.01 ? (
+        <g opacity={Math.min(1, hi)}>
+          <circle cx={cx} cy={cy} r={R * 2.4} fill="#FF6A2A" opacity={0.35} />
+          <circle cx={cx} cy={cy} r={R * 2.4} fill="none" stroke="#FF8A3A" strokeWidth={6} opacity={0.7 + 0.3 * Math.sin(frame / 4)} />
+        </g>
+      ) : null}
       {kind === "young" ? (
         <g>
           <circle cx={cx} cy={cy} r={R * (1.9 + 0.4 * hi)} fill="#B88A6A" opacity={0.55} />
@@ -128,18 +133,18 @@ export const Pellet: React.FC<{ x: number; y: number; kind: Kind; hi: number; ta
       <circle cx={cx} cy={cy} r={R * 1.5} fill="#FFE9A6" opacity={0.22 * tw} />
       {kind === "blended" ? (
         <g>
-          <path d={starPath(cx - 9 * s, cy + 2, R)} fill="#FFF3C8" opacity={0.75} />
-          <path d={starPath(cx + 9 * s, cy - 2, R * 0.9)} fill="#FFD0A0" opacity={0.75} />
+          <path d={starPath(cx - 12 * s, cy + 3, R)} fill="#FFF3C8" opacity={0.8} />
+          <path d={starPath(cx + 12 * s, cy - 3, R * 0.9)} fill="#FFD0A0" opacity={0.8} />
         </g>
       ) : (
         <path d={starPath(cx, cy, R)} fill={kind === "young" ? "#FFE0B0" : "#FFF3C8"} opacity={tw} filter={kind === "blurry" ? "url(#sv-blur)" : undefined} />
       )}
       {kind === "noisy" ? <circle cx={cx} cy={cy} r={R * 1.7} fill="none" stroke="#FFF3C8" strokeWidth={3} strokeDasharray="3 7" strokeDashoffset={frame * 3} opacity={0.7} /> : null}
       {tag > 0.01 ? (
-        <g transform={`translate(${cx + 10} ${cy - 14}) scale(${tag})`}>
-          <line x1={0} y1={0} x2={30} y2={-44} stroke="#C8B8A8" strokeWidth={3} />
-          <rect x={0} y={-82} width={tagText.length * 17 + 30} height={40} rx={12} fill="#C8C0D0" />
-          <text x={15} y={-53} fontFamily={FONT} fontWeight={900} fontSize={24} fill="#5A5068">
+        <g transform={`translate(${cx + 10 * tagSide} ${cy - 14}) scale(${tag})`}>
+          <line x1={0} y1={0} x2={30 * tagSide} y2={-44} stroke="#C8B8A8" strokeWidth={3} />
+          <rect x={tagSide > 0 ? 0 : -(tagText.length * 17 + 30)} y={-82} width={tagText.length * 17 + 30} height={40} rx={12} fill="#C8C0D0" />
+          <text x={tagSide > 0 ? 15 : -(tagText.length * 17 + 15)} y={-53} fontFamily={FONT} fontWeight={900} fontSize={24} fill="#5A5068">
             {tagText}
           </text>
         </g>
@@ -152,11 +157,11 @@ export const Pellet: React.FC<{ x: number; y: number; kind: Kind; hi: number; ta
 export const SieveDefs: React.FC = () => (
   <defs>
     <radialGradient id="sv-floor" cx="0.45" cy="0.35" r="0.8">
-      <stop offset="0" stopColor="#E8A85A" />
-      <stop offset="1" stopColor="#A8642A" />
+      <stop offset="0" stopColor="#B8702E" />
+      <stop offset="1" stopColor="#6A3414" />
     </radialGradient>
     <filter id="sv-blur" x="-1" y="-1" width="3" height="3">
-      <feGaussianBlur stdDeviation="5" />
+      <feGaussianBlur stdDeviation="6" />
     </filter>
   </defs>
 );

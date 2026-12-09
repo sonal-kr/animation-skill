@@ -603,3 +603,61 @@ for the handful and three falling plucks for "none"; a cool shimmer for WISE, a 
 a heat chord for Type III, a hollow thump on "Nothing", a wry two-note answer; for 2015 a pulse that quickens on
 "exciting", a tritone pad with a falling pair on every dip, a deep rising swell under "something huge"; then a bright
 run and a big C chord with bells on "that's the one!".
+
+## Part 11 arc (416.75 – 463.80 s · global 25005 – 27828 · comp `WarmStars-P11`) — built directly (user: no storyboard review)
+Part 10 approved 2026-12-09. Cut in the 1.04 s pause after "…out with anything that had a boring explanation."
+(463.29 → 464.33); Part 12 opens on "5,000,000 stars went in, seven came out." — the survivors sit on dish 3 above the
+shut outlet, so Part 12 opens the hatch and seven drop out, then her "Seven." (468.47).
+Through-line: **the letdown and the clue (blue dims more than red → dust), her deadpan, then a fresh start: 2024, a
+forge called Hephaistos, three telescopes melted into one, and a filter that throws almost everything out**.
+S34 keeps running as the tail (`Sequence from={-P10.S34.duration}`; S34 got the "It wasn't." deflation keys), so Part 11
+starts on Part 10's last frame.
+
+| scene | frames (global) | seconds | emotion | world mode | camera grammar | exit |
+|---|---|---|---|---|---|---|
+| S34 tail | 25005 – 25155 | 416.75 – 419.25 | deflation | labViolet | (S34's shot) ease back as she sinks | zDive(her laptop screen) |
+| S35 Blue Versus Red | 25127 – 25760 | 418.78 – 429.33 | puzzle → test → click | magentaPlasma | side-on light bench → push onto the obstacle | matchMorph(dust cloud → laptop screen) |
+| S36 Of Course It Was Dust | 25734 – 25934 | 428.90 – 432.23 | deadpan | labViolet | locked-off wide → lean toward the whiteboard | zDive(the seven circled stars) |
+| S37 Project Hephaistos | 25906 – 27056 | 431.77 – 450.93 | fresh start → myth → craft → scale | lavaHeat | hearth-level anvil close → pull-back → tracking dolly right → push down | whip(down) |
+| S38 The Filter | 27030 – 27828 (→ Part 12) | 450.50 – 463.80 | rigour, elimination | lavaHeat | vertical crane: whole-tower wide → descend dish by dish | (continues in Part 12) |
+
+Self-critique (rounds, rejected versions in brackets):
+- **S34 tail** [cut straight to a spectrum: loses the comedy of her "that's the one!" being punctured] → hold her shot:
+  on "It wasn't." her grin collapses, brows go up and worried, the finger drops and she sinks back into the chair. The
+  dive goes into her own laptop screen, so the explanation literally comes out of the data she was so sure about.
+- **S35** [a prism and a rainbow screen: pretty but the "more in blue" read needs a viewer to compare two ends of a
+  gradient; two bar charts: S29's VISIBLE/INFRARED vitals again; a dust storm on a planet: wrong scale, no comparison]
+  → a light bench: the star sends a tight BLUE wave and a long RED wave (wavelength drawn, as in S26/S27) into two needle
+  gauges. The "?" from S33 slides between them: blue needle drops far, red a little; gold ★ marks remember the reading.
+  Then the two suspects are tried on the same bench: the "?" flips into a gold mirror (the swarm's own material) — both
+  needles read the same, "=", ✗ (doesn't match the ★s); the mirror crumbles into fine grains, the blue wave ricochets
+  off them while the red slips through, the needles land on the ★s, ✓ ✓, "≠". "It was dust" is a tag on the cloud.
+  Round 2: the obstacle is tall enough to cut both lanes, gauges stacked on the right so the lanes run straight.
+- **S36** [another big reaction: S34 already had one; she sweeps dust off the desk: too slow for 2.3 s] → the opposite of
+  S34: a locked-off wide, she is slumped and half-lidded, rolls her eyes on "Of course", turns the laptop away and slaps
+  it shut on "dust" — a little puff of dust comes out of it. The whiteboard's "7 / 5,000,000" (on her wall since
+  Part 3) is the doorway to 2024.
+- **S37** [a satellite-data dashboard: abstract and we just did WISE; a map of Sweden: the team's location isn't the
+  story; a statue of a Greek god: static] → the script hands us the metaphor: a forge. 2024 is a red-hot plate hammered
+  on an anvil; the project name is a bronze plaque with a Greek key border that glows with each strike; the furnace roars
+  on "fire". "Combined data from three telescopes" is three crucibles (GAIA gold, WISE teal, 2MASS pink) tipping as
+  they're named into one mould; the melt turns one colour and sets into rows of little stars (≈ 5,000,000 nearby).
+  Round 2: Sweden as a small flag chip only (no map); strikes timed to "2024", "Project", "Hephaistos", "forges".
+- **S38** [a funnel: one stage, can't show three different reasons; a conveyor with inspectors: a factory, and S22
+  already built a factory] → the forge builds a three-tier brass sieve. Each dish has its own reason and its own chute:
+  dust-wrapped young stars (cocoons swell on "wrapped in natural dust"), then blurred / doubled / jittering stars, then
+  stars that get grey "nebula · galaxy · binary" tags — each dish tips its rejects away and the rest fall through.
+  The crane descends tray by tray with the narrator's three "out with"s. Part 11 ends with the survivors on dish 3 and
+  the outlet still shut.
+
+Fingerprints: S35 `magentaPlasma · side-on light bench → push onto the obstacle · star, blue/red wave lanes, needle gauges, ?→mirror→dust obstacle · left star + right gauges/low rail · matchMorph(dust cloud → laptop screen)`
+· S36 `labViolet · locked-off deadpan wide → lean to the whiteboard · home lab, laptop slapped shut, dust puff · centre/mid · zDive(circled stars)`
+· S37 `lavaHeat · hearth-level close → pull-back → tracking dolly right → push down · forge, anvil + hammer, bronze plaque, three crucibles pouring into a star mould · left-third → right-centre/low · whip(down)`
+· S38 `lavaHeat · vertical crane: tower wide → descend dish by dish · three-tier brass sieve, reject chutes, flavoured star pellets · centre/stacked · continues (Part 12)`.
+S36 shares mode + set with S34 (home-lab rule), never its grammar; S37 and S38 share a mode (one forge world) and nothing else.
+Sound: bed 11 "Forge" (`scripts/compose-warm-stars-audio-p11.mjs`): Part 10's C chord sags into a falling minor line
+for "It wasn't." (+ new sfx-deflate); a curious pizzicato walk for the bench, a high bell on blue and a low one on red,
+two flat equal notes for "the same way", a scattering twinkle for the dust, a cadence on "It was dust."; a low "bonk"
+under her line (+ sfx-puff); anvil rings and a heavy pulse in the forge, three rising bells for the crucibles (+
+sfx-pour), a big open chord on 5,000,000; a mechanical tick and a falling three-note "out" on each "out with" (+
+sfx-sieve), ending on a suspended chord for Part 12 to resolve.

@@ -9,7 +9,7 @@
  */
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { TactileStage, DepthLayer, ExperiencerCharacter, ImpactBurst, POSES, springAt, springTrack, breathe, useCharacterDrive, skin, type CharacterLook, type PoseKey, type PoseParams } from "../../../components/hybrid-kit";
+import { TactileStage, DepthLayer, ExperiencerCharacter, ImpactBurst, POSES, springAt, springTrack, breathe, useCharacterDrive, type CharacterLook, type PoseKey, type PoseParams } from "../../../components/hybrid-kit";
 import { LabWall, Chair, Radio, DeskStuff, Desk, Headphones, ThermalCam, leadPoints, LEAD_AT, CAM_REST, WB, STARS, CIRCLED } from "../props/homelab";
 import { BoardIdeas } from "../props/scifi";
 import { LaptopSpin } from "../props/tabby";
@@ -24,7 +24,6 @@ const C = (p: number, wx: number, wy: number) => {
   return { x: s * (wx - 960), y: s * (wy - 540), push: p };
 };
 const LAP = { x: 1170, y: 712 };
-const SKIN = skin("peach");
 const CAM0 = C(-0.02, 980, 560);
 const LEAN_CAM = C(0.14, 700, 470);
 
@@ -77,7 +76,6 @@ export const S36OfCourseItWasDust: React.FC = () => {
   const spin = 1 - Math.min(1, springAt(frame, fps, "SNAPPY_POP", L(W11.it3) - 12));
   const shut = Math.min(1, springAt(frame, fps, "HEAVY_SLAM", L(W11.dust3) - 6));
   const puffAt = L(W11.dust3) - 2;
-  const handOn = frame >= L(W11.it3) - 10 && frame < L(W11.dust3End) - 2;
 
   const cam = springTrack(frame, fps, [
     { frame: 0, value: CAM0 },
@@ -100,12 +98,6 @@ export const S36OfCourseItWasDust: React.FC = () => {
         <DeskStuff frame={frame} noLaptop />
         <ThermalCam x={CAM_REST.x} y={CAM_REST.y} s={0.46} rot={-12} />
         <LaptopSpin x={LAP.x} y={LAP.y} spin={spin} frame={frame} lift={0} shut={shut} />
-        {handOn ? (
-          <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
-            <circle cx={pts.handR.x} cy={pts.handR.y} r={pts.scale * 17} fill={SKIN.base} />
-            <circle cx={pts.handR.x - 4} cy={pts.handR.y - 4} r={pts.scale * 7} fill={SKIN.light} opacity={0.6} />
-          </svg>
-        ) : null}
         {/* the puff of dust out of the shut lid */}
         {frame > puffAt && frame < puffAt + 70 ? (
           <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
@@ -115,7 +107,7 @@ export const S36OfCourseItWasDust: React.FC = () => {
               const k = Math.floor(i / 2);
               const x = LAP.x + side * (60 + 130 * Math.sqrt(t) * (0.6 + 0.2 * k));
               const y = LAP.y + 96 - 70 * Math.sqrt(t) * (0.5 + 0.25 * k) - 20 * t;
-              return <circle key={i} cx={x} cy={y} r={(18 + 8 * k) * (0.5 + t)} fill="#D9C3A0" opacity={0.55 * (1 - t)} />;
+              return <circle key={i} cx={x} cy={y} r={(24 + 10 * k) * (0.5 + t)} fill={i % 3 ? "#EDE0C8" : "#D9C3A0"} opacity={0.85 * (1 - t)} />;
             })}
           </svg>
         ) : null}

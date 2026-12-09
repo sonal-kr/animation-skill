@@ -95,8 +95,8 @@ export const Gauge: React.FC<{ y: number; value: number; color: string; label: s
       <g transform={`translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})`}>
         {pulse > 0.01 ? <circle cx={x} cy={y - 20} r={r * 1.35} fill={color} opacity={0.18 * pulse} /> : null}
         {/* body: three tones + rim */}
-        <path d={`M ${x - r - 30} ${y + 52} L ${x - r - 30} ${y} A ${r + 30} ${r + 30} 0 0 1 ${x + r + 30} ${y} L ${x + r + 30} ${y + 52} Q ${x + r + 30} ${y + 74} ${x + r + 8} ${y + 74} L ${x - r - 8} ${y + 74} Q ${x - r - 30} ${y + 74} ${x - r - 30} ${y + 52} Z`} fill="#3A1E5A" />
-        <path d={`M ${x - r - 12} ${y + 40} L ${x - r - 12} ${y} A ${r + 12} ${r + 12} 0 0 1 ${x + r + 12} ${y} L ${x + r + 12} ${y + 40} Z`} fill="#FFF6EA" />
+        <path d={`M ${x - r - 30} ${y + 74} L ${x - r - 30} ${y} A ${r + 30} ${r + 30} 0 0 1 ${x + r + 30} ${y} L ${x + r + 30} ${y + 74} Q ${x + r + 30} ${y + 96} ${x + r + 8} ${y + 96} L ${x - r - 8} ${y + 96} Q ${x - r - 30} ${y + 96} ${x - r - 30} ${y + 74} Z`} fill="#3A1E5A" />
+        <path d={`M ${x - r - 12} ${y + 64} Q ${x - r - 12} ${y + 78} ${x - r + 2} ${y + 78} L ${x + r - 2} ${y + 78} Q ${x + r + 12} ${y + 78} ${x + r + 12} ${y + 64} L ${x + r + 12} ${y} A ${r + 12} ${r + 12} 0 0 0 ${x - r - 12} ${y} Z`} fill="#FFF6EA" />
         <path d={`M ${x - r - 12} ${y} A ${r + 12} ${r + 12} 0 0 1 ${x - r * 0.2} ${y - r - 8}`} stroke="#FFFFFF" strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.7} />
         {/* coloured scale band */}
         <path d={`M ${x - r * 0.92} ${y} A ${r * 0.92} ${r * 0.92} 0 0 1 ${x + r * 0.92} ${y}`} stroke={rgba(color, 0.28)} strokeWidth={18} fill="none" />
@@ -117,12 +117,12 @@ export const Gauge: React.FC<{ y: number; value: number; color: string; label: s
         <line x1={x} y1={y} x2={n.x} y2={n.y} stroke={color} strokeWidth={5} strokeLinecap="round" />
         <circle cx={x} cy={y} r={20} fill="#2A0E44" />
         <circle cx={x - 5} cy={y - 5} r={7} fill="#8A6AB0" />
-        <text x={x} y={y + 50} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={34} fill="#3A1E5A">
+        <text x={x} y={y + 64} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={36} fill="#3A1E5A">
           {Math.round(value * 100)}%
         </text>
         {/* label */}
-        <rect x={x - 82} y={y + 88} width={164} height={52} rx={26} fill={color} />
-        <text x={x} y={y + 126} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={32} fill="#FFFFFF" letterSpacing="0.08em">
+        <rect x={x - 82} y={y + 106} width={164} height={50} rx={25} fill={color} />
+        <text x={x} y={y + 143} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={32} fill="#FFFFFF" letterSpacing="0.08em">
           {label}
         </text>
         {ok > 0.01 ? (
