@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13, P14 } from "./cues";
+import { P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13, P14, P15 } from "./cues";
 import { S01NineHundredLightYears } from "./scenes/S01-NineHundredLightYears";
 import { S02MirrorOne } from "./scenes/S02-MirrorOne";
 import { S03TenThousandYears } from "./scenes/S03-TenThousandYears";
@@ -71,7 +71,13 @@ import { S49SmallRedCalm, S49_PROBE_PATH } from "./scenes/S49-SmallRedCalm";
 import { S50LookPastIt, S50_GALAXY_PATH } from "./scenes/S50-LookPastIt";
 import { S51NotAliens, S51_DOG_PATH } from "./scenes/S51-NotAliens";
 import { S52RadioDidTheTrip, S52_SKY_FOCUS } from "./scenes/S52-RadioDidTheTrip";
-import { S53SeveralMore } from "./scenes/S53-SeveralMore";
+import { S53SeveralMore, S53T_FOCUS } from "./scenes/S53-SeveralMore";
+import { S54AnyoneOutThere, S54_FOCUS } from "./scenes/S54-AnyoneOutThere";
+import { S55ASmallYellowStar, S55_STAR_PATH } from "./scenes/S55-ASmallYellowStar";
+import { S56LetsSee, S56_STAR_PATH, S56_FOCUS } from "./scenes/S56-LetsSee";
+import { S57ARoundingError, S57_SUN_PATH } from "./scenes/S57-ARoundingError";
+import { S58EarthLooksEmpty, S58_STAR_PATH } from "./scenes/S58-EarthLooksEmpty";
+import { Part15Sound } from "./sound/Part15Sound";
 import { Part14Sound } from "./sound/Part14Sound";
 import { Part12Sound } from "./sound/Part12Sound";
 import { Part11Sound } from "./sound/Part11Sound";
@@ -713,6 +719,64 @@ export const WarmStarsPart14: React.FC<{ timeline: Timeline | null }> = ({ timel
         </Sequence>
         <Audio src={staticFile("warm-stars/voiceover.mp3")} />
         <Part14Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 15: S53 tail (the three still-warm stars, "probably", the telescope flips over to her star) → zDive(her star) → S54 (her lab: swarm done, curious, the observatory turns) → zDive(telescope) → S55 (her telescope slews onto a small yellow star: ours) → matchMorph(star → her laptop) → S56 ("Let's see what they've got." — a normal star) → zDive(laptop) → S57 (one red tile in 10,000 of Earth's sunlight; next to the Sun a rounding error) → matchMorph(Sun → card star) → S58 (no swarm, no glow, EMPTY). */
+export const Part15Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S53-tail",
+        durationInFrames: P15.S53T.duration,
+        node: (
+          <Sequence from={-P14.S53.duration} name="S53-continued">
+            <S53SeveralMore />
+          </Sequence>
+        ),
+        out: { kind: "zDive", frames: P15.S53T.out, props: { focusX: S53T_FOCUS.x, focusY: S53T_FOCUS.y, openX: 0.5, openY: 0.5, depth: 12, rim: "#FF8A5A" } },
+      },
+      {
+        id: "S54-anyone-out-there",
+        durationInFrames: P15.S54.duration,
+        node: <S54AnyoneOutThere />,
+        out: { kind: "zDive", frames: P15.S54.out, props: { focusX: S54_FOCUS.x, focusY: S54_FOCUS.y, openX: 0.5, openY: 0.5, depth: 12, rim: "#B3A4F5" } },
+      },
+      {
+        id: "S55-a-small-yellow-star",
+        durationInFrames: P15.S55.duration,
+        node: <S55ASmallYellowStar />,
+        out: { kind: "matchMorph", frames: P15.S55.out, props: { fromPath: S55_STAR_PATH, toPath: S56_STAR_PATH, fromColor: "#FFE36A", toColor: "#FFE36A", rim: "#FFF6C8" } },
+      },
+      {
+        id: "S56-lets-see",
+        durationInFrames: P15.S56.duration,
+        node: <S56LetsSee />,
+        out: { kind: "zDive", frames: P15.S56.out, props: { focusX: S56_FOCUS.x, focusY: S56_FOCUS.y, openX: 0.5, openY: 0.5, depth: 12, rim: "#FFE36A" } },
+      },
+      {
+        id: "S57-a-rounding-error",
+        durationInFrames: P15.S57.duration,
+        node: <S57ARoundingError />,
+        out: { kind: "matchMorph", frames: P15.S57.out, props: { fromPath: S57_SUN_PATH, toPath: S58_STAR_PATH, fromColor: "#FFD24A", toColor: "#FFE36A", rim: "#FFF6C8" } },
+      },
+      { id: "S58-earth-looks-empty", durationInFrames: P15.S58.duration, node: <S58EarthLooksEmpty /> },
+    ]}
+  />
+);
+
+/** Part 15 composition (same global-time trick as Part 2). */
+export const WarmStarsPart15: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P15.start} durationInFrames={P15.start + P15.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("warm-stars/voiceover-amp.wav")}>
+        <Sequence from={P15.start} durationInFrames={P15.total} name="part-15">
+          <Part15Scenes />
+        </Sequence>
+        <Audio src={staticFile("warm-stars/voiceover.mp3")} />
+        <Part15Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
