@@ -295,3 +295,77 @@ export const W4 = {
   power: f(156.16),
   powerEnd: f(156.72),
 } as const;
+
+/**
+ * Part 5 layout (global frames): Part 5 runs 9415–11892 (156.92–198.20 s), cut in the 0.51 s pause after
+ * the lead's "Wasteful." Opens on Part 4's last frame (her whiteboard) frozen; the board becomes the lit
+ * window of a 1964 observatory. S13 → zDive(36, the ⚡ tile on the rank board) → S14 → whip(28) → S15 →
+ * matchMorph(32, the Earth speck → her lab window) → S16 (her home lab; Part 6 continues there).
+ */
+export const P5 = {
+  start: 9415,
+  S13: { offset: 9415, duration: 789, out: 36 },
+  S14: { offset: 10168, duration: 855, out: 28 },
+  S15: { offset: 10995, duration: 805, out: 32 },
+  S16: { offset: 11768, duration: 124 },
+  total: 2477,
+} as const;
+
+/** Part 5 word onsets (global frames) */
+export const W5 = {
+  // S13 · 1964, rank by energy
+  in: f(157.11),
+  y1964: f(157.44),
+  soviet: f(159.11),
+  astronomer: f(159.59),
+  named: f(160.23),
+  nikolai: f(160.47),
+  kardashev: f(161.11),
+  found: f(161.83),
+  rank: f(162.88),
+  civilizations: f(163.28),
+  not: f(164.72),
+  art: f(165.19),
+  or1: f(165.67),
+  kindness: f(166.07),
+  or2: f(166.72),
+  follower: f(167.03),
+  count: f(167.59),
+  by: f(168.24),
+  energy: f(168.72),
+  energyEnd: f(169.52),
+  // S14 · three types
+  type1: f(170.08),
+  uses1: f(170.72),
+  planet: f(172.96),
+  type2: f(173.84),
+  uses2: f(174.72),
+  star: f(176.4),
+  type3: f(177.28),
+  uses3: f(178.32),
+  galaxy: f(180.4),
+  galaxyEnd: f(181.2),
+  jumps: f(181.76),
+  enormous: f(182.56),
+  enormousEnd: f(183.12),
+  // S15 · the Sun pours, Earth catches a sliver
+  our: f(183.88),
+  sun: f(184.19),
+  pours: f(184.51),
+  watts400: f(185.63),
+  watts: f(187.39),
+  earth: f(188.44),
+  catches: f(188.83),
+  billionth: f(190.59),
+  billionthEnd: f(191.39),
+  nearly: f(191.88),
+  sunlight: f(192.75),
+  made: f(193.63),
+  just: f(194.03),
+  flies: f(194.83),
+  space: f(195.72),
+  spaceEnd: f(196.35),
+  // S16 · her home lab
+  wasteful: f(197.31),
+  wastefulEnd: f(197.95),
+} as const;

@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4 } from "./cues";
+import { P1, P2, P3, P4, P5 } from "./cues";
 import { S01NineHundredLightYears } from "./scenes/S01-NineHundredLightYears";
 import { S02MirrorOne } from "./scenes/S02-MirrorOne";
 import { S03TenThousandYears } from "./scenes/S03-TenThousandYears";
@@ -24,6 +24,11 @@ import { S10AWildIdea, S10_STAR_FOCUS } from "./scenes/S10-AWildIdea";
 import { S11SurroundTheStar, S11_BALL_PATH } from "./scenes/S11-SurroundTheStar";
 import { S12FromSciFi, S12_ART_PATH } from "./scenes/S12-FromSciFi";
 import { Part4Sound } from "./sound/Part4Sound";
+import { S13RankByEnergy, S13_BOLT_FOCUS } from "./scenes/S13-RankByEnergy";
+import { S14ThreeTypes } from "./scenes/S14-ThreeTypes";
+import { S15FliesOff, S15_EARTH_PATH } from "./scenes/S15-FliesOff";
+import { S16Wasteful, S16_WINDOW_PATH } from "./scenes/S16-Wasteful";
+import { Part5Sound } from "./sound/Part5Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -165,6 +170,48 @@ export const WarmStarsPart4: React.FC<{ timeline: Timeline | null }> = ({ timeli
         </Sequence>
         <Audio src={staticFile("warm-stars/voiceover.mp3")} />
         <Part4Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 5: S13 (1964 observatory, rank board) → zDive(⚡ tile) → S14 (podium) → whip → S15 (Sun) → matchMorph(Earth → window) → S16 (her lab). */
+export const Part5Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S13-rank-by-energy",
+        durationInFrames: P5.S13.duration,
+        node: <S13RankByEnergy />,
+        out: { kind: "zDive", frames: P5.S13.out, props: { focusX: S13_BOLT_FOCUS.x, focusY: S13_BOLT_FOCUS.y, openX: 0.5, openY: 0.5, depth: 11, rim: "#FFC72C" } },
+      },
+      {
+        id: "S14-three-types",
+        durationInFrames: P5.S14.duration,
+        node: <S14ThreeTypes />,
+        out: { kind: "whip", frames: P5.S14.out, props: { direction: "left", slabColors: ["#FF9A2A", "#FFE36A", "#2A0A10"] } },
+      },
+      {
+        id: "S15-flies-off",
+        durationInFrames: P5.S15.duration,
+        node: <S15FliesOff />,
+        out: { kind: "matchMorph", frames: P5.S15.out, props: { fromPath: S15_EARTH_PATH, toPath: S16_WINDOW_PATH, fromColor: "#1E6FD0", toColor: "#2A1E7A", rim: "#5AB8FF" } },
+      },
+      { id: "S16-wasteful", durationInFrames: P5.S16.duration, node: <S16Wasteful /> },
+    ]}
+  />
+);
+
+/** Part 5 composition (same global-time trick as Part 2). */
+export const WarmStarsPart5: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P5.start} durationInFrames={P5.start + P5.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("warm-stars/voiceover-amp.wav")}>
+        <Sequence from={P5.start} durationInFrames={P5.total} name="part-5">
+          <Part5Scenes />
+        </Sequence>
+        <Audio src={staticFile("warm-stars/voiceover.mp3")} />
+        <Part5Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
