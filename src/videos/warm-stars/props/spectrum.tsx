@@ -7,7 +7,7 @@ import React from "react";
 import { rand, rgba } from "../../../components/hybrid-kit";
 import { FONT } from "./space";
 
-export const PANEL = { x: 560, y: 400, h: 330, w: 70 };
+export const PANEL = { x: 600, y: 400, h: 330, w: 20, face: 190 };
 export const THERMO = { x: 1480, top: 170, bot: 590, bulb: 48, kMax: 1500 };
 export const GRAPH = { x0: 250, w: 1400, base: 1000, h: 330 };
 const SVG: React.CSSProperties = { position: "absolute", left: 0, top: 0, overflow: "visible" };
@@ -17,24 +17,35 @@ const lerpC = (a: string, b: string, t: number) => {
   return `#${c.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
 };
 
-/** the collector, big: a tall gold sail on a strut; `heat` 0..1 warms its back face */
+/** the collector, big: a broad gold mirror sail seen three-quarter on (its face turned to the star on the left),
+ *  its thin edge on the right; `heat` 0..1 warms it (edge glows, a heat halo) */
 export const BigPanel: React.FC<{ heat: number; lit: number; frame: number }> = ({ heat, lit, frame }) => {
-  const { x, y, h, w } = PANEL;
-  const back = lerpC("#C98A2A", "#FF5A3A", heat);
+  const { x, y, h, w, face } = PANEL;
+  const edge = lerpC("#A8742A", "#FF5A3A", heat);
+  const faceTop = (u: number) => ({ x: x - face * (1 - u), y: y - h / 2 + 56 * (1 - u) });
+  const faceBot = (u: number) => ({ x: x - face * (1 - u), y: y + h / 2 - 56 * (1 - u) });
+  const fp = `M ${x - face} ${y - h / 2 + 56} L ${x} ${y - h / 2} L ${x} ${y + h / 2} L ${x - face} ${y + h / 2 - 56} Z`;
   return (
     <svg width={1920} height={1080} style={SVG}>
-      {heat > 0.01 ? <ellipse cx={x + w * 0.9} cy={y} rx={120 + 40 * heat} ry={h * 0.62} fill={rgba("#FF5A3A", 0.22 * heat * (0.9 + 0.1 * Math.sin(frame / 9)))} /> : null}
+      {heat > 0.01 ? <ellipse cx={x - face * 0.35} cy={y} rx={face * 0.95 + 40 * heat} ry={h * 0.66} fill={rgba("#FF5A3A", 0.2 * heat * (0.9 + 0.1 * Math.sin(frame / 9)))} /> : null}
       {/* strut */}
-      <rect x={x + 10} y={y + h / 2 - 6} width={16} height={150} rx={8} fill="#5A3A2A" />
-      {/* back face (right, away from the star) */}
-      <path d={`M ${x + 6} ${y - h / 2} L ${x + w} ${y - h / 2 + 26} L ${x + w} ${y + h / 2 - 26} L ${x + 6} ${y + h / 2} Z`} fill={back} />
-      <path d={`M ${x + 6} ${y - h / 2} L ${x + w} ${y - h / 2 + 26} L ${x + w} ${y - h / 2 + 46} L ${x + 6} ${y - h / 2 + 18} Z`} fill="#FFFFFF" opacity={0.15 + 0.15 * heat} />
-      {/* front face edge (left, toward the star) — the bright catching surface */}
-      <path d={`M ${x - 34} ${y - h / 2 + 22} L ${x + 6} ${y - h / 2} L ${x + 6} ${y + h / 2} L ${x - 34} ${y + h / 2 - 22} Z`} fill={lit > 0.5 ? "#FFE36A" : "#E8B84A"} />
-      <path d={`M ${x - 34} ${y - h / 2 + 22} L ${x + 6} ${y - h / 2} L ${x + 6} ${y - h / 2 + 60} L ${x - 34} ${y - h / 2 + 80} Z`} fill="#FFF6C8" opacity={0.4 + 0.5 * lit} />
-      {[0.25, 0.5, 0.75].map((k) => (
-        <line key={k} x1={x + 6} y1={y - h / 2 + h * k} x2={x + w} y2={y - h / 2 + 26 + (h - 52) * k} stroke="#6A3A12" strokeWidth={3} opacity={0.4} />
-      ))}
+      <rect x={x - 8} y={y + h / 2 - 6} width={16} height={150} rx={8} fill="#5A3A2A" />
+      {/* thin edge (away side) */}
+      <path d={`M ${x} ${y - h / 2} L ${x + w} ${y - h / 2 + 8} L ${x + w} ${y + h / 2 - 8} L ${x} ${y + h / 2} Z`} fill={edge} />
+      {/* the face that catches the starlight */}
+      <path d={fp} fill={lit > 0.5 ? "#F2C24A" : "#D29A3A"} />
+      <path d={fp} fill="#FF7A3A" opacity={0.28 * heat} />
+      {[1, 2].map((k) => {
+        const t = faceTop(k / 3);
+        const bt = faceBot(k / 3);
+        return <line key={`v${k}`} x1={t.x} y1={t.y} x2={bt.x} y2={bt.y} stroke="#9A6A1A" strokeWidth={3} opacity={0.55} />;
+      })}
+      {[1, 2, 3, 4].map((k) => {
+        const u = k / 5;
+        return <line key={`h${k}`} x1={x - face} y1={y - h / 2 + 56 + (h - 112) * u} x2={x} y2={y - h / 2 + h * u} stroke="#9A6A1A" strokeWidth={3} opacity={0.55} />;
+      })}
+      <path d={`M ${x - face} ${y - h / 2 + 56} L ${x} ${y - h / 2} L ${x} ${y - h / 2 + 70} L ${x - face} ${y - h / 2 + 116} Z`} fill="#FFF6C8" opacity={0.25 + 0.35 * lit} />
+      <path d={fp} fill="none" stroke="#FFE9A6" strokeWidth={3} strokeLinejoin="round" opacity={0.6} />
     </svg>
   );
 };
@@ -44,7 +55,7 @@ const RAY_COLS = ["#7B4BFF", "#3B7BFF", "#2FD5A0", "#FFE36A", "#FF8A3D", "#E8283
 /** short visible waves arriving from the star (left) and stopping on the panel's face, with sparks */
 export const VisibleIn: React.FC<{ frame: number; o: number }> = ({ frame, o }) => {
   if (o <= 0.01) return null;
-  const xEnd = PANEL.x - 30;
+  const xEnd = PANEL.x - PANEL.face + 30;
   return (
     <svg width={1920} height={1080} style={SVG}>
       {Array.from({ length: 9 }, (_, i) => {
@@ -71,7 +82,7 @@ export const VisibleIn: React.FC<{ frame: number; o: number }> = ({ frame, o }) 
 /** long heat waves leaving the back face to the right; `o` opacity, `reach` 0..1 how far they have got */
 export const HeatOut: React.FC<{ frame: number; o: number; reach: number }> = ({ frame, o, reach }) => {
   if (o <= 0.01) return null;
-  const x0 = PANEL.x + PANEL.w + 10;
+  const x0 = PANEL.x + PANEL.w + 12;
   const xMax = x0 + 700 * reach;
   return (
     <svg width={1920} height={1080} style={SVG}>
@@ -98,7 +109,7 @@ export const HeatOut: React.FC<{ frame: number; o: number; reach: number }> = ({
 /** energy used: gold pulses running down a cable out of frame (toward her world) */
 export const PowerLine: React.FC<{ frame: number; o: number }> = ({ frame, o }) => {
   if (o <= 0.01) return null;
-  const a = { x: PANEL.x + 18, y: PANEL.y + PANEL.h / 2 + 140 };
+  const a = { x: PANEL.x, y: PANEL.y + PANEL.h / 2 + 140 };
   const b = { x: 120, y: 1160 };
   return (
     <svg width={1920} height={1080} style={{ ...SVG, opacity: o }}>
@@ -122,12 +133,12 @@ export const Thermometer: React.FC<{ T: number; o: number; x: number; band: numb
   const yT = yOf(Math.max(0, Math.min(kMax, T)));
   return (
     <svg width={1920} height={1080} style={{ ...SVG, opacity: o }}>
-      {band > 0.01 ? <rect x={tx - 34} y={yOf(300 + 400 * band)} width={68} height={yOf(300) - yOf(300 + 400 * band)} rx={12} fill="#FFE36A" opacity={0.35} /> : null}
       <rect x={tx - 22} y={top - 22} width={44} height={bot - top + 40} rx={22} fill="#F2EEFF" />
       <circle cx={tx} cy={bot + bulb * 0.6} r={bulb} fill="#F2EEFF" />
       <rect x={tx - 11} y={yT} width={22} height={bot - yT + 20} rx={11} fill="#FF2A5A" />
       <circle cx={tx} cy={bot + bulb * 0.6} r={bulb - 12} fill="#FF2A5A" />
       <circle cx={tx - 14} cy={bot + bulb * 0.4} r={10} fill="#FFFFFF" opacity={0.4} />
+      {band > 0.01 ? <rect x={tx - 30} y={yOf(300 + 400 * band)} width={60} height={yOf(300) - yOf(300 + 400 * band)} rx={14} fill="#FFE36A" fillOpacity={0.18} stroke="#FFE36A" strokeWidth={4} /> : null}
       {[300, 600, 1000, 1500].map((k) => (
         <g key={k}>
           <line x1={tx - 40} y1={yOf(k)} x2={tx - 24} y2={yOf(k)} stroke="#F2EEFF" strokeWidth={4} strokeLinecap="round" />

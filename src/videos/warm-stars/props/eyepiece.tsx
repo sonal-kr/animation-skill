@@ -126,7 +126,7 @@ export const Magnifier: React.FC<{ frame: number; o: number; s: number; rays: nu
                 return (
                   <g key={i} opacity={rays}>
                     <polyline points={pts} fill="none" stroke={col} strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" opacity={escapes ? 0.95 : 0.85} />
-                    {near > 0.05 ? <circle cx={cx + Math.cos(a) * span} cy={cy + Math.sin(a) * span} r={4 + 8 * near} fill="#FFF3B0" opacity={near} /> : null}
+                    {near > 0.05 ? <circle cx={cx + Math.cos(a) * span} cy={cy + Math.sin(a) * span} r={2 + 4 * near} fill="#FFF3B0" opacity={0.8 * near} /> : null}
                   </g>
                 );
               })

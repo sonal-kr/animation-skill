@@ -27,7 +27,7 @@ const CAM_KEYS = [
   { frame: L(W8.leaks) - 8, value: K(1.08, 860, 420), preset: "TACTILE_WEIGHT" as const },
   { frame: L(W8.not) - 10, value: K(0.94, 1010, 430), preset: "TACTILE_WEIGHT" as const },
   { frame: L(W8.anything) - 8, value: K(0.76, 950, 650), preset: "TACTILE_WEIGHT" as const },
-  { frame: L(W8.wavelength) - 8, value: K(0.92, 1110, 760), preset: "TACTILE_WEIGHT" as const },
+  { frame: L(W8.wavelength) - 8, value: K(0.9, 960, 780), preset: "TACTILE_WEIGHT" as const },
 ];
 
 export const S27RoomTemperatureGlow: React.FC = () => {
@@ -47,7 +47,7 @@ export const S27RoomTemperatureGlow: React.FC = () => {
   const reach = Math.min(1, springAt(frame, fps, "TACTILE_WEIGHT", L(W8.leaks) - 4));
 
   // the thermometer
-  const thermoO = Math.min(1, springAt(frame, fps, "SNAPPY_POP", L(W8.not) - 18));
+  const thermoO = Math.min(1, springAt(frame, fps, "SNAPPY_POP", L(W8.not) - 18)) * (1 - prog(L(W8.wavelength) - 20, L(W8.wavelength) + 10));
   const up = springAt(frame, fps, "SNAPPY_POP", L(W8.scorching) - 8);
   const down = springAt(frame, fps, "TACTILE_WEIGHT", L(W8.room) - 8);
   const few = prog(L(W8.maybe), L(W8.hundred) + 10);
@@ -64,8 +64,8 @@ export const S27RoomTemperatureGlow: React.FC = () => {
 
   const chipEnergy = S({ x: PANEL.x - 260, y: PANEL.y + 250 });
   const chipHeat = S({ x: 1000, y: PANEL.y - 230 });
-  const chipBand = S({ x: THERMO.x + 70, y: 470 });
-  const chipPeak = S({ x: PEAK_300.x + 40, y: PEAK_300.y - 120 });
+  const chipBand = S({ x: THERMO.x - 230, y: THERMO.bot + 120 });
+  const chipPeak = S({ x: PEAK_300.x + 60, y: PEAK_300.y - 70 });
   const pk = S(PEAK_300);
 
   return (
@@ -97,7 +97,7 @@ export const S27RoomTemperatureGlow: React.FC = () => {
           <Chip text="a few hundred K" size={36} color="#2A0E44" bg="#FFE36A" />
         </KineticWrapper>
         <KineticWrapper delay={L(W8.ten) - 8} preset="HEAVY_SLAM" style={{ left: chipPeak.x, top: chipPeak.y }} origin="0% 100%" from={{ x: -20, y: 20 }}>
-          <Chip text="≈ 10 µm" size={56} color="#2A0E44" bg="#FFF3B0" />
+          <Chip text="≈ 10 µm" size={56} color="#2A0E44" bg="#FFF3B0" style={{ textTransform: "none" }} />
         </KineticWrapper>
       </DepthLayer>
     </TactileStage>

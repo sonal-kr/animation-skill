@@ -37,7 +37,7 @@ const ARMS = { armL: 8, foreL: 30, armR: 8, foreR: 30 };
 const GAZE: PoseParams = { ...POSES.idle, ...ARMS, lean: 2, headTurn: 0.45, headTilt: -8, brow: 0.35, eyeOpen: 1, smile: 0.3 };
 const GLAD: PoseParams = { ...POSES.idle, ...ARMS, lean: 0, headTurn: 0.05, headTilt: 5, brow: 0.5, browAngle: 0.1, eyeOpen: 1.05, smile: 0.75 };
 const WARM: PoseParams = { ...POSES.relieved, lean: -5, headTilt: -10, headTurn: 0.05, eyeOpen: 0.45, smile: 0.7 };
-const FISTS: PoseParams = { ...POSES.triumphant, stance: 0, lean: 0, headTilt: -8, headTurn: 0, eyeOpen: 1.1, smile: 1, jaw: 0.2 };
+const FISTS: PoseParams = { ...POSES.triumphant, stance: 0, lean: 0, headTilt: -8, headTurn: 0, brow: 0.6, browAngle: 0.1, eyeOpen: 1, smile: 1, jaw: 0 };
 const SETTLE: PoseParams = { ...POSES.relieved, lean: -4, headTilt: -6, headTurn: 0.08, eyeOpen: 0.7, smile: 0.65 };
 const LOOK: PoseParams = { ...GAZE, brow: 0.55, browAngle: 0.25, eyeOpen: 1.05, smile: 0.25 };
 
