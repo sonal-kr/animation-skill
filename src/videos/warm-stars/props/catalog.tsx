@@ -107,7 +107,7 @@ export const CardDrawer: React.FC<{ n: number; frame: number; odd: OddCard[]; co
     const z = k - n;
     const c = cardAt(z);
     const o = odd.find((d) => d.k === k);
-    const lift = o ? o.rise * 0.5 * c.h : 0;
+    const lift = o ? o.rise * (0.42 * c.h + 16 * z) : 0;
     const fog = Math.min(1, Math.max(0, (z - 8) / 30));
     cards.push(
       <g key={k} transform={`translate(${c.x - c.w / 2} ${c.y - c.h - lift}) scale(${c.s})`} opacity={1 - 0.85 * fog}>

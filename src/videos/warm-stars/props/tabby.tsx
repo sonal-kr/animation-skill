@@ -175,7 +175,7 @@ export const MysteryShape: React.FC<{ x: number; y: number; s: number; frame: nu
   return (
     <svg width={1920} height={1080} style={{ ...SVG, opacity: o }}>
       <g transform={`translate(${x} ${y}) rotate(${-8 + 3 * Math.sin(frame / 50)}) scale(${s})`}>
-        <polygon points={pts} fill="#140A2A" opacity={0.88} strokeLinejoin="round" />
+        <polygon points={pts} fill="#140A2A" opacity={0.74} strokeLinejoin="round" />
         <polygon points={pts} fill="none" stroke="#D8CCFF" strokeWidth={6} strokeDasharray="22 16" strokeDashoffset={-frame * 1.2} strokeLinejoin="round" opacity={0.75} />
         <text x={0} y={46} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={150} fill="#D8CCFF" opacity={0.85}>
           ?
