@@ -794,3 +794,65 @@ a travelling pulse under the truck that brakes on "seven", a swooping rise into 
 a cool uncertain wash for the pixels, a plain C chord for "ordinary", and an unresolved warm Fmaj7(#11) swell for
 "a mysterious warm glow", left open for Part 14. SFX from the library + existing synthesized ones (paper, marker,
 stamp, shutter, switch, beep…); no new sfx files.
+
+## Part 14 arc (548.95 – 594.90 s · global 32937 – 35694 · comp `WarmStars-P14`) — built directly (user: no storyboard review)
+Part 13 approved 2026-12-09. Cut in the 1.12 s pause after "…likely background galaxies behind several more." (594.34 →
+595.46); Part 15 opens on "But not all of them. A few of the seven still don't have a clear answer."
+Through-line: **go and check (her probe) → the answer up close (calm star, a galaxy blazing behind it) → her deflation
+(a callback bite) → how it was really checked (radio) → the tally (G + several more explained; three still warm)**.
+S47 keeps running as the tail (`Sequence from={-P13.S47.duration}`; no new keys, its camera has settled).
+
+| scene | frames (global) | seconds | emotion | world mode | camera grammar | exit |
+|---|---|---|---|---|---|---|
+| S47 tail | 32937 – 33013 | 548.95 – 550.22 | mystery | magentaPlasma | (S47's locked HUD) | matchMorph(sensor window → her laptop screen) |
+| S48 Probe Launched | 32987 – 33363 | 549.78 – 556.05 | mischief → glee → focus | labViolet | locked on the laptop → long pull back → tilt up with the swoop → slow push onto the toy | matchMorph(toy → the real probe) |
+| S49 Small, Red and Calm | 33337 – 33782 | 555.62 – 563.03 | travel → calm → "nothing here" | voidNight | perspective chase cam behind the probe, star swelling past on the right | whip(left) |
+| S50 Look Past It | 33760 – 34260 | 562.67 – 571.00 | curiosity → reveal → blaze | magentaPlasma | probe-camera POV: pan off the star → lock-on → crash zoom ×1,000 → IR switch | matchMorph(galaxy → her hot dog) |
+| S51 Not Aliens | 34234 – 34618 | 570.57 – 576.97 | deflation → shrug → comfort food | labViolet | static two-shot, slow drift → comic snap push on the bite | whip(right) |
+| S52 Radio Did the Trip | 34596 – 34832 | 576.60 – 580.53 | grounded, daylight | dayBloom | crane up from among the dishes to the sky point | zDive(G in the sky) |
+| S53 Several More | 34806 – 35694 (→ Part 15) | 580.10 – 594.90 | evidence → tally → open question | voidNight | ×8 lock on G + small parallax truck → one long pull back to the whole map | (continues in Part 15) |
+
+Self-critique (rounds, rejected versions in brackets):
+- **S47 tail → S48** [cut straight to space with a rocket launch: loses "imagine" and drops her line out of her lab;
+  launching from a laptop button: a click is invisible] → S47's sensor square morphs into her laptop screen (the HUD was
+  her screen), the camera pulls back to her eyeing a little gold probe she 3D-printed. "Imagine" = she plays with it like
+  a kid with a toy plane: grabs it on "Okay", swoops it over her head on "probe launched", then glides it slowly at eye
+  level, squinting, on "coming up on candidate G" while the camera pushes in until the toy fills the frame — and the toy
+  becomes the real probe. One drawing serves both, so the morph is exact. Round 2: the launch trail was a long dotted
+  line that read as a pole → a short comet tail.
+- **S49** [the S46 side truck again: same grammar; the probe POV only: we never see "you"] → a chase camera behind the
+  probe: G swells from a speck (tag G) and slides past on the right. "Small, red, calm" and "no mirrors, no swarm" are a
+  probe readout that ticks itself off (✓ ✓ ✓ ✗ ✗) while a cyan scan fans over the star and rings ripple off it.
+  Round 2: G's flare loops toned down (`loops` prop on RedDwarf) — it has to look calm.
+- **S50** [a split-screen VISIBLE / INFRARED: the filter wheel of S45 did that; S47's square sensor HUD again] → the
+  probe's own round viewfinder: pan off the star into the dark, a speck, lock brackets, a crash zoom (stars streak, ×1 →
+  ×1,000), the HOT DOG tag, then the mode flips to INFRARED and the galaxy blazes in the heat code. Round 2: the speck
+  was invisible → a soft glow under it.
+- **S51** [a plain shrug at the desk: S36/S44 again; the probe view with her voice: home-lab rule] → the blazing galaxy
+  morphs into the hot dog she hid in S44 (callback: the "hot dog" was a galaxy all along); deadpan "Not aliens" with a
+  palm-up shrug, eyes roll on "really, really", then a big bite and chewing. Round 2: the snack is pushed right up to her
+  mouth for the bite.
+- **S52** [the S06 side-scroll of dishes; S13's snowy 1964 site] → today's array in golden-hour desert light (the first
+  daylight in a long run of night scenes): the dishes swivel in a ripple to one sky point (G), a dotted ghost of her toy
+  flies the trip and fades while radio waves come back down the same line. Round 2: wavefront arcs flattened (read as "C"s).
+- **S53** [a radio-map card + a separate map scene: two locked-off scenes in a row] → one continuous zoom: radio contours
+  bloom round G; "right behind it" is a parallax truck (the near star slides, the far source stays); the contours
+  resolve into an edge-on galaxy whose core fires jets to lobes ("active black hole"); then a long pull back to S40's
+  map — G's galaxy shrinks into a marker — two papers slap down (2025, 2026) and red arrows hand galaxies to three more
+  stars, whose warm halos cool. Three stay warm and unlabelled for Part 15. Round 2: the truck holds through the galaxy
+  beat so the galaxy is not hidden behind G.
+
+Fingerprints: S48 `labViolet · laptop lock → pull back → tilt up → push onto toy · home lab, open laptop with G card, 3D-printed toy probe + stand, comet trail · centre-right/mid · matchMorph(toy → probe)`
+· S49 `voidNight · perspective chase cam · gold probe from behind (thruster), calm red dwarf G, near-dust streaks, scan fan + rings, probe readout · centre-low/upper-right · whip(left)`
+· S50 `magentaPlasma · POV pan → lock → crash zoom → IR switch · round viewfinder, speck, hot-dog galaxy blazing · centre/none · matchMorph(galaxy → hot dog)`
+· S51 `labViolet · static two-shot → snap push on bite · home lab, hot dog callback, laptop shows the galaxy behind G, toy back on its stand · centre/mid · whip(right)`
+· S52 `dayBloom · crane up · desert radio array, sky point G, ghost probe trip, radio wavefronts · diagonal row/upper-right · zDive(G)`
+· S53 `voidNight · ×8 lock + parallax truck → long pull back · radio contours, radio galaxy with jets, S40 map, 2025/2026 papers, arrows, background galaxies · centre → map/right papers · continues (Part 15)`.
+S48 and S51 share mode + set (home-lab rule), never grammar; S49 and S53 share voidNight and nothing else (chase cam vs zoom).
+Sound: bed 14 "Probe Launched" (`scripts/compose-warm-stars-audio-p14.mjs`): Part 13's open Fmaj7(#11) carries "imagine",
+a sly two-note on "check", a fast rising run + bright stab on "launched" and a bouncy F-major ostinato for "coming up";
+a driving D-major flight pulse, three bells for small · red · calm and two falling "nope" notes; a held suspension, a ping
+on "there", an accelerating rise under the crash zoom and a shimmering C-major blaze for infrared; a deflating slide for
+"Not aliens", a lazy swung bass and a "chomp" button; a bright Bb add9 daylight pad with a ripple as the dishes turn; a
+cool D-minor(9) wash with sonar pings, a sparkle for the jets, page stabs for 2025 / 2026, three bells for the galaxies,
+ending on an unresolved suspended chord for Part 15. SFX: library + existing synthesized ones (servo, scan, ping, …).

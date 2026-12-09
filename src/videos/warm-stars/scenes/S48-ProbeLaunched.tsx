@@ -101,7 +101,7 @@ export const S48ProbeLaunched: React.FC = () => {
     held < 1 ? 0 : interpolate(frame, [L(W14.launched) - 16, L(W14.launched) + 4, L(W14.coming)], [0, -24, 0], clamp) + 7 * Math.sin(frame / 14) * glide * (1 - interpolate(frame, [L(W14.g), L(W14.gEnd) - 4], [0, 1], clamp));
   // the whoosh trail while it swoops
   const trailO = interpolate(frame, [L(W14.launched) - 14, L(W14.launched) - 4, L(W14.launchedEnd) + 4, L(W14.launchedEnd) + 22], [0, 1, 1, 0], clamp);
-  const trail = trailO > 0.01 ? Array.from({ length: 16 }, (_, k) => inHand(Math.max(0, frame - k * 2.5))) : [];
+  const trail = trailO > 0.01 ? Array.from({ length: 9 }, (_, k) => inHand(Math.max(0, frame - k * 1.2))) : [];
 
   const lookAt =
     frame < L(W14.check) - 6 ? { x: 0.55, y: 0.75 } : frame < L(W14.okay) - 12 ? { x: 0, y: 0 } : frame < L(W14.launched) - 16 ? { x: 0.6, y: 0.8 } : frame < L(W14.coming) - 2 ? { x: 0.5, y: -0.85 } : { x: 0.9, y: 0.15 };
@@ -136,10 +136,11 @@ export const S48ProbeLaunched: React.FC = () => {
         {/* whoosh trail */}
         {trail.length ? (
           <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: trailO }}>
-            {trail.slice(1).map((p, k) => (
-              <circle key={k} cx={p.x} cy={p.y} r={22 * (1 - k / trail.length)} fill={k % 2 ? "#A8FFF8" : "#FFFFFF"} opacity={0.5 * (1 - k / trail.length)} />
-            ))}
-            <path d={`M ${trail.map((p) => `${p.x} ${p.y}`).join(" L ")}`} stroke="#A8FFF8" strokeWidth={10} fill="none" strokeLinecap="round" opacity={0.45} />
+            {trail.slice(1).map((p, k) => {
+              const q = trail[k];
+              const w = 26 * (1 - k / trail.length);
+              return <line key={k} x1={q.x} y1={q.y} x2={p.x} y2={p.y} stroke={k < 3 ? "#FFFFFF" : "#A8FFF8"} strokeWidth={w} strokeLinecap="round" opacity={0.55 * (1 - k / trail.length)} />;
+            })}
           </svg>
         ) : null}
         <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
