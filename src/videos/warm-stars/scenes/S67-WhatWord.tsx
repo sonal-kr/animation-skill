@@ -161,6 +161,13 @@ export const S67WhatWord: React.FC = () => {
               <text x={0} y={26} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={26} fill="#2A0E44">TIME →</text>
             </g>
           ) : null}
+          {/* once the margin swings out, her left hand holds it from behind */}
+          {lay < 0.6 && unfold > 0.3 ? (
+            <g>
+              <circle cx={pts.handL.x} cy={pts.handL.y} r={pts.scale * 17} fill={SKIN.base} />
+              <circle cx={pts.handL.x - 4} cy={pts.handL.y - 5} r={pts.scale * 7} fill={SKIN.light} opacity={0.6} />
+            </g>
+          ) : null}
           {/* the copy in her hands */}
           {lay < 0.99 ? (
             <g opacity={1 - lay} transform={`translate(0 ${lay * 120})`}>
@@ -169,7 +176,7 @@ export const S67WhatWord: React.FC = () => {
           ) : null}
           {/* her hands over the paper's edges / the raised finger */}
           {lay < 0.6 ? (
-            [pts.handL, pts.handR].map((h, i) => (
+            (unfold > 0.3 ? [pts.handR] : [pts.handL, pts.handR]).map((h, i) => (
               <g key={i}>
                 <circle cx={h.x} cy={h.y} r={pts.scale * 17} fill={SKIN.base} />
                 <circle cx={h.x - 4} cy={h.y - 5} r={pts.scale * 7} fill={SKIN.light} opacity={0.6} />
