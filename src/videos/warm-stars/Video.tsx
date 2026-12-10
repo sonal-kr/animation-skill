@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13, P14, P15 } from "./cues";
+import { P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13, P14, P15, P16 } from "./cues";
 import { S01NineHundredLightYears } from "./scenes/S01-NineHundredLightYears";
 import { S02MirrorOne } from "./scenes/S02-MirrorOne";
 import { S03TenThousandYears } from "./scenes/S03-TenThousandYears";
@@ -78,6 +78,14 @@ import { S56LetsSee, S56_STAR_PATH, S56_FOCUS } from "./scenes/S56-LetsSee";
 import { S57ARoundingError, S57_SUN_PATH } from "./scenes/S57-ARoundingError";
 import { S58EarthLooksEmpty, S58_STAR_PATH } from "./scenes/S58-EarthLooksEmpty";
 import { Part15Sound } from "./sound/Part15Sound";
+import { S58_CARD } from "./scenes/S58-EarthLooksEmpty";
+import { S59ScrollRightPastUs, S59_SCREEN_PATH } from "./scenes/S59-ScrollRightPastUs";
+import { S60MissedUsToo, S60_STAR_PATH } from "./scenes/S60-MissedUsToo";
+import { S61NotProof, S61_STAR_PATH } from "./scenes/S61-NotProof";
+import { S62ThreeMaybes, S62_US_PATH } from "./scenes/S62-ThreeMaybes";
+import { S63WhatWeCouldBecome, S63_STAR_PATH, S63_FOCUS } from "./scenes/S63-WhatWeCouldBecome";
+import { S64StillLooking } from "./scenes/S64-StillLooking";
+import { Part16Sound } from "./sound/Part16Sound";
 import { Part14Sound } from "./sound/Part14Sound";
 import { Part12Sound } from "./sound/Part12Sound";
 import { Part11Sound } from "./sound/Part11Sound";
@@ -777,6 +785,79 @@ export const WarmStarsPart15: React.FC<{ timeline: Timeline | null }> = ({ timel
         </Sequence>
         <Audio src={staticFile("warm-stars/voiceover.mp3")} />
         <Part15Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** S58's card at its last camera (push 0.12 about the screen centre): the match-morph onto her laptop starts here */
+const S58T_CARD_PATH = (() => {
+  const s = Math.exp(0.9 * 0.12);
+  const cx = 960 + s * (S58_CARD.x - 960), cy = 540 + s * (S58_CARD.y - 540);
+  const hw = 206 * S58_CARD.s * s, hh = 146 * S58_CARD.s * s, r = 14 * S58_CARD.s * s;
+  const x0 = cx - hw, x1 = cx + hw, y0 = cy - hh, y1 = cy + hh;
+  return `M ${x0 + r} ${y0} L ${x1 - r} ${y0} Q ${x1} ${y0} ${x1} ${y0 + r} L ${x1} ${y1 - r} Q ${x1} ${y1} ${x1 - r} ${y1} L ${x0 + r} ${y1} Q ${x0} ${y1} ${x0} ${y1 - r} L ${x0} ${y0 + r} Q ${x0} ${y0} ${x0 + r} ${y0} Z`;
+})();
+
+/** Part 16: S58 tail (EMPTY) → matchMorph(card → her laptop) → S59 (her lab on Earth: "So they'd scroll right past us?" · "They would.") → whip(down) → S60 (the sieve of every search: all those stars, all those galaxies — we fall out as "normal") → matchMorph(our star → our star in the sky) → S61 (a quiet sky of EMPTY stamps; ours peels off — "?" everywhere) → whip(right) → S62 (three maybes on one growth chart: too faint · another way · we're early) → matchMorph(our dot → her whiteboard) → S63 (crossed-off stars, lessons, the city window: what we could become) → zDive(window sky) → S64 (the three strange stars: still dim, still warm, still looking). */
+export const Part16Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S58-tail",
+        durationInFrames: P16.S58T.duration,
+        node: (
+          <Sequence from={-P15.S58.duration} name="S58-continued">
+            <S58EarthLooksEmpty />
+          </Sequence>
+        ),
+        out: { kind: "matchMorph", frames: P16.S58T.out, props: { fromPath: S58T_CARD_PATH, toPath: S59_SCREEN_PATH, fromColor: "#1A0B34", toColor: "#160A30", rim: "#B3A4F5" } },
+      },
+      {
+        id: "S59-scroll-right-past-us",
+        durationInFrames: P16.S59.duration,
+        node: <S59ScrollRightPastUs />,
+        out: { kind: "whip", frames: P16.S59.out, props: { direction: "down", slabColors: ["#2C2170", "#C8803A", "#1A0810"] } },
+      },
+      {
+        id: "S60-missed-us-too",
+        durationInFrames: P16.S60.duration,
+        node: <S60MissedUsToo />,
+        out: { kind: "matchMorph", frames: P16.S60.out, props: { fromPath: S60_STAR_PATH, toPath: S61_STAR_PATH, fromColor: "#FFE36A", toColor: "#FFE36A", rim: "#FFF6C8" } },
+      },
+      {
+        id: "S61-not-proof",
+        durationInFrames: P16.S61.duration,
+        node: <S61NotProof />,
+        out: { kind: "whip", frames: P16.S61.out, props: { direction: "right", slabColors: ["#05040F", "#B3A4F5", "#3A1450"] } },
+      },
+      {
+        id: "S62-three-maybes",
+        durationInFrames: P16.S62.duration,
+        node: <S62ThreeMaybes />,
+        out: { kind: "matchMorph", frames: P16.S62.out, props: { fromPath: S62_US_PATH, toPath: S63_STAR_PATH, fromColor: "#7FB8FF", toColor: "#E2368F", rim: "#F2EEFF" } },
+      },
+      {
+        id: "S63-what-we-could-become",
+        durationInFrames: P16.S63.duration,
+        node: <S63WhatWeCouldBecome />,
+        out: { kind: "zDive", frames: P16.S63.out, props: { focusX: S63_FOCUS.x, focusY: S63_FOCUS.y, openX: 0.5, openY: 0.5, depth: 12, rim: "#FFC75A" } },
+      },
+      { id: "S64-still-looking", durationInFrames: P16.S64.duration, node: <S64StillLooking /> },
+    ]}
+  />
+);
+
+/** Part 16 composition (same global-time trick as Part 2). */
+export const WarmStarsPart16: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P16.start} durationInFrames={P16.start + P16.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("warm-stars/voiceover-amp.wav")}>
+        <Sequence from={P16.start} durationInFrames={P16.total} name="part-16">
+          <Part16Scenes />
+        </Sequence>
+        <Audio src={staticFile("warm-stars/voiceover.mp3")} />
+        <Part16Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
