@@ -227,7 +227,7 @@ export const S62ThreeMaybes: React.FC = () => {
         </svg>
         <Glow x={X(US.x)} y={US.y} radius={30} color="#7FB8FF" core="#FFFFFF" intensity={0.3} halo={2} />
         {/* "we're early": an arrow down onto the sliver of now */}
-        <KineticWrapper delay={L(W16.early) - 4} preset="HEAVY_SLAM" style={{ left: X(NOW_X) + 70, top: US.y + 30 }} origin="0% 50%" from={{ x: -30, y: 0 }}>
+        <KineticWrapper delay={L(W16.early) - 4} preset="HEAVY_SLAM" style={{ left: X(NOW_X) + 70, top: US.y - 100 }} origin="0% 50%" from={{ x: -30, y: 0 }}>
           <div style={{ transform: "translate(0, -50%)", display: "flex", alignItems: "center", gap: 8 }}>
             <Chip text="← us, now: 13.8 billion years in" size={46} color="#0E1A3A" bg="#7FB8FF" style={{ textTransform: "none" }} />
           </div>
