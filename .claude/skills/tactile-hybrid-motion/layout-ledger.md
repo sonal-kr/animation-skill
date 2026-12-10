@@ -79,3 +79,11 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - warm-stars · S40 · voidNight · top-down neighbourhood map → manual dive → six-slice close-up · Sun, 1,000-ly ring, seven red dwarfs with expected rings + IR halos, swarm wedge 1/6 · centre ring → centre/none · matchMorph(star→marble)
 - warm-stars · S41 · magentaPlasma · front-on shelf → candle-rise pull-out → push onto one flame · red galaxy, star marbles, wax candles (yellow gutters out), domed home planet, pick ring · row low → upper-left/low · whip(right)
 - warm-stars · S42 · labViolet · whip arrival on wall screen → dolly back between consoles → shake · astronomy lab, three astronomers, struck "ALIENS?", magnifier, alien-avatar post bubbles · centre screen + foreground pair/low · continues (Part 13)
+
+<!-- warm-stars (video 2), part 16 -->
+- warm-stars · S59 · labViolet · laptop insert → slow diagonal pull back onto her face · home lab (city window), laptop card list scrolling · right → centre/mid · whip(slate-brass slabs)
+- warm-stars · S60 · lavaHeat · locked wide → follow-cam down the tower · brass sieve with search plaques, star + galaxy pour, our star on the reject heap · centre → lower-left/none · matchMorph(our star→our star)
+- warm-stars · S61 · voidNight · tight → pull back → drift · neighbourhood starfield, EMPTY stamps flipping to "?" · centre/none · whip(violet slabs)
+- warm-stars · S62 · magentaPlasma · slow push → ease back while the axis stretches · neon growth chart (I/II/III, glow line, two paths, squeezed time) · centre-right → left/none · matchMorph(our dot→whiteboard star)
+- warm-stars · S63 · labViolet · board insert → long lateral dolly → push into the window · home lab, crossed-off board + sticky notes, city window, dotted mirror arc · left → right/mid · zDive(window sky)
+- warm-stars · S64 · voidNight · slow drift → long tilt down · three red dwarfs with halos, STILL… readout, night ridge with domes + radio dish · upper centre → low ridge/low · continues (Part 17)

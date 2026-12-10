@@ -916,3 +916,70 @@ a warm C-major chord + bell for "ours"; a bouncy pizzicato for her line and a fl
 red-note pulse for the tile, widening fifths for the pull back, a huge E-major chord for the Sun and a comic descending
 pluck for "rounding error"; two dull low "nope" notes, an open fifth for "our own test", a soft thud and an unresolved
 A-minor(add9) left open for Part 16. SFX: library + existing synthesized ones; no new files.
+
+## Part 16 arc (640.52 – 687.29 s · global 38431 – 41237 · comp `WarmStars-P16`) — built directly (user: no storyboard review)
+Part 15 approved 2026-12-10. Cut in the 0.40 s pause after "…And we're still looking." (687.09 → 687.49): the end of
+the whole heat story. Part 17 (the last part, ~38 s) opens on "But heat is only one way to find someone. In 1977, a
+radio telescope in Ohio…" — S64 ends on a night ridge with observatories and a radio dish to hand off to.
+Through-line: **the sting (they'd miss us too) → why a quiet sky proves nothing → three honest maybes → the turn to hope
+(every miss teaches us; what we could become) → the open ending (still dim, still warm, still looking)**.
+S58 keeps running as the tail (`Sequence from={-P15.S58.duration}`; no new keys, everything has settled).
+
+| scene | frames (global) | seconds | emotion | world mode | camera grammar | exit |
+|---|---|---|---|---|---|---|
+| S58 tail | 38431 – 38461 | 640.52 – 641.02 | verdict | magentaPlasma | (S58's locked card) | matchMorph(card → her laptop screen) |
+| S59 Scroll Right Past Us | 38437 – 38657 | 640.62 – 644.28 | small, hurt → resigned | labViolet | laptop insert → slow diagonal pull back onto her face → small push | whip(down) |
+| S60 Missed Us Too | 38635 – 39075 | 643.92 – 651.25 | busy → comic sting | lavaHeat | locked wide of the tower → drop to the pour → follow our star down → land at the heap | matchMorph(our star → our star in the sky) |
+| S61 Not Proof | 39049 – 39271 | 650.82 – 654.52 | hush → realisation | voidNight | tight on our star → smooth pull back → drift | whip(right) |
+| S62 Three Maybes | 39249 – 39879 | 654.15 – 664.65 | curious, open | magentaPlasma | slow push toward "now" → ease back as the time axis stretches | matchMorph(our dot → her whiteboard star) |
+| S63 What We Could Become | 39853 – 40717 | 664.22 – 678.62 | turning point → hope → wonder | labViolet | whiteboard insert → ease out → long lateral dolly right past her → push into the city window | zDive(window sky) |
+| S64 Still Looking | 40691 – 41237 (→ Part 17) | 678.18 – 687.29 | mystery → resolve | voidNight | slow drift across the three → long tilt down to a night ridge | (continues in Part 17) |
+
+Self-critique (rounds, rejected versions in brackets):
+- **S59** [her line over the EMPTY card: home-lab rule; the alien-window lab again: she says "us" — she is one of us
+  now] → the card lands on HER laptop in her Earth lab (night-city window back), and "scroll right past" is literal: a
+  two-finger flick, our card slides away and ordinary star cards whizz past and coast to a stop. "They would." is her
+  body answer: she sinks back, shoulders drop, eyes to her city. Grammar kept apart from S56 (snap pull back + push
+  into the screen): a slow diagonal pull back that ends on her face.
+- **S60** [the IRAS card drawer of S31: a second "cards scroll by" in a row; searchlights sweeping a sky: who is
+  searching whom is unclear] → the brass sieve of S38 the audience already knows, now standing for every search
+  (IRAS 1983 · WISE 2010 · HEPHAISTOS 2024 plaques), stars then little spiral galaxies pour in, and our own star — tag
+  "us", a pale-blue dot circling it — rattles through two dishes, gets a grey "normal · no glow" tag on the third and is
+  tipped down the reject chute onto the heap: "missed". Camera follows our star down instead of S38's crane.
+- **S61** [a plain starry sky with "quiet ≠ alone" text: a slogan, not a picture] → the logic as a picture: S58's
+  EMPTY stamp lands on us and ripples out over every neighbour (by our test the whole sky is empty); on "doesn't prove"
+  OUR stamp peels away to show the pale-blue dot — we know we're here — and the ripple flips every other EMPTY to "?".
+- **S62** [three separate dioramas in 10 s: three new worlds to read at speed; the S14 podium for "another way":
+  needs a re-explanation] → one neon growth chart: energy use ↑ with the I / II / III rungs (S13–S14), time →.
+  Maybe 1: our neighbours as faint little planets, all under a dashed "big enough to glow" line ("too faint"), us at
+  0.73 (S17). Maybe 2: the assumed steep path to II and III draws on, is ✗-ed, and a teal path levels off: "another
+  way?". Maybe 3: the time axis squeezes everything into a sliver at the left — 13.8 billion years in — and runs past an
+  axis break to "stars keep shining for 100 trillion years". (True: star formation and red dwarfs last ~10¹³–10¹⁴ yr.)
+- **S63** [her at the whiteboard crossing things off: the rig is seated, can't walk; the S29 swarm over a city:
+  promises we WILL build one] → the board does the work: four red crosses (G, then the three galaxies-behind of S53),
+  the three still-warm stars stay circled and keep pulsing (continuity with S53/S64); three sticky notes = what this
+  hunt actually taught us (dust can fake a glow · galaxies hide behind stars · our heat is tiny). Then one long dolly
+  right: she smiles back at the board → turns to her window — the city is "civilization" — and on "what we could
+  become" a faint dotted arc of tiny gold mirrors sketches itself across her sky: a possibility, not a promise.
+- **S64** [the S40 map again: flat, and ends nowhere for Part 17; the three as tiles on a chart] → the real sky: the
+  three red dwarfs in the map's triangle with their "?" and their warm halos past the dashed "expected" ring; "still a
+  little too dim" dims them (▼), "too warm" swells the halos (▲); "still looking" is a long tilt down to a night ridge
+  where domes open their slits and a radio dish swings up, sight lines reaching for the three. The dish is the hand-off
+  to Part 17's 1977 radio telescope.
+
+Fingerprints: S59 `labViolet · laptop insert → slow diagonal pull back onto her face · home lab with the CITY window, laptop card list scrolling (EMPTY card away) · right → centre/mid · whip(down)`
+· S60 `lavaHeat · locked wide → follow-cam down the tower · brass sieve with IRAS/WISE/HEPHAISTOS plaques, star + galaxy pour, our star tipped onto the reject heap · centre → lower-left/none · matchMorph(our star)`
+· S61 `voidNight · tight → pull back → drift · neighbourhood starfield, EMPTY stamps → "?", pale-blue dot · centre/none · whip(right)`
+· S62 `magentaPlasma · slow push → ease back while the time axis stretches · neon growth chart, I/II/III rungs, glow line, steep vs levelling path, squeezed time axis · centre-right → left/none · matchMorph(our dot → whiteboard)`
+· S63 `labViolet · board insert → long lateral dolly → push into the window · home lab, crossed-off board, sticky-note lessons, city window, dotted mirror arc · left → right/mid · zDive(window sky)`
+· S64 `voidNight · slow drift → long tilt down · three red dwarfs with halos + "?", STILL… readout, night ridge with domes and a radio dish · upper centre → low ridge/low · continues (Part 17)`.
+S59 and S63 share mode + set (home-lab rule), never grammar; S61 and S64 share voidNight and nothing else.
+Sound: bed 16 "Still Looking" (`scripts/compose-warm-stars-audio-p16.mjs`): Part 15's bare A-minor(add9) carries her
+line with a lonely two-note fall, "They would." settles onto F; a busy D-minor pizzicato for every search, sparkling
+falls for the pour of stars and lower ones for the galaxies, three falling notes as we bounce and a deflating slide
+for "missed us too"; a hushed wide Am(add9) for the quiet sky lifting to Fmaj7 with three bells as the stamps flip;
+each maybe opens on its own suspended chord with a questioning pluck, the steep path a rising run stopped by one low
+note, "we're early" an airy Dadd9; then the heart of the part — D → Bm → G → A under the crossed-off stars, G-lydian
+for "what kind of civilization is even possible", a full bright D major with a singing bell line for "what we could
+become"; back to a glassy B-minor(add9) with a soft heartbeat for the strange stars, falling/rising pairs for dim/warm,
+and an open Gsus2 / Dsus4 for "still looking", left unresolved for Part 17. SFX: library + existing synthesized ones.

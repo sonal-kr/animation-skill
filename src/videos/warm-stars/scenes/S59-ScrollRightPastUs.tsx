@@ -82,8 +82,8 @@ export const S59ScrollRightPastUs: React.FC = () => {
 
   const cam = springTrack(frame, fps, [
     { frame: 0, value: C(P0, LAP14.x, LAP14.y) },
-    { frame: L(W16.past), value: C(0.62, 1120, 560), preset: "TACTILE_WEIGHT" as const },
-    { frame: L(W16.they) + 4, value: C(0.82, 1000, 470), preset: "TACTILE_WEIGHT" as const },
+    { frame: L(W16.scroll) + 14, value: C(0.62, 1120, 610), preset: "TACTILE_WEIGHT" as const },
+    { frame: L(W16.they) + 4, value: C(0.82, 1010, 600), preset: "TACTILE_WEIGHT" as const },
   ]);
 
   // the scroll: a two-finger flick, fast, then a long coast to a stop (lid coords)

@@ -62,8 +62,8 @@ const NOTES = [
   { text: ["our heat", "is tiny"], x: 726, y: 360, rot: 2, c: "#FFB0D0", at: L(W16.something) - 2 },
 ];
 /** the dotted arc of mirrors across the window sky */
-const ARC = Array.from({ length: 34 }, (_, i) => {
-  const u = i / 33;
+const ARC = Array.from({ length: 46 }, (_, i) => {
+  const u = i / 45;
   return { x: WIN.x + 10 + u * (WIN.w - 20), y: WIN.y + 150 - Math.sin(u * Math.PI) * 96 };
 });
 
@@ -159,8 +159,8 @@ export const S63WhatWeCouldBecome: React.FC = () => {
               const tw = 0.7 + 0.3 * Math.sin(frame / 6 + i * 1.3);
               return (
                 <g key={i} opacity={on * tw}>
-                  <circle cx={q.x} cy={q.y} r={7} fill="#FFC75A" opacity={0.3} />
-                  <rect x={q.x - 4} y={q.y - 2.5} width={8} height={5} rx={1.5} fill="#FFE9A6" transform={`rotate(${-30 + i * 4} ${q.x} ${q.y})`} />
+                  <circle cx={q.x} cy={q.y} r={9} fill="#FFE9A6" opacity={0.12} />
+                  <rect x={q.x - 3.5} y={q.y - 2} width={7} height={4} rx={1.5} fill="#FFF3C8" transform={`rotate(${-30 + i * 4} ${q.x} ${q.y})`} />
                 </g>
               );
             })}

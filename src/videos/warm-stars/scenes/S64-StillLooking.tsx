@@ -33,10 +33,10 @@ const THREE = (() => {
   const p = TRIO.map((i) => DWARFS[i]);
   const c = { x: p.reduce((a, q) => a + q.x, 0) / 3, y: p.reduce((a, q) => a + q.y, 0) / 3 };
   const far = Math.max(...p.map((q) => Math.hypot(q.x - c.x, q.y - c.y)));
-  const k = 420 / far;
-  return p.map((q) => ({ x: 960 + (q.x - c.x) * k, y: 470 + (q.y - c.y) * k * 0.8 }));
+  const k = 360 / far;
+  return p.map((q) => ({ x: 960 + (q.x - c.x) * k, y: 470 + (q.y - c.y) * k * 0.62 }));
 })();
-const RIDGE_Y = 1480;
+const RIDGE_Y = 1190;
 const DOMES = [
   { x: 520, y: RIDGE_Y + 30, r: 74, aim: 2 },
   { x: 1500, y: RIDGE_Y + 10, r: 90, aim: 0 },
@@ -72,7 +72,7 @@ export const S64StillLooking: React.FC = () => {
   const cam = springTrack(frame, fps, [
     { frame: 0, value: C(0.55, 960, 470) },
     { frame: 14, value: C(0.18, 940, 480), preset: "TACTILE_WEIGHT" as const },
-    { frame: L(W16.and2) - 16, value: C(-0.18, 960, 930), preset: "TACTILE_WEIGHT" as const },
+    { frame: L(W16.and2) - 16, value: C(-0.3, 960, 720), preset: "TACTILE_WEIGHT" as const },
   ]);
   const drift = interpolate(frame, [0, 546], [-30, 30], clamp);
 

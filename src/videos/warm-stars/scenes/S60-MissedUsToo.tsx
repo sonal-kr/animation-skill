@@ -126,12 +126,13 @@ const OurStar: React.FC<{ x: number; y: number; s: number; frame: number; tag: n
   return (
     <g>
       <circle cx={x} cy={y} r={OUR_R * 2.6 * s} fill="#FFE36A" opacity={0.25} />
+      <circle cx={x} cy={y} r={OUR_R * 1.9} fill="none" stroke="#7FB8FF" strokeWidth={4} opacity={0.6 + 0.3 * Math.sin(frame / 5)} />
       <circle cx={x} cy={y} r={OUR_R * s} fill="#FFE36A" />
       <circle cx={x - 6 * s} cy={y - 7 * s} r={OUR_R * 0.45 * s} fill="#FFFBEA" opacity={0.8} />
       <circle cx={x + Math.cos(a) * 40 * s} cy={y + Math.sin(a) * 16 * s} r={6 * s} fill="#7FB8FF" />
-      <g transform={`translate(${x + 18} ${y - 40})`}>
-        <rect x={0} y={-30} width={64} height={40} rx={12} fill="#7FB8FF" />
-        <text x={32} y={-1} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={26} fill="#0E1A3A">us</text>
+      <g transform={`translate(${x + 22} ${y - 46})`}>
+        <rect x={0} y={-46} width={96} height={60} rx={18} fill="#7FB8FF" />
+        <text x={48} y={-4} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={40} fill="#0E1A3A">us</text>
       </g>
       {tag > 0.01 ? (
         <g transform={`translate(${x - 30} ${y - 44}) scale(${tag})`}>

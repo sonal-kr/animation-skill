@@ -133,8 +133,10 @@ export const S62ThreeMaybes: React.FC = () => {
           {glowLine > 0.01 ? (
             <g opacity={glowLine}>
               <line x1={O.x} y1={GLOW_Y} x2={O.x + (X_END - O.x) * glowLine} y2={GLOW_Y} stroke="#FFC56A" strokeWidth={5} strokeDasharray="18 12" />
+              <g opacity={Math.max(0, (k - 0.4) / 0.6)}>
               <rect x={O.x + 20} y={GLOW_Y - 58} width={348} height={46} rx={14} fill="#FFC56A" opacity={0.95} />
               <text x={O.x + 194} y={GLOW_Y - 25} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={28} fill="#2A0E44">big enough to glow</text>
+              </g>
             </g>
           ) : null}
           {/* now */}
@@ -142,7 +144,7 @@ export const S62ThreeMaybes: React.FC = () => {
           <text x={X(NOW_X) + 12} y={O.y - 392} fontFamily={FONT} fontWeight={900} fontSize={30} fill="#9FD8FF">now</text>
           {/* the steep "that way" path, killed on "don't grow" */}
           {steepDraw > 0.01 ? (
-            <g opacity={1 - 0.55 * steepDead}>
+            <g opacity={(1 - 0.55 * steepDead) * Math.max(0.25, k)}>
               <path d={pathOf(STEEP, steepDraw)} stroke={steepDead > 0.5 ? "#8A80B0" : "#FF8A5A"} strokeWidth={7} strokeDasharray="4 14" strokeLinecap="round" fill="none" />
               {steepDraw < 0.999 || steepDead < 0.5 ? (
                 (() => {
@@ -156,7 +158,7 @@ export const S62ThreeMaybes: React.FC = () => {
             </g>
           ) : null}
           {steepDead > 0.01 ? (
-            <g transform={`translate(${X(midSteep.x)} ${midSteep.y}) scale(${Math.min(1.1, steepDead * 1.3)})`}>
+            <g transform={`translate(${X(midSteep.x)} ${midSteep.y}) scale(${Math.min(1.1, steepDead * 1.3)})`} opacity={Math.max(0, (k - 0.3) / 0.7)}>
               <circle r={34} fill="#E0303A" />
               <text y={14} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={40} fill="#FFFFFF">✗</text>
             </g>
@@ -196,8 +198,8 @@ export const S62ThreeMaybes: React.FC = () => {
                 <circle r={34} fill="#7FB8FF" opacity={0.22} />
                 <circle r={14} fill="#7FB8FF" />
                 <g opacity={k > 0.5 ? 1 : 0}>
-                  <rect x={20} y={-62} width={140} height={42} rx={12} fill="#7FB8FF" />
-                  <text x={90} y={-32} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={26} fill="#0E1A3A">us · 0.73</text>
+                  <rect x={-160} y={-62} width={140} height={42} rx={12} fill="#7FB8FF" />
+                  <text x={-90} y={-32} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={26} fill="#0E1A3A">us · 0.73</text>
                 </g>
               </g>
             );
@@ -225,9 +227,9 @@ export const S62ThreeMaybes: React.FC = () => {
         </svg>
         <Glow x={X(US.x)} y={US.y} radius={30} color="#7FB8FF" core="#FFFFFF" intensity={0.3} halo={2} />
         {/* "we're early": an arrow down onto the sliver of now */}
-        <KineticWrapper delay={L(W16.early) - 4} preset="HEAVY_SLAM" style={{ left: X(NOW_X) + 40, top: US.y - 170 }} origin="0% 100%" from={{ x: 0, y: -30 }}>
-          <div style={{ transform: "translate(0, -100%)", display: "flex", alignItems: "flex-end", gap: 8 }}>
-            <Chip text="now: 13.8 billion years in" size={46} color="#0E1A3A" bg="#7FB8FF" style={{ textTransform: "none" }} />
+        <KineticWrapper delay={L(W16.early) - 4} preset="HEAVY_SLAM" style={{ left: X(NOW_X) + 70, top: US.y + 30 }} origin="0% 50%" from={{ x: -30, y: 0 }}>
+          <div style={{ transform: "translate(0, -50%)", display: "flex", alignItems: "center", gap: 8 }}>
+            <Chip text="← us, now: 13.8 billion years in" size={46} color="#0E1A3A" bg="#7FB8FF" style={{ textTransform: "none" }} />
           </div>
         </KineticWrapper>
       </DepthLayer>
