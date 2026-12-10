@@ -170,7 +170,7 @@ export const S67WhatWord: React.FC = () => {
           ) : null}
           {/* the copy in her hands */}
           {lay < 0.99 ? (
-            <g opacity={1 - lay} transform={`translate(0 ${lay * 120})`}>
+            <g opacity={Math.max(0, 1 - lay * 2.4)} transform={`translate(0 ${lay * 50})`}>
               <PrintoutCopy x={held.x} y={held.y} s={PAPER_S} unfold={unfold} id="s67held" rot={-1.5} />
             </g>
           ) : null}
