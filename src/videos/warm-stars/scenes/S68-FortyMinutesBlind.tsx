@@ -154,7 +154,7 @@ export const S68FortyMinutesBlind: React.FC = () => {
       <DepthLayer depth="overlayFx" parallax={0}>
         {/* BLIND flicks on during the dark darts */}
         {dark > 0.3 ? (
-          <div style={{ position: "absolute", left: 960, top: 150, transform: `translate(-50%, -50%) scale(${0.9 + 0.1 * dark})`, fontFamily: FONT, fontWeight: 900, fontSize: 70, letterSpacing: "0.2em", color: "#F2EEFF", padding: "6px 30px", borderRadius: 18, border: "5px solid #F2EEFF" }}>BLIND</div>
+          <div style={{ position: "absolute", left: 960, top: 990, transform: `translate(-50%, -50%) scale(${0.9 + 0.1 * dark})`, fontFamily: FONT, fontWeight: 900, fontSize: 70, letterSpacing: "0.2em", color: "#F2EEFF", padding: "6px 30px", borderRadius: 18, border: "5px solid #F2EEFF" }}>BLIND</div>
         ) : null}
         {/* the day dial */}
         {dialIn > 0.01 && dialOut < 0.99 ? (

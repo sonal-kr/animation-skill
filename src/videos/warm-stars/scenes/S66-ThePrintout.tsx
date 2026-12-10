@@ -154,7 +154,7 @@ export const S66ThePrintout: React.FC = () => {
           </defs>
           <g clipPath="url(#s66-slot)">
             <g transform={`translate(${PX} ${paperTop})`}>
-              <Printout r0={r0} r1={r1} id="s66po" circle={ring} word={word} fresh={PRE + lastIdx} />
+              <Printout r0={r0} r1={r1} id="s66po" circle={ring} word={word} fresh={lastIdx >= 0 && frame - PRINT[lastIdx] < 18 ? PRE + lastIdx : -1} />
             </g>
           </g>
           <g transform={`translate(${SLOT.x} ${SLOT.y})`}>
@@ -167,7 +167,7 @@ export const S66ThePrintout: React.FC = () => {
               <text x={80} y={-28} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={22} letterSpacing="0.1em" fill="#FFB43A">STRENGTH</text>
               <rect x={30} y={0} width={40} height={500} rx={14} fill="#3A2010" />
               <rect x={30} y={500 - 500 * levelS} width={40} height={500 * levelS} rx={14} fill={levelS > 0.6 ? "#FF4A3A" : levelS > 0.3 ? "#FFB43A" : "#7FF5EA"} />
-              {[["Z", 35], ["U", 30], ["Q", 26], ["J", 19], ["E", 14], ["A", 10], ["9", 9], ["5", 5], ["1", 1]].map(([c, v]) => (
+              {[["Z", 35], ["U", 30], ["Q", 26], ["J", 19], ["E", 14], ["A", 10], ["5", 5], ["1", 1]].map(([c, v]) => (
                 <g key={c}>
                   <line x1={74} y1={500 - (500 * (v as number)) / 35} x2={92} y2={500 - (500 * (v as number)) / 35} stroke="#C9A878" strokeWidth={3} />
                   <text x={100} y={510 - (500 * (v as number)) / 35} fontFamily={MONO} fontWeight={700} fontSize={26} fill={lastIdx >= 0 && lastIdx < SIGNAL.length && SIGNAL[sigK] === c ? "#FFFFFF" : "#C9A878"}>{c}</text>
@@ -177,12 +177,20 @@ export const S66ThePrintout: React.FC = () => {
             </g>
           ) : null}
           {/* the pen hand */}
+          {/* the side of the writing hand rests on the paper and hides the word as it is written */}
+          {toMargin > 0.4 ? (
+            <g transform={`translate(${tip.x - 118} ${tip.y + 4}) rotate(-12)`} opacity={Math.min(1, (toMargin - 0.4) * 4)}>
+              <ellipse cx={0} cy={0} rx={142} ry={60} fill="#B87A50" />
+              <ellipse cx={-6} cy={-10} rx={124} ry={42} fill="#C98A5E" />
+              <path d="M -110 -18 Q -20 -52 90 -26" stroke="#E2A882" strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.6} />
+            </g>
+          ) : null}
           {penIn > 0.01 ? <PenHand x={tip.x} y={tip.y} rot={6} s={1.05} flip /> : null}
         </svg>
       </DepthLayer>
       <DepthLayer depth="overlayFx" parallax={0}>
         {loud > 0.01 ? (
-          <div style={{ position: "absolute", left: 1290, top: 150, transform: `scale(${loud}) rotate(-3deg)`, transformOrigin: "50% 50%", fontFamily: FONT, fontWeight: 900, fontSize: 44, color: "#FFFFFF", padding: "8px 24px", borderRadius: 16, background: "#D8202A", boxShadow: "0 8px 0 rgba(0,0,0,0.3)" }}>
+          <div style={{ position: "absolute", left: 36, top: 380, transform: `scale(${loud}) rotate(-3deg)`, transformOrigin: "50% 50%", fontFamily: FONT, fontWeight: 900, fontSize: 44, color: "#FFFFFF", padding: "8px 24px", borderRadius: 16, background: "#D8202A", boxShadow: "0 8px 0 rgba(0,0,0,0.3)" }}>
             ≈ 30× the noise
           </div>
         ) : null}

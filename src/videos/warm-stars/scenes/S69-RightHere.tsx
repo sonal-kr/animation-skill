@@ -13,7 +13,7 @@ import { LabWall, Chair, Radio, DeskStuff, Desk, Headphones, ThermalCam, leadPoi
 import { FONT } from "../props/space";
 import { SunCard } from "../props/lookback";
 import { OpenLaptop } from "../props/probe";
-import { BoardAfterHunt, PrintoutCopy, BigEye, END_FRAME, copyHeight, printoutWidth } from "../props/wow";
+import { BoardAfterHunt, PrintoutCopy, BigEye, END_FRAME, copyHeight, copyFoldedWidth } from "../props/wow";
 import { LAP14 } from "./S48-ProbeLaunched";
 import { P17, W17 } from "../cues";
 import { LEAD } from "../lead";
@@ -27,7 +27,7 @@ const C = (p: number, wx: number, wy: number) => {
 };
 const SVG: React.CSSProperties = { position: "absolute", left: 0, top: 0, overflow: "visible" };
 const SKIN = skin("peach");
-const PAPER_S = 310 / printoutWidth;
+const PAPER_S = 280 / copyFoldedWidth;
 const DESK_PAPER = { x: 1010, y: DESK_Y - 26 };
 
 const SMILE: PoseParams = { ...POSES.idle, armL: 10, foreL: 22, armR: 10, foreR: 24, lean: 2, headTilt: -4, headTurn: 0.05, brow: 0.6, browAngle: 0.1, eyeOpen: 0.95, smile: 0.65 };
@@ -87,7 +87,7 @@ export const S69RightHere: React.FC = () => {
         </OpenLaptop>
         <svg width={1920} height={1080} style={SVG}>
           <g transform={`translate(${DESK_PAPER.x} ${DESK_PAPER.y}) matrix(1 0 -0.55 0.3 0 0)`}>
-            <PrintoutCopy x={0} y={-copyHeight * PAPER_S * 0.6} s={PAPER_S} flap={-1} id="s69desk" />
+            <PrintoutCopy x={0} y={-copyHeight * PAPER_S * 0.6} s={PAPER_S} unfold={1} id="s69desk" />
           </g>
           <g transform={`translate(${DESK_PAPER.x + 140} ${DESK_PAPER.y - 6}) rotate(-6) scale(0.62)`}>
             <rect x={-70} y={-44} width={140} height={88} rx={5} fill="#120C34" opacity={0.3} transform="translate(4 6)" />

@@ -18,7 +18,7 @@ import { LabWall, Chair, Radio, DeskStuff, Desk, Headphones, ThermalCam, leadPoi
 import { FONT } from "../props/space";
 import { SunCard } from "../props/lookback";
 import { OpenLaptop } from "../props/probe";
-import { BoardAfterHunt, PrintoutCopy, copyHeight, printoutWidth, rectPath } from "../props/wow";
+import { BoardAfterHunt, PrintoutCopy, copyHeight, copyFoldedWidth, rectPath } from "../props/wow";
 import { LAP14 } from "./S48-ProbeLaunched";
 import { P17, W17 } from "../cues";
 import { LEAD } from "../lead";
@@ -43,8 +43,9 @@ const WARN: PoseParams = { ...GRIN, armR: 140, foreR: 110, lean: 3, headTilt: 4,
 const SKY: PoseParams = { ...POSES.idle, armL: 10, foreL: 22, armR: 10, foreR: 24, lean: 5, headTilt: -10, headTurn: 0.5, brow: 0.6, browAngle: 0.3, eyeOpen: 1.12, smile: 0.25 };
 
 /** the printout copy in her hands (world): spans hand to hand */
-const PAPER_S = 310 / printoutWidth;
-const HELD = { x: 745, y: 688 };
+const PAPER_W = 280;
+const PAPER_S = PAPER_W / copyFoldedWidth;
+const HELD = { x: 760, y: 652 };
 const PAPER_H = copyHeight * PAPER_S;
 /** the copy lying on the desk once she lays it down */
 const DESK_PAPER = { x: 1010, y: DESK_Y - 26 };
@@ -55,10 +56,11 @@ export const S67_PAPER_PATH = (() => {
   const s = Math.exp(0.9 * CAM0.push);
   const X = (wx: number) => 960 - CAM0.x + s * (wx - 960);
   const Y = (wy: number) => 540 - CAM0.y + s * (wy - 540);
-  return rectPath(X(HELD.x), Y(HELD.y), X(HELD.x + 310), Y(HELD.y + PAPER_H), 6);
+  return rectPath(X(HELD.x), Y(HELD.y), X(HELD.x + PAPER_W), Y(HELD.y + PAPER_H), 6);
 })();
 const EYE_CAM_P = 1.7;
-export const S67_FOCUS = { x: 0.5, y: 0.5 };
+/** her (screen-right) eye once the push has settled: the zDive opens there */
+export const S67_FOCUS = { x: 0.54, y: 0.52 };
 
 export const S67WhatWord: React.FC = () => {
   const frame = useCurrentFrame();
@@ -104,10 +106,10 @@ export const S67WhatWord: React.FC = () => {
     { frame: L(W17.sky) - 6, value: C(EYE_CAM_P, 930, 572), preset: "TACTILE_WEIGHT" as const },
   ]);
 
-  // the flap opens on the unspoken "Wow"
-  const flap = interpolate(frame, [L(W17.whatWordEnd) - 4, L(W17.whatWordEnd) + 8], [1, -1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  // the folded margin swings open on the unspoken "Wow"
+  const unfold = prog(L(W17.whatWordEnd) - 4, L(W17.whatWordEnd) + 8, Easing.out(Easing.back(1.4)));
   const lay = prog(tLay - 4, tLay + 12, Easing.inOut(Easing.cubic));
-  const held = { x: HELD.x + (pts.handL.x - 745) * 0.5 + (pts.handR.x - 1055) * 0.5, y: HELD.y + ((pts.handL.y + pts.handR.y) / 2 - 742) };
+  const held = { x: HELD.x + ((pts.handL.x - 745) + (pts.handR.x - 1055)) / 2, y: HELD.y + ((pts.handL.y + pts.handR.y) / 2 - 742) };
   const note = Math.min(1.08, springAt(frame, fps, "HEAVY_SLAM", L(W17.next) - 6));
   const warnTag = Math.min(1.06, springAt(frame, fps, "SNAPPY_POP", L(W17.fair) - 6)) * (1 - prog(L(W17.before) - 6, L(W17.before) + 8));
   const staticAmp = 0.15 + 0.75 * prog(tLay + 6, tLay + 20) * (1 - prog(L(W17.sinceEnd) + 10, L(W17.thats)));
@@ -147,7 +149,7 @@ export const S67WhatWord: React.FC = () => {
           {/* the copy on the desk (after she lays it down), flat in perspective */}
           {lay > 0.01 ? (
             <g opacity={Math.min(1, lay * 1.6)} transform={`translate(${DESK_PAPER.x} ${DESK_PAPER.y}) matrix(1 0 -0.55 0.3 0 0)`}>
-              <PrintoutCopy x={0} y={-PAPER_H * 0.6} s={PAPER_S} flap={-1} id="s67desk" />
+              <PrintoutCopy x={0} y={-PAPER_H * 0.6} s={PAPER_S} unfold={1} id="s67desk" />
             </g>
           ) : null}
           {/* NEXT TIME sticky note on the printout */}
@@ -162,7 +164,7 @@ export const S67WhatWord: React.FC = () => {
           {/* the copy in her hands */}
           {lay < 0.99 ? (
             <g opacity={1 - lay} transform={`translate(0 ${lay * 120})`}>
-              <PrintoutCopy x={held.x} y={held.y} s={PAPER_S} flap={flap} id="s67held" rot={-1.5} />
+              <PrintoutCopy x={held.x} y={held.y} s={PAPER_S} unfold={unfold} id="s67held" rot={-1.5} />
             </g>
           ) : null}
           {/* her hands over the paper's edges / the raised finger */}
@@ -179,16 +181,16 @@ export const S67WhatWord: React.FC = () => {
           ) : null}
           {/* A FAIR WARNING tag beside her raised finger */}
           {warnTag > 0.01 ? (
-            <g transform={`translate(${head.x + 210} ${head.y - 120}) scale(${warnTag}) rotate(-4)`} opacity={Math.min(1, warnTag * 1.5)}>
+            <g transform={`translate(${head.x + 170} ${head.y - 150}) scale(${warnTag}) rotate(-4)`} opacity={Math.min(1, warnTag * 1.5)}>
               <defs>
                 <pattern id="s67-haz" width={28} height={28} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                   <rect width={14} height={28} fill="#1A1020" />
                   <rect x={14} width={14} height={28} fill="#FFD23A" />
                 </pattern>
               </defs>
-              <rect x={-12} y={-12} width={344} height={104} rx={16} fill="url(#s67-haz)" />
-              <rect x={0} y={0} width={320} height={80} rx={10} fill="#FFD23A" />
-              <text x={160} y={54} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={36} fill="#1A1020" letterSpacing="0.04em">⚠ A FAIR WARNING</text>
+              <rect x={-12} y={-12} width={424} height={104} rx={16} fill="url(#s67-haz)" />
+              <rect x={0} y={0} width={400} height={80} rx={10} fill="#FFD23A" />
+              <text x={200} y={54} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={36} fill="#1A1020" letterSpacing="0.04em">⚠ A FAIR WARNING</text>
             </g>
           ) : null}
         </svg>

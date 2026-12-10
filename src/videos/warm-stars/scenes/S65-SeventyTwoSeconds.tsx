@@ -52,7 +52,7 @@ export const S65SeventyTwoSeconds: React.FC = () => {
   const srcX = BEAM.x - 60 - 520 + 520 * 2 * cross; // crosses the beam centre at cross = 0.5
   const hit = bumpAt(cross);
   const secs = Math.round(72 * cross);
-  const big72 = Math.min(1.06, springAt(frame, fps, "HEAVY_SLAM", L(W17.seconds) - 6));
+  const big72 = Math.min(1.06, springAt(frame, fps, "HEAVY_SLAM", L(W17.seconds) - 6)) * (1 - prog(522, 534));
 
   // trace polyline in the panel
   const TW = 560, TH = 190;
@@ -77,7 +77,7 @@ export const S65SeventyTwoSeconds: React.FC = () => {
           <rect x={-1200} y={-1200} width={4320} height={3000} fill="url(#s65-sky)" />
           {/* the Milky Way band, drifting with the sky */}
           <g transform={`translate(${skyShift * 0.35} 0)`}>
-            <ellipse cx={900} cy={200} rx={1700} ry={170} fill="#22305A" opacity={0.5} transform="rotate(-24 900 200)" />
+            <ellipse cx={900} cy={200} rx={1700} ry={170} fill="#22305A" opacity={0.22} transform="rotate(-24 900 200)" />
             {Array.from({ length: 260 }, (_, i) => (
               <circle key={i} cx={rand(`s65x${i}`, -1200, 3000)} cy={rand(`s65y${i}`, -700, 900)} r={rand(`s65r${i}`, 0.8, 2.4)} fill={i % 7 ? "#DCE8FF" : "#FFE9C8"} opacity={0.25 + 0.4 * Math.abs(Math.sin(frame / 50 + i))} />
             ))}

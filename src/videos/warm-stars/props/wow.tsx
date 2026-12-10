@@ -16,7 +16,7 @@ export const GY = 820; // ground line (world)
 export const FLAT = { x: 300, top: GY - 430 }; // tilting flat reflector (left)
 export const PARA = { x: 1580, top: GY - 330 }; // fixed paraboloid wall (right)
 export const HORNS = { x: 560, y: GY - 58 }; // feed horns near the flat reflector
-export const HUT = { x: 120, y: GY };
+export const HUT = { x: 0, y: GY };
 /** where the beam meets the flat reflector's face, and the sky point straight above it */
 export const BEAM = { x: 330, y: GY - 260 };
 
@@ -184,10 +184,15 @@ export const Printout: React.FC<{ r0: number; r1: number; id: string; width?: nu
           const ch = cell(r, c);
           if (ch === " ") return null;
           const sig = c === SIG_COL && r >= SIG0 && r < SIG0 + SIGNAL.length;
+          const hot = sig && r === fresh;
           return (
-            <text key={`${r}-${c}`} x={X0 + c * COL_W} y={i * ROW_H + 35} fontFamily={MONO} fontWeight={700} fontSize={34} fill={sig ? "#1A1A2A" : "#3A3A48"} opacity={r === fresh ? 0.75 : 0.88}>
-              {ch}
-            </text>
+            <g key={`${r}-${c}`}>
+              {/* the newest signal character flashes as it prints */}
+              {hot ? <rect x={X0 + c * COL_W - 10} y={i * ROW_H + 4} width={42} height={ROW_H - 8} rx={8} fill="#FFD23A" opacity={0.85} /> : null}
+              <text x={X0 + c * COL_W} y={i * ROW_H + 35} fontFamily={MONO} fontWeight={hot ? 900 : 700} fontSize={34} fill={sig ? "#1A1A2A" : "#3A3A48"} opacity={0.88}>
+                {ch}
+              </text>
+            </g>
           );
         }),
       )}
@@ -275,14 +280,22 @@ export const BigEye: React.FC<{ x: number; y: number; s?: number; gaze: { x: num
           <stop offset="0.8" stopColor="#B07A3A" />
           <stop offset="1" stopColor="#4A2A14" />
         </radialGradient>
+        <radialGradient id={`${id}-skin`} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#F7C9A8" />
+          <stop offset="0.62" stopColor="#F7C9A8" />
+          <stop offset="0.82" stopColor="#F2BE9C" stopOpacity={0.7} />
+          <stop offset="1" stopColor="#F2BE9C" stopOpacity={0} />
+        </radialGradient>
         <radialGradient id={`${id}-white`} cx="0.5" cy="0.45" r="0.6">
           <stop offset="0.6" stopColor="#FFFFFF" />
           <stop offset="1" stopColor="#F2D8D8" />
         </radialGradient>
       </defs>
       {/* skin around the eye */}
-      <ellipse cx={0} cy={10} rx={W * 1.35} ry={H * 1.9} fill="#F7C9A8" />
-      <ellipse cx={0} cy={-H * 1.55} rx={W * 0.95} ry={44} fill="#A8502E" transform="rotate(-3)" />
+      <ellipse cx={0} cy={-20} rx={W * 1.7} ry={H * 2.6} fill={`url(#${id}-skin)`} />
+      {/* an arched, tapered auburn brow */}
+      <path d={`M ${-W * 0.92} ${-H * 1.12} Q ${-W * 0.2} ${-H * 2.02} ${W * 0.86} ${-H * 1.42} Q ${W * 0.1} ${-H * 1.7} ${-W * 0.92} ${-H * 1.12} Z`} fill="#A8502E" />
+      <path d={`M ${-W * 0.7} ${-H * 1.38} Q ${-W * 0.15} ${-H * 1.86} ${W * 0.5} ${-H * 1.58}`} stroke="#C8683E" strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.6} />
       <path d={`M ${-W * 1.05} ${-10} Q 0 ${-H * 1.55} ${W * 1.05} ${-10}`} fill="none" stroke="#E8B090" strokeWidth={16} opacity={0.6} />
       {/* eyeball */}
       <path d={almond} fill={`url(#${id}-white)`} />
@@ -379,24 +392,43 @@ export const BoardAfterHunt: React.FC<{ frame: number }> = ({ frame }) => {
   );
 };
 
-/** a fan-fold printout copy as she holds it: `flap` 1 = margin folded over (word hidden) → -1 = unfolded */
-export const PrintoutCopy: React.FC<{ x: number; y: number; s: number; flap: number; id: string; rot?: number }> = ({ x, y, s, flap, id, rot: r = 0 }) => {
-  const r0 = SIG0 - 1, r1 = SIG0 + SIGNAL.length + 1;
+/** fold line of the copy: the left margin (with the word) is folded back behind the paper until it unfolds */
+export const COPY_HINGE = 236;
+/**
+ * A fan-fold printout copy as she holds it. (x, y) = the top of the fold line, i.e. the left edge of the visible paper
+ * while folded; `unfold` 0 = margin folded away behind (word hidden) → 1 = margin swung out to the left (word shown).
+ */
+export const PrintoutCopy: React.FC<{ x: number; y: number; s: number; unfold: number; id: string; rot?: number }> = ({ x, y, s, unfold, id, rot: r = 0 }) => {
+  const r0 = SIG0 - 1, r1 = SIG0 + SIGNAL.length;
   const h = (r1 - r0) * ROW_H;
-  const hinge = 236;
+  const k = Math.max(0, Math.min(1, unfold));
   return (
-    <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
-      <rect x={6} y={10} width={printoutWidth} height={h} fill="#120C34" opacity={0.3} />
-      <Printout r0={r0} r1={r1} id={id} circle={1} word={1} />
-      {/* the folded-over margin flap: front (plain paper) while k > 0, back (lighter) while k < 0 */}
-      <g transform={`translate(${hinge} 0) scale(${flap} 1) translate(${-hinge} 0)`}>
-        <rect x={0} y={0} width={hinge} height={h} fill={flap > 0 ? "#EAE6D4" : "#FBFAF2"} />
-        {Array.from({ length: r1 - r0 }, (_, i) => (
-          <circle key={i} cx={16} cy={i * ROW_H + ROW_H / 2} r={6} fill="#C9C2A8" />
-        ))}
-        <rect x={hinge - 10} y={0} width={10} height={h} fill="#C9C2A8" opacity={0.6} />
+    <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s}) translate(${-COPY_HINGE} 0)`}>
+      <defs>
+        <clipPath id={`${id}-main`}>
+          <rect x={COPY_HINGE} y={-10} width={printoutWidth} height={h + 20} />
+        </clipPath>
+        <clipPath id={`${id}-margin`}>
+          <rect x={-10} y={-10} width={COPY_HINGE + 10} height={h + 20} />
+        </clipPath>
+      </defs>
+      <rect x={COPY_HINGE + 6} y={10} width={printoutWidth - COPY_HINGE} height={h} fill="#120C34" opacity={0.3} />
+      <g clipPath={`url(#${id}-main)`}>
+        <Printout r0={r0} r1={r1} id={`${id}-a`} circle={1} word={0} />
       </g>
+      {k > 0.01 ? (
+        <g transform={`translate(${COPY_HINGE} 0) scale(${k} 1) translate(${-COPY_HINGE} 0)`}>
+          <g clipPath={`url(#${id}-margin)`}>
+            <Printout r0={r0} r1={r1} id={`${id}-b`} circle={1} word={1} />
+          </g>
+          <rect x={0} y={0} width={COPY_HINGE} height={h} fill="#3A2E60" opacity={0.35 * (1 - k)} />
+          <rect x={COPY_HINGE - 8} y={0} width={8} height={h} fill="#C9C2A8" opacity={0.7} />
+        </g>
+      ) : (
+        <rect x={COPY_HINGE - 4} y={0} width={6} height={h} fill="#C9C2A8" opacity={0.8} />
+      )}
     </g>
   );
 };
-export const copyHeight = (SIGNAL.length + 2) * ROW_H;
+export const copyHeight = (SIGNAL.length + 1) * ROW_H;
+export const copyFoldedWidth = printoutWidth - COPY_HINGE;

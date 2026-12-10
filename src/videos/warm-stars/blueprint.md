@@ -983,3 +983,68 @@ note, "we're early" an airy Dadd9; then the heart of the part — D → Bm → G
 for "what kind of civilization is even possible", a full bright D major with a singing bell line for "what we could
 become"; back to a glassy B-minor(add9) with a soft heartbeat for the strange stars, falling/rising pairs for dim/warm,
 and an open Gsus2 / Dsus4 for "still looking", left unresolved for Part 17. SFX: library + existing synthesized ones.
+
+## Part 17 arc (687.29 – 729.40 s · global 41237 – 43764 · comp `WarmStars-P17`) — the last part, built directly
+Part 16 approved 2026-12-10. Opens on "But heat is only one way to find someone." and runs to the end of the voiceover
+(725.39 s) plus a **3 s music tail** so the end card holds ~6 s for end-screen elements.
+VO note: the audio at 706.00–707.05 is a whisper (no voiced pitch) tagged as the viewer — her scripted "What word?"
+(the ASR hears "one word"). The narrator's "Wow." was never recorded, so **the page says it**: the red "Wow!" is
+revealed visually in the pause after her whisper.
+Through-line: **one more way to look (radio) → a real event with a real clock (1977, 72 s) → the artefact (the
+printout) → her curiosity, our curiosity ("What word?" → Wow!) → the silence since → the hand-off: a teaser about your
+own eyes → "right here"**.
+
+| scene | frames (global) | seconds | emotion | world mode | camera grammar | exit |
+|---|---|---|---|---|---|---|
+| S64 tail | 41237 – 41437 | 687.29 – 690.62 | resolve → curiosity | voidNight | push from the ridge onto the dish's receiver | zDive(receiver) |
+| S65 Seventy-Two Seconds | 41411 – 41971 | 690.18 – 699.52 | wonder, a real moment | magentaPlasma (re-hued cold 1977 night) | tight on the feed horns → pull back wide → tilt up to the beam | matchMorph(readout → printout) |
+| S66 The Printout | 41947 – 42347 | 699.12 – 705.78 | rising excitement → suspense | lavaHeat (amber 1970s computer room) | locked on the paper → push to the column → slide to the margin | matchMorph(paper → the copy in her hands) |
+| S67 What Word? | 42323 – 43003 | 705.38 – 716.72 | hush → delight → wistful → playful → turn | labViolet | paper insert → her face + paper → reveal push → wide with the radio → small pushes → push into her eye | zDive(her eye) |
+| S68 Forty Minutes Blind | 42977 – 43433 | 716.28 – 723.88 | surprise → intrigue | dayBloom | arrive close → ease back → settle | matchMorph(iris → next-video frame) |
+| S69 Right Here | 43409 – 43764 | 723.48 – 729.40 | warm goodbye | labViolet | wide, off-centre, slow drift | end of video |
+
+Self-critique (rounds, rejected versions in brackets):
+- **S64 tail** [cut straight to 1977: breaks the seamless chain; S64's dish was planted as the hand-off] → the gold
+  infrared sight lines glow on "heat" then fade on "only one way"; the radio dish swings off the three, radio rings
+  rise from its receiver on "find someone", and the camera pushes onto it → zDive.
+- **S65** [a generic big dish: wrong for 1977 Ohio, and the audience saw dishes in S06 + S52; text-only "72 s"] →
+  the real shape of that kind of instrument: a flat-field telescope (tilting flat reflector, a huge metal ground
+  plane, a curved paraboloid wall, feed horns on a cart, the hut) over flat farmland. "picked up a signal" draws the
+  signal's actual path sky → flat → paraboloid → horns → hut. Why 72 s is shown, not told: the sky drifts as Earth
+  turns, one point crosses the narrow beam, and the readout draws the rise and fall while its clock runs to 72.
+- **S66** [the astronomer as a full character: a second human for one beat, and the rig is the lead's; the printout as
+  a flat graphic: no "so strong"] → a warm 1970s computer room, the line printer chattering out greenbar paper; the
+  signal's column prints row by row (6 · E · Q · U · J · 5) while a STRENGTH gauge leaps (digits weak, letters strong;
+  "≈ 30× the noise" at U). Only the astronomer's hand + red pen: rings the column, then writes in the margin — a
+  left hand, so it covers the word as it writes (the reveal belongs to her).
+- **S67** [the printout on her laptop: a screen again after S59/S63; her saying "Wow" — not in the audio] → the
+  paper lands in her hands as a fan-fold copy with the margin folded over; she leans in to whisper "What word?",
+  flips the fold: **Wow!** (eyes wide, a sparkle in the music). "Nobody has heard it since" is her radio — the
+  SIGNAL pill of Parts 2–3 still dark, static only. "That's next time": a NEXT TIME sticky on the printout on her
+  desk. "A fair warning": one finger up + a hazard-striped tag. "Before you trust what you see in the sky": she turns
+  to her window's stars and the camera pushes into her eye.
+- **S68** [a text card "40 min/day": no picture; the black flashes over the whole frame: a strobe] → a giant eye (her
+  peach skin, auburn brow) under a bright day sky — the first daylight in a long while, so the blackouts hit hard;
+  the eye darts between a bird, a plane, a cloud, the sun; only the SKY behind it drops to black for each dart
+  (≥ 0.6 s apart, never a strobe) with a BLIND tag, and the music drops out with it. A 24-hour dial collects one
+  black tick per dart, then the rest of the day's rain in and sweep into one ≈ 40 min wedge while a sun runs the
+  ring once. "Never notice": one more dart and nothing goes black; a "?" pops. It teases the next video, so it never
+  explains the mechanism.
+- **S69** [a plain end screen: loses the lead at the very end; her centred: no room for the end-screen tile] → her
+  lab one last time, framed on the left third; the iris becomes a glowing 16:9 frame on the right (a tiny version of
+  the eye inside, kept clear for the end-screen video tile), a NEXT ▸ chip, she points on "right here" and grins
+  back at us; the printout with NEXT TIME still on her desk.
+
+Fingerprints: S65 `magentaPlasma · tight → wide → tilt up · flat-field radio telescope, signal path, drifting sky + beam, strip-chart readout · centre → left/low + right panel · matchMorph(readout)`
+· S66 `lavaHeat · locked → push → slide · line printer, greenbar printout, strength gauge, red ring, pen hand · centre/mid · matchMorph(paper)`
+· S67 `labViolet · insert → face → reveal push → wide → push into her eye · home lab after Part 16, held printout, radio, sticky note, warning tag · centre/mid · zDive(eye)`
+· S68 `dayBloom · close → ease back · giant eye, day sky, dark darts, 24 h dial · centre-low + upper right · matchMorph(iris)`
+· S69 `labViolet · wide off-centre drift · home lab + glowing next-video frame · left third + right frame · end`.
+S67 and S69 share mode + set (home-lab rule), never grammar.
+Sound: bed 17 "Wow" (`scripts/compose-warm-stars-audio-p17.mjs`): Part 16's open Gsus2 lifts to a mysterious
+E-minor(add9) with a thin radio glide; a slow 1977 analog-synth arpeggio in E minor, a rising glide along the signal's
+path and one long swell that rises and falls with the 72-second bump; a ticking B pedal under the printer clatter
+(new synthesized `sfx-printer.wav`, one per row), a stab on U, three rising notes for the ring, a hushed suspension
+for the word; near-silence for her whisper, a bright sparkle for the unspoken "Wow!", a falling A-minor for "nobody
+has heard it since", a playful G → C for "next time", a low "uh-oh" for the warning; a bouncy D-major staccato for
+the eye that **drops out with every dark dart**; a warm D → G → D cadence and a long ring-out under the end card.
