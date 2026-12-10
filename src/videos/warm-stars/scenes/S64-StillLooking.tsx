@@ -17,7 +17,7 @@ import { FONT, RedDwarf } from "../props/space";
 import { IrHalo, DWARFS } from "../props/dwarfs";
 import { TRIO } from "../props/lookback";
 import { Dish } from "../props/radio";
-import { P16, W16 } from "../cues";
+import { P16, W16, W17 } from "../cues";
 
 const o = P16.S64.offset;
 const L = (g: number) => g - o;
@@ -43,6 +43,21 @@ const DOMES = [
   { x: 1180, y: RIDGE_Y + 70, r: 56, aim: 1 },
 ];
 const DISH = { x: 860, y: RIDGE_Y + 64, s: 0.62 };
+/** Part 17 ("But heat is only one way…"): the dish swings off the three and the camera pushes onto its receiver */
+const DISH_AIM17 = -8;
+/** the dish's receiver at its Part 17 aim (world coords) */
+export const S64T_RX = (() => {
+  const yoke = { x: DISH.x, y: DISH.y - (250 + 30) * DISH.s };
+  const a = (DISH_AIM17 * Math.PI) / 180;
+  return { x: yoke.x + 206 * DISH.s * Math.sin(a), y: yoke.y - 206 * DISH.s * Math.cos(a) };
+})();
+const P17_PUSH = 1.05;
+const CAM17 = (() => {
+  const c = C(P17_PUSH, S64T_RX.x, S64T_RX.y + 40);
+  return { ...c, x: c.x - 30 }; // the drift has settled at +30
+})();
+/** the receiver on screen once the push has settled (zDive focus, 0..1) */
+export const S64T_FOCUS = { x: 0.5, y: (540 - Math.exp(0.9 * P17_PUSH) * 40) / 1080 };
 
 const Dome: React.FC<{ x: number; y: number; r: number; open: number; frame: number; aim: { x: number; y: number } }> = ({ x, y, r, open, frame, aim }) => {
   const a = Math.atan2(aim.y - (y - r * 0.6), aim.x - x);
@@ -73,7 +88,13 @@ export const S64StillLooking: React.FC = () => {
     { frame: 0, value: C(0.55, 960, 470) },
     { frame: 14, value: C(0.18, 940, 480), preset: "TACTILE_WEIGHT" as const },
     { frame: L(W16.and2) - 16, value: C(-0.3, 960, 720), preset: "TACTILE_WEIGHT" as const },
+    // Part 17: "But heat is only one way…" — the push onto the radio dish
+    { frame: L(W17.one) - 10, value: CAM17, preset: "TACTILE_WEIGHT" as const },
   ]);
+  // Part 17 beats (all zero until Part 16 has ended)
+  const heatHi = prog(L(W17.heat) - 6, L(W17.heat) + 8) * (1 - prog(L(W17.one), L(W17.way) + 6));
+  const heatOff = prog(L(W17.one), L(W17.way) + 10);
+  const radioOn = prog(L(W17.find) - 10, L(W17.someone) + 6, Easing.out(Easing.cubic));
   const drift = interpolate(frame, [0, 546], [-30, 30], clamp);
 
   const dim = prog(L(W16.dim) - 12, L(W16.dim) + 8) * (1 - 0.5 * prog(L(W16.warm) + 6, L(W16.warmEnd) + 10));
@@ -84,7 +105,7 @@ export const S64StillLooking: React.FC = () => {
   const dimRow = Math.min(1.06, springAt(frame, fps, "SNAPPY_POP", L(W16.dim) - 6));
   const warmRow = Math.min(1.06, springAt(frame, fps, "SNAPPY_POP", L(W16.warm) - 6));
   const panelOut = prog(L(W16.and2) - 14, L(W16.and2) + 6);
-  const dishAim = interpolate(open, [0, 1], [70, 14]);
+  const dishAim = interpolate(open, [0, 1], [70, 14]) + (DISH_AIM17 - 14) * prog(L(W17.only) - 6, L(W17.find), Easing.inOut(Easing.cubic));
   const targets = [THREE[0], THREE[2], THREE[1]];
 
   return (
@@ -122,7 +143,8 @@ export const S64StillLooking: React.FC = () => {
           {lines > 0.01
             ? [...DOMES.map((d) => ({ x: d.x, y: d.y - d.r * 0.6 })), { x: DISH.x, y: DISH.y - 250 * DISH.s }].map((a, i) => {
                 const b = targets[i % 3];
-                return <line key={i} x1={a.x} y1={a.y} x2={a.x + (b.x - a.x) * lines} y2={a.y + (b.y - a.y) * lines} stroke={i === 3 ? "#7FF5EA" : "#FFC56A"} strokeWidth={3} strokeDasharray="6 12" strokeDashoffset={-frame * 2} opacity={0.55} />;
+                const op = i === 3 ? 0.55 * (1 - radioOn) : 0.55 * (1 + 0.8 * heatHi) * (1 - 0.85 * heatOff);
+                return <line key={i} x1={a.x} y1={a.y} x2={a.x + (b.x - a.x) * lines} y2={a.y + (b.y - a.y) * lines} stroke={i === 3 ? "#7FF5EA" : "#FFC56A"} strokeWidth={3 + (i < 3 ? 2 * heatHi : 0)} strokeDasharray="6 12" strokeDashoffset={-frame * 2} opacity={op} />;
               })
             : null}
           {/* the night ridge on Earth */}
@@ -134,6 +156,17 @@ export const S64StillLooking: React.FC = () => {
           <g opacity={0.92}>
             <Dish x={DISH.x} y={DISH.y} s={DISH.s} aim={dishAim} variant={1} />
           </g>
+          {/* Part 17: the dish listens — radio rings rise from its receiver */}
+          {radioOn > 0.01
+            ? [0, 1, 2, 3].map((k) => {
+                const t = (((frame - L(W17.find) + 10) / 40 + k / 4) % 1 + 1) % 1;
+                const a = (DISH_AIM17 * Math.PI) / 180;
+                const cx = S64T_RX.x + Math.sin(a) * 200 * t, cy = S64T_RX.y - Math.cos(a) * 200 * t;
+                const w = 40 + 170 * t;
+                return <path key={`rr${k}`} d={`M ${cx - w} ${cy + 30 + 20 * t} Q ${cx} ${cy - 40 - 30 * t} ${cx + w} ${cy + 30 + 20 * t}`} fill="none" stroke="#7FF5EA" strokeWidth={6 - 4 * t} strokeLinecap="round" opacity={radioOn * (1 - t) * 0.9} />;
+              })
+            : null}
+          {radioOn > 0.01 ? <circle cx={S64T_RX.x} cy={S64T_RX.y} r={7 + 2.5 * Math.sin(frame / 4)} fill="#B8FFF8" opacity={radioOn} /> : null}
           {/* a few far town lights along the ridge */}
           {Array.from({ length: 16 }, (_, i) => (
             <circle key={`t${i}`} cx={-200 + i * 160 + rand(`s64t${i}`, -30, 30)} cy={RIDGE_Y + 150 + rand(`s64ty${i}`, 0, 60)} r={3} fill="#FFD66A" opacity={0.5 + 0.3 * Math.sin(frame / 20 + i)} />

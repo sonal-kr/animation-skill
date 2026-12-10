@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13, P14, P15, P16 } from "./cues";
+import { P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13, P14, P15, P16, P17 } from "./cues";
 import { S01NineHundredLightYears } from "./scenes/S01-NineHundredLightYears";
 import { S02MirrorOne } from "./scenes/S02-MirrorOne";
 import { S03TenThousandYears } from "./scenes/S03-TenThousandYears";
@@ -84,7 +84,14 @@ import { S60MissedUsToo, S60_STAR_PATH } from "./scenes/S60-MissedUsToo";
 import { S61NotProof, S61_STAR_PATH } from "./scenes/S61-NotProof";
 import { S62ThreeMaybes, S62_US_PATH } from "./scenes/S62-ThreeMaybes";
 import { S63WhatWeCouldBecome, S63_STAR_PATH, S63_FOCUS } from "./scenes/S63-WhatWeCouldBecome";
-import { S64StillLooking } from "./scenes/S64-StillLooking";
+import { S64StillLooking, S64T_FOCUS } from "./scenes/S64-StillLooking";
+import { S65SeventyTwoSeconds, S65_PANEL_PATH } from "./scenes/S65-SeventyTwoSeconds";
+import { S66ThePrintout, S66_PAPER_PATH, S66_END_PATH } from "./scenes/S66-ThePrintout";
+import { S67WhatWord, S67_PAPER_PATH, S67_FOCUS } from "./scenes/S67-WhatWord";
+import { S68FortyMinutesBlind, S68_IRIS_PATH } from "./scenes/S68-FortyMinutesBlind";
+import { S69RightHere } from "./scenes/S69-RightHere";
+import { endFramePath } from "./props/wow";
+import { Part17Sound } from "./sound/Part17Sound";
 import { Part16Sound } from "./sound/Part16Sound";
 import { Part14Sound } from "./sound/Part14Sound";
 import { Part12Sound } from "./sound/Part12Sound";
@@ -858,6 +865,64 @@ export const WarmStarsPart16: React.FC<{ timeline: Timeline | null }> = ({ timel
         </Sequence>
         <Audio src={staticFile("warm-stars/voiceover.mp3")} />
         <Part16Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 17 (the last part): S64 tail (the dish swings off the three: heat is only one way) → zDive(its receiver) → S65 (1977, Ohio: the flat-field radio telescope, the signal's path, 72 seconds through the beam) → matchMorph(readout → printout) → S66 (the line printer: 6EQUJ5, the red ring, a word written in the margin) → matchMorph(paper → the copy in her hands) → S67 (her lab: "What word?", the fold opens on "Wow!", the silent radio, NEXT TIME, a fair warning, she looks up) → zDive(her eye) → S68 (the eye darts, the sky goes black each time: 40 minutes a day) → matchMorph(iris → the next-video frame) → S69 (she points: "right here"). */
+export const Part17Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S64-tail",
+        durationInFrames: P17.S64T.duration,
+        node: (
+          <Sequence from={-P16.S64.duration} name="S64-continued">
+            <S64StillLooking />
+          </Sequence>
+        ),
+        out: { kind: "zDive", frames: P17.S64T.out, props: { focusX: S64T_FOCUS.x, focusY: S64T_FOCUS.y, openX: 0.5, openY: 0.5, depth: 12, rim: "#7FF5EA" } },
+      },
+      {
+        id: "S65-seventy-two-seconds",
+        durationInFrames: P17.S65.duration,
+        node: <S65SeventyTwoSeconds />,
+        out: { kind: "matchMorph", frames: P17.S65.out, props: { fromPath: S65_PANEL_PATH, toPath: S66_PAPER_PATH, fromColor: "#060E1E", toColor: "#F6F4E8", rim: "#7FF5EA" } },
+      },
+      {
+        id: "S66-the-printout",
+        durationInFrames: P17.S66.duration,
+        node: <S66ThePrintout />,
+        out: { kind: "matchMorph", frames: P17.S66.out, props: { fromPath: S66_END_PATH, toPath: S67_PAPER_PATH, fromColor: "#F6F4E8", toColor: "#F6F4E8", rim: "#D8202A" } },
+      },
+      {
+        id: "S67-what-word",
+        durationInFrames: P17.S67.duration,
+        node: <S67WhatWord />,
+        out: { kind: "zDive", frames: P17.S67.out, props: { focusX: S67_FOCUS.x, focusY: S67_FOCUS.y, openX: 0.5, openY: 0.5, depth: 12, rim: "#FFE9A6" } },
+      },
+      {
+        id: "S68-forty-minutes-blind",
+        durationInFrames: P17.S68.duration,
+        node: <S68FortyMinutesBlind />,
+        out: { kind: "matchMorph", frames: P17.S68.out, props: { fromPath: S68_IRIS_PATH, toPath: endFramePath(), fromColor: "#7A4A24", toColor: "#A8DCFF", rim: "#F2EEFF" } },
+      },
+      { id: "S69-right-here", durationInFrames: P17.S69.duration, node: <S69RightHere /> },
+    ]}
+  />
+);
+
+/** Part 17 composition (same global-time trick as Part 2). */
+export const WarmStarsPart17: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P17.start} durationInFrames={P17.start + P17.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("warm-stars/voiceover-amp.wav")}>
+        <Sequence from={P17.start} durationInFrames={P17.total} name="part-17">
+          <Part17Scenes />
+        </Sequence>
+        <Audio src={staticFile("warm-stars/voiceover.mp3")} />
+        <Part17Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
