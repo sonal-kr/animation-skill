@@ -927,3 +927,58 @@ export const WarmStarsPart17: React.FC<{ timeline: Timeline | null }> = ({ timel
     </Sequence>
   </AbsoluteFill>
 );
+
+/** Every part in order: its global start, length, scenes and sound. */
+const PARTS = [
+  { n: 1, start: 0, total: P1.total, Scenes: Part1Scenes, Sound: Part1Sound },
+  { n: 2, start: P2.start, total: P2.total, Scenes: Part2Scenes, Sound: Part2Sound },
+  { n: 3, start: P3.start, total: P3.total, Scenes: Part3Scenes, Sound: Part3Sound },
+  { n: 4, start: P4.start, total: P4.total, Scenes: Part4Scenes, Sound: Part4Sound },
+  { n: 5, start: P5.start, total: P5.total, Scenes: Part5Scenes, Sound: Part5Sound },
+  { n: 6, start: P6.start, total: P6.total, Scenes: Part6Scenes, Sound: Part6Sound },
+  { n: 7, start: P7.start, total: P7.total, Scenes: Part7Scenes, Sound: Part7Sound },
+  { n: 8, start: P8.start, total: P8.total, Scenes: Part8Scenes, Sound: Part8Sound },
+  { n: 9, start: P9.start, total: P9.total, Scenes: Part9Scenes, Sound: Part9Sound },
+  { n: 10, start: P10.start, total: P10.total, Scenes: Part10Scenes, Sound: Part10Sound },
+  { n: 11, start: P11.start, total: P11.total, Scenes: Part11Scenes, Sound: Part11Sound },
+  { n: 12, start: P12.start, total: P12.total, Scenes: Part12Scenes, Sound: Part12Sound },
+  { n: 13, start: P13.start, total: P13.total, Scenes: Part13Scenes, Sound: Part13Sound },
+  { n: 14, start: P14.start, total: P14.total, Scenes: Part14Scenes, Sound: Part14Sound },
+  { n: 15, start: P15.start, total: P15.total, Scenes: Part15Scenes, Sound: Part15Sound },
+  { n: 16, start: P16.start, total: P16.total, Scenes: Part16Scenes, Sound: Part16Sound },
+  { n: 17, start: P17.start, total: P17.total, Scenes: Part17Scenes, Sound: Part17Sound },
+] as const;
+
+// The parts must tile the timeline with no gap or overlap.
+PARTS.forEach((p, i) => {
+  const prev = PARTS[i - 1];
+  if (prev && prev.start + prev.total !== p.start) throw new Error(`Part ${p.n} starts at ${p.start}, part ${prev.n} ends at ${prev.start + prev.total}`);
+});
+
+export const WARM_STARS_TOTAL = P17.start + P17.total;
+
+/**
+ * The whole video: one voiceover, every part's scenes on its own global range (exactly as each part
+ * comp was approved), and every part's sound tree on global frames. A part's sound starts at its part
+ * (cues before it stay silent, as in the part comps) but is not cut at its end, so music tails ring
+ * out over the seam instead of clicking off.
+ */
+export const WarmStarsFull: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <VoiceoverProvider timeline={timeline} audioSrc={staticFile("warm-stars/voiceover-amp.wav")}>
+      {PARTS.map(({ n, start, total, Scenes }) => (
+        <Sequence key={`v${n}`} from={start} durationInFrames={total} name={`part-${n}`}>
+          <Scenes />
+        </Sequence>
+      ))}
+      <Audio src={staticFile("warm-stars/voiceover.mp3")} />
+      {PARTS.map(({ n, start, Sound }) => (
+        <Sequence key={`a${n}`} from={start} layout="none" name={`sound-${n}`}>
+          <Sequence from={-start} layout="none" name="global-time">
+            <Sound timeline={timeline} />
+          </Sequence>
+        </Sequence>
+      ))}
+    </VoiceoverProvider>
+  </AbsoluteFill>
+);

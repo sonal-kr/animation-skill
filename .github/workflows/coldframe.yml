@@ -34,8 +34,8 @@ jobs:
       chunks: ${{ fromJSON(inputs.chunks) }}
       props: ${{ inputs.props }}
       output-name: ${{ inputs.output-name }}
-      # We author at 1920x1080; --scale=2 renders true 4K (vector-sharp, not upscaled).
-      extra-args: ${{ inputs.quality == '1080p' && '--scale=1 --crf=20' || '--scale=2 --crf=14 --x264-preset=medium' }}
+      # We author at 1920x1080; --scale=2 renders true 4K (vector-sharp, not upscaled). CRF 12 + slow = high-bitrate master.
+      extra-args: ${{ inputs.quality == '1080p' && '--scale=1 --crf=20' || '--scale=2 --crf=12 --x264-preset=slow' }}
       concurrency: "100%"
-      chunk-timeout: 150
+      chunk-timeout: 330
       min-frames-per-chunk: 60
