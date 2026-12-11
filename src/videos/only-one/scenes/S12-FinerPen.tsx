@@ -150,7 +150,7 @@ export const S12FinerPen: React.FC = () => {
             </g>
             {/* 14 tiny waves inside one 193 nm wave */}
             {guides > 0.01 ? (
-              <g opacity={Math.min(1, guides) * dimWaves}>
+              <g opacity={Math.min(1, guides) * (1 - Math.min(1, blaze))}>
                 {[SPAN.a, SPAN.b].map((x) => <line key={x} x1={x} y1={ROW_D.y - ROW_D.amp} x2={x} y2={ROW_E.y + 60} stroke="#3A34C8" strokeWidth={4} strokeDasharray="14 10" />)}
                 <rect x={SPAN.a} y={ROW_E.y - 40} width={(SPAN.b - SPAN.a) * Math.min(1, guides)} height={80} rx={12} fill={EUV} opacity={0.1} />
                 {crests.slice(0, count).map((c, i) => (
