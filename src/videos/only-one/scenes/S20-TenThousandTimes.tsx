@@ -88,8 +88,9 @@ export const S20TenThousandTimes: React.FC = () => {
         {/* near pillars rushing past (parallax 1.5) */}
         <FocusLayer zoom={Math.pow(cam.z, 1.2)} focus={focus} p={1.2}>
           <div style={{ position: "absolute", left: -camX * 1.5, top: 0, filter: "blur(9px)" }}>
-            {Array.from({ length: 8 }, (_, i) => (
-              <div key={i} style={{ position: "absolute", left: 700 + i * 900, top: -40, width: 90, height: 1160, background: "linear-gradient(90deg, #0A0A16, #1C1A30 40%, #08080F)", opacity: 0.92 }} />
+            {/* placed so none crosses the port at the end (camera x 2805 × 1.5 → screen 300 / 1700) */}
+            {[307, 1707, 3107, 4507, 5907].map((x, i) => (
+              <div key={i} style={{ position: "absolute", left: x, top: -40, width: 70, height: 1160, background: "linear-gradient(90deg, #0A0A16, #1C1A30 40%, #08080F)", opacity: 0.7 }} />
             ))}
           </div>
           <Bokeh seed="s20fg" n={7} colors={[LASER, "#FF7AC8"]} rMin={24} rMax={60} opacity={0.18} blur={10} />

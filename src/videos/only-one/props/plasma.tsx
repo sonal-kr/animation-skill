@@ -143,7 +143,7 @@ export const SpectrumRays: React.FC<{ x: number; y: number; reach: number; sel: 
   return (
     <g style={{ mixBlendMode: "screen" }} opacity={o}>
       {RAYS.map((r, i) => {
-        const step = 6;
+        const step = r.euv ? 2.5 : 6;
         const amp = 10 + r.lambda * 0.12;
         let d = "";
         for (let s = 90; s <= L; s += step) {

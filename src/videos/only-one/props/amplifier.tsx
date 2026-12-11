@@ -18,10 +18,10 @@ export const AMP_X = [1215, 1650, 2145, 2925];
 export const PORT_X = 3825;
 export const AMP_WORLD_W = 4600;
 const AMP_SIZE = [
-  { w: 300, h: 360 },
-  { w: 340, h: 420 },
-  { w: 420, h: 500 },
-  { w: 520, h: 600 },
+  { w: 300, h: 480 },
+  { w: 340, h: 530 },
+  { w: 420, h: 590 },
+  { w: 520, h: 680 },
 ];
 
 /** the back wall + floor of the hall (draw with a slower parallax: pass the camera x × p as `cx`) */

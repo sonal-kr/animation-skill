@@ -121,7 +121,7 @@ export const S21AStarForAMoment: React.FC = () => {
   const cam = springTrack(frame, fps, [
     { frame: 0, value: { z: 1.12, tx: 960 } },
     { frame: HIT - 2, value: { z: 1.0, tx: 960 }, preset: "SNAPPY_POP" },
-    { frame: L(W6.over) - 14, value: { z: 0.95, tx: 640 }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W6.over) - 14, value: { z: 0.95, tx: 740 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W6.herIm) - 24, value: { z: 1.55, tx: 960 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W6.moment) - 8, value: { z: 1.28, tx: 960 }, preset: "TACTILE_WEIGHT" },
     { frame: EXP - 4, value: { z: 1.0, tx: 960 }, preset: "SNAPPY_POP" },

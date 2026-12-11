@@ -23,7 +23,7 @@ const MX = 210, MY = FAB_FLOOR, MS = 1;
 const PORT = { x: MX + 160 * MS, y: MY - 290 * MS, r: 86 * MS };
 const Z0 = 3.4;
 const HER = { x: 1560, y: 1000, h: 330 };
-const CLOCK = { x: 1800, y: 420, r: 62 };
+const CLOCK = { x: 1790, y: 470, r: 56 };
 
 const Counter: React.FC<{ value: number; unit: string; p: number; roll: number }> = ({ value, unit, p, roll }) =>
   p > 0.01 ? (
@@ -76,7 +76,7 @@ export const S22FiftyThousandASecond: React.FC = () => {
     { frame: L(W6.that) - 4, value: { z: 1.9, c: 0.6 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W6.n50000) + 6, value: { z: 1.0, c: 0.0 }, preset: "TACTILE_WEIGHT" },
   ]);
-  const zoom = cam.z * (1 + 0.004 * breathe(frame, fps, 5, "s22z")) + interpolate(frame, [L(W6.hour), P6.S22.duration], [0, 0.05], clamp);
+  const zoom = cam.z * (1 + 0.004 * breathe(frame, fps, 5, "s22z")) + interpolate(frame, [L(W6.hour), P6.S22.duration], [0, 0.015], clamp);
   const focus = { x: PORT.x, y: PORT.y };
 
   // the strobe: a 2-frame flicker on top of a bright sustain
@@ -125,7 +125,7 @@ export const S22FiftyThousandASecond: React.FC = () => {
         <FocusLayer zoom={zoom} focus={focus} carry={cam.c} p={1}>
           <svg width={1920} height={1080} style={SVG}>
             <WallClock x={CLOCK.x} y={CLOCK.y} r={CLOCK.r} hours={hours} />
-            <DayBoard x={CLOCK.x} y={CLOCK.y + 90} day={day} flip={flip} o={dayO} />
+            <DayBoard x={CLOCK.x} y={CLOCK.y + 76} day={day} flip={flip} o={dayO} />
             <FloorReflection y={MY} id="s22" opacity={0.3} fade={220}>
               <EuvMachine x={MX} y={MY} s={MS} t={t} glow={glow} keyLight="#FFFFFF" ambient="#C8D4FF" vpScreen={FAB_VP} id="s22r" />
             </FloorReflection>
