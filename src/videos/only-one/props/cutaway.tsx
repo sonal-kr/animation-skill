@@ -98,7 +98,9 @@ export const LightPath: React.FC<{
   beam?: number;
   /** 0..1: tin coating creeping down the light path (collector first); dims the beam after each coated part */
   tin?: number;
-}> = ({ reveal = 1, t = 0, parts = true, focus, source = 1, collector = 1, pop, beam = 1, tin = 0 }) => {
+  /** 0..1: the collected cone (star → intermediate focus); 0 hides it */
+  cone?: number;
+}> = ({ reveal = 1, t = 0, parts = true, focus, source = 1, collector = 1, pop, beam = 1, tin = 0, cone = 1 }) => {
   const popK = (k: number) => (pop ? Math.max(0, pop(k)) : 1);
   const pts: P[] = [IF, ...BOUNCES];
   const segs = pts.slice(0, -1).map((a, i) => ({ a, b: pts[i + 1], i }));
@@ -136,8 +138,8 @@ export const LightPath: React.FC<{
       <line x1={60} y1={PLASMA.y} x2={PLASMA.x - 30} y2={PLASMA.y} stroke="#FFD0C8" strokeWidth={2} />
 
       {/* EUV from the star, gathered by the collector into a cone to the intermediate focus */}
-      <path d={`M 312 420 L ${IF.x} ${IF.y} L 312 860 Z`} fill="url(#cw-cone)" opacity={strobe * through(tin, 0)} style={{ mixBlendMode: "screen" }} />
-      <path d={`M 312 420 L ${PLASMA.x} ${PLASMA.y} L 312 860`} fill="none" stroke="#D9A8FF" strokeOpacity={0.25} strokeWidth={3} />
+      <path d={`M 312 420 L ${IF.x} ${IF.y} L 312 860 Z`} fill="url(#cw-cone)" opacity={strobe * through(tin, 0) * cone} style={{ mixBlendMode: "screen" }} />
+      <path d={`M 312 420 L ${PLASMA.x} ${PLASMA.y} L 312 860`} fill="none" stroke="#D9A8FF" strokeOpacity={0.25 * cone} strokeWidth={3} />
       </g>
 
       {/* collector: ellipsoidal dish around the star, iridescent multilayer face */}

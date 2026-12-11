@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, W5, P6, W6, P7 } from "./cues";
+import { P1, P2, P3, P4, P5, W5, P6, W6, P7, P8 } from "./cues";
 import { S01InsideYourPhone } from "./scenes/S01-InsideYourPhone";
 import { S02TwentyBillionSwitches, S02_RBC_PATH } from "./scenes/S02-TwentyBillionSwitches";
 import { S03OneKindOfMachine, S03_PORT_PATH } from "./scenes/S03-OneKindOfMachine";
@@ -42,6 +42,12 @@ import { S24AFootballField, S24_RING_PATH } from "./scenes/S24-AFootballField";
 import { S25TinEverywhere, S25_STAR_PATH } from "./scenes/S25-TinEverywhere";
 import { S26ACleaningCrew } from "./scenes/S26-ACleaningCrew";
 import { Part7Sound } from "./sound/Part7Sound";
+import { S27CatchItShapeItAimIt } from "./scenes/S27-CatchItShapeItAimIt";
+import { S28ASmallGermanTown } from "./scenes/S28-ASmallGermanTown";
+import { S29AHundredLayers, S29_DISC_PATH } from "./scenes/S29-AHundredLayers";
+import { S30TheSizeOfGermany, S30_GERMANY_PATH } from "./scenes/S30-TheSizeOfGermany";
+import { S31OneMillimeter } from "./scenes/S31-OneMillimeter";
+import { Part8Sound } from "./sound/Part8Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -328,6 +334,57 @@ export const OnlyOnePart7: React.FC<{ timeline: Timeline | null }> = ({ timeline
         </Sequence>
         <Audio src={staticFile("only-one/voiceover.mp3")} />
         <Part7Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 8 (chapter three, THE FLATTEST THING EVER MADE): S27 (S26 continues → the mirror chapter plate → the light
+ *  bursts, the collector catches it, shapes it, the mirrors aim it; ZEISS) → whip(left) → S28 (morning in Oberkochen)
+ *  → zDive(the plant) → S29 (the optics hall: ~100 Mo/Si layers, flat, absurdly flat; crane overhead) →
+ *  matchMorph(the round mirror → Germany) → S30 (a mirror the size of Germany, ≈ 870 km, the tallest bump) →
+ *  zDive(the bump) → S31 (1 mm beside an ant, through her magnifier; her line). */
+export const OnlyOnePart8Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S27-catch-it-shape-it-aim-it",
+        durationInFrames: P8.S27.duration,
+        node: <S27CatchItShapeItAimIt />,
+        out: { kind: "whip", frames: P8.S27.out, props: { direction: "left", slabColors: ["#B46BFF", "#FFE6B0", "#6FA4E0"] } },
+      },
+      {
+        id: "S28-a-small-german-town",
+        durationInFrames: P8.S28.duration,
+        node: <S28ASmallGermanTown />,
+        out: { kind: "zDive", frames: P8.S28.out, props: { focusX: 0.5, focusY: 560 / 1080, openX: 0.5, openY: 0.5, depth: 10, rim: "#E9C4FF" } },
+      },
+      {
+        id: "S29-a-hundred-layers",
+        durationInFrames: P8.S29.duration,
+        node: <S29AHundredLayers />,
+        out: { kind: "matchMorph", frames: P8.S29.out, props: { fromPath: S29_DISC_PATH, toPath: S30_GERMANY_PATH, fromColor: "#C8D6F0", toColor: "#DCE6FF", rim: "#E9C4FF" } },
+      },
+      {
+        id: "S30-the-size-of-germany",
+        durationInFrames: P8.S30.duration,
+        node: <S30TheSizeOfGermany />,
+        out: { kind: "zDive", frames: P8.S30.out, props: { focusX: 0.5, focusY: 0.5, openX: 0.55, openY: 0.68, depth: 11, rim: "#FFE36A" } },
+      },
+      { id: "S31-one-millimeter", durationInFrames: P8.S31.duration, node: <S31OneMillimeter /> },
+    ]}
+  />
+);
+
+export const OnlyOnePart8: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P8.start} durationInFrames={P8.start + P8.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("only-one/voiceover-amp.wav")}>
+        <Sequence from={P8.start} durationInFrames={P8.total} name="part-8">
+          <OnlyOnePart8Scenes />
+        </Sequence>
+        <Audio src={staticFile("only-one/voiceover.mp3")} />
+        <Part8Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
