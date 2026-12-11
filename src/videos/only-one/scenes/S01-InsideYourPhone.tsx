@@ -84,16 +84,16 @@ export const S01InsideYourPhone: React.FC = () => {
         <FocusLayer zoom={zoom} focus={focus} carry={cam.c} p={1}>
           <ExperiencerCharacter id="viewer" x={X} y={Y} height={H} look={LEAD} rim="#C77BFF" drive={drive} lookAt={{ x: -0.05, y: 0.8 }} timelineOffset={o} />
           {/* screen light on her face (the screen faces her) */}
-          <div style={{ position: "absolute", left: phone.x - 330, top: phone.y - 640, width: 660, height: 760, borderRadius: "50%", background: "radial-gradient(ellipse at 50% 60%, rgba(150,200,255,0.38), rgba(150,120,255,0.12) 45%, rgba(150,120,255,0) 70%)", mixBlendMode: "screen", opacity: glowFace }} />
+          <div style={{ position: "absolute", left: phone.x - 330, top: phone.y - 640, width: 660, height: 760, borderRadius: "50%", background: "radial-gradient(ellipse at 50% 60%, rgba(150,200,255,0.38), rgba(150,120,255,0.12) 45%, rgba(150,120,255,0) 70%)", mixBlendMode: "screen", opacity: glowFace * Math.max(0, 1 - (zoom - 1.1) / 1.2) }} />
           <svg width={1920} height={1080} style={SVG}>
             <Phone x={phone.x} y={phone.y} rot={PHONE_ROT} xray={xray} chipGlow={chipGlow} t={t} chipPop={chipPop} />
             {/* her fingertips wrapping the phone edges */}
-            {[pts.handL, pts.handR].map((hd, i) => (
-              <g key={i}>
-                <ellipse cx={hd.x + (i ? -6 : 6)} cy={hd.y - 40} rx={22} ry={34} fill={skin("peach").base} />
-                <ellipse cx={hd.x + (i ? -10 : 10)} cy={hd.y - 52} rx={8} ry={14} fill={skin("peach").light} opacity={0.7} />
+            {[-1, 1].map((sd) => [28, 62].map((dy, k) => (
+              <g key={`${sd}-${k}`}>
+                <ellipse cx={phone.x + sd * 64} cy={phone.y + dy} rx={13} ry={17} fill={skin("peach").base} />
+                <ellipse cx={phone.x + sd * 61} cy={phone.y + dy - 5} rx={5} ry={8} fill={skin("peach").light} opacity={0.7} />
               </g>
-            ))}
+            )))}
             {th > 0.001 ? <Thumb tip={tip} angle={-34} skin={skin("peach").base} nail={CHIP_SIZE + 2} /> : null}
             {/* same-size marks: dotted rings around chip and nail */}
             {same > 0.01 ? (

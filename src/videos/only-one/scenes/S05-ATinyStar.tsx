@@ -120,7 +120,7 @@ export const S05ATinyStar: React.FC = () => {
             <circle cx={C.x} cy={NOZZLE_Y + 34} r={5} fill="#FFB0A0" opacity={0.6} />
             {/* droplets */}
             {drops.map(({ y, i }) => (
-              <g key={i}>
+              <g key={i} opacity={y > C.y + 10 ? Math.max(0.12, 0.5 - (y - C.y) / 900) : 1}>
                 <line x1={C.x} y1={y - 26} x2={C.x} y2={y} stroke="#C8CCE8" strokeWidth={4} opacity={0.18} strokeLinecap="round" />
                 <circle cx={C.x} cy={y} r={9} fill="#A6ADC6" />
                 <circle cx={C.x - 3} cy={y - 3} r={3.4} fill="#FFFFFF" />

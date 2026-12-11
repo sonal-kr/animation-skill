@@ -192,8 +192,8 @@ export const GlobePin: React.FC<{
       <ellipse cx={bx + 4} cy={by + 2} rx={hr * 0.9 * drop} ry={hr * 0.35 * drop} fill="#0A0620" opacity={0.35 * drop} />
       {glow > 0 ? (
         <g style={{ mixBlendMode: "screen" }}>
-          <circle cx={hx} cy={hy} r={hr * (3 + 3 * glow)} fill={rgba(color, 0.18 * glow)} />
-          <circle cx={hx} cy={hy} r={hr * (1.8 + glow)} fill={rgba(color, 0.35 * glow)} />
+          <circle cx={hx} cy={hy} r={hr * (2.2 + 1.2 * glow)} fill={rgba(color, 0.12 * glow)} />
+          <circle cx={hx} cy={hy} r={hr * (1.4 + 0.5 * glow)} fill={rgba(color, 0.3 * glow)} />
         </g>
       ) : null}
       <line x1={bx} y1={by} x2={hx} y2={hy} stroke="#D8DCEC" strokeWidth={4 * size} strokeLinecap="round" />

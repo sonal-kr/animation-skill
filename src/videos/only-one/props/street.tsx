@@ -173,7 +173,7 @@ export const Phone: React.FC<{ x: number; y: number; rot?: number; xray: number;
         ))}
         {/* the chip */}
         <g transform={`translate(${CHIP_LOCAL.x} ${CHIP_LOCAL.y}) scale(${chipPop})`}>
-          {chipGlow > 0 ? <circle r={CHIP_SIZE * (1.6 + 0.7 * chipGlow)} fill={rgba("#B46BFF", 0.35 * chipGlow)} style={{ mixBlendMode: "screen" }} /> : null}
+          {chipGlow > 0 ? <circle r={CHIP_SIZE * (0.95 + 0.25 * chipGlow)} fill={rgba("#B46BFF", 0.45 * chipGlow)} style={{ mixBlendMode: "screen" }} /> : null}
           {Array.from({ length: 6 }, (_, k) => (
             <g key={k}>
               <rect x={-CHIP_SIZE / 2 + 2 + k * 4} y={-CHIP_SIZE / 2 - 3} width={1.6} height={3} fill="#E0B060" />
