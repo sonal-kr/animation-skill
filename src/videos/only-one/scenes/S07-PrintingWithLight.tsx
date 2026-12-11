@@ -61,15 +61,13 @@ export const S07PrintingWithLight: React.FC = () => {
   });
 
   // the stage steps die after die under the fixed beam
-  const kNow = Math.max(0, Math.min(STEPS, Math.floor((frame - REP0) / 2.6)));
-  const stepFrac = frame < REP0 ? 0 : Math.min(1, ((frame - REP0) % 2.6) / 1.6);
-  const dPrev = DIES[Math.max(0, kNow)], dNext = DIES[Math.min(STEPS, kNow + 1)];
-  const goingTo = frame < REP0 ? DIES[0] : dNext;
-  const from = frame < REP0 ? DIES[0] : dPrev;
-  const ease = stepFrac * stepFrac * (3 - 2 * stepFrac);
-  const atEnd = frame >= stepAt(STEPS);
-  const si = atEnd ? DIES[STEPS].i : from.i + (goingTo.i - from.i) * ease;
-  const sj = atEnd ? DIES[STEPS].j : from.j + (goingTo.j - from.j) * ease;
+  // die kB arrives under the beam exactly at its exposure frame (moves during the last 60 % of each step)
+  const q = Math.max(0, Math.min(STEPS, (frame - REP0) / 2.6));
+  const kA = Math.min(STEPS, Math.floor(q)), kB = Math.min(STEPS, kA + 1);
+  const mv = Math.max(0, Math.min(1, (q - kA - 0.4) / 0.6));
+  const ease = mv * mv * (3 - 2 * mv);
+  const si = frame < REP0 ? 0 : DIES[kA].i + (DIES[kB].i - DIES[kA].i) * ease;
+  const sj = frame < REP0 ? 0 : DIES[kA].j + (DIES[kB].j - DIES[kA].j) * ease;
   const stageX = -si * DIE * WAFER.rx, stageY = -sj * DIE * WAFER.ry;
   const stepFlash = frame >= REP0 && frame < stepAt(STEPS) + 6 ? Math.max(0, 1 - ((frame - REP0) % 2.6) / 2.2) : 0;
 

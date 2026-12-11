@@ -51,14 +51,18 @@ export const S08FancySlideProjector: React.FC = () => {
   const proj = interpolate(frame, [PULL, PULL + 26], [0, 1], clamp);
 
   // her
-  const drive = useCharacterDrive("viewer", [
+  // her pose keys; while she talks the rig adds gestures, but her hands stay on the projector (arms held)
+  const KEYS = [
     { frame: 0, pose: { lean: 2, headTilt: 6, headTurn: 0.3, brow: 0.4, browAngle: 0.1, eyeOpen: 1.05, smile: 0.45, armL: 14, foreL: 124, armR: 18, foreR: 118 } },
     { frame: L(W2.herSo) - 6, pose: { lean: 4, headTilt: 8, headTurn: 0.35, brow: 0.7, browAngle: 0.25, eyeOpen: 1.15, smile: 0.5, armL: 14, foreL: 124, armR: 18, foreR: 118 } },
     { frame: L(W2.herFancy) - 4, pose: { lean: 6, headTilt: 10, headTurn: 0.35, brow: 0.9, browAngle: 0.3, eyeOpen: 1.2, smile: 0.7, armL: 26, foreL: 120, armR: 30, foreR: 114 } },
     { frame: L(W2.herEnd) + 4, pose: { lean: 3, headTilt: 12, headTurn: 0.3, brow: 0.8, browAngle: 0.35, eyeOpen: 1.15, smile: 0.6, armL: 16, foreL: 124, armR: 20, foreR: 118 } },
     { frame: L(W2.basically) + 4, pose: { lean: 1, headTilt: -4, headTurn: 0.3, brow: 0.5, browAngle: -0.1, eyeOpen: 1.0, smile: 0.85, armL: 14, foreL: 124, armR: 18, foreR: 118 } },
     { frame: L(W2.few) - 6, pose: { lean: -3, headTilt: -6, headTurn: -0.4, brow: 1, browAngle: 0.45, eyeOpen: 1.32, smile: 0.1, jaw: 0.25, armL: 12, foreL: 126, armR: 16, foreR: 120, shrug: 0.3 } },
-  ], o);
+  ];
+  const driven = useCharacterDrive("viewer", KEYS, o);
+  const held = springTrack(frame, fps, KEYS.map((k) => ({ frame: k.frame, value: { armL: k.pose.armL, foreL: k.pose.foreL, armR: k.pose.armR, foreR: k.pose.foreR }, preset: "SNAPPY_POP" as const })));
+  const drive = { ...driven, pose: { ...driven.pose, ...held } };
   const pts = joints(drive.pose, HER.x, HER.y, HER.h);
   const hands = { x: (pts.handL.x + pts.handR.x) / 2, y: (pts.handL.y + pts.handR.y) / 2 };
   const projS = HER.h / 900;
