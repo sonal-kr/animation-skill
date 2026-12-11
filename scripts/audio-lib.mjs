@@ -3,8 +3,13 @@ import fs from "node:fs";
 import path from "node:path";
 
 export const SR = 48000;
-export const OUT = path.resolve("public/warm-stars/audio");
+export let OUT = path.resolve("public/warm-stars/audio");
 fs.mkdirSync(OUT, { recursive: true });
+/** write into another video's audio folder (e.g. public/only-one/audio) */
+export function setOut(dir) {
+  OUT = path.resolve(dir);
+  fs.mkdirSync(OUT, { recursive: true });
+}
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 export function mulberry32(a) {

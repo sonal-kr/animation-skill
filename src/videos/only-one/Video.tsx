@@ -1,0 +1,66 @@
+/**
+ * Only One (video 3) compositions. Part 1: S01 → zDive → S02 → matchMorph → S03 → whip → S04 → zDive → S05.
+ * Voiceover, amplitude and sound cues run on GLOBAL frames (public/only-one/timeline), so parts compose into
+ * the full video later; each later part continues from the previous part's last frame.
+ */
+import React from "react";
+import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
+import { loadFont } from "@remotion/google-fonts/Nunito";
+import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
+import { P1 } from "./cues";
+import { S01InsideYourPhone } from "./scenes/S01-InsideYourPhone";
+import { S02TwentyBillionSwitches, S02_RBC_PATH } from "./scenes/S02-TwentyBillionSwitches";
+import { S03OneKindOfMachine, S03_PORT_PATH } from "./scenes/S03-OneKindOfMachine";
+import { S04OneInTheWholeWorld } from "./scenes/S04-OneInTheWholeWorld";
+import { S05ATinyStar } from "./scenes/S05-ATinyStar";
+import { Part1Sound } from "./sound/Part1Sound";
+
+loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
+
+export const ONLY_ONE_SLUG = "only-one";
+
+export const OnlyOnePart1Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S01-inside-your-phone",
+        durationInFrames: P1.S01.duration,
+        node: <S01InsideYourPhone />,
+        out: { kind: "zDive", frames: P1.S01.out, props: { focusX: 0.5, focusY: 0.5, openX: 0.5, openY: 0.45, depth: 12, rim: "#B46BFF" } },
+      },
+      {
+        id: "S02-twenty-billion-switches",
+        durationInFrames: P1.S02.duration,
+        node: <S02TwentyBillionSwitches />,
+        out: { kind: "matchMorph", frames: P1.S02.out, props: { fromPath: S02_RBC_PATH, toPath: S03_PORT_PATH, fromColor: "#C8182E", toColor: "#7A3AE0", rim: "#E9C4FF" } },
+      },
+      {
+        id: "S03-one-kind-of-machine",
+        durationInFrames: P1.S03.duration,
+        node: <S03OneKindOfMachine />,
+        out: { kind: "whip", frames: P1.S03.out, props: { direction: "up", slabColors: ["#DDE2F4", "#B46BFF", "#1A1450"] } },
+      },
+      {
+        id: "S04-one-in-the-whole-world",
+        durationInFrames: P1.S04.duration,
+        node: <S04OneInTheWholeWorld />,
+        out: { kind: "zDive", frames: P1.S04.out, props: { focusX: 0.5, focusY: 0.5, openX: 0.526, openY: 0.52, depth: 12, rim: "#C77BFF" } },
+      },
+      { id: "S05-a-tiny-star", durationInFrames: P1.S05.duration, node: <S05ATinyStar /> },
+    ]}
+  />
+);
+
+export const OnlyOnePart1: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P1.start} durationInFrames={P1.start + P1.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("only-one/voiceover-amp.wav")}>
+        <Sequence from={P1.start} durationInFrames={P1.total} name="part-1">
+          <OnlyOnePart1Scenes />
+        </Sequence>
+        <Audio src={staticFile("only-one/voiceover.mp3")} />
+        <Part1Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
