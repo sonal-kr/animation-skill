@@ -191,3 +191,46 @@ from the left edge, the collector's curve at left glowing red, queued drops abov
 - Frowns with an open jaw read as grins → an unhappy open mouth is now a round "oh".
 - The main pulse read as a pink planet → a full-height column with a hot straight leading edge.
 - "pancake" pill overlapped the queued drops → moved below her.
+
+## Part 6 · 203.18–240.27 s (global 12191–14416) · comp `OnlyOne-P6`
+
+S19 → whip("right": the camera swings left, upstream) → S20 → zDive(the port) → S21 → matchMorph(the new drop →
+the real machine's porthole) → S22. Colour script: S18's red wall → bullet-time cool → the amplifier hall (near-black,
+pink CO₂ discharge glow, the red pulse growing white-hot) → white-out on the hit → the most saturated violet of the
+film (she is the star) → a spectrum of colours collapsing to one violet → near-black "gone" → the crisp white clean
+room again (Part 1's set): imagination is over. The IMAGINATION tag rides top-left and peels off on "That happens".
+
+| Scene | Frames | Words | Environment / metaphor | Camera | Lead |
+|---|---|---|---|---|---|
+| S19 The Real One | 12191–12281 | A pulse from a laser… | S18 itself keeps playing (seam exact), from "A pulse" at 0.22× speed (bullet time, `<Freeze>` with a moving frame), cool grade, a time ripple ring | push 1.22× drifting toward the collector's hole (where the pulse comes from) → whip | frozen pancake, eyes wide |
+| S20 Ten Thousand Times | 12257–12568 | so powerful, amplified more than 10,000 times on the way in | the amplifier line in a dark sub-fab hall (props/amplifier.tsx): SEED laser, glass beam tube, AMP 1–4 cabinets (each taller), pink discharge tubes flash as the pulse passes on "amplified / more / 10,000 / times"; counter ×10 → ×10,000 (MORE THAN on "more"); the vessel's bulkhead port, rim glowing red | tracks the pulse (screen x 760), pillars rush past in front, push 1.28× on the port → zDive | — |
+| S21 A Star, For a Moment | 12540–13994 | You're blasted into plasma … 40 times hotter than the surface of the Sun. "I'm… a star?" For a moment, yes. … the next droplet is already on its way. | S18's vessel set: the wall slams through, white-out, she puffs into the plasma star (look-sheet frame 4); PLASMA; temperature card to 200,000 °C; Sun's surface = 1 orange segment vs you = 40 violet, ×40; her line; a ring drains "for a moment"; burst (shock ring + tin sparks); rays of every colour, all but violet go grey on "exactly"; the collector gathers a cone to a bright focus at right; 13.5 nm wave + bracket; "gone": dashed outline fades; the queue slides down, the next drop takes her spot, opens its eyes, glances at the collector | 1.12 → kick → 0.95 with her at left for the cards → 1.55 on her face → 1.28 ring → 0.88 wide for the light → 1.6 on the new drop | the plasma star, lip-sync, wonder → delight → "uh-oh" → bursts; the next drop is her again |
+| S22 Fifty Thousand a Second | 13958–14416 | That happens 50,000 times every second, hour after hour, day after day. | S03's white clean room and machine (Part 1 callback): opens on the porthole at 3.4× (morph target = S03_PORT_PATH), the porthole strobes (2-frame flicker), crane pull-back; counter 50,000 every second → 180,000,000 an hour → 4,320,000,000 a day; wall clock spins, DAY board flips 1 → 3 | 3.4 → 1.0 pull-back, slight push | herself again in her suit at right, relieved hand to chest, then watches the porthole |
+
+### Critique rounds (rejected options)
+- S19: *cut straight to the hit* → rejected: the line is about the laser, not the hit; freezing time on S18's own frame
+  gives the line room and keeps the seam exact. *A new freeze-frame image* → S18 slowed down is free continuity.
+- S20: *a ×10,000 counter over the red wall* → no place, just a number; *an amplifier ladder diagram* → a chart.
+  Chosen: a physical journey "on the way in" (the real chain is a seed laser + amplifier stages in the sub-fab), and
+  each stage lands on a word. P7 names the laser maker, so this hall can come back there. Cabinets taller each stage,
+  so "bigger" reads without text.
+- S21: *a thermometer only* → "40 × the Sun" needs a comparison you can count: 1 vs 40 segments. *A Sun with a face*
+  → rejected: faces are for the lead. *Her exploding off-screen* → no: the burst is the emotional peak, she smiles
+  ("for a moment, yes") and the draining ring warns us first. *A plain violet glow for "exactly the light we need"* →
+  a spectrum that collapses to one colour makes "exactly" visible; the collector's cone shows where it goes.
+  *Show the next drop as a stranger* → it is her again (same face), the gag that this happens to every drop.
+- S22: *stay in imagination for 50,000/s* → rejected: the tag peels here because the numbers are real; returning to
+  Part 1's clean room closes the loop and the lead coming back in her suit tells the viewer she is fine.
+
+### Stills pass 1 → fixes
+- Amp cabinet windows sat above the bodies (looked like monitors) → taller cabinets.
+- Blurred foreground pillars crossed the port at the end → repositioned (screen 300 / 1700 at the end), lighter.
+- The 13.5 nm rays read as zigzags → finer sampling.
+- The collector was off-screen while the heat cards showed → she sits at screen x 740 instead of 640.
+- The wall clock was cut at the right edge → moved in, end push reduced.
+
+### Hand-off to Part 7
+Part 7 (240.40 s, "The laser comes from a German company called Trumpf.") opens on S22's last frame: the white clean
+room, the machine at 1.0× (porthole strobing at left), counter "4,320,000,000 tiny stars a day" top-centre, wall clock
+spinning + DAY 3 board at right, the lead in her suit at right watching. No IMAGINATION tag (peeled in P6).
+Draft 1 run 48845240688.
