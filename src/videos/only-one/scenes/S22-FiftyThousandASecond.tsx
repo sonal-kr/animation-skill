@@ -19,13 +19,34 @@ import { SuitLeadFigure } from "../sheet/SuitLeadFigure";
 import { P6, W6 } from "../cues";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const MX = 210, MY = FAB_FLOOR, MS = 1;
-const PORT = { x: MX + 160 * MS, y: MY - 290 * MS, r: 86 * MS };
+export const MX = 210, MY = FAB_FLOOR, MS = 1;
+export const PORT = { x: MX + 160 * MS, y: MY - 290 * MS, r: 86 * MS };
 const Z0 = 3.4;
-const HER = { x: 1560, y: 1000, h: 330 };
-const CLOCK = { x: 1790, y: 470, r: 56 };
+export const HER = { x: 1560, y: 1000, h: 330 };
+export const CLOCK = { x: 1790, y: 470, r: 56 };
 
-const Counter: React.FC<{ value: number; unit: string; p: number; roll: number }> = ({ value, unit, p, roll }) =>
+/** S22's camera (local frame; Part 7's S23 continues it past the end) */
+export function s22Cam(frame: number, fps: number) {
+  const o = P6.S22.offset;
+  const L = (g: number) => g - o;
+  const cam = springTrack(frame, fps, [
+    { frame: 0, value: { z: Z0, c: 1 } },
+    { frame: L(W6.that) - 4, value: { z: 1.9, c: 0.6 }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W6.n50000) + 6, value: { z: 1.0, c: 0.0 }, preset: "TACTILE_WEIGHT" },
+  ]);
+  const zoom = cam.z * (1 + 0.004 * breathe(frame, fps, 5, "s22z")) + interpolate(frame, [L(W6.hour), P6.S22.duration], [0, 0.015], clamp);
+  return { zoom, c: cam.c };
+}
+
+/** the clock's hour value at S22 local frame f (spins on "hour", faster on "day") */
+export function s22Hours(frame: number) {
+  const o = P6.S22.offset;
+  const L = (g: number) => g - o;
+  const spinH = interpolate(frame, [L(W6.hour) - 4, L(W6.day) - 4], [0, 3], clamp) + interpolate(frame, [L(W6.day) - 4, P6.S22.duration], [0, 30], clamp);
+  return { hours: 10.1 + spinH, spinH };
+}
+
+export const Counter: React.FC<{ value: number; unit: string; p: number; roll: number }> = ({ value, unit, p, roll }) =>
   p > 0.01 ? (
     <div style={{ position: "absolute", left: 960, top: 92, transform: `translate(-50%, 0) scale(${Math.min(1.05, p) * (1 + 0.06 * roll)})`, transformOrigin: "50% 0", opacity: Math.min(1, p * 1.6), padding: "14px 40px 16px", borderRadius: 30, background: "rgba(20,14,52,0.82)", border: "3px solid rgba(180,107,255,0.7)", fontFamily: FONT, textAlign: "center", boxShadow: "0 10px 40px rgba(20,10,60,0.35)" }}>
       <div style={{ fontWeight: 900, fontSize: 84, lineHeight: 1.05, color: "#FFFFFF", textShadow: "0 0 22px rgba(180,107,255,0.9)" }}>{commas(value)}</div>
@@ -33,7 +54,7 @@ const Counter: React.FC<{ value: number; unit: string; p: number; roll: number }
     </div>
   ) : null;
 
-const WallClock: React.FC<{ x: number; y: number; r: number; hours: number }> = ({ x, y, r, hours }) => {
+export const WallClock: React.FC<{ x: number; y: number; r: number; hours: number }> = ({ x, y, r, hours }) => {
   const ha = (hours / 12) * Math.PI * 2 - Math.PI / 2;
   const ma = hours * Math.PI * 2 - Math.PI / 2;
   return (
@@ -52,7 +73,7 @@ const WallClock: React.FC<{ x: number; y: number; r: number; hours: number }> = 
   );
 };
 
-const DayBoard: React.FC<{ x: number; y: number; day: number; flip: number; o: number }> = ({ x, y, day, flip, o }) =>
+export const DayBoard: React.FC<{ x: number; y: number; day: number; flip: number; o: number }> = ({ x, y, day, flip, o }) =>
   o > 0.01 ? (
     <g opacity={o}>
       <rect x={x - 70} y={y} width={140} height={96} rx={12} fill="#1A1C36" />
@@ -71,12 +92,8 @@ export const S22FiftyThousandASecond: React.FC = () => {
   const t = frame;
 
   // camera: porthole close-up (as S03's first frame) → crane pull-back → slow push
-  const cam = springTrack(frame, fps, [
-    { frame: 0, value: { z: Z0, c: 1 } },
-    { frame: L(W6.that) - 4, value: { z: 1.9, c: 0.6 }, preset: "TACTILE_WEIGHT" },
-    { frame: L(W6.n50000) + 6, value: { z: 1.0, c: 0.0 }, preset: "TACTILE_WEIGHT" },
-  ]);
-  const zoom = cam.z * (1 + 0.004 * breathe(frame, fps, 5, "s22z")) + interpolate(frame, [L(W6.hour), P6.S22.duration], [0, 0.015], clamp);
+  const cam = s22Cam(frame, fps);
+  const zoom = cam.zoom;
   const focus = { x: PORT.x, y: PORT.y };
 
   // the strobe: a 2-frame flicker on top of a bright sustain
@@ -94,8 +111,7 @@ export const S22FiftyThousandASecond: React.FC = () => {
   const roll = (k2 > 0 && k2 < 1 ? Math.sin(k2 * Math.PI) : 0) + (k3 > 0 && k3 < 1 ? Math.sin(k3 * Math.PI) : 0);
 
   // clock + day board
-  const spinH = interpolate(frame, [L(W6.hour) - 4, L(W6.day) - 4], [0, 3], clamp) + interpolate(frame, [L(W6.day) - 4, P6.S22.duration], [0, 30], clamp);
-  const hours = 10.1 + spinH;
+  const { hours, spinH } = s22Hours(frame);
   const dayO = interpolate(frame, [L(W6.day) - 10, L(W6.day)], [0, 1], clamp);
   const dayF = Math.max(0, spinH - 3) / 12; // a flip every 12 clock hours (fast-forward)
   const day = 1 + Math.floor(dayF);

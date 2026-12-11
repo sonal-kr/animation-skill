@@ -332,7 +332,9 @@ export const AirMolecules: React.FC<{ id: string; n: number; t: number; pumpAt: 
 );
 
 /** turbo pump on the shell floor: flange, spinning rotor seen from the side, pipe going down out of frame */
-export const PumpPort: React.FC<{ spin: number; glow: number }> = ({ spin, glow }) => (
+export const PumpPort: React.FC<{ spin: number; glow: number; at?: Pt }> = ({ spin, glow, at = PUMP }) => {
+  const PUMP = at;
+  return (
   <svg width={1920} height={1080} style={SVG}>
     <rect x={PUMP.x - 70} y={PUMP.y + 10} width={140} height={200} fill="#2A2C40" />
     <rect x={PUMP.x - 70} y={PUMP.y + 10} width={30} height={200} fill="#4A4E68" />
@@ -346,7 +348,8 @@ export const PumpPort: React.FC<{ spin: number; glow: number }> = ({ spin, glow 
     })}
     <rect x={PUMP.x - 62} y={PUMP.y + 26} width={124} height={60} rx={6} fill={rgba("#5BE0FF", 0.25 * glow)} />
   </svg>
-);
+  );
+};
 
 /** round pressure gauge, needle 0 (air) → 1 (vacuum). Screen coords. */
 export const PressureGauge: React.FC<{ x: number; y: number; r: number; v: number; p: number }> = ({ x, y, r, v, p }) => {

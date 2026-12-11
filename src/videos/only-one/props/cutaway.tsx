@@ -39,7 +39,27 @@ const unit = (a: P, b: P) => {
 /** beam intensity after n reflections (collector counts as the first) */
 export const intensity = (n: number) => Math.pow(0.7, n);
 
-const Mirror: React.FC<{ at: P; n: P; len?: number; id: string; tint: string }> = ({ at, n, len = 118, id, tint }) => {
+/** tin film on part j (0 = collector, 1..10 = mirrors/mask) for an overall coating level `tin` 0..1 (in beam order) */
+export const tinOn = (tin: number, j: number) => Math.max(0, Math.min(1, (tin * 14 - j) / 2.5));
+/** light left after the collector and mirrors 1..i are coated */
+const through = (tin: number, i: number) => {
+  let m = 1;
+  for (let j = 0; j <= i; j++) m *= 1 - 0.93 * tinOn(tin, j);
+  return m;
+};
+const TIN_GREY = "#6E6C78";
+
+const TinFilm: React.FC<{ d: number; len: number; seed: string }> = ({ d, len, seed }) =>
+  d > 0.01 ? (
+    <g opacity={Math.min(1, d * 1.2)}>
+      <rect x={-8} y={-len / 2 + 2} width={12} height={len - 4} rx={4} fill={TIN_GREY} />
+      {Array.from({ length: 9 }, (_, i) => (
+        <circle key={i} cx={-2 + ((i * 37) % 7) - 3} cy={-len / 2 + 8 + ((i * 53 + seed.length * 11) % (len - 16))} r={2.5 + (i % 3)} fill="#4E4C58" />
+      ))}
+    </g>
+  ) : null;
+
+const Mirror: React.FC<{ at: P; n: P; len?: number; id: string; tint: string; tin?: number }> = ({ at, n, len = 118, id, tint, tin = 0 }) => {
   const ang = (Math.atan2(n.y, n.x) * 180) / Math.PI;
   return (
     <g transform={`translate(${at.x} ${at.y}) rotate(${ang})`}>
@@ -55,6 +75,7 @@ const Mirror: React.FC<{ at: P; n: P; len?: number; id: string; tint: string }> 
       <rect x={-26} y={-len / 2} width={26} height={len} rx={9} fill={`url(#mr-${id})`} transform="rotate(0)" />
       <rect x={-6} y={-len / 2 + 4} width={7} height={len - 8} rx={3.5} fill={tint} opacity={0.9} />
       <rect x={-40} y={-14} width={16} height={28} rx={5} fill="#2C2850" />
+      <TinFilm d={tin} len={len} seed={id} />
     </g>
   );
 };
@@ -75,7 +96,9 @@ export const LightPath: React.FC<{
   pop?: (k: number) => number;
   /** beam brightness multiplier */
   beam?: number;
-}> = ({ reveal = 1, t = 0, parts = true, focus, source = 1, collector = 1, pop, beam = 1 }) => {
+  /** 0..1: tin coating creeping down the light path (collector first); dims the beam after each coated part */
+  tin?: number;
+}> = ({ reveal = 1, t = 0, parts = true, focus, source = 1, collector = 1, pop, beam = 1, tin = 0 }) => {
   const popK = (k: number) => (pop ? Math.max(0, pop(k)) : 1);
   const pts: P[] = [IF, ...BOUNCES];
   const segs = pts.slice(0, -1).map((a, i) => ({ a, b: pts[i + 1], i }));
@@ -113,7 +136,7 @@ export const LightPath: React.FC<{
       <line x1={60} y1={PLASMA.y} x2={PLASMA.x - 30} y2={PLASMA.y} stroke="#FFD0C8" strokeWidth={2} />
 
       {/* EUV from the star, gathered by the collector into a cone to the intermediate focus */}
-      <path d={`M 312 420 L ${IF.x} ${IF.y} L 312 860 Z`} fill="url(#cw-cone)" opacity={strobe} style={{ mixBlendMode: "screen" }} />
+      <path d={`M 312 420 L ${IF.x} ${IF.y} L 312 860 Z`} fill="url(#cw-cone)" opacity={strobe * through(tin, 0)} style={{ mixBlendMode: "screen" }} />
       <path d={`M 312 420 L ${PLASMA.x} ${PLASMA.y} L 312 860`} fill="none" stroke="#D9A8FF" strokeOpacity={0.25} strokeWidth={3} />
       </g>
 
@@ -122,6 +145,17 @@ export const LightPath: React.FC<{
         <path d="M 318 412 C 160 470, 132 810, 318 868 L 300 892 C 98 828, 120 452, 300 388 Z" fill="url(#cw-col)" />
         <path d="M 318 412 C 160 470, 132 810, 318 868" fill="none" stroke="url(#cw-irid)" strokeWidth={8} />
         <rect x={COLLECTOR.x - 120} y={PLASMA.y - 16} width={44} height={32} rx={8} fill="#140F30" />
+        {tinOn(tin, 0) > 0.01 ? (
+          <g opacity={tinOn(tin, 0)}>
+            <path d="M 318 412 C 160 470, 132 810, 318 868" fill="none" stroke={TIN_GREY} strokeWidth={14} />
+            {Array.from({ length: 22 }, (_, i) => {
+              const u = i / 21, w = 1 - u;
+              const x = w * w * w * 318 + 3 * w * w * u * 160 + 3 * w * u * u * 132 + u * u * u * 318;
+              const y = w * w * w * 412 + 3 * w * w * u * 470 + 3 * w * u * u * 810 + u * u * u * 868;
+              return <circle key={i} cx={x + ((i * 7) % 5) - 2} cy={y} r={3 + (i % 3)} fill="#4E4C58" />;
+            })}
+          </g>
+        ) : null}
       </g>
 
       <g opacity={source}>
@@ -147,8 +181,10 @@ export const LightPath: React.FC<{
         const e = { x: a.x + (b.x - a.x) * vis, y: a.y + (b.y - a.y) * vis };
         const I = intensity(i + 1);
         const w = 6 + 48 * I;
+        const left = through(tin, i);
+        if (left < 0.02) return null;
         return (
-          <g key={i} style={{ mixBlendMode: "screen" }} opacity={beam}>
+          <g key={i} style={{ mixBlendMode: "screen" }} opacity={beam * left}>
             <line x1={a.x} y1={a.y} x2={e.x} y2={e.y} stroke={beamCol} strokeWidth={w * 2.4} strokeOpacity={0.18 * (0.4 + I)} strokeLinecap="round" filter="url(#cw-blur)" />
             <line x1={a.x} y1={a.y} x2={e.x} y2={e.y} stroke={mix(beamCol, "#FFFFFF", 0.3)} strokeWidth={w} strokeOpacity={0.35 + 0.5 * I} strokeLinecap="round" />
             <line x1={a.x} y1={a.y} x2={e.x} y2={e.y} stroke="#FFFFFF" strokeWidth={Math.max(1.5, w * 0.22)} strokeOpacity={0.4 + 0.6 * I} strokeLinecap="round" />
@@ -178,7 +214,7 @@ export const LightPath: React.FC<{
             }
             return (
               <g key={k} transform={`translate(${p.x} ${p.y}) scale(${sc}) translate(${-p.x} ${-p.y})`}>
-                <Mirror at={p} n={n} id={`m${k}`} tint={k < MASK_I ? "#C9A8FF" : "#A8D8FF"} />
+                <Mirror at={p} n={n} id={`m${k}`} tint={k < MASK_I ? "#C9A8FF" : "#A8D8FF"} tin={tinOn(tin, k + 1)} />
               </g>
             );
           })

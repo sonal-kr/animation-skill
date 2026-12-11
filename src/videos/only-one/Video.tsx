@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, W5, P6, W6 } from "./cues";
+import { P1, P2, P3, P4, P5, W5, P6, W6, P7 } from "./cues";
 import { S01InsideYourPhone } from "./scenes/S01-InsideYourPhone";
 import { S02TwentyBillionSwitches, S02_RBC_PATH } from "./scenes/S02-TwentyBillionSwitches";
 import { S03OneKindOfMachine, S03_PORT_PATH } from "./scenes/S03-OneKindOfMachine";
@@ -37,6 +37,11 @@ import { S20TenThousandTimes, S20_PORT_SCREEN } from "./scenes/S20-TenThousandTi
 import { S21AStarForAMoment, S21_DROP_PATH } from "./scenes/S21-AStarForAMoment";
 import { S22FiftyThousandASecond } from "./scenes/S22-FiftyThousandASecond";
 import { Part6Sound } from "./sound/Part6Sound";
+import { S23WhoMakesTheLight } from "./scenes/S23-WhoMakesTheLight";
+import { S24AFootballField, S24_RING_PATH } from "./scenes/S24-AFootballField";
+import { S25TinEverywhere, S25_STAR_PATH } from "./scenes/S25-TinEverywhere";
+import { S26ACleaningCrew } from "./scenes/S26-ACleaningCrew";
+import { Part7Sound } from "./sound/Part7Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -279,6 +284,50 @@ export const OnlyOnePart6: React.FC<{ timeline: Timeline | null }> = ({ timeline
         <ImaginationOverlay peelAt={W6.that - 2} />
         <Audio src={staticFile("only-one/voiceover.mp3")} />
         <Part6Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 7: S23 (clean room → section through the floor: the laser line, TRUMPF; up to the source, CYMER) →
+ *  whip(down: the camera rises into the sky) → S24 (dusk aerial: a synchrotron, a football pitch drops onto it) →
+ *  matchMorph(ring → star) → S25 (cutaway: tin everywhere, a time-lapse coats every mirror) → whip(right: rewind) →
+ *  S26 (hydrogen flush, Sn + 4 H → SnH₄ → the pumps; pull back into the clean room; her line). */
+export const OnlyOnePart7Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S23-who-makes-the-light",
+        durationInFrames: P7.S23.duration,
+        node: <S23WhoMakesTheLight />,
+        out: { kind: "whip", frames: P7.S23.out, props: { direction: "down", slabColors: ["#FFB070", "#7A3A8A", "#1E1448"] } },
+      },
+      {
+        id: "S24-a-football-field",
+        durationInFrames: P7.S24.duration,
+        node: <S24AFootballField />,
+        out: { kind: "matchMorph", frames: P7.S24.out, props: { fromPath: S24_RING_PATH, toPath: S25_STAR_PATH, fromColor: "#C9C6D8", toColor: "#B46BFF", rim: "#E9C4FF" } },
+      },
+      {
+        id: "S25-tin-everywhere",
+        durationInFrames: P7.S25.duration,
+        node: <S25TinEverywhere />,
+        out: { kind: "whip", frames: P7.S25.out, props: { direction: "right", slabColors: ["#7FE6FF", "#B46BFF", "#120E2C"] } },
+      },
+      { id: "S26-a-cleaning-crew", durationInFrames: P7.S26.duration, node: <S26ACleaningCrew /> },
+    ]}
+  />
+);
+
+export const OnlyOnePart7: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P7.start} durationInFrames={P7.start + P7.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("only-one/voiceover-amp.wav")}>
+        <Sequence from={P7.start} durationInFrames={P7.total} name="part-7">
+          <OnlyOnePart7Scenes />
+        </Sequence>
+        <Audio src={staticFile("only-one/voiceover.mp3")} />
+        <Part7Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
