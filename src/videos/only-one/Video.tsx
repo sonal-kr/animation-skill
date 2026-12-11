@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, W5 } from "./cues";
+import { P1, P2, P3, P4, P5, W5, P6, W6 } from "./cues";
 import { S01InsideYourPhone } from "./scenes/S01-InsideYourPhone";
 import { S02TwentyBillionSwitches, S02_RBC_PATH } from "./scenes/S02-TwentyBillionSwitches";
 import { S03OneKindOfMachine, S03_PORT_PATH } from "./scenes/S03-OneKindOfMachine";
@@ -32,6 +32,11 @@ import { S17DropOfMoltenTin } from "./scenes/S17-DropOfMoltenTin";
 import { S18IntoTheDark } from "./scenes/S18-IntoTheDark";
 import { Part5Sound } from "./sound/Part5Sound";
 import { ImaginationOverlay } from "./props/imagination";
+import { S19TheRealOne } from "./scenes/S19-TheRealOne";
+import { S20TenThousandTimes, S20_PORT_SCREEN } from "./scenes/S20-TenThousandTimes";
+import { S21AStarForAMoment, S21_DROP_PATH } from "./scenes/S21-AStarForAMoment";
+import { S22FiftyThousandASecond } from "./scenes/S22-FiftyThousandASecond";
+import { Part6Sound } from "./sound/Part6Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -230,6 +235,50 @@ export const OnlyOnePart5: React.FC<{ timeline: Timeline | null }> = ({ timeline
         <ImaginationOverlay stampAt={W5.imagine} flyAt={W5.moment - 8} />
         <Audio src={staticFile("only-one/voiceover.mp3")} />
         <Part5Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 6: S19 (S18 continues in bullet time) → whip(right, upstream) → S20 (the amplifier line, ×10,000) →
+ *  zDive(the port) → S21 (the hit, a star for a moment, 13.5 nm, gone, the next drop) → matchMorph(drop → the real
+ *  machine's porthole) → S22 (50,000 a second, hour after hour, day after day; the IMAGINATION tag peels off). */
+export const OnlyOnePart6Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S19-the-real-one",
+        durationInFrames: P6.S19.duration,
+        node: <S19TheRealOne />,
+        out: { kind: "whip", frames: P6.S19.out, props: { direction: "right", slabColors: ["#FF2A3A", "#FF7AC8", "#0A0614"] } },
+      },
+      {
+        id: "S20-ten-thousand-times",
+        durationInFrames: P6.S20.duration,
+        node: <S20TenThousandTimes />,
+        out: { kind: "zDive", frames: P6.S20.out, props: { focusX: S20_PORT_SCREEN.x / 1920, focusY: S20_PORT_SCREEN.y / 1080, openX: 0.5, openY: 0.52, depth: 11, rim: "#FF2A3A" } },
+      },
+      {
+        id: "S21-a-star-for-a-moment",
+        durationInFrames: P6.S21.duration,
+        node: <S21AStarForAMoment />,
+        out: { kind: "matchMorph", frames: P6.S21.out, props: { fromPath: S21_DROP_PATH, toPath: S03_PORT_PATH, fromColor: "#A6ADC6", toColor: "#7A3AE0", rim: "#E9C4FF" } },
+      },
+      { id: "S22-fifty-thousand-a-second", durationInFrames: P6.S22.duration, node: <S22FiftyThousandASecond /> },
+    ]}
+  />
+);
+
+export const OnlyOnePart6: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P6.start} durationInFrames={P6.start + P6.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("only-one/voiceover-amp.wav")}>
+        <Sequence from={P6.start} durationInFrames={P6.total} name="part-6">
+          <OnlyOnePart6Scenes />
+        </Sequence>
+        <ImaginationOverlay peelAt={W6.that - 2} />
+        <Audio src={staticFile("only-one/voiceover.mp3")} />
+        <Part6Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
