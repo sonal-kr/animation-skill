@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3 } from "./cues";
+import { P1, P2, P3, P4 } from "./cues";
 import { S01InsideYourPhone } from "./scenes/S01-InsideYourPhone";
 import { S02TwentyBillionSwitches, S02_RBC_PATH } from "./scenes/S02-TwentyBillionSwitches";
 import { S03OneKindOfMachine, S03_PORT_PATH } from "./scenes/S03-OneKindOfMachine";
@@ -23,6 +23,10 @@ import { S10PaintRoller, S10_LAND } from "./scenes/S10-PaintRoller";
 import { S11FourTimes } from "./scenes/S11-FourTimes";
 import { S12FinerPen } from "./scenes/S12-FinerPen";
 import { Part3Sound } from "./sound/Part3Sound";
+import { S13AcrossAHair } from "./scenes/S13-AcrossAHair";
+import { S14SwallowedByAir } from "./scenes/S14-SwallowedByAir";
+import { S15OnlyMirrors } from "./scenes/S15-OnlyMirrors";
+import { Part4Sound } from "./sound/Part4Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -152,3 +156,39 @@ export const OnlyOnePart3: React.FC<{ timeline: Timeline | null }> = ({ timeline
 );
 
 export { S10_LAND };
+
+/** Part 4: S13 (S12's desk continues: loupe, 13 nm, a hair, 6,000 lines) → whip(left) → S14 (print shop: the
+ *  beam dies in glass and air, her line) → whip(right) → S15 (bay: x-ray → vacuum → no lenses, only mirrors → "?"). */
+export const OnlyOnePart4Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S13-across-a-hair",
+        durationInFrames: P4.S13.duration,
+        node: <S13AcrossAHair />,
+        out: { kind: "whip", frames: P4.S13.out, props: { direction: "left", slabColors: ["#B46BFF", "#FFC77A", "#2A140C"] } },
+      },
+      {
+        id: "S14-swallowed-by-air",
+        durationInFrames: P4.S14.duration,
+        node: <S14SwallowedByAir />,
+        out: { kind: "whip", frames: P4.S14.out, props: { direction: "right", slabColors: ["#FFC77A", "#B46BFF", "#120E2C"] } },
+      },
+      { id: "S15-only-mirrors", durationInFrames: P4.S15.duration, node: <S15OnlyMirrors /> },
+    ]}
+  />
+);
+
+export const OnlyOnePart4: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P4.start} durationInFrames={P4.start + P4.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("only-one/voiceover-amp.wav")}>
+        <Sequence from={P4.start} durationInFrames={P4.total} name="part-4">
+          <OnlyOnePart4Scenes />
+        </Sequence>
+        <Audio src={staticFile("only-one/voiceover.mp3")} />
+        <Part4Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);

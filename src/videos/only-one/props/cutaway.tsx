@@ -67,7 +67,16 @@ export const LightPath: React.FC<{
   parts?: boolean;
   /** highlight one bounce index (e.g. the mask) */
   focus?: number;
-}> = ({ reveal = 1, t = 0, parts = true, focus }) => {
+  /** 0..1: the light source (laser, star, cone, nozzle + droplets); 0 = an empty source chamber */
+  source?: number;
+  /** 0..1: the collector dish */
+  collector?: number;
+  /** per-part pop scale (k = 0..9 mirrors/mask, 10 = wafer); default all 1 */
+  pop?: (k: number) => number;
+  /** beam brightness multiplier */
+  beam?: number;
+}> = ({ reveal = 1, t = 0, parts = true, focus, source = 1, collector = 1, pop, beam = 1 }) => {
+  const popK = (k: number) => (pop ? Math.max(0, pop(k)) : 1);
   const pts: P[] = [IF, ...BOUNCES];
   const segs = pts.slice(0, -1).map((a, i) => ({ a, b: pts[i + 1], i }));
   const total = segs.length;
@@ -97,6 +106,7 @@ export const LightPath: React.FC<{
         <filter id="cw-blur2"><feGaussianBlur stdDeviation="3" /></filter>
       </defs>
 
+      <g opacity={source}>
       {/* CO₂ laser: enters through the collector's centre hole */}
       <line x1={60} y1={PLASMA.y} x2={PLASMA.x - 30} y2={PLASMA.y} stroke="#FF2A3A" strokeWidth={26} strokeOpacity={0.25} filter="url(#cw-blur)" />
       <line x1={60} y1={PLASMA.y} x2={PLASMA.x - 30} y2={PLASMA.y} stroke="#FF5A5A" strokeWidth={7} strokeLinecap="round" />
@@ -105,14 +115,16 @@ export const LightPath: React.FC<{
       {/* EUV from the star, gathered by the collector into a cone to the intermediate focus */}
       <path d={`M 312 420 L ${IF.x} ${IF.y} L 312 860 Z`} fill="url(#cw-cone)" opacity={strobe} style={{ mixBlendMode: "screen" }} />
       <path d={`M 312 420 L ${PLASMA.x} ${PLASMA.y} L 312 860`} fill="none" stroke="#D9A8FF" strokeOpacity={0.25} strokeWidth={3} />
+      </g>
 
       {/* collector: ellipsoidal dish around the star, iridescent multilayer face */}
-      <g>
+      <g opacity={collector}>
         <path d="M 318 412 C 160 470, 132 810, 318 868 L 300 892 C 98 828, 120 452, 300 388 Z" fill="url(#cw-col)" />
         <path d="M 318 412 C 160 470, 132 810, 318 868" fill="none" stroke="url(#cw-irid)" strokeWidth={8} />
         <rect x={COLLECTOR.x - 120} y={PLASMA.y - 16} width={44} height={32} rx={8} fill="#140F30" />
       </g>
 
+      <g opacity={source}>
       {/* tin nozzle + droplet stream + catcher */}
       <rect x={PLASMA.x - 26} y={250} width={52} height={70} rx={14} fill="#3A3D58" />
       <rect x={PLASMA.x - 10} y={314} width={20} height={28} rx={6} fill="#7C82A8" />
@@ -126,6 +138,7 @@ export const LightPath: React.FC<{
       <circle cx={PLASMA.x} cy={PLASMA.y} r={150 * strobe} fill={rgba("#9B4DFF", 0.22)} filter="url(#cw-blur)" style={{ mixBlendMode: "screen" }} />
       <circle cx={PLASMA.x} cy={PLASMA.y} r={44} fill="#C77BFF" filter="url(#cw-blur2)" />
       <circle cx={PLASMA.x} cy={PLASMA.y} r={22} fill="#FFFFFF" />
+      </g>
 
       {/* beam through the mirror chain, thinner and dimmer at every bounce */}
       {segs.map(({ a, b, i }) => {
@@ -135,7 +148,7 @@ export const LightPath: React.FC<{
         const I = intensity(i + 1);
         const w = 6 + 48 * I;
         return (
-          <g key={i} style={{ mixBlendMode: "screen" }}>
+          <g key={i} style={{ mixBlendMode: "screen" }} opacity={beam}>
             <line x1={a.x} y1={a.y} x2={e.x} y2={e.y} stroke={beamCol} strokeWidth={w * 2.4} strokeOpacity={0.18 * (0.4 + I)} strokeLinecap="round" filter="url(#cw-blur)" />
             <line x1={a.x} y1={a.y} x2={e.x} y2={e.y} stroke={mix(beamCol, "#FFFFFF", 0.3)} strokeWidth={w} strokeOpacity={0.35 + 0.5 * I} strokeLinecap="round" />
             <line x1={a.x} y1={a.y} x2={e.x} y2={e.y} stroke="#FFFFFF" strokeWidth={Math.max(1.5, w * 0.22)} strokeOpacity={0.4 + 0.6 * I} strokeLinecap="round" />
@@ -150,10 +163,12 @@ export const LightPath: React.FC<{
             const a = unit(prev, p), b = unit(p, next);
             const nx = b.x - a.x, ny = b.y - a.y, nl = Math.hypot(nx, ny) || 1;
             const n = { x: nx / nl, y: ny / nl };
+            const sc = popK(k);
+            if (sc <= 0.001) return null;
             if (k === MASK_I) {
               // the reflective mask: a plate with the chip pattern, face down
               return (
-                <g key={k} transform={`translate(${p.x} ${p.y - 8})`}>
+                <g key={k} transform={`translate(${p.x} ${p.y - 8}) scale(${sc})`}>
                   <rect x={-120} y={-34} width={240} height={30} rx={8} fill="#2C2850" />
                   <rect x={-110} y={-8} width={220} height={14} rx={4} fill="url(#cw-col)" />
                   {Array.from({ length: 14 }, (_, j) => <rect key={j} x={-104 + j * 15.4} y={-4} width={j % 3 === 0 ? 10 : 5} height={8} rx={2} fill="#3A2A70" opacity={0.85} />)}
@@ -161,13 +176,17 @@ export const LightPath: React.FC<{
                 </g>
               );
             }
-            return <Mirror key={k} at={p} n={n} id={`m${k}`} tint={k < MASK_I ? "#C9A8FF" : "#A8D8FF"} />;
+            return (
+              <g key={k} transform={`translate(${p.x} ${p.y}) scale(${sc}) translate(${-p.x} ${-p.y})`}>
+                <Mirror at={p} n={n} id={`m${k}`} tint={k < MASK_I ? "#C9A8FF" : "#A8D8FF"} />
+              </g>
+            );
           })
         : null}
 
       {/* wafer on its stage */}
-      {parts ? (
-        <g transform={`translate(${BOUNCES[BOUNCES.length - 1].x} ${BOUNCES[BOUNCES.length - 1].y})`}>
+      {parts && popK(10) > 0.001 ? (
+        <g transform={`translate(${BOUNCES[BOUNCES.length - 1].x} ${BOUNCES[BOUNCES.length - 1].y}) scale(${popK(10)})`}>
           <rect x={-190} y={26} width={380} height={40} rx={12} fill="#2C2850" />
           <rect x={-160} y={10} width={320} height={22} rx={6} fill="#4A4870" />
           <ellipse cx={0} cy={8} rx={140} ry={20} fill="url(#cw-irid)" opacity={0.95} />

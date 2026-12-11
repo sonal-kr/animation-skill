@@ -30,16 +30,15 @@ const ROW_E = { y: 660, x1: 1640, lambda: 420 / 14.3, amp: 16 };
 const PEN_OUT = { x: 290 - PEN_LEN, y: ROW_E.y };
 const SPAN = { a: 720, b: 720 + 420 };
 
-export const S12FinerPen: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const o = P3.S12.offset;
-  const L = (g: number) => g - o;
-  const t = frame;
+/** Part 4's S13 re-uses this scene past its end (frame > duration): it drives the camera, fades the waves +
+ *  title, and adds its own world / screen layers. */
+export type S12Ext = { cam?: { z: number; fx: number; fy: number }; fade?: number; world?: React.ReactNode; screen?: React.ReactNode };
 
-  // ── camera ──
+/** S12's camera (local frames); S13 starts from its value at the last frame. */
+export function s12Cam(frame: number, fps: number) {
+  const L = (g: number) => g - P3.S12.offset;
   const END = P3.S12.duration;
-  const cam = springTrack(frame, fps, [
+  return springTrack(frame, fps, [
     { frame: 0, value: { z: 1.36, fx: 960, fy: 540 } },
     { frame: L(W3.needed) - 4, value: { z: 1.0, fx: 960, fy: 540 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W3.pen) - 8, value: { z: 1.22, fx: 960, fy: 500 }, preset: "TACTILE_WEIGHT" },
@@ -48,6 +47,18 @@ export const S12FinerPen: React.FC = () => {
     { frame: L(W3.extreme) - 20, value: { z: 1.0, fx: 900, fy: 600 }, preset: "TACTILE_WEIGHT" },
     { frame: END - 60, value: { z: 1.3, fx: 620, fy: 700 }, preset: "TACTILE_WEIGHT" },
   ]);
+}
+
+export const S12FinerPen: React.FC<{ ext?: S12Ext }> = ({ ext }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const o = P3.S12.offset;
+  const L = (g: number) => g - o;
+  const t = frame;
+  const fade = ext?.fade ?? 0;
+
+  // ── camera ──
+  const cam = ext?.cam ?? s12Cam(frame, fps);
   const zoom = cam.z * (1 + 0.004 * breathe(frame, fps, 5, "s12"));
   const focus = { x: cam.fx, y: cam.fy };
 
@@ -139,12 +150,12 @@ export const S12FinerPen: React.FC = () => {
               </g>
             ) : null}
             {/* waves */}
-            <g opacity={duvIn * dimWaves}>
+            <g opacity={duvIn * dimWaves * (1 - fade)}>
               <WaveRibbon id="s12d" x0={ROW_D.x0} x1={ROW_D.x1} y={ROW_D.y} lambda={ROW_D.lambda} amp={ROW_D.amp} color={DUV} phase={dPhase} reach={duvIn} width={9} />
               <HBracket x0={SPAN.a} x1={SPAN.b} y={ROW_D.y - ROW_D.amp - 30} color="#3A34C8" label="193 nm" p={b193} size={48} />
               <text x={ROW_D.x0 - 20} y={ROW_D.y + 14} textAnchor="end" fontFamily={FONT} fontWeight={900} fontSize={40} fill="#8A86E8">DUV</text>
             </g>
-            <g opacity={dimWaves * 0.6 + 0.4}>
+            <g opacity={(dimWaves * 0.6 + 0.4) * (1 - fade)}>
               <WaveRibbon id="s12e" x0={ex0} x1={ROW_E.x1} y={ROW_E.y} lambda={ROW_E.lambda} amp={ROW_E.amp} color={EUV} phase={frame < FREEZE ? ePhaseFree : ePhase} reach={euvReach} width={4} />
               {bk !== undefined ? <HBracket x0={bk} x1={bk + ROW_E.lambda} y={ROW_E.y - ROW_E.amp - 26} color="#8A2AD8" label="13.5 nm" p={b13} size={46} /> : null}
             </g>
@@ -177,7 +188,8 @@ export const S12FinerPen: React.FC = () => {
               </g>
             ) : null}
           </svg>
-          {blaze > 0.02 ? <Flare x={tipX} y={ROW_E.y} color={EUV} size={1.1 * Math.min(1, blaze)} streak={1400} opacity={0.75 * Math.min(1, blaze)} /> : null}
+          {blaze > 0.02 ? <Flare x={tipX} y={ROW_E.y} color={EUV} size={1.1 * Math.min(1, blaze)} streak={1400} opacity={0.75 * Math.min(1, blaze) * (1 - 0.7 * fade)} /> : null}
+          {ext?.world}
           <Motes seed="s12m" n={34} color="#FFE6B8" t={t} area={{ x: 0, y: 0, w: 1920, h: 1080 }} size={2.2} opacity={0.35} />
         </FocusLayer>
       </DepthLayer>
@@ -187,12 +199,13 @@ export const S12FinerPen: React.FC = () => {
             14× shorter
           </Pill>
         ) : null}
-        {title.opacity > 0.01 ? (
-          <div style={{ position: "absolute", left: 0, right: 0, top: 120, textAlign: "center", opacity: title.opacity, transform: `translate(${title.x}px, ${title.y}px) scale(${title.scale})` }}>
+        {title.opacity * (1 - fade) > 0.01 ? (
+          <div style={{ position: "absolute", left: 0, right: 0, top: 120, textAlign: "center", opacity: title.opacity * (1 - fade), transform: `translate(${title.x}px, ${title.y}px) scale(${title.scale})` }}>
             <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 112, letterSpacing: 6, color: "#FFFFFF", textShadow: `0 0 40px ${EUV}, 0 0 90px ${EUV}, 0 6px 0 #3A0E6A` }}>EXTREME ULTRAVIOLET</div>
             <div style={{ display: "inline-block", fontFamily: FONT, fontWeight: 900, fontSize: 46, letterSpacing: 10, color: "#F3E2FF", marginTop: 10, padding: "6px 30px", borderRadius: 999, background: "rgba(36,10,60,0.85)", boxShadow: `0 0 30px ${EUV}` }}>EUV · 13.5 nm</div>
           </div>
         ) : null}
+        {ext?.screen}
         <Grade shadows="#140A20" highlights="#FFE6C8" strength={0.35} />
       </DepthLayer>
     </TactileStage>
