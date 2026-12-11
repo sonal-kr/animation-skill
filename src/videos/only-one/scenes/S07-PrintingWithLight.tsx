@@ -77,12 +77,12 @@ export const S07PrintingWithLight: React.FC = () => {
   const cam = springTrack(frame, fps, [
     { frame: 0, value: { z: 1.0, fy: 540 } },
     { frame: L(W2.use) - 10, value: { z: 1.0, fy: 520 }, preset: "TACTILE_WEIGHT" },
-    { frame: ON - 14, value: { z: 1.32, fy: 330 }, preset: "TACTILE_WEIGHT" },
-    { frame: L(W2.shrink) - 8, value: { z: 1.18, fy: 470 }, preset: "TACTILE_WEIGHT" },
-    { frame: L(W2.project) - 6, value: { z: 1.12, fy: 700 }, preset: "TACTILE_WEIGHT" },
-    { frame: L(W2.where) - 10, value: { z: 2.0, fy: 860 }, preset: "TACTILE_WEIGHT" },
-    { frame: L(W2.wash) - 14, value: { z: 1.5, fy: 840 }, preset: "TACTILE_WEIGHT" },
-    { frame: REP0 + 20, value: { z: 2.75, fy: 860 }, preset: "TACTILE_WEIGHT" },
+    { frame: ON - 14, value: { z: 1.3, fy: 340 }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W2.shrink) - 8, value: { z: 1.15, fy: 500 }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W2.project) - 6, value: { z: 1.08, fy: 720 }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W2.where) - 10, value: { z: 2.5, fy: 900 }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W2.wash) - 14, value: { z: 1.55, fy: 880 }, preset: "TACTILE_WEIGHT" },
+    { frame: REP0 + 20, value: { z: 3.0, fy: 900 }, preset: "TACTILE_WEIGHT" },
   ]);
   const zoom = cam.z * (1 + 0.003 * breathe(frame, fps, 4, "s07"));
   const focus = { x: 960, y: cam.fy };

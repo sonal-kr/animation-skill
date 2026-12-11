@@ -23,7 +23,7 @@ import { P2, W2 } from "../cues";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const FLOOR = 900;
 const VP = { x: 1180, y: 470 };
-const RECT = { x: 1250, y: 250, w: 620, h: 620 * (1080 / 1920) };
+const RECT = { x: 1210, y: 232, w: 690, h: 690 * (1080 / 1920) };
 const RC = { x: RECT.x + RECT.w / 2, y: RECT.y + RECT.h / 2 };
 const HER = { x: 1100, y: 1010, h: 560 };
 const MACH = { x: -430, s: 0.95 };
@@ -52,18 +52,18 @@ export const S08FancySlideProjector: React.FC = () => {
 
   // her
   const drive = useCharacterDrive("viewer", [
-    { frame: 0, pose: { lean: 2, headTilt: 6, headTurn: 0.3, brow: 0.4, browAngle: 0.1, eyeOpen: 1.05, smile: 0.45, armL: 34, foreL: 100, armR: 40, foreR: 92 } },
-    { frame: L(W2.herSo) - 6, pose: { lean: 4, headTilt: 8, headTurn: 0.35, brow: 0.7, browAngle: 0.25, eyeOpen: 1.15, smile: 0.5, armL: 36, foreL: 100, armR: 42, foreR: 92 } },
-    { frame: L(W2.herFancy) - 4, pose: { lean: 6, headTilt: 10, headTurn: 0.35, brow: 0.9, browAngle: 0.3, eyeOpen: 1.2, smile: 0.7, armL: 52, foreL: 96, armR: 58, foreR: 88 } },
-    { frame: L(W2.herEnd) + 4, pose: { lean: 3, headTilt: 12, headTurn: 0.3, brow: 0.8, browAngle: 0.35, eyeOpen: 1.15, smile: 0.6, armL: 40, foreL: 100, armR: 46, foreR: 92 } },
-    { frame: L(W2.basically) + 4, pose: { lean: 1, headTilt: -4, headTurn: 0.3, brow: 0.5, browAngle: -0.1, eyeOpen: 1.0, smile: 0.85, armL: 36, foreL: 100, armR: 42, foreR: 92 } },
-    { frame: L(W2.few) - 6, pose: { lean: -3, headTilt: -6, headTurn: -0.4, brow: 1, browAngle: 0.45, eyeOpen: 1.32, smile: 0.1, jaw: 0.25, armL: 30, foreL: 104, armR: 34, foreR: 96, shrug: 0.3 } },
+    { frame: 0, pose: { lean: 2, headTilt: 6, headTurn: 0.3, brow: 0.4, browAngle: 0.1, eyeOpen: 1.05, smile: 0.45, armL: 14, foreL: 124, armR: 18, foreR: 118 } },
+    { frame: L(W2.herSo) - 6, pose: { lean: 4, headTilt: 8, headTurn: 0.35, brow: 0.7, browAngle: 0.25, eyeOpen: 1.15, smile: 0.5, armL: 14, foreL: 124, armR: 18, foreR: 118 } },
+    { frame: L(W2.herFancy) - 4, pose: { lean: 6, headTilt: 10, headTurn: 0.35, brow: 0.9, browAngle: 0.3, eyeOpen: 1.2, smile: 0.7, armL: 26, foreL: 120, armR: 30, foreR: 114 } },
+    { frame: L(W2.herEnd) + 4, pose: { lean: 3, headTilt: 12, headTurn: 0.3, brow: 0.8, browAngle: 0.35, eyeOpen: 1.15, smile: 0.6, armL: 16, foreL: 124, armR: 20, foreR: 118 } },
+    { frame: L(W2.basically) + 4, pose: { lean: 1, headTilt: -4, headTurn: 0.3, brow: 0.5, browAngle: -0.1, eyeOpen: 1.0, smile: 0.85, armL: 14, foreL: 124, armR: 18, foreR: 118 } },
+    { frame: L(W2.few) - 6, pose: { lean: -3, headTilt: -6, headTurn: -0.4, brow: 1, browAngle: 0.45, eyeOpen: 1.32, smile: 0.1, jaw: 0.25, armL: 12, foreL: 126, armR: 16, foreR: 120, shrug: 0.3 } },
   ], o);
   const pts = joints(drive.pose, HER.x, HER.y, HER.h);
   const hands = { x: (pts.handL.x + pts.handR.x) / 2, y: (pts.handL.y + pts.handR.y) / 2 };
   const projS = HER.h / 900;
-  const projAt = { x: hands.x + 18 * projS, y: hands.y - 6 * projS };
-  const projRot = -7 + (drive.pose.armR - 42) * -0.12;
+  const projAt = { x: hands.x + 30 * projS, y: hands.y - 30 * projS };
+  const projRot = -6 - (drive.pose.armR - 18) * 0.25;
   const a = (projRot * Math.PI) / 180;
   const tip = { x: projAt.x + (PROJ_LENS_TIP.x * Math.cos(a) - PROJ_LENS_TIP.y * Math.sin(a)) * projS, y: projAt.y + (PROJ_LENS_TIP.x * Math.sin(a) + PROJ_LENS_TIP.y * Math.cos(a)) * projS };
   const flickerLamp = 0.92 + 0.08 * Math.sin(t * 1.7) * Math.sin(t * 0.43);
@@ -78,10 +78,11 @@ export const S08FancySlideProjector: React.FC = () => {
       <DepthLayer depth="farSky">
         <FocusLayer zoom={zoom} focus={focus} carry={cam.c} to={to} p={1}>
           <BayRoom vp={VP} floorY={FLOOR} id="s08bay" />
-          {/* the projected slide on the wall */}
+          {/* the projected slide on the wall (a dark matte service panel makes it read) */}
+          <div style={{ position: "absolute", left: RECT.x - 40, top: RECT.y - 34, width: RECT.w + 80, height: RECT.h + 68, borderRadius: 10, background: "linear-gradient(180deg, #3A2414, #241408)", boxShadow: "inset 0 0 0 4px #6A4220, 0 10px 30px rgba(40,16,4,0.5)" }} />
           <div style={{ position: "absolute", left: RECT.x, top: RECT.y, width: RECT.w, height: RECT.h, background: `rgba(0,0,0,${1 - proj})` }} />
           <div style={{ position: "absolute", left: RECT.x, top: RECT.y, width: RECT.w, height: RECT.h, overflow: "hidden", mixBlendMode: "screen", borderRadius: 6 * proj }}>
-            <div style={{ width: 1920, height: 1080, transform: `scale(${RECT.w / 1920})`, transformOrigin: "0 0", filter: proj > 0 ? `sepia(${0.25 * proj}) blur(${1.2 * proj}px)` : undefined, opacity: 1 - proj * (1 - flickerLamp) }}>
+            <div style={{ width: 1920, height: 1080, transform: `scale(${RECT.w / 1920})`, transformOrigin: "0 0", filter: proj > 0 ? `sepia(${0.25 * proj}) blur(${0.8 * proj}px)` : undefined, opacity: 1 - proj * (1 - flickerLamp) }}>
               <SlideWorld frame={frame} fps={fps} L={L} />
             </div>
             <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 75% 75% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)", opacity: proj }} />

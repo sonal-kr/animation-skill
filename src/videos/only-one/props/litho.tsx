@@ -29,11 +29,11 @@ export const PatternShapes: React.FC<{ fill: string; opacity?: number; grow?: nu
 // ── geometry of the bench ──
 export const LAMP = { y0: -60, y1: 120, w: 300, ap: 220 };
 /** stencil plate: affine parallelogram (unit 1000 → screen) */
-export const MASK = { x: 720, y: 226, w: 460, h: 48, skew: -24 };
+export const MASK = { x: 730, y: 214, w: 460, h: 84, skew: -30 };
 export const maskMatrix = `matrix(${MASK.w / 1000} 0 ${MASK.skew / 1000} ${MASK.h / 1000} ${MASK.x} ${MASK.y})`;
 export const maskPt = (u: number, v: number) => ({ x: MASK.x + (u * MASK.w) / 1000 + (v * MASK.skew) / 1000, y: MASK.y + (v * MASK.h) / 1000 });
-export const LENS = { top: 340, bot: 610, rTop: 230, rBot: 118 };
-export const WAFER = { cx: 960, cy: 860, rx: 520, ry: 190 };
+export const LENS = { top: 372, bot: 630, rTop: 230, rBot: 118 };
+export const WAFER = { cx: 960, cy: 900, rx: 540, ry: 245 };
 export const DIE = 0.24;
 
 /** wafer-plane (u,v ∈ −1..1) → screen */
@@ -107,7 +107,7 @@ export const StencilHolder: React.FC<{ front: boolean }> = ({ front }) =>
 export const LensBarrel: React.FC<{ glow: number }> = ({ glow }) => {
   const { top, bot, rTop, rBot } = LENS;
   const lerpR = (y: number) => rTop + ((y - top) / (bot - top)) * (rBot - rTop);
-  const elems = [380, 448, 516, 578];
+  const elems = [410, 474, 538, 598];
   return (
     <svg width={1920} height={1080} style={SVG}>
       <defs>

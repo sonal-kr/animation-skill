@@ -196,7 +196,7 @@ export const StickyNote: React.FC<{ text: string; p: number }> = ({ text, p }) =
     <rect x={-85} y={-75} width={170} height={150} fill="#000" opacity={0.3} transform="translate(6 10)" />
     <rect x={-85} y={-75} width={170} height={150} fill="#FFE45C" />
     <rect x={-85} y={-75} width={170} height={26} fill="#F2D23E" />
-    <text x={0} y={26} textAnchor="middle" fontFamily="'Comic Sans MS', 'Marker Felt', cursive" fontWeight={700} fontSize={64} fill="#C8141E" style={{ clipPath: `inset(0 ${(1 - p) * 100}% 0 0)` }}>{text}</text>
+    <text x={0} y={26} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontStyle="italic" fontSize={62} transform="rotate(-6)" fill="#C8141E" style={{ clipPath: `inset(0 ${(1 - p) * 100}% 0 0)` }}>{text}</text>
   </g>
 );
 
