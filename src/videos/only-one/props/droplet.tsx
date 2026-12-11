@@ -29,7 +29,9 @@ export const TinDroplet: React.FC<{
   rim?: string; // environment light colour
   env?: { sky: string; ground: string };
   t?: number;
-}> = ({ id, x, y, r, squash = 0, plasma = 0, face = {}, rim = "#FF3A4A", env = { sky: "#3A3C66", ground: "#0C0A1C" }, t = 0 }) => {
+  /** 0..1: how dark it is around her (the body falls into shadow, eyes + rim stay) */
+  dark?: number;
+}> = ({ id, x, y, r, squash = 0, plasma = 0, face = {}, rim = "#FF3A4A", env = { sky: "#3A3C66", ground: "#0C0A1C" }, t = 0, dark = 0 }) => {
   const sx = 1 + 0.75 * squash;
   const sy = 1 - 0.58 * squash;
   const rx = r * sx, ry = r * sy;
