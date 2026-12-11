@@ -12,11 +12,11 @@ import { Bokeh, Grade, Flare, SVG, Motes } from "../props/cine";
 const NODES = Array.from({ length: 26 }, (_, i) => ({ x: rand(`cl-x${i}`, 60, 1860), y: rand(`cl-y${i}`, 60, 440) }));
 
 export const FrameClosing: React.FC<{ t: number }> = ({ t }) => {
-  const keys = [{ frame: 0, pose: { lean: -3, headTilt: 10, headTurn: -0.35, brow: 0.5, browAngle: 0.2, eyeOpen: 0.95, smile: 0.75, armL: 8, foreL: 8, armR: 34, foreR: 112 } }];
+  const keys = [{ frame: 0, pose: { lean: 2, headTilt: 12, headTurn: -0.2, brow: 0.45, browAngle: 0.25, eyeOpen: 0.85, smile: 0.7, armL: 26, foreL: 122, armR: 26, foreR: 122, shrug: 0.2 } }];
   const drive = useCharacterDrive("viewer", keys, 0);
-  const X = 1380, Y = 1130, Hh = 900;
+  const X = 1290, Y = 1760, Hh = 1500;
   const pts = joints(drive.pose, X, Y, Hh);
-  const hand = pts.handR;
+  const hand = { x: (pts.handL.x + pts.handR.x) / 2, y: (pts.handL.y + pts.handR.y) / 2 };
   return (
     <TactileStage mode="dayBloom" baseColor="#1A0A3A" palette={{ shadow: "#12062A", accents: ["#B46BFF", "#FFB45A", "#FF6AA8"] }} vignette={0.5} grain={0.05}>
       <DepthLayer depth="farSky">
@@ -25,7 +25,7 @@ export const FrameClosing: React.FC<{ t: number }> = ({ t }) => {
         <svg width={1920} height={1080} style={{ ...SVG, mixBlendMode: "screen" }}>
           {NODES.map((a, i) => {
             const b = NODES[(i * 7 + 3) % NODES.length];
-            const mx = (a.x + b.x) / 2, my = Math.min(a.y, b.y) - 120;
+            const mx = (a.x + b.x) / 2, my = Math.min(a.y, b.y) - Math.abs(a.x - b.x) * 0.28;
             return <path key={i} d={`M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`} stroke="#FFE6F4" strokeWidth={2} fill="none" opacity={0.28} />;
           })}
           {NODES.map((n, i) => <circle key={i} cx={n.x} cy={n.y} r={i % 5 === 0 ? 7 : 4} fill={i % 5 === 0 ? "#FF6A6A" : "#FFF6E0"} opacity={0.9} />)}
@@ -55,16 +55,16 @@ export const FrameClosing: React.FC<{ t: number }> = ({ t }) => {
         </svg>
       </DepthLayer>
       <DepthLayer depth="subject">
-        <ExperiencerCharacter id="viewer" x={X} y={Y} height={Hh} look={LEAD} rim="#FFB45A" drive={drive} lookAt={{ x: -0.55, y: 0.35 }} />
+        <ExperiencerCharacter id="viewer" x={X} y={Y} height={Hh} look={LEAD} rim="#FFB45A" drive={drive} lookAt={{ x: -0.1, y: 0.75 }} />
         {/* violet light from the droplet on her face */}
         <div style={{ position: "absolute", left: hand.x - 260, top: hand.y - 380, width: 520, height: 520, borderRadius: "50%", background: "radial-gradient(circle, rgba(199,123,255,0.45), rgba(199,123,255,0) 65%)", mixBlendMode: "screen" }} />
         <svg width={1920} height={1080} style={SVG}>
-          <TinDroplet id="firefly" x={hand.x - 6} y={hand.y - 46} r={20} plasma={1} face={{ eyeOpen: 1, smile: 0.6, brow: 0.6 }} t={t} />
+          <TinDroplet id="firefly" x={hand.x} y={hand.y - 70} r={30} plasma={1} face={{ eyeOpen: 1, smile: 0.6, brow: 0.6 }} t={t} />
         </svg>
         <Motes seed="cl" n={40} color="#FFE6F4" t={t} area={{ x: hand.x - 300, y: hand.y - 400, w: 600, h: 500 }} size={2.4} opacity={0.6} />
       </DepthLayer>
       <DepthLayer depth="foreground">
-        <Flare x={hand.x - 6} y={hand.y - 46} color="#C77BFF" size={0.8} streak={900} opacity={0.8} />
+        <Flare x={hand.x} y={hand.y - 70} color="#C77BFF" size={0.9} streak={0} opacity={0.8} line={false} ghosts={false} />
         <Grade shadows="#2A0650" highlights="#FFE6C8" strength={0.45} />
       </DepthLayer>
     </TactileStage>

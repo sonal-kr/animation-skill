@@ -16,19 +16,19 @@ export const FrameMirror: React.FC<{ t: number }> = () => {
   const P = (a: number, dy = 0) => ({ x: CX + Math.cos(a) * RX, y: CY + Math.sin(a) * RY + dy });
   const p0 = P(a0), p1 = P(a1);
   const top = `M ${CX} ${CY} L ${p1.x} ${p1.y} A ${RX} ${RY} 0 1 1 ${p0.x} ${p0.y} Z`;
-  const layers = 34;
+  const layers = 40;
+  const LH = 0.62;
   return (
     <TactileStage mode="labViolet" baseColor="#0A1430" palette={{ shadow: "#050A1C", accents: ["#B46BFF", "#5BE0FF", "#FFE36A"] }} vignette={0.5} grain={0.05}>
       <DepthLayer depth="farSky">
         <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 60% at 50% 35%, #2A4A8A 0%, #142A5A 45%, #0A1430 100%)" }} />
-        {/* caustic ripples on the back wall */}
-        <svg width={1920} height={1080} style={{ ...SVG, mixBlendMode: "screen" }}>
-          {Array.from({ length: 22 }, (_, i) => {
-            const x = rand(`ca-x${i}`, 200, 1720), y = rand(`ca-y${i}`, 60, 360);
-            const r = rand(`ca-r${i}`, 30, 90);
-            return <path key={i} d={`M ${x - r} ${y} Q ${x - r * 0.3} ${y - r * 0.5} ${x} ${y - r * 0.1} T ${x + r} ${y}`} stroke="#9FD8FF" strokeWidth={rand(`ca-w${i}`, 2, 6)} fill="none" opacity={rand(`ca-o${i}`, 0.15, 0.45)} />;
+        {/* caustic dapples on the back wall (light bounced off the mirror) */}
+        <AbsoluteFill style={{ filter: "blur(10px)", mixBlendMode: "screen" }}>
+          {Array.from({ length: 40 }, (_, i) => {
+            const x = rand(`ca-x${i}`, 120, 1800), y = rand(`ca-y${i}`, 40, 420), w = rand(`ca-w${i}`, 40, 140), h = w * rand(`ca-h${i}`, 0.3, 0.6);
+            return <div key={i} style={{ position: "absolute", left: x - w / 2, top: y - h / 2, width: w, height: h, borderRadius: "50%", transform: `rotate(${rand(`ca-r${i}`, -30, 30)}deg)`, border: "6px solid rgba(160,215,255,0.35)" }} />;
           })}
-        </svg>
+        </AbsoluteFill>
         <Bokeh seed="mir-bg" n={18} colors={["#5BE0FF", "#B46BFF"]} rMin={8} rMax={24} area={{ x: 0, y: 40, w: 1920, h: 420 }} opacity={0.3} blur={4} />
       </DepthLayer>
       <DepthLayer depth="background">
@@ -65,17 +65,17 @@ export const FrameMirror: React.FC<{ t: number }> = () => {
           </defs>
           {/* outer wall (back arc visible on the far side) */}
           <path d={`M ${CX - RX} ${CY} A ${RX} ${RY} 0 0 0 ${p0.x} ${p0.y} L ${p0.x} ${p0.y + H} A ${RX} ${RY} 0 0 1 ${CX - RX} ${CY + H} Z`} fill="url(#mir-side)" />
-          <path d={`M ${p1.x} ${p1.y} A ${RX} ${RY} 0 0 0 ${CX - RX} ${CY} L ${CX - RX} ${CY + H} A ${RX} ${RY} 0 0 1 ${p1.x} ${p1.y + H} Z`} fill="url(#mir-side)" opacity={0.0} />
+          <path d={`M ${CX - RX + 30} ${CY + 30} A ${RX} ${RY} 0 0 0 ${p0.x - 40} ${p0.y + 40}`} stroke="#FFFFFF" strokeOpacity={0.25} strokeWidth={10} fill="none" />
           {/* the two cut faces with the multilayer stripes */}
           {[{ a: a0, p: p0 }, { a: a1, p: p1 }].map(({ p }, k) => (
             <g key={k}>
               <path d={`M ${CX} ${CY} L ${p.x} ${p.y} L ${p.x} ${p.y + H} L ${CX} ${CY + H} Z`} fill={k ? "#2A3260" : "#3A4478"} />
               {Array.from({ length: layers }, (_, i) => {
-                const y0 = (i / layers) * H * 0.42;
-                return <path key={i} d={`M ${CX} ${CY + y0} L ${p.x} ${p.y + y0}`} stroke={i % 2 ? "#D6E0F6" : "#2A3058"} strokeWidth={(H * 0.42) / layers + 0.4} opacity={0.95} />;
+                const y0 = ((i + 0.5) / layers) * H * LH;
+                return <path key={i} d={`M ${CX} ${CY + y0} L ${p.x} ${p.y + y0}`} stroke={i % 2 ? "#E2EAFF" : "#25286A"} strokeWidth={(H * LH) / layers + 0.5} opacity={1} />;
               })}
-              <path d={`M ${CX} ${CY} L ${p.x} ${p.y} L ${p.x} ${p.y + H * 0.42} L ${CX} ${CY + H * 0.42} Z`} fill="url(#mir-irid)" style={{ mixBlendMode: "screen" }} />
-              <path d={`M ${CX} ${CY + H * 0.42} L ${p.x} ${p.y + H * 0.42} L ${p.x} ${p.y + H} L ${CX} ${CY + H} Z`} fill={k ? "#4A5078" : "#5A6290"} />
+              <path d={`M ${CX} ${CY} L ${p.x} ${p.y} L ${p.x} ${p.y + H * LH} L ${CX} ${CY + H * LH} Z`} fill="url(#mir-irid)" style={{ mixBlendMode: "screen" }} />
+              <path d={`M ${CX} ${CY + H * LH} L ${p.x} ${p.y + H * LH} L ${p.x} ${p.y + H} L ${CX} ${CY + H} Z`} fill={k ? "#4A5078" : "#5A6290"} />
             </g>
           ))}
           {/* chrome top with the wedge missing */}

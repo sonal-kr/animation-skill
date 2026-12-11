@@ -34,7 +34,7 @@ const City: React.FC = () => (
       );
     })}
     {/* the row under the blood cell: switches lit gold edge to edge */}
-    {Array.from({ length: 26 }, (_, c) => <rect key={c} x={c * 100 + 14} y={7 * 106 + 30} width={72} height={30} rx={8} fill="#FFE36A" />)}
+    {Array.from({ length: 26 }, (_, c) => <rect key={c} x={c * 100 + 14} y={6 * 106 + 30} width={72} height={30} rx={8} fill="#FFE36A" />)}
   </svg>
 );
 
