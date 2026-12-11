@@ -24,6 +24,12 @@ export const RING_PATH = ellipsePath(RING.cx, RING.cy, RING.R, RING.R * SQ);
 const BEAMLINES = 12;
 export const beamAngle = (k: number) => (k / BEAMLINES) * Math.PI * 2 + 0.18;
 
+/** ground in perspective (for the land around the ring): depth d (≈2 near … 60 far), lateral u */
+const HZ = 270;
+const gy = (d: number) => HZ + 2000 / d;
+const gx = (u: number, d: number) => 960 + (u * 2000) / d;
+const FIELD = ["#3E5A3A", "#4A5E34", "#6A6238", "#3A4A44", "#4E4038", "#36503E", "#58663A", "#2E4434"];
+
 export const DuskLand: React.FC<{ t: number }> = ({ t }) => (
   <svg width={1920} height={1080} style={SVG}>
     <defs>
@@ -39,6 +45,10 @@ export const DuskLand: React.FC<{ t: number }> = ({ t }) => (
         <stop offset="0.5" stopColor="#263040" />
         <stop offset="1" stopColor="#141C28" />
       </linearGradient>
+      <linearGradient id="dl-haze" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#B86A7A" stopOpacity="0.55" />
+        <stop offset="1" stopColor="#B86A7A" stopOpacity="0" />
+      </linearGradient>
       <radialGradient id="dl-sun" cx="0.5" cy="0.5" r="0.5">
         <stop offset="0" stopColor="#FFE6B0" stopOpacity="0.95" />
         <stop offset="0.25" stopColor="#FFB070" stopOpacity="0.5" />
@@ -53,24 +63,29 @@ export const DuskLand: React.FC<{ t: number }> = ({ t }) => (
       <circle key={i} cx={rand(`dlt${i}`, -300, 2200)} cy={rand(`dlty${i}`, 246, 276)} r={rand(`dltr${i}`, 1.2, 2.6)} fill={i % 4 ? "#FFD68A" : "#FFFFFF"} opacity={0.5 + 0.4 * Math.sin(t * 0.07 + i)} />
     ))}
     <rect x={-400} y={270} width={2720} height={1100} fill="url(#dl-land)" />
-    {/* field patchwork */}
-    {Array.from({ length: 7 }, (_, j) =>
-      Array.from({ length: 9 }, (_, i) => {
-        const u0 = -1500 + i * 360 + (j % 2) * 120, v0 = -820 + j * 300;
-        const c = ["#2E4038", "#3A4630", "#2A3644", "#36303E", "#2C3A30"][(i * 3 + j) % 5];
-        const a = P(u0, v0), b = P(u0 + 340, v0), c2 = P(u0 + 340, v0 + 280), d = P(u0, v0 + 280);
-        if (a.y < 270) return null;
-        return <path key={`${i}-${j}`} d={`M ${a.x} ${a.y} L ${b.x} ${b.y} L ${c2.x} ${c2.y} L ${d.x} ${d.y} Z`} fill={c} opacity={0.55} stroke="#1A2230" strokeWidth={3} />;
-      })
-    )}
-    {/* roads */}
-    <path d={`M -400 ${RING.cy + 330} L 2320 ${RING.cy + 250}`} stroke="#4A4A5E" strokeWidth={22} />
-    <path d={`M -400 ${RING.cy + 330} L 2320 ${RING.cy + 250}`} stroke="#FFD68A" strokeWidth={2} strokeDasharray="20 24" opacity={0.5} />
-    <path d={`M 1720 280 L 1500 1100`} stroke="#4A4A5E" strokeWidth={16} />
-    {Array.from({ length: 14 }, (_, i) => {
-      const x = -300 + i * 190, y = RING.cy + 330 - (i * 190 + 100) * (80 / 2720) - 22;
-      return <circle key={i} cx={x} cy={y} r={5} fill="#FFE0A0" opacity={0.85} style={{ filter: "blur(1px)" }} />;
+    {/* field patchwork in perspective: rows thin out toward the horizon, hedgerows between them */}
+    {Array.from({ length: 16 }, (_, j) => {
+      const d0 = 2.4 * Math.pow(1.24, j), d1 = d0 * 1.24;
+      const y0 = gy(d1), y1 = gy(d0);
+      let u = -9 - rand(`dlu${j}`, 0, 3);
+      const cells: React.ReactNode[] = [];
+      for (let i = 0; u < 9 && i < 40; i++) {
+        const w = rand(`dlw${j}_${i}`, 1.2, 3.4);
+        const c = FIELD[Math.floor(rand(`dlc${j}_${i}`, 0, FIELD.length))];
+        const pts = [gx(u, d1), y0, gx(u + w, d1), y0, gx(u + w, d0), y1, gx(u, d0), y1];
+        cells.push(<path key={i} d={`M ${pts[0]} ${pts[1]} L ${pts[2]} ${pts[3]} L ${pts[4]} ${pts[5]} L ${pts[6]} ${pts[7]} Z`} fill={c} stroke="#1A241E" strokeWidth={Math.max(0.6, 6 / d0)} strokeOpacity={0.8} />);
+        // crop rows on some fields
+        if (rand(`dlr${j}_${i}`) > 0.55 && d0 < 9)
+          for (let k = 1; k < 6; k++) {
+            const uu = u + (w * k) / 6;
+            cells.push(<line key={`${i}r${k}`} x1={gx(uu, d1)} y1={y0} x2={gx(uu, d0)} y2={y1} stroke="#000000" strokeOpacity={0.12} strokeWidth={Math.max(0.5, 3 / d0)} />);
+          }
+        u += w;
+      }
+      return <g key={j} opacity={0.5 + 0.5 * Math.min(1, 6 / d0)}>{cells}</g>;
     })}
+    {/* haze toward the horizon */}
+    <rect x={-400} y={270} width={2720} height={160} fill="url(#dl-haze)" />
     {/* tree clumps */}
     {Array.from({ length: 46 }, (_, i) => {
       const u = rand(`dtu${i}`, -1300, 1300), v = rand(`dtv${i}`, -900, 1100);

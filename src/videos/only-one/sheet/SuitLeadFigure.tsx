@@ -8,7 +8,10 @@ export const SuitLeadFigure: React.FC<{ x: number; y: number; h: number; keys: P
   x, y, h, keys, lookAt, facing = 1, rim = "#C9A8FF", keyLight, offset = 0,
 }) => {
   const drive = useCharacterDrive("viewer", keys, offset);
-  const pts = joints(drive.pose, x, y, h);
+  const raw = joints(drive.pose, x, y, h);
+  // the rig mirrors the body around x when facing left; mirror the hood + gloves the same way
+  const mx = (p: { x: number; y: number }) => (facing === -1 ? { x: 2 * x - p.x, y: p.y } : p);
+  const pts = { ...raw, head: mx(raw.head), neck: mx(raw.neck), handL: mx(raw.handL), handR: mx(raw.handR), tilt: facing === -1 ? -raw.tilt : raw.tilt };
   return (
     <>
       <ExperiencerCharacter id="viewer" x={x} y={y} height={h} look={SUIT} rim={rim} drive={drive} lookAt={lookAt} facing={facing} timelineOffset={offset} />

@@ -85,7 +85,7 @@ export const S26ACleaningCrew: React.FC = () => {
   ];
   const lookAt = frame < L(W7.herSo) - 8 ? { x: -0.85, y: -0.1 } : frame < L(W7.herFactory) + 10 ? { x: -0.5, y: -0.1 } : { x: 0.05, y: 0 };
 
-  const cutStyle: React.CSSProperties = { position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transformOrigin: "0 0", transform: `translate(${210 - 80 * K}px, ${880 - 1030 * K}px) scale(${K})` };
+  const cutStyle: React.CSSProperties = { position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transformOrigin: "0 0", transform: `translate(${210 - 80 * K}px, ${880 - 1030 * K}px) scale(${K})`, clipPath: "inset(112px 72px 42px 72px round 44px)" };
 
   return (
     <TactileStage mode="dayBloom" baseColor="#141634" palette={{ shadow: "#14123A", accents: ["#B46BFF", "#7FE6FF", "#FFFFFF"] }} vignette={0.45} grain={0.05}>

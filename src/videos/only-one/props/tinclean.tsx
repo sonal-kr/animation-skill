@@ -162,8 +162,8 @@ export const H2Flow: React.FC<{ t: number; on: number }> = ({ t, on }) => {
 export const TinBubble: React.FC<{ x: number; y: number; r: number; p: number; dock: number; lift: number; carry: number; t: number; anchor: Pt; label: string }> = ({ x, y, r, p, dock, lift, carry, t, anchor, label }) => {
   if (p <= 0.01) return null;
   const s = Math.min(1.05, p);
-  const SN = 34, H = 15;
-  const mol = { x: carry * r * 1.5, y: 56 - lift * 120 + Math.sin(t * 0.09) * 6 * lift };
+  const SN = 44, H = 19;
+  const mol = { x: carry * r * 1.5, y: 50 - lift * 120 + Math.sin(t * 0.09) * 6 * lift };
   const SLOTS = [
     { x: -1, y: -1 }, { x: 1, y: -1 }, { x: -1.15, y: 0.55 }, { x: 1.15, y: 0.55 },
   ];
@@ -221,12 +221,12 @@ export const TinBubble: React.FC<{ x: number; y: number; r: number; p: number; d
               <g key={i}>
                 {k >= 1 ? <line x1={0} y1={0} x2={home.x} y2={home.y} stroke="#DDF8FF" strokeWidth={6} strokeOpacity={0.8} /> : null}
                 <circle cx={hx} cy={hy} r={H} fill="#9FE8FF" stroke="#E8FBFF" strokeWidth={2} />
-                <text x={hx} y={hy + 6} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={16} fill="#0E3A4A">H</text>
+                <text x={hx} y={hy + 6} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={19} fill="#0E3A4A">H</text>
               </g>
             );
           })}
           <circle r={SN} fill="url(#tb-sn)" stroke={lift > 0.3 ? "#CFF6FF" : "#3E4052"} strokeWidth={3} />
-          <text x={0} y={10} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={28} fill="#1A1C2E">Sn</text>
+          <text x={0} y={12} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={34} fill="#1A1C2E">Sn</text>
         </g>
         {carry > 0.02 ? (
           <path d={`M ${r * 0.1} ${-40} L ${r * 0.8} ${-40}`} stroke="#9FE8FF" strokeWidth={6} strokeLinecap="round" strokeDasharray="4 14" strokeDashoffset={-t * 3} opacity={Math.min(1, carry * 3)} />
