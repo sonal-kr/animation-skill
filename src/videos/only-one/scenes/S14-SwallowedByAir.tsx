@@ -20,15 +20,15 @@ import { PenClamp, DeskRuler, WaterGlass, TargetCard, DyingBeam, MoleculeBubble,
 import { P4, W4 } from "../cues";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const HER = { x: 600, y: 1600, h: 1350 };
+const HER = { x: 690, y: 1600, h: 1350 };
 const PEN_S = 0.45;
 const PEN_LEN = 540;
 const PEN_X = 700; // pen tail (world)
 const TIP = { x: PEN_X + PEN_LEN * PEN_S, y: 884 };
 const CLAMP = { x: PEN_X + 120, y: 946 };
 const CM = 34; // px per cm on the ruler
-const BEAM_LEN = 4.2 * CM;
-const GLASS_REST = 1215, GLASS_IN = 1052, GLASS_Y = 968;
+const BEAM_LEN = 3.2 * CM;
+const GLASS_REST = 1150, GLASS_IN = 1052, GLASS_Y = 968;
 
 type P = { x: number; y: number };
 
@@ -83,13 +83,13 @@ export const S14SwallowedByAir: React.FC = () => {
 
   // ── her ──
   const KEYS = [
-    { frame: 0, pose: { lean: 8, headTilt: 10, headTurn: 0.35, brow: 0.3, browAngle: 0, eyeOpen: 1.0, smile: 0.4, shrug: 0.05, crouch: 0 } },
-    { frame: CLICK + 10, pose: { lean: 10, headTilt: 12, headTurn: 0.4, brow: 0.45, browAngle: 0, eyeOpen: 1.05, smile: 0.35, shrug: 0.1 } },
-    { frame: L(W4.swallowed) - 4, pose: { lean: 12, headTilt: 14, headTurn: 0.45, brow: 0.65, browAngle: 0.45, eyeOpen: 1.12, smile: -0.1, shrug: 0.2 } },
-    { frame: L(W4.glass) - 20, pose: { lean: 15, headTilt: 14, headTurn: 0.45, brow: 0.5, browAngle: 0.3, eyeOpen: 1.05, smile: 0.05, shrug: 0.1 } },
-    { frame: L(W4.air) + 6, pose: { lean: 13, headTilt: 12, headTurn: 0.45, brow: 0.8, browAngle: 0.55, eyeOpen: 1.2, smile: -0.25, shrug: 0.25 } },
-    { frame: L(W4.herWait) - 6, pose: { lean: 9, headTilt: -4, headTurn: 0.1, brow: 1, browAngle: 0.5, eyeOpen: 1.3, smile: -0.2, shrug: 0.5 } },
-    { frame: L(W4.nope) + 4, pose: { lean: 2, headTilt: 12, headTurn: 0.15, brow: -0.1, browAngle: 0.85, eyeOpen: 0.72, smile: -0.45, shrug: 0.45 } },
+    { frame: 0, pose: { lean: 3, headTilt: 10, headTurn: 0.35, brow: 0.3, browAngle: 0, eyeOpen: 1.0, smile: 0.4, shrug: 0.05, crouch: 0 } },
+    { frame: CLICK + 10, pose: { lean: 4, headTilt: 12, headTurn: 0.4, brow: 0.45, browAngle: 0, eyeOpen: 1.05, smile: 0.35, shrug: 0.1 } },
+    { frame: L(W4.swallowed) - 4, pose: { lean: 5, headTilt: 14, headTurn: 0.45, brow: 0.65, browAngle: 0.45, eyeOpen: 1.12, smile: -0.1, shrug: 0.2 } },
+    { frame: L(W4.glass) - 20, pose: { lean: 7, headTilt: 14, headTurn: 0.45, brow: 0.5, browAngle: 0.3, eyeOpen: 1.05, smile: 0.05, shrug: 0.1 } },
+    { frame: L(W4.air) + 6, pose: { lean: 5, headTilt: 12, headTurn: 0.45, brow: 0.8, browAngle: 0.55, eyeOpen: 1.2, smile: -0.25, shrug: 0.25 } },
+    { frame: L(W4.herWait) - 6, pose: { lean: 4, headTilt: -4, headTurn: 0.1, brow: 1, browAngle: 0.5, eyeOpen: 1.3, smile: -0.2, shrug: 0.5 } },
+    { frame: L(W4.nope) + 4, pose: { lean: 0, headTilt: 12, headTurn: 0.15, brow: -0.1, browAngle: 0.85, eyeOpen: 0.72, smile: -0.45, shrug: 0.45 } },
   ];
   const driven = useCharacterDrive("viewer", KEYS, o);
   const base = driven.pose;
@@ -99,17 +99,17 @@ export const S14SwallowedByAir: React.FC = () => {
   // right hand (screen right): pen button → desk → glass → desk → wave through the air → desk
   const penBtn = { x: PEN_X + 20, y: TIP.y - 4 };
   const press = frame > CLICK - 3 && frame < CLICK + 5 ? 7 * Math.sin(((frame - CLICK + 3) / 8) * Math.PI) : 0;
-  const rest = { x: 935, y: 952 };
+  const rest = { x: 1000, y: 958 };
   const glassHand = { x: glassX + 52, y: GLASS_Y - 66 };
   const waveA = L(W4.herIt) - 8, waveB = L(W4.herEnd) + 6;
-  const wave = { x: 1135 + 55 * Math.sin((frame - waveA) * 0.42), y: 846 + 14 * Math.cos((frame - waveA) * 0.84) };
+  const wave = { x: 1080 + 42 * Math.sin((frame - waveA) * 0.42), y: 836 + 12 * Math.cos((frame - waveA) * 0.84) };
   const handKeys: { frame: number; value: P; preset?: "SNAPPY_POP" | "TACTILE_WEIGHT" }[] = [
     { frame: 0, value: penBtn },
     { frame: CLICK + 16, value: rest, preset: "TACTILE_WEIGHT" },
     { frame: L(W4.glass) - 36, value: { x: GLASS_REST + 52, y: GLASS_Y - 66 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W4.air) + 22, value: rest, preset: "TACTILE_WEIGHT" },
-    { frame: L(W4.herWait) - 4, value: { x: 1060, y: 830 }, preset: "SNAPPY_POP" },
-    { frame: waveB, value: { x: 1100, y: 850 }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W4.herWait) - 4, value: { x: 1050, y: 836 }, preset: "SNAPPY_POP" },
+    { frame: waveB, value: { x: 1070, y: 850 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W4.nope) + 2, value: { x: 960, y: 960 }, preset: "TACTILE_WEIGHT" },
   ];
   let handR = springTrack(frame, fps, handKeys);
@@ -120,7 +120,7 @@ export const S14SwallowedByAir: React.FC = () => {
     handR = { x: handR.x + (wave.x - handR.x) * k, y: handR.y + (wave.y - handR.y) * k };
   }
   if (frame < CLICK + 6) handR = { x: handR.x, y: handR.y + press };
-  const handL = { x: 470 + 4 * Math.sin(t * 0.03), y: 948 };
+  const handL = { x: 540 + 4 * Math.sin(t * 0.03), y: 950 };
   const ikR = reach(handR, 1, poseB);
   const ikL = reach(handL, -1, poseB);
   const pose = { ...poseB, armR: ikR.upper, foreR: ikR.fore, armL: ikL.upper, foreL: ikL.fore };
@@ -179,8 +179,8 @@ export const S14SwallowedByAir: React.FC = () => {
             {Array.from({ length: 14 }, (_, i) => <line key={i} x1={-300 + i * 190} y1={SHOP.deskY} x2={-700 + i * 260} y2={1500} stroke="#2A1408" strokeWidth={2} opacity={0.35} />)}
             <path d={`M -300 ${SHOP.deskY} L 2220 ${SHOP.deskY} L 2600 1500 L -700 1500 Z`} fill="url(#s14-pool)" />
             {/* the four-pass sheet from S11, pushed aside */}
-            <path d="M 260 900 L 560 900 L 540 1010 L 220 1010 Z" fill="#F6EEDC" opacity={0.9} />
-            {Array.from({ length: 8 }, (_, i) => <line key={i} x1={290 + i * 32} y1={915} x2={280 + i * 32} y2={995} stroke={["#24307A", "#1F6E7A", "#7A2A6A", "#2A6A3A"][i % 4]} strokeWidth={5} />)}
+            <path d="M 200 900 L 500 900 L 480 1010 L 160 1010 Z" fill="#F6EEDC" opacity={0.9} />
+            {Array.from({ length: 8 }, (_, i) => <line key={i} x1={230 + i * 32} y1={915} x2={220 + i * 32} y2={995} stroke={["#24307A", "#1F6E7A", "#7A2A6A", "#2A6A3A"][i % 4]} strokeWidth={5} />)}
             <TargetCard x={1640} y={952} />
             <DeskRuler x0={TIP.x} x1={TIP.x + 15 * CM} y={986} cm={CM} />
             <PenClamp x={CLAMP.x} y={CLAMP.y} span={160} h={44} />
@@ -189,8 +189,8 @@ export const S14SwallowedByAir: React.FC = () => {
             </g>
             <WaterGlass x={glassX} y={GLASS_Y} heat={heat} />
             <DyingBeam id="s14b" x0={TIP.x + 2} y={TIP.y} len={BEAM_LEN} on={on} stopAt={stopAt} t={t} />
-            <Nope x={GLASS_IN - 10} y={TIP.y - 150} p={nGlass * nGlassOut} text="glass" size={46} />
-            <Nope x={TIP.x + BEAM_LEN * 0.55} y={TIP.y - 76} p={nAir * nAirOut} text="air" size={46} />
+            <Nope x={GLASS_IN + 80} y={TIP.y - 40} p={nGlass * nGlassOut} text="glass" size={46} />
+            <Nope x={TIP.x + BEAM_LEN + 40} y={TIP.y - 40} p={nAir * nAirOut} text="air" size={46} />
             <g opacity={fewOut}>
               <HBracket x0={TIP.x} x1={TIP.x + BEAM_LEN} y={TIP.y + 58} color="#B8303A" label="a few cm" p={few} size={30} />
             </g>

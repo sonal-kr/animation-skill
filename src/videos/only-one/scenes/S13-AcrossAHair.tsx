@@ -126,12 +126,12 @@ export const S13AcrossAHair: React.FC = () => {
             const y = bandY - bandH / 2 + u * bandH;
             return (
               <g key={i}>
-                <rect x={-R - 40} y={y - 0.22} width={(2 * R + 80) * k} height={0.44} fill={glowAll > 0.01 ? "#E9C4FF" : EUV} opacity={0.95} />
+                <rect x={-R - 40} y={y - 0.13} width={(2 * R + 80) * k} height={0.26} fill={glowAll > 0.01 ? "#F2DCFF" : "#C98BFF"} opacity={0.82} />
               </g>
             );
           })
         : null}
-      {glowAll > 0.01 ? <rect x={-R - 40} y={bandY - bandH / 2} width={2 * R + 80} height={bandH} fill={EUV} opacity={0.18 * Math.min(1, glowAll)} style={{ mixBlendMode: "screen" }} /> : null}
+      {glowAll > 0.01 ? <rect x={-R - 40} y={bandY - bandH / 2} width={2 * R + 80} height={bandH} fill={EUV} opacity={0.08 * Math.min(1, glowAll)} style={{ mixBlendMode: "screen" }} /> : null}
       {bracket > 0.01 ? (
         <g opacity={Math.min(1, bracket * 2)}>
           <path d={`M ${-R * 0.34 - 3} ${bandY - bandH / 2} L ${-R * 0.34} ${bandY - bandH / 2} L ${-R * 0.34} ${bandY + bandH / 2} L ${-R * 0.34 - 3} ${bandY + bandH / 2}`} fill="none" stroke="#FFE36A" strokeWidth={0.9} strokeLinejoin="round" />

@@ -213,9 +213,10 @@ export const DyingBeam: React.FC<{ id: string; x0: number; y: number; len: numbe
           <stop offset="1" stopColor={EUV} stopOpacity={0} />
         </linearGradient>
       </defs>
-      <rect x={x0} y={y - 16} width={reach} height={32} fill={`url(#${id}-g)`} style={{ filter: "blur(9px)" }} />
-      <rect x={x0} y={y - 4} width={reach} height={8} rx={4} fill={`url(#${id}-g)`} />
-      <rect x={x0} y={y - 1.2} width={reach * 0.7} height={2.4} fill="#FFFFFF" opacity={0.8} />
+      <circle cx={x0} cy={y} r={40} fill={EUV} opacity={0.35 * on} style={{ filter: "blur(12px)" }} />
+      <rect x={x0} y={y - 26} width={reach} height={52} fill={`url(#${id}-g)`} style={{ filter: "blur(12px)" }} />
+      <rect x={x0} y={y - 7} width={reach} height={14} rx={7} fill={`url(#${id}-g)`} />
+      <rect x={x0} y={y - 2} width={reach * 0.65} height={4} rx={2} fill="#FFFFFF" opacity={0.9} />
       {/* sparks where the air eats it */}
       {Array.from({ length: 9 }, (_, i) => {
         const ph = (t * 0.9 + i * 7.3) % 12;

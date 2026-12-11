@@ -160,7 +160,7 @@ export const S15OnlyMirrors: React.FC = () => {
         <Pill frame={frame} fps={fps} at={L(W4.vacuum) - 2} out={L(W4.no) - 8} x={960} y={90} size={56} color="#BFE4FF" bg="rgba(8,12,36,0.88)">
           vacuum
         </Pill>
-        <Pill frame={frame} fps={fps} at={L(W4.mirrors) - 4} out={L(W4.and) - 4} x={960} y={90} size={56} color="#E9C4FF" bg="rgba(26,10,46,0.88)">
+        <Pill frame={frame} fps={fps} at={L(W4.mirrors) - 4} out={L(W4.and) - 4} x={560} y={1000} size={56} color="#E9C4FF" bg="rgba(26,10,46,0.88)">
           only mirrors
         </Pill>
         <Grade shadows="#06040F" highlights="#E9D4FF" strength={0.3} />
