@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Only One: look sheet</title>
+<meta name="claude:search" content="Look sheet for an animated explainer video about the one machine that prints the world's most advanced chips. Eight rendered style frames (cast, cold open, the machine in its amber clean room, the light path cut open, a tin droplet turned star, the multilayer mirror, a chessboard of nations, a dusk closing) with colour palettes and notes for approval. Like a film's style-frame board or art bible.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a film studio's art-bible board: confident, visual, few words.
+   IDEA: the page behaves like a lightbox of style frames pinned in chapter order.
+   PICTURE: the rendered frames themselves, large; the star frame leads.
+   COLOUR and TYPE: deep night violet ground, EUV violet accent, amber second; Nunito (the video's own rounded type).
+   LAYOUT: hero frame + title, then chapter frames two-up with captions and palette chips, then notes. */
+:root{color-scheme:light dark;--bg:light-dark(#F4F0FF,#0B0820);--card:light-dark(#FFFFFF,#151033);--ink:light-dark(#1A1238,#EEE8FF);--soft:light-dark(#5A5080,#A99CD8);--line:light-dark(#DDD4F5,#2A2258);--vio:#9B4DFF;--amb:#E8A030}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,ui-rounded,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:900;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 18px;font-weight:900;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px;font-weight:800}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:18px;color:var(--soft)}
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+.hero img{width:100%;border-radius:18px;display:block;box-shadow:0 24px 60px -20px rgba(155,77,255,.55)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
+figure{margin:0;background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+figure img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in}
+figcaption{padding:16px 18px 18px}
+.n{color:var(--vio);font-weight:900;margin-right:6px}
+.chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.chip{width:30px;height:30px;border-radius:9px;border:1px solid rgba(0,0,0,.12)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.note ul{margin:6px 0 0;padding-left:20px}.note li{margin:4px 0}
+.flag{border-color:var(--amb)}
+.q{font-size:19px;font-weight:800;margin-top:8px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw}
+dialog img{max-width:96vw;max-height:90vh;border-radius:14px;display:block}
+dialog::backdrop{background:rgba(5,3,15,.88)}
+@media(max-width:860px){.hero,.grid,.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap hero">
+  <img src="f4.jpg" alt="The tin droplet turned into a violet plasma star with her face inside, red laser arriving from the left" data-z>
+  <div>
+    <h1>Only One: look sheet</h1>
+    <p class="lede">Eight rendered style frames for video 3, one per chapter mood. These set the look of the whole film: the lead, the machine, the tin droplet, light, and colour.</p>
+    <p class="lede">Approve the look, or name the frames to change. Part 1 starts after that.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Style frames, in story order</h2>
+  <div class="grid" id="frames"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>What carries through every scene</h2>
+  <div class="cols">
+    <div class="note"><h3>One hero colour</h3><p>EUV violet with a hot white core. It starts glowing in the phone chip, lives in the machine's window, becomes her as a star, and ends as the droplet in her palm.</p></div>
+    <div class="note"><h3>Real camera, real light</h3><p>Every frame has foreground, subject and deep background planes, light shafts, lens flare on emissive things, soft depth blur and a colour grade. In motion: dolly, crane, focus pulls, no hard cuts.</p></div>
+    <div class="note"><h3>She goes where the story goes</h3><p>Same woman as Warm Stars. Casual for the street and rooftop, a clean-room suit (her lavender seam kept) beside the machine, and a tin droplet with her face and her little bun for the star chapter.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Already settled</h2>
+  <div class="cols">
+    <div class="note"><h3>Timeline rebuilt</h3><ul><li>Word-level timings from the audio itself.</li><li>Both missing lines recovered: 4:18 and 6:17.</li><li>All 15 of her lines found and tagged.</li></ul></div>
+    <div class="note"><h3>Music and SFX</h3><ul><li>Original score composed in code, one cue per chapter around a short "one machine" motif.</li><li>Subtle effects under the voice: strobe zaps, laser thumps, plasma burst, bubbles, servos, padlock, jets.</li></ul></div>
+    <div class="note flag"><h3>One thing to listen to</h3><p>At 7:42 the voice seems to say "Tompf", not "Trumpf". Two separate transcriptions heard it the same way. If it bothers you, re-record that one word; otherwise it stays.</p></div>
+  </div>
+  <p class="q">Logos come in when a part first needs them (ASML in Part 1), after you OK each download.</p>
+</div></section>
+
+<dialog id="zoom"><img alt=""></dialog>
+
+<script>
+{
+const F=[
+ ["f0.jpg","Cast","The lead casual and in her clean-room suit; the tin droplet round, flattened by the pre-pulse, and as a star.",["#B3A4F5","#3A1E9E","#F1EEFB","#A6ADC6","#C16BFF"]],
+ ["f1.jpg","Cold open","Macro over the chip: a night city of switches, copper streets, cyan transistors. A red blood cell hangs over it like a moon, a lit row of switches spanning it.",["#070B26","#E0A048","#1FC8F0","#FF3A4A","#FFE36A"]],
+ ["f2.jpg","The machine in its bay","Amber litho bay (real ones are lit yellow so the resist isn't exposed). The machine: source vessel with the star's glow, a window onto the violet beam, wafer handler, stack light. Her in a suit for scale.",["#FFC24A","#EEF0F7","#363955","#9B4DFF","#1C5BD8"]],
+ ["f3.jpg","The light path","The machine cut open: tin stream, laser through the collector, the star, ~11 mirrors, the reflective mask (ringed), the wafer. The beam thins at every bounce, so the 2% fact is already in the picture.",["#120E2C","#B46BFF","#FF5A5A","#E9EDF8","#5BE0FF"]],
+ ["f4.jpg","A star in a box","IMAGINATION chapter at droplet scale: the red main pulse lands, she becomes a violet-white plasma ball with her face inside, the next droplets queue above like beads. The most saturated frame of the film.",["#06030F","#FF2A3A","#C16BFF","#FFFFFF","#E9C4FF"]],
+ ["f5.jpg","The flattest thing ever made","A mirror blank cut like cake: alternating molybdenum and silicon layers on the cut face, chrome top throwing the violet beam on, caustics on the wall.",["#0A1430","#2A4A8A","#E2EAFF","#25286A","#C77BFF"]],
+ ["f6.jpg","The most fought-over machine","A chessboard under one hard spotlight. The machine is the king; pieces in flag colours close in from the dark.",["#04030C","#EEF0F7","#D8202A","#2A64E8","#FFC72C"]],
+ ["f7.jpg","Closing","Dusk on a rooftop. The supplier web arcs across the sky, city lights below, and she holds the glowing droplet like a firefly.",["#2A1070","#C2307A","#FF8A4A","#FFC86A","#C77BFF"]]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('frames').innerHTML=F.map((f,i)=>`<figure><img src="${f[0]}" alt="${esc(f[1])}" loading="lazy" data-z><figcaption><h3><span class="n">${i}</span>${esc(f[1])}</h3><p>${esc(f[2])}</p><div class="chips">${f[3].map(c=>`<span class="chip" style="background:${c}" title="${c}"></span>`).join('')}</div></figcaption></figure>`).join('');
+const d=document.getElementById('zoom'),di=d.querySelector('img');
+document.addEventListener('click',e=>{const t=e.target;if(t.matches&&t.matches('img[data-z]')){di.src=t.src;di.alt=t.alt;try{d.showModal()}catch(_){}}else if(d.open)d.close()});
+}
+</script>
+</body>
+</html>
