@@ -81,10 +81,10 @@ export const S29AHundredLayers: React.FC = () => {
               {Array.from({ length: 40 }, (_, i) => <circle key={i} cx={200 + ((i * 397) % 1500)} cy={620 + ((i * 131) % 360)} r={2} fill="#8A96C0" opacity={0.25} />)}
             </g>
           </svg>
-          <MirrorDisc g={g} out={out} layers={100} reflect={reflect} glint={glint} id="s29d" />
           <AbsoluteFill style={{ opacity: hallO }}>
-            <MetrologyBridge cx={960} top={200} floor={800} probeX={probeX} lit={0.5 + 0.5 * Math.sin(frame / 9)} />
+            <MetrologyBridge cx={960} top={262} floor={800} probeX={probeX} lit={0.5 + 0.5 * Math.sin(frame / 9)} />
           </AbsoluteFill>
+          <MirrorDisc g={g} out={out} layers={100} reflect={reflect} glint={glint} id="s29d" />
           <Motes seed="s29" n={30} color="#CFE4FF" t={t} area={{ x: 0, y: 100, w: 1920, h: 800 }} size={2} opacity={0.35 * hallO} />
         </FocusLayer>
       </DepthLayer>
@@ -93,15 +93,20 @@ export const S29AHundredLayers: React.FC = () => {
         {stackK > 0.5 ? (
           <>
             <LayerLabel x={110} y={540 + BAND / 2} p={mo * stackK} sym="Mo" name="molybdenum" swatch={MO} />
-            <LayerLabel x={110} y={540 + BAND * 1.5 + 70} p={si * stackK} sym="Si" name="silicon" swatch={SI} />
+            <LayerLabel x={560} y={540 + BAND * 1.5} p={si * stackK} sym="Si" name="silicon" swatch={SI} />
             <svg width={1920} height={1080} style={SVG} opacity={stackK}>
               <rect x={1560} y={540} width={300} height={BAND * 2} fill="none" />
-              <VBracket x={1600} y0={540} y1={540 + BAND * 2} color="#FFE36A" label="a few nm" p={bracket} size={46} />
+              <VBracket x={1600} y0={540} y1={540 + BAND * 2} color="#FFE36A" p={bracket} size={46} />
             </svg>
           </>
         ) : null}
+        {stackK > 0.5 ? (
+          <Pill frame={frame} fps={fps} at={L(W8.few) - 4} x={1630} y={540 + BAND} color="#FFE36A" bg="rgba(8,10,30,0.88)" size={42} anchor="left">
+            a few nm
+          </Pill>
+        ) : null}
         <Pill frame={frame} fps={fps} at={L(W8.n100) - 16} out={L(W8.thickEnd) - 6} x={330} y={120} color="#FFE36A" bg="rgba(8,10,30,0.86)" size={48} mono>
-          {count >= 100 ? "≈ 100 layers" : `${count} layers`}
+          {count >= 100 ? "≈ 100 layers" : `layer ${count}`}
         </Pill>
         <Pill frame={frame} fps={fps} at={L(W8.flat) - 4} out={L(W8.if) - 6} x={960} y={110} color="#9FE8FF" bg="rgba(6,14,34,0.86)" size={50}>
           FLAT

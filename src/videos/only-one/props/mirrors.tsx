@@ -81,7 +81,8 @@ export const ChapterPlate3: React.FC<{ rise: number; light: number; lift: number
         <rect x={0} y={1206} width={1920} height={10} fill="url(#cp3-irid)" opacity={0.8} />
         <rect x={0} y={1216} width={1920} height={24} fill="#0A0C1C" />
         <g opacity={light} style={{ mixBlendMode: "screen" }}>{words("#B46BFF", { filter: "url(#cp3-glow)" })}</g>
-        {words("#0A0C1C", { stroke: "#E6ECFA", strokeWidth: 3 })}
+        <g transform="translate(3 4)">{words("#F4F7FF")}</g>
+        {words("#0A0C1C")}
         <g opacity={light}>{words("url(#cp3-light)")}</g>
         <text x={960} y={300} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={34} letterSpacing={12} fill="#1C2040" opacity={0.85}>CHAPTER THREE</text>
         <rect x={760} y={330} width={400} height={3} fill="#1C2040" opacity={0.5} />

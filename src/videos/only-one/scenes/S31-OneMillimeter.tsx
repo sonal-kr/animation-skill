@@ -3,10 +3,10 @@
  * level on the country-size mirror: sky above, its perfect reflection below, a soft iridescent seam at the horizon.
  * An ant walks in and stops beside a gentle swelling in the mirror: the tallest bump. "about one millimeter high":
  * a bracket, 1 mm (the ant is ~5 mm long, so the bump is lower than its back). Then the view shrinks into the lens
- * of a magnifier, and the camera pulls back: she is kneeling on the endless mirror in her clean-room suit (gloves:
- * you don't touch a mirror bare-handed), her reflection under her, peering through the magnifier. Her line: "One
- * millimeter!" (she looks up at us, amazed), "Across a whole country!" (her free arm sweeps out to the horizon); a
- * pill: 1 mm over ≈ 870 km. Part 9 ("Even so, each bounce loses about a third of the light…") continues from here.
+ * of a magnifier, and the camera pulls back: she stands on the endless mirror in her clean-room suit (gloves: you
+ * don't touch a mirror bare-handed), her reflection under her, holding the magnifier low over the bump. Her line:
+ * "One millimeter!" (she looks up at us, amazed), "Across a whole country!" (the camera flies back and up: she
+ * shrinks toward the endless mirror, the horizon stays put); a pill: 1 mm over ≈ 870 km. Part 9 ("Even so, each bounce loses about a third of the light…") continues from here.
  */
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
@@ -22,14 +22,14 @@ import { P8, W8 } from "../cues";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-/** her, kneeling on the mirror */
+/** her, standing on the mirror */
 const HER = { x: 1120, y: 930, h: 460 };
 const LENS_R = 62;
 const BUMP = { x: 1060, y: 780, w: 760, h: 60 };
 const ANCHOR = { x: 1060, y: 740 };
 
 /** the ant's-eye view (also what the lens shows) */
-const Macro: React.FC<{ frame: number; t: number; mm: number; L: (g: number) => number }> = ({ frame, t, mm, L }) => {
+const Macro: React.FC<{ frame: number; t: number; mm: number }> = ({ frame, t, mm }) => {
   const walk = interpolate(frame, [0, 70], [0, 1], { ...clamp, easing: (x) => 1 - (1 - x) * (1 - x) });
   const antX = -220 + 760 * walk;
   const step = frame < 70 ? frame * 0.55 : 70 * 0.55;
@@ -49,7 +49,6 @@ const Macro: React.FC<{ frame: number; t: number; mm: number; L: (g: number) => 
         <line x1={BUMP.x + BUMP.w / 2} y1={BUMP.y} x2={1520} y2={BUMP.y} stroke="#FFE36A" strokeWidth={3} strokeDasharray="10 8" opacity={Math.min(1, mm * 2)} />
         <VBracket x={1540} y0={BUMP.y - BUMP.h} y1={BUMP.y} color="#FFE36A" label="1 mm" p={mm} size={64} />
       </svg>
-      {L(0) === 0 ? null : null}
     </AbsoluteFill>
   );
 };
@@ -63,11 +62,11 @@ export const S31OneMillimeter: React.FC = () => {
 
   const mm = springAt(frame, fps, "SNAPPY_POP", L(W8.millimeter) - 4);
 
-  // her pose
+  // her pose (standing: she holds the magnifier out low toward the bump, then lifts her eyes to us)
   const keys: PoseKey[] = [
-    { frame: 0, pose: { lean: -14, headTilt: 18, headTurn: -0.2, brow: 0.3, browAngle: 0.2, eyeOpen: 0.95, smile: 0.2, crouch: 1, stance: 14, armL: 38, foreL: 36, armR: 12, foreR: 30 } },
-    { frame: L(W8.herOne) - 10, pose: { lean: -6, headTilt: 2, headTurn: 0, brow: 1, browAngle: 0.3, eyeOpen: 1.3, smile: 0.55, jaw: 0.1, crouch: 1, stance: 14, armL: 36, foreL: 40, armR: 14, foreR: 40 } },
-    { frame: L(W8.herAcross) - 8, pose: { lean: 4, headTilt: -4, headTurn: 0.25, brow: 0.9, browAngle: 0.1, eyeOpen: 1.2, smile: 0.85, crouch: 1, stance: 14, armL: 36, foreL: 40, armR: 112, foreR: 8 } },
+    { frame: 0, pose: { lean: -8, headTilt: 16, headTurn: -0.25, brow: 0.3, browAngle: 0.2, eyeOpen: 0.95, smile: 0.2, stance: 12, armL: 40, foreL: 34, armR: 12, foreR: 30 } },
+    { frame: L(W8.herOne) - 10, pose: { lean: -2, headTilt: 2, headTurn: 0, brow: 1, browAngle: 0.3, eyeOpen: 1.3, smile: 0.55, jaw: 0.1, stance: 12, armL: 36, foreL: 40, armR: 14, foreR: 40 } },
+    { frame: L(W8.herAcross) - 8, pose: { lean: 3, headTilt: -4, headTurn: 0.25, brow: 0.9, browAngle: 0.1, eyeOpen: 1.2, smile: 0.85, stance: 12, armL: 36, foreL: 40, armR: 60, foreR: 20 } },
   ];
   const drive = useCharacterDrive("viewer", keys, o);
   const pts = joints(drive.pose, HER.x, HER.y, HER.h);
@@ -76,19 +75,23 @@ export const S31OneMillimeter: React.FC = () => {
   const lookAt = frame < L(W8.herOne) - 10 ? { x: -0.6, y: 0.7 } : frame < L(W8.herAcross) - 8 ? { x: 0, y: 0 } : { x: 0.5, y: -0.1 };
 
   // macro → the lens; the camera pulls back from the lens to the wide shot
-  const s = springAt(frame, fps, "TACTILE_WEIGHT", L(W8.herOne) - 44);
-  const R = 1250 * Math.pow(LENS_R / 1250, Math.min(1, s));
-  const k = Math.max(0.3, Math.min(1, R / 1250));
-  const C0 = ANCHOR;
-  const wideZoom = 2.6 * Math.pow(1 / 2.6, Math.min(1, s));
-  const lensScreen = lens; // the wide camera zooms about the lens, so the lens stays put on screen
-  const C = { x: C0.x + (lensScreen.x - C0.x) * Math.min(1, s), y: C0.y + (lensScreen.y - C0.y) * Math.min(1, s) };
+  const s = Math.min(1, springAt(frame, fps, "TACTILE_WEIGHT", L(W8.herOne) - 44));
+  const R0 = 1600;
+  const R = R0 * Math.pow(LENS_R / R0, s);
+  const k = Math.max(0.3, Math.min(1, R / R0));
+  const wideZoom = 2.6 * Math.pow(1 / 2.6, s);
+  // "Across a whole country!": the camera flies back and up; the endless mirror stays, she shrinks toward it
+  const pb = 1 - 0.42 * springAt(frame, fps, "TACTILE_WEIGHT", L(W8.herAcross) - 4);
+  const PB = { x: HER.x, y: 640 };
+  const onScreen = (p: { x: number; y: number }) => ({ x: PB.x + (p.x - PB.x) * pb, y: PB.y + (p.y - PB.y) * pb });
+  const lensScreen = onScreen(lens);
+  const C = { x: ANCHOR.x + (lensScreen.x - ANCHOR.x) * s, y: ANCHOR.y + (lensScreen.y - ANCHOR.y) * s };
   const loupeO = interpolate(R, [260, 520], [1, 0], clamp);
   const sway = Math.sin(frame / 50) * 0.004;
 
   const herLayer = (
     <>
-      <ContactShadow x={HER.x} y={HER.y} width={260} color="#1A3A70" opacity={0.3} />
+      <ContactShadow x={HER.x} y={HER.y} width={200} color="#1A3A70" opacity={0.3} />
       <SuitLeadFigure x={HER.x} y={HER.y} h={HER.h} keys={keys} lookAt={lookAt} facing={1} rim="#B46BFF" keyLight="#FFFFFF" offset={o} />
       <svg width={1920} height={1080} style={SVG}>
         <Loupe id="s31l" x={lens.x} y={lens.y} R={LENS_R} lift={0.4} />
@@ -100,26 +103,28 @@ export const S31OneMillimeter: React.FC = () => {
     <TactileStage mode="dayBloom" baseColor="#8CC0F0" palette={{ shadow: "#1A3A70", accents: ["#B46BFF", "#FFE36A", "#FFFFFF"] }} vignette={0.35} grain={0.04}>
       {/* the wide shot: her on the endless mirror */}
       <DepthLayer depth="subject">
-        <FocusLayer zoom={wideZoom * (1 + sway)} focus={lens} p={1}>
-          <MirrorPlain t={t} horizon={HORIZON} />
-          {/* her reflection */}
-          <AbsoluteFill style={{ transform: `translateY(${2 * HER.y}px) scaleY(-1)`, transformOrigin: "0 0", opacity: 0.38 }}>{herLayer}</AbsoluteFill>
-          {herLayer}
-          <Motes seed="s31" n={20} color="#FFFFFF" t={t} area={{ x: 0, y: 100, w: 1920, h: 700 }} size={2} opacity={0.35} />
+        <MirrorPlain t={t} horizon={HORIZON} />
+        <FocusLayer zoom={pb} focus={PB} p={1}>
+          <FocusLayer zoom={wideZoom * (1 + sway)} focus={lens} p={1}>
+            {/* her reflection */}
+            <AbsoluteFill style={{ transform: `translateY(${2 * HER.y}px) scaleY(-1)`, transformOrigin: "0 0", opacity: 0.38 }}>{herLayer}</AbsoluteFill>
+            {herLayer}
+          </FocusLayer>
         </FocusLayer>
+        <Motes seed="s31" n={20} color="#FFFFFF" t={t} area={{ x: 0, y: 100, w: 1920, h: 700 }} size={2} opacity={0.35} />
       </DepthLayer>
       {/* the ant's-eye view, shrinking into her lens */}
       <DepthLayer depth="foreground">
         {R > LENS_R + 1 ? (
           <AbsoluteFill style={{ clipPath: `circle(${R}px at ${C.x}px ${C.y}px)` }}>
             <AbsoluteFill style={{ transform: `translate(${C.x}px, ${C.y}px) scale(${k}) translate(${-ANCHOR.x}px, ${-ANCHOR.y}px)`, transformOrigin: "0 0" }}>
-              <Macro frame={frame} t={t} mm={mm} L={L} />
+              <Macro frame={frame} t={t} mm={mm} />
             </AbsoluteFill>
           </AbsoluteFill>
         ) : (
-          <AbsoluteFill style={{ clipPath: `circle(${LENS_R}px at ${lens.x}px ${lens.y}px)` }}>
-            <AbsoluteFill style={{ transform: `translate(${lens.x}px, ${lens.y}px) scale(0.3) translate(${-ANCHOR.x}px, ${-ANCHOR.y}px)`, transformOrigin: "0 0" }}>
-              <Macro frame={frame} t={t} mm={mm} L={L} />
+          <AbsoluteFill style={{ clipPath: `circle(${LENS_R * pb}px at ${lensScreen.x}px ${lensScreen.y}px)` }}>
+            <AbsoluteFill style={{ transform: `translate(${lensScreen.x}px, ${lensScreen.y}px) scale(${0.3 * pb}) translate(${-ANCHOR.x}px, ${-ANCHOR.y}px)`, transformOrigin: "0 0" }}>
+              <Macro frame={frame} t={t} mm={mm} />
             </AbsoluteFill>
           </AbsoluteFill>
         )}

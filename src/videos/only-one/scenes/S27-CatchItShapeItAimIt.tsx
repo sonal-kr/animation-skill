@@ -33,11 +33,11 @@ export const S27CatchItShapeItAimIt: React.FC = () => {
   const t = frame;
 
   // the plate
-  const rise = springAt(frame, fps, "TACTILE_WEIGHT", 2);
+  const rise = springAt(frame, fps, "TACTILE_WEIGHT", 8);
   const sheen = interpolate(frame, [36, 96], [0, 1], clamp);
   const plateLight = interpolate(frame, [L(W8.light) - 6, L(W8.light) + 10], [0, 1], clamp);
   const lift = interpolate(frame, [L(W8.explodes) - 12, L(W8.explodes) + 6], [0, 1], { ...clamp, easing: (x) => x * x * x });
-  const covered = frame > 40;
+  const covered = frame > 46;
 
   // the chamber
   const cam = springTrack(frame, fps, [
