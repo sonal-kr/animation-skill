@@ -23,10 +23,10 @@ export const FrameMirror: React.FC<{ t: number }> = () => {
       <DepthLayer depth="farSky">
         <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 60% at 50% 35%, #2A4A8A 0%, #142A5A 45%, #0A1430 100%)" }} />
         {/* caustic dapples on the back wall (light bounced off the mirror) */}
-        <AbsoluteFill style={{ filter: "blur(10px)", mixBlendMode: "screen" }}>
+        <AbsoluteFill style={{ filter: "blur(18px)", mixBlendMode: "screen" }}>
           {Array.from({ length: 40 }, (_, i) => {
             const x = rand(`ca-x${i}`, 120, 1800), y = rand(`ca-y${i}`, 40, 420), w = rand(`ca-w${i}`, 40, 140), h = w * rand(`ca-h${i}`, 0.3, 0.6);
-            return <div key={i} style={{ position: "absolute", left: x - w / 2, top: y - h / 2, width: w, height: h, borderRadius: "50%", transform: `rotate(${rand(`ca-r${i}`, -30, 30)}deg)`, border: "6px solid rgba(160,215,255,0.35)" }} />;
+            return <div key={i} style={{ position: "absolute", left: x - w / 2, top: y - h / 2, width: w, height: h, borderRadius: "50%", transform: `rotate(${rand(`ca-r${i}`, -30, 30)}deg)`, background: "radial-gradient(closest-side, rgba(170,220,255,0.0) 35%, rgba(170,220,255,0.32) 80%, rgba(170,220,255,0) 100%)" }} />;
           })}
         </AbsoluteFill>
         <Bokeh seed="mir-bg" n={18} colors={["#5BE0FF", "#B46BFF"]} rMin={8} rMax={24} area={{ x: 0, y: 40, w: 1920, h: 420 }} opacity={0.3} blur={4} />
