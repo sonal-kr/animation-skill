@@ -159,7 +159,7 @@ const H0 = (() => {
   return h;
 })();
 
-const SlideWorld: React.FC<{ frame: number; fps: number; L: (g: number) => number }> = ({ frame, fps, L }) => {
+export const SlideWorld: React.FC<{ frame: number; fps: number; L: (g: number) => number }> = ({ frame, fps, L }) => {
   const first = L(W2.dozens) - 6;
   const last = L(W2.skyscraper) - 10;
   const landAt = (i: number) => (i === 0 ? -999 : first + (last - first) * Math.pow((i - 1) / (N - 1), 0.72));

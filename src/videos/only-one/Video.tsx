@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2 } from "./cues";
+import { P1, P2, P3 } from "./cues";
 import { S01InsideYourPhone } from "./scenes/S01-InsideYourPhone";
 import { S02TwentyBillionSwitches, S02_RBC_PATH } from "./scenes/S02-TwentyBillionSwitches";
 import { S03OneKindOfMachine, S03_PORT_PATH } from "./scenes/S03-OneKindOfMachine";
@@ -18,6 +18,11 @@ import { S06CopyIt } from "./scenes/S06-CopyIt";
 import { S07PrintingWithLight } from "./scenes/S07-PrintingWithLight";
 import { S08FancySlideProjector } from "./scenes/S08-FancySlideProjector";
 import { Part2Sound } from "./sound/Part2Sound";
+import { S09HardLimit } from "./scenes/S09-HardLimit";
+import { S10PaintRoller, S10_LAND } from "./scenes/S10-PaintRoller";
+import { S11FourTimes } from "./scenes/S11-FourTimes";
+import { S12FinerPen } from "./scenes/S12-FinerPen";
+import { Part3Sound } from "./sound/Part3Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -103,3 +108,47 @@ export const OnlyOnePart2: React.FC<{ timeline: Timeline | null }> = ({ timeline
     </Sequence>
   </AbsoluteFill>
 );
+
+/** Part 3: S09 (bay, resolution chart) → zDive(smear) → S10 (desk: light nib, roller, 193 nm, tricks) → whip →
+ *  S11 (print shop: four passes, her line) → zDive(sheet) → S12 (desk: finer pen, 13.5 nm, EUV). */
+export const OnlyOnePart3Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S09-hard-limit",
+        durationInFrames: P3.S09.duration,
+        node: <S09HardLimit />,
+        out: { kind: "zDive", frames: P3.S09.out, props: { focusX: 0.66, focusY: 0.43, openX: 0.5, openY: 0.5, depth: 10, rim: "#FF7A5A" } },
+      },
+      {
+        id: "S10-paint-roller",
+        durationInFrames: P3.S10.duration,
+        node: <S10PaintRoller />,
+        out: { kind: "whip", frames: P3.S10.out, props: { direction: "left", slabColors: ["#6F6BFF", "#FFC77A", "#2A140C"] } },
+      },
+      {
+        id: "S11-four-times",
+        durationInFrames: P3.S11.duration,
+        node: <S11FourTimes />,
+        out: { kind: "zDive", frames: P3.S11.out, props: { focusX: 0.5, focusY: 0.5, openX: 0.5, openY: 0.5, depth: 9, rim: "#FFC77A" } },
+      },
+      { id: "S12-finer-pen", durationInFrames: P3.S12.duration, node: <S12FinerPen /> },
+    ]}
+  />
+);
+
+export const OnlyOnePart3: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P3.start} durationInFrames={P3.start + P3.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("only-one/voiceover-amp.wav")}>
+        <Sequence from={P3.start} durationInFrames={P3.total} name="part-3">
+          <OnlyOnePart3Scenes />
+        </Sequence>
+        <Audio src={staticFile("only-one/voiceover.mp3")} />
+        <Part3Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+export { S10_LAND };
