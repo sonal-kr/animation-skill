@@ -234,3 +234,41 @@ Part 7 (240.40 s, "The laser comes from a German company called Trumpf.") opens 
 room, the machine at 1.0× (porthole strobing at left), counter "4,320,000,000 tiny stars a day" top-centre, wall clock
 spinning + DAY 3 board at right, the lead in her suit at right watching. No IMAGINATION tag (peeled in P6).
 Draft 1 run 48845240688.
+
+## Part 7 · 240.27–284.33 s (global 14416–17060) · comp `OnlyOne-P7`
+
+S23 → whip("down": the camera rises into the sky) → S24 → matchMorph(the ring → the star) → S25 → whip("right":
+rewind) → S26. Colour script: S22's crisp white clean room → a cool steel-blue sub-fab with pink amplifier glow and a
+red beam → dusk gold/violet countryside → the near-black cutaway, silver tin, the violet star → the same cutaway
+going grey and dead → pale-cyan hydrogen in the dark → the white clean room's lights coming back up. Real scale
+throughout (the IMAGINATION tag peeled off in Part 6). Company names are plain-text wordmarks on supplier tags for
+now (logo files need the user's OK before download; the tag has a slot for them).
+
+| Scene | Frames | Words | Environment / metaphor | Camera | Lead |
+|---|---|---|---|---|---|
+| S23 Who Makes the Light | 14416–14921 | The laser comes from a German company called Trumpf. The light source was built by an American firm, Cymer, in San Diego. | S22's clean room (seam exact: S22's camera, clock and counter continue); a red x-ray glow runs from the machine's conduit down through the floor; the floor's front edge is a section cut (hatched slab, like every cutaway in the film) with the sub-fab under it: the real laser line (seed + 4 amplifiers, S20's hall now at real scale), beam riser up through the slab; dashed outline + supplier tag TRUMPF (German flag, Ditzingen, Germany); outline on the source vessel + tag CYMER (US flag), "San Diego, USA" types on | S22's end framing → crane down 0.8× (section view) → push 1.3× on the laser line → climb the riser → 1.45× on the source vessel | in her suit at right, glances down at the floor as the glow runs into it |
+| S24 A Football Field | 14895–15317 | Before this, the main way to make light like this was a particle accelerator the size of a football field. | dusk aerial over fields and roads: a ring building (synchrotron), its tunnel lit as an x-ray glow, an electron bunch racing round, violet light spraying out of 12 beamline huts as it passes; PARTICLE ACCELERATOR; a full football pitch drops from the sky and lands on the ring: the same size, "≈ a football field" | 1.16 → 1.0, then still (so the morph starts from a fixed ring) | — |
+| S25 Tin Everywhere | 15285–16030 | There's a messier problem too. 50,000 tiny explosions a second spray tin everywhere. Left alone, it would coat every mirror in the machine within hours. | cutaway (S15's), the star at 2.4× = the morph target; every flash throws tin specks that fly until they hit the collector, the walls or the floor and stick (deterministic, each speck's distance computed to what it hits); "50,000 bursts a second"; full cutaway: TIME-LAPSE ▶▶ 0 h → 4 h, a grey tin film creeps down the light path (collector first, then each mirror; LightPath `tin` prop) and the beam dies part by part; "✕ blind" | 2.4 → 2.05 → 1.7 → 1.0 full cutaway | — |
+| S26 A Cleaning Crew | 16006–17060 | So the chamber is flushed with hydrogen gas. The hydrogen grabs the stray tin, turns it into a gas and carries it out to the pumps. The machine is constantly cleaning up after its own stars. "So it's a star factory with a cleaning crew." | the clean chamber again (the whip = rewind); roof inlets + the collector's centre hole open, cyan H₂ streams sweep past the collector and the star into a turbo pump; specks are caught mid-flight and ride the streams into the pump; magnifier: Sn on the mirror, 4 H dock ("grabs"), lifts off as SnH₄ ("a gas"), drifts off ("to the pumps"); pull back: the cutaway is the machine itself, x-rayed, standing in the white clean room (lights come up as we leave the chamber), spraying + flushing nonstop; her line; STAR FACTORY, + CLEANING CREW (H₂ icon) | one continuous move: 1.9 on the star → 1.22 whole chamber (bubble at right) → 1.0 full cutaway → out into the room → slight push on her | in her suit at right, watching the machine, then points at it ("star factory") and grins at camera ("cleaning crew"), lip-sync |
+
+### Critique rounds (rejected options)
+- S23: *the apartment globe with two new pins* (as in P1) → rejected: it drags us out of the machine to a set we
+  have used, and the supplier web is Part 12's and Part 16's payoff; save it. *Floating logos over the machine* → no
+  place. *Tags on the machine's outside* → the laser isn't in the machine at all: it sits in the sub-fab below. A
+  section cut through the floor shows that real fact in one move and brings back S20's hall (now real). The Cymer
+  tag sits on the source vessel, reached by climbing the beam riser, so the two companies are joined by the beam.
+- S24: *a chart "accelerator vs box"* → a chart; *a sepia flashback* → the accelerator still exists; a dusk aerial
+  with the ring building, electrons and beamlines makes "light like this" visible, and the pitch landing on it makes
+  "the size of a football field" countable in one second. Ring → star morph: the job a field-sized ring did now
+  happens in a dot.
+- S25: *a close-up of one dirty mirror only* → the line says "every mirror in the machine", so the cutaway shows
+  the film creeping down the whole light path and the beam dying stage by stage (the same 0.7ⁿ beam from S15).
+  *Random specks drifting* → rejected for specks that fly from the star and land where the chamber geometry says.
+- S26: *cartoon cleaners with mops* → rejected: faces are only for the lead; the chemistry (Sn + 4 H → SnH₄, a gas)
+  is the real "cleaning crew", and she makes the joke. *Her line in a new set* → the pull-back from the chamber into
+  the clean room (the cutaway = the machine x-rayed) answers "the machine" on the word and keeps one continuous move.
+
+### Hand-off to Part 8
+Part 8 (284.52 s, "Now you have the light but it explodes outward in every direction.") opens on S26's last frame:
+the white clean room at 1.06×, the x-rayed machine (cutaway, scale 0.72, star strobing, H₂ streams, beam to the
+wafer) at left, STAR FACTORY + CLEANING CREW pills top-left, the lead at right (1640, 1000) grinning at camera.

@@ -56,7 +56,7 @@ export const S26ACleaningCrew: React.FC = () => {
   const focus = { x: cam.fx, y: cam.fy };
   const to = { x: cam.tx, y: cam.ty };
   /** how much of the clean room is around the cutaway (0 = cutaway fills the frame) */
-  const room = interpolate(zoom, [1 / K, 1.12], [0, 1], clamp);
+  const room = interpolate(zoom, [1.12, 1 / K], [1, 0], clamp);
 
   // tin: a few specks stick before the hydrogen arrives (then lift away); after that every speck is flushed
   const stickList = useMemo(() => bursts(0, L(W7.flushed), 4, 3), []);
