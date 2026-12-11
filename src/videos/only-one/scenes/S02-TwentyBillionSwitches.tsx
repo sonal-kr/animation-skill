@@ -69,7 +69,7 @@ export const S02TwentyBillionSwitches: React.FC = () => {
         <AbsoluteFill style={{ background: `linear-gradient(180deg, #050826 0%, #0A1648 ${12 + cam.tilt * 0.1}%, rgba(10,22,72,0.6) ${22 + cam.tilt * 0.12}%, rgba(10,22,72,0) ${42 + cam.tilt * 0.15}%)`, opacity: interpolate(cam.tilt, [26, 58], [0.2, 1], clamp) }} />
         <Bokeh seed="chip-far" n={30} colors={["#1FC8F0", "#FFD36A", "#B46BFF"]} rMin={6} rMax={22} area={{ x: 0, y: 100, w: 1920, h: 200 }} opacity={0.45 * interpolate(cam.tilt, [40, 58], [0, 1], clamp)} blur={5} drift={frame * 0.2} />
         {/* print light: a violet flare skimming the horizon while the curtain runs */}
-        {curtain !== null ? <Flare x={960} y={interpolate(curtain, [1500, -700], [980, 210], clamp)} color="#B46BFF" size={0.8} streak={1900} opacity={0.6} ghosts={false} /> : null}
+        {curtain !== null ? <Flare x={960} y={interpolate(curtain, [-700, 1500], [210, 980], clamp)} color="#B46BFF" size={0.8} streak={1900} opacity={0.6} ghosts={false} /> : null}
         <Motes seed="s02m" n={40} color="#9FD8FF" t={frame} area={{ x: 0, y: 200, w: 1920, h: 880 }} size={2} opacity={0.4} />
       </DepthLayer>
 
