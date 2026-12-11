@@ -83,7 +83,7 @@ export const S31OneMillimeter: React.FC = () => {
   const wideZoom = 2.6 * Math.pow(1 / 2.6, Math.min(1, s));
   const lensScreen = lens; // the wide camera zooms about the lens, so the lens stays put on screen
   const C = { x: C0.x + (lensScreen.x - C0.x) * Math.min(1, s), y: C0.y + (lensScreen.y - C0.y) * Math.min(1, s) };
-  const loupeO = interpolate(R, [520, 260], [0, 1], clamp);
+  const loupeO = interpolate(R, [260, 520], [1, 0], clamp);
   const sway = Math.sin(frame / 50) * 0.004;
 
   const herLayer = (
