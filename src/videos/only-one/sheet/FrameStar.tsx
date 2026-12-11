@@ -75,7 +75,8 @@ export const FrameStar: React.FC<{ t: number }> = ({ t }) => (
     </DepthLayer>
     <DepthLayer depth="foreground">
       <Bokeh seed="star-fg" n={9} colors={["#B46BFF", "#FF9AD8", "#FFFFFF"]} rMin={30} rMax={80} opacity={0.35} blur={12} />
-      <Flare x={C.x} y={C.y} color="#C77BFF" size={1.4} streak={1700} opacity={0.85} />
+      <Flare x={C.x} y={C.y + 150} color="#C77BFF" size={0.6} streak={1500} opacity={0.5} ghosts={false} line={false} />
+      <Flare x={C.x} y={C.y} color="#C77BFF" size={1.4} streak={0} opacity={0.8} line={false} />
       <ImaginationTag x={60} y={52} />
       <Grade shadows="#1A0640" highlights="#FFE0FF" strength={0.45} />
     </DepthLayer>

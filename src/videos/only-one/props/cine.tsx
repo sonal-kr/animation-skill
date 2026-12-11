@@ -32,14 +32,14 @@ export const Shaft: React.FC<{ x1: number; y1: number; x2: number; y2: number; w
 };
 
 /** Anamorphic lens flare: horizontal streak + hot core + a few ghosts mirrored through frame centre. */
-export const Flare: React.FC<{ x: number; y: number; color: string; size?: number; streak?: number; ghosts?: boolean; opacity?: number }> = ({
-  x, y, color, size = 1, streak = 900, ghosts = true, opacity = 1,
+export const Flare: React.FC<{ x: number; y: number; color: string; size?: number; streak?: number; ghosts?: boolean; opacity?: number; line?: boolean }> = ({
+  x, y, color, size = 1, streak = 900, ghosts = true, opacity = 1, line = true,
 }) => {
   const gx = 960 - (x - 960), gy = 540 - (y - 540);
   return (
     <AbsoluteFill style={{ mixBlendMode: "screen", opacity, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: x - streak / 2, top: y - 5 * size, width: streak, height: 10 * size, borderRadius: 99, background: `radial-gradient(closest-side, ${rgba("#FFFFFF", 0.9)}, ${rgba(color, 0.55)} 30%, ${rgba(color, 0)} 100%)` }} />
-      <div style={{ position: "absolute", left: x - streak * 0.3, top: y - 1.5 * size, width: streak * 0.6, height: 3 * size, background: `linear-gradient(90deg, ${rgba(color, 0)}, #FFFFFF, ${rgba(color, 0)})` }} />
+      {line ? <div style={{ position: "absolute", left: x - streak * 0.3, top: y - 1.5 * size, width: streak * 0.6, height: 3 * size, background: `linear-gradient(90deg, ${rgba(color, 0)}, #FFFFFF, ${rgba(color, 0)})` }} /> : null}
       <div style={{ position: "absolute", left: x - 60 * size, top: y - 60 * size, width: 120 * size, height: 120 * size, borderRadius: "50%", background: `radial-gradient(circle, #FFFFFF 0%, ${rgba(color, 0.6)} 22%, ${rgba(color, 0)} 70%)` }} />
       {ghosts
         ? [0.35, 0.62, 1.15].map((t, i) => {

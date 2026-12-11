@@ -8,8 +8,12 @@ import { FrameCast } from "./FrameCast";
 import { FrameBay } from "./FrameBay";
 import { FramePath } from "./FramePath";
 import { FrameStar } from "./FrameStar";
+import { FrameChip } from "./FrameChip";
+import { FrameMirror } from "./FrameMirror";
+import { FrameChess } from "./FrameChess";
+import { FrameClosing } from "./FrameClosing";
 
-const FRAMES: Record<number, React.FC<{ t: number }>> = { 0: FrameCast, 2: FrameBay, 3: FramePath, 4: FrameStar };
+const FRAMES: Record<number, React.FC<{ t: number }>> = { 0: FrameCast, 1: FrameChip, 2: FrameBay, 3: FramePath, 4: FrameStar, 5: FrameMirror, 6: FrameChess, 7: FrameClosing };
 export const LOOK_SHEET_FRAMES = 8;
 
 export const OnlyOneLookSheet: React.FC = () => {

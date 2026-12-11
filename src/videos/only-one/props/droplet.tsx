@@ -61,11 +61,18 @@ export const TinDroplet: React.FC<{
           <stop offset="1" stopColor="#2A2C48" />
         </radialGradient>
         <linearGradient id={`de-${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={env.sky} stopOpacity={0.55} />
-          <stop offset="0.5" stopColor={env.sky} stopOpacity={0.15} />
-          <stop offset="0.52" stopColor={env.ground} stopOpacity={0.55} />
-          <stop offset="1" stopColor={env.ground} stopOpacity={0.2} />
+          <stop offset="0" stopColor={env.sky} stopOpacity={0.45} />
+          <stop offset="0.42" stopColor={env.sky} stopOpacity={0.12} />
+          <stop offset="0.6" stopColor={env.ground} stopOpacity={0.4} />
+          <stop offset="1" stopColor={env.ground} stopOpacity={0.15} />
         </linearGradient>
+        <linearGradient id={`dr-${id}`} x1="1" y1="0" x2="0.2" y2="1">
+          <stop offset="0" stopColor={rim} stopOpacity={0} />
+          <stop offset="0.45" stopColor={rim} stopOpacity={0.15} />
+          <stop offset="0.75" stopColor={rim} stopOpacity={0.9} />
+          <stop offset="1" stopColor={rim} stopOpacity={0.5} />
+        </linearGradient>
+        <filter id={`drb-${id}`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={r * 0.06} /></filter>
         <radialGradient id={`dp-${id}`} cx="0.5" cy="0.5" r="0.5">
           <stop offset="0" stopColor="#FFFFFF" />
           <stop offset="0.35" stopColor="#F4DAFF" />
@@ -88,7 +95,7 @@ export const TinDroplet: React.FC<{
           {Array.from({ length: 16 }, (_, i) => {
             const a = (i / 16) * Math.PI * 2 + t * 0.01;
             const L = r * (2.2 + 0.9 * ((i * 7) % 5) / 5);
-            return <path key={i} d={`M ${Math.cos(a - 0.05) * r * 0.9} ${Math.sin(a - 0.05) * r * 0.9} L ${Math.cos(a) * L} ${Math.sin(a) * L} L ${Math.cos(a + 0.05) * r * 0.9} ${Math.sin(a + 0.05) * r * 0.9} Z`} fill="#E2B4FF" opacity={0.35} />;
+            return <path key={i} d={`M ${Math.cos(a - 0.09) * r * 0.8} ${Math.sin(a - 0.09) * r * 0.8} L ${Math.cos(a) * L} ${Math.sin(a) * L} L ${Math.cos(a + 0.09) * r * 0.8} ${Math.sin(a + 0.09) * r * 0.8} Z`} fill="#E2B4FF" opacity={0.22 + 0.2 * (((i * 5) % 3) / 2)} filter={`url(#drb-${id})`} />;
           })}
         </g>
       ) : null}
@@ -100,7 +107,7 @@ export const TinDroplet: React.FC<{
         <ellipse rx={rx} ry={ry} fill={`url(#dt-${id})`} />
         <ellipse rx={rx} ry={ry} fill={`url(#de-${id})`} style={{ mixBlendMode: "multiply" }} opacity={0.75} />
         {/* coloured rim (environment light) */}
-        <ellipse rx={rx * 0.97} ry={ry * 0.97} fill="none" stroke={rim} strokeWidth={r * 0.09} strokeOpacity={0.8} strokeDasharray={`${Math.PI * (rx + ry) * 0.42} ${Math.PI * (rx + ry)}`} transform="rotate(20)" />
+        <ellipse rx={rx - r * 0.05} ry={ry - r * 0.05} fill="none" stroke={`url(#dr-${id})`} strokeWidth={r * 0.1} />
         {/* hot specular */}
         <ellipse cx={-rx * 0.38} cy={-ry * 0.46} rx={rx * 0.2} ry={ry * 0.12} fill="#FFFFFF" transform={`rotate(-28 ${-rx * 0.38} ${-ry * 0.46})`} />
         <circle cx={-rx * 0.16} cy={-ry * 0.62} r={r * 0.045} fill="#FFFFFF" />

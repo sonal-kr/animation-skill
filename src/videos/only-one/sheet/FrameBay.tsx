@@ -69,9 +69,9 @@ export const FrameBay: React.FC<{ t: number }> = ({ t }) => {
       <DepthLayer depth="midground">
         <svg width={1920} height={1080} style={SVG}>
           <FloorReflection y={FLOOR_Y} id="bay" opacity={0.3} fade={220}>
-            <EuvMachine x={150} y={FLOOR_Y} s={1.08} t={t} keyLight={KEY} ambient={AMBER} id="bay-r" />
+            <EuvMachine x={150} y={FLOOR_Y} s={1.08} t={t} keyLight={KEY} ambient={AMBER} vpScreen={VP} id="bay-r" />
           </FloorReflection>
-          <EuvMachine x={150} y={FLOOR_Y} s={1.08} t={t} keyLight={KEY} ambient={AMBER} id="bay" />
+          <EuvMachine x={150} y={FLOOR_Y} s={1.08} t={t} keyLight={KEY} ambient={AMBER} vpScreen={VP} id="bay" />
         </svg>
         <Motes seed="bay" n={90} color="#FFF1C8" t={t} area={{ x: 0, y: 60, w: 1920, h: 860 }} size={2.6} opacity={0.6} />
       </DepthLayer>
@@ -86,12 +86,11 @@ export const FrameBay: React.FC<{ t: number }> = ({ t }) => {
         <Defocus px={10}>
           <svg width={1920} height={1080} style={SVG}>
             <rect x={-40} y={0} width={150} height={1080} fill="#1A0A06" />
-            <rect x={-40} y={610} width={420} height={26} rx={13} fill="#2A140A" />
-            <rect x={90} y={0} width={10} height={1080} fill="#FFC24A" opacity={0.5} />
+                        <rect x={90} y={0} width={10} height={1080} fill="#FFC24A" opacity={0.5} />
           </svg>
         </Defocus>
         <Bokeh seed="bay-fg" n={7} colors={["#FFC24A", "#FFE6A8"]} rMin={40} rMax={90} area={{ x: 0, y: 0, w: 420, h: 1080 }} opacity={0.35} blur={10} />
-        <Flare x={1012} y={444} color="#B46BFF" size={0.7} streak={700} opacity={0.65} />
+        <Flare x={150 + 1080 * 1.08} y={900 - 340 * 1.08} color="#B46BFF" size={0.5} streak={420} opacity={0.45} ghosts={false} />
         <Grade shadows="#3A0E4A" highlights="#FFE6A8" strength={0.45} />
       </DepthLayer>
     </TactileStage>

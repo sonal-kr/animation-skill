@@ -19,7 +19,7 @@ export const FramePath: React.FC<{ t: number }> = ({ t }) => (
       <LightPath reveal={1} t={t} focus={4} />
     </DepthLayer>
     <DepthLayer depth="foreground">
-      <Flare x={440} y={640} color="#B46BFF" size={1.1} streak={1100} opacity={0.9} />
+      <Flare x={440} y={640} color="#B46BFF" size={1.1} streak={520} opacity={0.75} line={false} />
       <Grade shadows="#1A0650" highlights="#F0D8FF" strength={0.4} />
     </DepthLayer>
   </TactileStage>
