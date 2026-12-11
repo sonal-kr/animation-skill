@@ -11,7 +11,7 @@
 import React from "react";
 import { mix, rgba, shade, light } from "../../../components/hybrid-kit";
 
-type LL = [number, number];
+export type LL = [number, number];
 
 // ── coastlines (coarse, recognisable at globe scale) ───────────────────────────
 const NORTH_AMERICA: LL[] = [

@@ -7,13 +7,17 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1 } from "./cues";
+import { P1, P2 } from "./cues";
 import { S01InsideYourPhone } from "./scenes/S01-InsideYourPhone";
 import { S02TwentyBillionSwitches, S02_RBC_PATH } from "./scenes/S02-TwentyBillionSwitches";
 import { S03OneKindOfMachine, S03_PORT_PATH } from "./scenes/S03-OneKindOfMachine";
 import { S04OneInTheWholeWorld } from "./scenes/S04-OneInTheWholeWorld";
 import { S05ATinyStar } from "./scenes/S05-ATinyStar";
 import { Part1Sound } from "./sound/Part1Sound";
+import { S06CopyIt } from "./scenes/S06-CopyIt";
+import { S07PrintingWithLight } from "./scenes/S07-PrintingWithLight";
+import { S08FancySlideProjector } from "./scenes/S08-FancySlideProjector";
+import { Part2Sound } from "./sound/Part2Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -60,6 +64,41 @@ export const OnlyOnePart1: React.FC<{ timeline: Timeline | null }> = ({ timeline
         </Sequence>
         <Audio src={staticFile("only-one/voiceover.mp3")} />
         <Part1Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 2: S06 (viewfinder → evidence wall → title) → whip(up) → S07 (chapter card stencil → bench) → zDive(die) → S08. */
+export const OnlyOnePart2Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S06-copy-it",
+        durationInFrames: P2.S06.duration,
+        node: <S06CopyIt />,
+        out: { kind: "whip", frames: P2.S06.out, props: { direction: "up", slabColors: ["#B46BFF", "#FFC24A", "#2A1408"] } },
+      },
+      {
+        id: "S07-printing-with-light",
+        durationInFrames: P2.S07.duration,
+        node: <S07PrintingWithLight />,
+        out: { kind: "zDive", frames: P2.S07.out, props: { focusX: 0.5, focusY: 0.5, openX: 0.5, openY: 0.5, depth: 10, rim: "#FFC24A" } },
+      },
+      { id: "S08-fancy-slide-projector", durationInFrames: P2.S08.duration, node: <S08FancySlideProjector /> },
+    ]}
+  />
+);
+
+export const OnlyOnePart2: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P2.start} durationInFrames={P2.start + P2.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("only-one/voiceover-amp.wav")}>
+        <Sequence from={P2.start} durationInFrames={P2.total} name="part-2">
+          <OnlyOnePart2Scenes />
+        </Sequence>
+        <Audio src={staticFile("only-one/voiceover.mp3")} />
+        <Part2Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
