@@ -72,7 +72,7 @@ Full video ≈ 620.7 s = 37,242 frames. Final: `OnlyOne-Full`, 4K 60 fps, cloud 
   a night street holding the phone, beside the giant machine in a clean-room suit, buried in paperwork stamps, kneeling
   on a mirror floor that reflects her, at a locked gate, under a mountain of crates, outdoors at dusk with the glowing droplet.
   She lip-syncs only her own 15 lines; the narrator stays off-screen.
-- **Company names:** shown with their real logos (user, 2026-12-11), using the official logo files (e.g. from Wikimedia Commons) saved in public/only-one/logos/; never redrawn by hand. Download each only after the user's OK.
+- **Company names:** plain-text wordmarks (+ flag, town) on supplier tags (user: ASML 2026-12-11, Trumpf + Cymer 2026-12-12 — keep plain text; no logo downloads).
 
 ## 4. Music and SFX
 

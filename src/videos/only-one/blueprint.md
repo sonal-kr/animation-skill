@@ -241,8 +241,9 @@ S23 → whip("down": the camera rises into the sky) → S24 → matchMorph(the r
 rewind) → S26. Colour script: S22's crisp white clean room → a cool steel-blue sub-fab with pink amplifier glow and a
 red beam → dusk gold/violet countryside → the near-black cutaway, silver tin, the violet star → the same cutaway
 going grey and dead → pale-cyan hydrogen in the dark → the white clean room's lights coming back up. Real scale
-throughout (the IMAGINATION tag peeled off in Part 6). Company names are plain-text wordmarks on supplier tags for
-now (logo files need the user's OK before download; the tag has a slot for them).
+throughout (the IMAGINATION tag peeled off in Part 6). Company names are plain-text wordmarks on supplier tags (user, 2026-12-12: keep plain text, no logos; was
+pending the user's OK).
+
 
 | Scene | Frames | Words | Environment / metaphor | Camera | Lead |
 |---|---|---|---|---|---|
