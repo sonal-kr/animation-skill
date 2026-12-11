@@ -45,7 +45,7 @@ export const S15OnlyMirrors: React.FC = () => {
   const haze = interpolate(frame, [PUMP_AT, L(W4.vacuum) + 6], [1, 0], clamp);
   const gauge = springAt(frame, fps, "SNAPPY_POP", PUMP_AT - 10) * interpolate(frame, [L(W4.no) - 6, L(W4.no) + 10], [1, 0], clamp);
   const needle = springAt(frame, fps, "TACTILE_WEIGHT", PUMP_AT + 6);
-  const dimBay = interpolate(frame, [L(W4.path), L(W4.vacuum) + 10], [0, 0.82], clamp);
+  const dimBay = interpolate(frame, [L(W4.path), L(W4.vacuum) + 10, L(W4.and), L(W4.lightItself)], [0, 0.82, 0.82, 0.96], clamp);
 
   // ── the lens ──
   const lensIn = springAt(frame, fps, "HEAVY_SLAM", L(W4.lenses) - 6);

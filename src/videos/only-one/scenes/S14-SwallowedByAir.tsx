@@ -100,15 +100,15 @@ export const S14SwallowedByAir: React.FC = () => {
   const penBtn = { x: PEN_X + 20, y: TIP.y - 4 };
   const press = frame > CLICK - 3 && frame < CLICK + 5 ? 7 * Math.sin(((frame - CLICK + 3) / 8) * Math.PI) : 0;
   const rest = { x: 1000, y: 958 };
-  const glassHand = { x: glassX + 52, y: GLASS_Y - 66 };
+  const glassHand = { x: glassX + 6, y: GLASS_Y - 158 }; // fingers on the rim, arm clear of the beam
   const waveA = L(W4.herIt) - 8, waveB = L(W4.herEnd) + 6;
-  const wave = { x: 1080 + 42 * Math.sin((frame - waveA) * 0.42), y: 836 + 12 * Math.cos((frame - waveA) * 0.84) };
+  const wave = { x: 1060 + 44 * Math.sin((frame - waveA) * 0.42), y: 772 + 14 * Math.cos((frame - waveA) * 0.84) };
   const handKeys: { frame: number; value: P; preset?: "SNAPPY_POP" | "TACTILE_WEIGHT" }[] = [
     { frame: 0, value: penBtn },
     { frame: CLICK + 16, value: rest, preset: "TACTILE_WEIGHT" },
-    { frame: L(W4.glass) - 36, value: { x: GLASS_REST + 52, y: GLASS_Y - 66 }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W4.glass) - 36, value: { x: GLASS_REST + 6, y: GLASS_Y - 158 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W4.air) + 22, value: rest, preset: "TACTILE_WEIGHT" },
-    { frame: L(W4.herWait) - 4, value: { x: 1050, y: 836 }, preset: "SNAPPY_POP" },
+    { frame: L(W4.herWait) - 4, value: { x: 1030, y: 780 }, preset: "SNAPPY_POP" },
     { frame: waveB, value: { x: 1070, y: 850 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W4.nope) + 2, value: { x: 960, y: 960 }, preset: "TACTILE_WEIGHT" },
   ];
