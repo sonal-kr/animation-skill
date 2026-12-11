@@ -107,7 +107,7 @@ export const S12FinerPen: React.FC = () => {
           <svg width={1920} height={1080} style={SVG}>
             {/* the four-pass sheet + tools from S11/S10, swept off on "needed" */}
             {sweep < 1.2 ? (
-              <g transform={`translate(${-1500 * Math.min(1.05, sweep)} ${200 * sweep}) rotate(${-10 * sweep} 960 540)`}>
+              <g transform={`translate(${-2700 * Math.min(1.05, sweep)} ${200 * sweep}) rotate(${-10 * sweep} 960 540)`}>
                 <rect x={SHEET.x + 12} y={SHEET.y + 18} width={SHEET.w} height={SHEET.h} fill="#000000" opacity={0.3} style={{ filter: "blur(10px)" }} />
                 <rect x={SHEET.x} y={SHEET.y} width={SHEET.w} height={SHEET.h} fill="#F6EEDC" />
                 {Array.from({ length: N_LINES }, (_, i) => {
@@ -155,10 +155,13 @@ export const S12FinerPen: React.FC = () => {
                 <rect x={SPAN.a} y={ROW_E.y - 40} width={(SPAN.b - SPAN.a) * Math.min(1, guides)} height={80} rx={12} fill={EUV} opacity={0.1} />
                 {crests.slice(0, count).map((c, i) => (
                   <g key={i}>
-                    <circle cx={c} cy={ROW_E.y - ROW_E.amp} r={5} fill="#FFFFFF" />
-                    <text x={c} y={ROW_E.y + 60} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={i === count - 1 ? 30 : 24} fill={i === count - 1 ? "#6A1AB8" : "#8A5AC8"}>{i + 1}</text>
+                    <circle cx={c} cy={ROW_E.y - ROW_E.amp} r={i === count - 1 ? 8 : 5} fill={i === count - 1 ? "#FFFFFF" : "#E9C4FF"} />
+                    <line x1={c} y1={ROW_E.y + 24} x2={c} y2={ROW_E.y + 40} stroke="#8A5AC8" strokeWidth={3} />
                   </g>
                 ))}
+                {count > 0 ? (
+                  <text x={(SPAN.a + SPAN.b) / 2} y={ROW_E.y + 104} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={64} fill="#6A1AB8">{count}</text>
+                ) : null}
               </g>
             ) : null}
             {/* hair-fine lines drawn after "Extreme ultraviolet" */}
@@ -187,7 +190,7 @@ export const S12FinerPen: React.FC = () => {
         {title.opacity > 0.01 ? (
           <div style={{ position: "absolute", left: 0, right: 0, top: 120, textAlign: "center", opacity: title.opacity, transform: `translate(${title.x}px, ${title.y}px) scale(${title.scale})` }}>
             <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 112, letterSpacing: 6, color: "#FFFFFF", textShadow: `0 0 40px ${EUV}, 0 0 90px ${EUV}, 0 6px 0 #3A0E6A` }}>EXTREME ULTRAVIOLET</div>
-            <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 46, letterSpacing: 10, color: "#E9C4FF", marginTop: 6 }}>EUV · 13.5 nm</div>
+            <div style={{ display: "inline-block", fontFamily: FONT, fontWeight: 900, fontSize: 46, letterSpacing: 10, color: "#F3E2FF", marginTop: 10, padding: "6px 30px", borderRadius: 999, background: "rgba(36,10,60,0.85)", boxShadow: `0 0 30px ${EUV}` }}>EUV · 13.5 nm</div>
           </div>
         ) : null}
         <Grade shadows="#140A20" highlights="#FFE6C8" strength={0.35} />

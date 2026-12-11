@@ -10,14 +10,17 @@
  */
 import React from "react";
 import { rand, rgba, mix, shade, light, skin, BODY, FIGURE_HEIGHT, skeleton, type PoseParams, type Pt } from "../../../components/hybrid-kit";
+import { loadFont as loadCaveat } from "@remotion/google-fonts/Caveat";
 import { SVG, FONT } from "./cine";
+
+const caveat = loadCaveat("normal", { weights: ["700"], subsets: ["latin"] });
 
 export const INK = "#2B2466";
 export const DUV = "#6F6BFF";
 export const EUV = "#B46BFF";
 export const PAPER = "#F2E8D2";
 export const LAMP_AMBER = "#FFC77A";
-export const HAND = "'Segoe Print', 'Comic Sans MS', 'Bradley Hand', cursive";
+export const HAND = `${caveat.fontFamily}, 'Segoe Print', cursive`;
 
 // ─── top-down desk ────────────────────────────────────────────────────────────
 export const PAPER_R = { x: 250, y: 96, w: 1420, h: 900 };
@@ -405,7 +408,7 @@ export const CostMeter: React.FC<{ x: number; y: number; value: number; flag: nu
         return (
           <g key={i}>
             <rect x={-80 + i * 32} y={38} width={28} height={54} rx={4} fill="#2A2420" />
-            <text x={-66 + i * 32} y={80 - roll * 30} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={38} fill="#F4ECD8" opacity={1 - roll * 0.6}>{dg}</text>
+            <text x={-66 + i * 32} y={80} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={38} fill="#F4ECD8" opacity={1 - roll * 0.5}>{dg}</text>
           </g>
         );
       })}

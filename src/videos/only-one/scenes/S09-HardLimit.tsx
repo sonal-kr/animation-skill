@@ -56,7 +56,7 @@ export const ResolutionChart: React.FC<{ defocus: number; limit: number; t: numb
       })}
       {/* group labels */}
       {CHART.map((g, i) => (
-        <div key={`l${i}`} style={{ position: "absolute", left: g.x + 20, top: 740, fontFamily: TYPE, fontWeight: 700, fontSize: 34, color: paper ? "#5A4A80" : "#FFD98A", opacity: 0.85 }}>{["A", "B", "C", "D", "E"][i]}</div>
+        <div key={`l${i}`} style={{ position: "absolute", left: g.x + 20, top: 800, fontFamily: TYPE, fontWeight: 700, fontSize: 34, color: paper ? "#5A4A80" : "#FFD98A", opacity: 0.85 }}>{["A", "B", "C", "D", "E"][i]}</div>
       ))}
       <div style={{ position: "absolute", left: 120, top: 120, fontFamily: TYPE, fontWeight: 700, fontSize: 40, letterSpacing: 4, color: paper ? "#5A4A80" : "#FFE9A8" }}>RESOLUTION TEST</div>
       {/* LIMIT bracket */}

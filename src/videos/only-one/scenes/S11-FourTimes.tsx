@@ -80,9 +80,9 @@ export const S11FourTimes: React.FC = () => {
   // stamp: in her right hand until it is set down
   const setP = springAt(frame, fps, "TACTILE_WEIGHT", SET_DOWN);
   const inHand = { x: ap.handR.x, y: ap.handR.y + 6 };
-  const rest = { x: 1380, y: 830 };
+  const rest = { x: 595, y: 822 }; // back on the ink pad
   const sp = setP > 0.01 ? { x: inHand.x + (rest.x - inHand.x) * Math.min(1, setP), y: inHand.y + (rest.y - inHand.y) * Math.min(1, setP) } : inHand;
-  const stampRot = setP > 0.01 ? -8 * Math.min(1, setP) : (pose.armR - 55) * 0.6;
+  const stampRot = setP > 0.01 ? 0 : (pose.armR - 55) * 0.6;
   const impact = PASS.map((p) => (frame >= p - 1 && frame < p + 10 ? 1 - (frame - p + 1) / 11 : 0)).reduce((a, b) => Math.max(a, b), 0);
 
   // meter + clock

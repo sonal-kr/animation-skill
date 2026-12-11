@@ -70,3 +70,37 @@ through the stencil → the machine's beam on "a few billion times".
 ### Hand-off to Part 3
 Part 3 (87.63 s, "But there's a hard limit.") opens on the S08 two-shot in the amber bay: her with the projector
 (left of frame centre), the machine at left with its beam glowing, the skyscraper slide on the panel at right.
+
+## Part 3 · 87.63–131.50 s (global 5258–7890) · comp `OnlyOne-P3`
+
+S09 → zDive(smear) → S10 → whip(left) → S11 → zDive(sheet) → S12. Colour script: amber bay → warm walnut desk under
+an amber lamp (deep-UV blue enters on "193") → the night print shop (one pendant lamp, oxblood wall) → back to the
+desk, where EUV violet takes over. One metaphor runs through the part: **drawing**. Light is a pen; the pen can't be
+finer than its tip; the old pen needed four passes; the new pen is a needle.
+
+| Scene | Frames | Words | Environment / metaphor | Camera | Lead |
+|---|---|---|---|---|---|
+| S09 The Hard Limit | 5258–5408 | But there's a hard limit | S08's two-shot continues; she clicks the projector to a resolution test chart (bar groups finer left → right); focus racks in, the coarse bars snap sharp, the finest stay a grey smear; red LIMIT bracket slams | push 0.8× → 1.9× over her shoulder into the panel; zDive into the smear | turns to the panel on "But", thumb on the advance button, worried brow on "limit" (no line) |
+| S10 Sign With a Paint Roller | 5368–6432 | can't draw a line thinner than the light, sign your name with a paint roller, deep ultraviolet 193 nm, clever tricks, amazingly far | top-down walnut drafting desk (grid paper, steel ruler, pencils, coffee mug); the chart print slides away; a glowing light nib exactly one wave wide draws a line, tries the dashed "thinner?" target, leaves the same fat line, red ✕, bracket "as wide as the light"; an AGREEMENT slides in, dotted intended signature, her hand brings a violet paint roller: fat smear + splats; a DUV laser box, the deep-UV wave over the ruler, bracket "193 nm"; four rows of thinner lines with trick icons (water drop, lens, split mask, sparkle), "far below 193 nm" | lands 1.55× on the smear, settles to 1×, push 1.12× on the signature, wider 0.96× for the wave and rows; whip left | her hand + sleeve on the roller |
+| S11 Four Times for One Layer | 6406–7255 | the same layer two, three, even four times, slow, expensive, error-prone, "Four times for one layer? That sounds painful." | the print shop at night: stamp shelves, wall clock, job ticket LAYER 07 with four pass boxes, brass cost meter; she stamps ONE sheet four times, each pass prints only every fourth line, in between the previous ones (multi-patterning), a box ticks, the meter adds; "slow" the clock races, "expensive" the meter rolls + $$$ flag, "error-prone" pass 4 is a hair off, red rings pulse | push 1.1× on the stamping; pans to the clock, the meter; 1.65× into the sheet on "error"; back to her for the line; push to the sheet; zDive | stamps (right arm scripted, sheet held with the left), sweat builds per pass; speaks her line (lip-sync), palms up, then shakes out her stamping hand |
+| S12 A Finer Pen | 7215–7890 | They needed a finer pen, 13.5 nanometers, 14 times shorter, Extreme ultraviolet | top-down desk again: the four-pass sheet, stamp and roller are swept off; a slim black case opens: a needle-thin pen, violet tip; it lies down at left and a tiny violet wave runs from its tip (bracket 13.5 nm); the 193 nm wave fades in above; dashed guides drop from one 193 nm wave and the 14 tiny waves inside it are counted 1…14 ("14× shorter"); "Extreme ultraviolet": tip blazes, title slams, the pen draws hair-fine lines | lands 1.36× on the sheet, 1×, push 1.22× on the case, 0.98× for the waves, 1.1× for the count, push toward the pen tip at the end | — |
+
+### Critique rounds (rejected options)
+- S09: *a hard cut to a "LIMIT" card* → rejected: the seam must continue S08's live two-shot. The projector already
+  in her hands gives the cleanest true demonstration (a projector can't show detail finer than its light: the
+  resolution chart blurs past a point), and it sets up "line can't be thinner than the light".
+- S10: *a floating paint roller on a void* (shot list) → rejected for a real desk where the roller is one beat of a
+  drawing story; *a light wave drawn as a diagram* → replaced by a "light nib" whose tip is exactly one wave wide,
+  so "you can't draw thinner than your light" is shown, not labelled. *Numbers on the trick rows* (90, 65, 45 nm…) →
+  dropped: marketing node names would mislead; only "far below 193 nm".
+- S11: *her stamping paper in a generic office* (shot list) → rejected for the print shop, which makes "printing" literal
+  and gives the clock, the meter and the job ticket a home. *Four identical stamps* → each pass prints the lines
+  between the previous pass's lines, which is what multi-patterning really does, and lets "error-prone" be a visible
+  misalignment instead of a label.
+- S12: *the roller morphing into a pen* → replaced by a case opening (a precision instrument, a reveal on "pen").
+  *"14× shorter" as a number only* → the 14 tiny waves are counted inside one 193 nm wave.
+
+### Hand-off to Part 4
+Part 4 (131.50 s, "With it, you can draw lines about 13 nanometers wide.") opens on S12's top-down desk: the EUV pen
+lying at left (tip at x 290, y 660, glowing), the title EXTREME ULTRAVIOLET at the top, hair-fine lines being drawn
+to the right of the tip; camera pushed ~1.3× toward the tip.
