@@ -1,0 +1,992 @@
+{
+  "language": "en",
+  "language_probability": 0.999,
+  "duration": 617.856,
+  "text": "Inside your phone is a chip about the size of a fingernail. On it are roughly 20 billion switches. Every one of them was printed with light. The smallest of those switches are so tiny that more than a hundred could line up across a single red blood cell. The most advanced of those chips are printed by one kind of machine. It's bigger than a bus, it costs up to 400 million dollars, and only one company on Earth can build it. One? In the whole world? One. A Dutch company called ASML. And to make it work, they had to do something absurd. Make a tiny star. 50,000 times every second. Countries have tried to copy it. Spies, sanctions and secret labs have chased it. So what makes this one machine so impossible to copy? The answer is stranger than any single invention. How do you print a chip at all? You use a stencil. Shine light through a pattern, shrink the image with optics, and project it onto a silicon disc coated in a light-sensitive film. Where the light lands, the film changes. Wash, etch, repeat. Dozens of layers, stacked like the floors of a skyscraper. So it's basically a really fancy slide projector. Basically. Just a few billion times more precise. But there's a hard limit. You can't draw a line thinner than the light you draw it with. It's like trying to sign your name with a paint roller. For years, chip makers used deep ultraviolet light, 193 nanometers long. With clever tricks, they pushed it amazingly far. But the tricks meant printing the same layer two, three, even four times. Slow, expensive, error-prone. Four times for one layer? That sounds painful. They needed a finer pen. So they picked light just 13.5 nanometers long, 14 times shorter. Extreme Ultraviolet. With it, you can draw lines about 13 nanometers wide. 6,000 of them, side by side, would fit across a single human hair. There was just one problem. Extreme ultraviolet light is swallowed by almost everything. Glass, air, even a few centimeters of ordinary air will eat it. Wait, it can't even get through air? Nope. So the whole light path lives in a vacuum. No lenses, because glass would absorb it. Only mirrors. And first, you have to make the light itself. Which, it turns out, almost nothing on Earth does naturally. So, let's go inside. Imagine for a moment that you're a drop of molten tin. You're about a third the width of a human hair. You've just been fired out of the nozzle at around 250 kilometers per hour into total darkness. Okay, why is it so dark in here? Then a laser hits you, a weak one, just enough to flatten you into a pancake. Hey, I was round a second ago! Then the real one arrives. A pulse from a laser so powerful, it's amplified more than 10,000 times on the way in. You're blasted into plasma at over 200,000 degrees, roughly 40 times hotter than the surface of the sun. A star? For a moment, yes. And as you explode, you glow with exactly the light we need, 13.5 nanometers. Then you're gone, and the next droplet is already on its way. That happens 50,000 times every second, hour after hour, day after day. The laser comes from a German company called Trumpf. The light source was built by an American firm, CYMA, in San Diego. Before this, the main way to make light like this was a particle accelerator the size of a football field. There's a messier problem too. Left alone, it would coat every mirror in the machine within hours. So, the chamber is flushed with hydrogen gas. The hydrogen grabs the stray tin, turns it into a gas, and carries it out to the pumps. The machine is constantly cleaning up after its own stars. So it's a star factory, with a cleaning crew! Now you have the light, but it explodes outward in every direction. You need to catch it, shape it, and aim it. With mirrors. These mirrors come from Zeiss, in a small German town called Oberkochen. Each one is built from around a hundred layers, alternating molybdenum and silicon, each just a few nanometers thick. And they are flat. Absurdly flat. If one of these mirrors were stretched to the size of Germany, its tallest bump would be about one millimeter high. One millimeter! Across a whole country! Even so, Each bounce loses about a third of the light. The light hits around 11 mirrors on its way. Do the math, and only about 2% makes it to the chip. That's why the star has to be so bright. Most of it is lost before it ever touches silicon. Even the stencil is a mirror. Light can't shine through it, so the chip pattern is printed on a reflective plate, and the light bounces off it toward the wafer, carrying the design with it. But a perfect beam is useless if it lands in the wrong place. And the target isn't sitting still. The stencil and the wafer race back and forth in perfect sync, every layer landing on the last within a couple of nanometers. That's just a handful of atoms. It does that for around 200 wafers every hour, each one holding hundreds of chips. To keep that up, parts of the machine accelerate harder than a fighter jet, without shaking anything by more than a few atoms. And the whole thing sits on its own floor, isolated from the building, because a passing truck outside could ruin the print. Okay, but if it's just lasers, tin, and mirrors, why can't anyone else build one? Plenty tried. The idea began in Japan in the mid-1980s. In the 90s, American national labs and Intel poured money into it. Nikon and Canon, the giants of lithography back then, chased it too. ASML started its program in 1997. Back then, it was the smaller player. Its first production machine didn't ship until 2013. The first phone with EUV-made chips arrived in 2019. 22 years? For one machine? And the bill was so big that in 2012, ASML's own customers chipped in. Intel, Samsung and TSNC put in billions of euros just to make sure the machine would exist. Here's the real secret. ASML doesn't build this machine alone. It assembles parts from about 5,000 suppliers. And for the hardest parts, there is exactly one company in the world that can make them. So to copy it, you wouldn't copy one machine. You'd have to copy Zeiss and Tomf. and hundreds of tiny specialist companies, and 40 years of mistakes nobody wrote down. Even delivering it as an operation. The newest version weighs about 150 tons. It ships in 250 crates on several cargo jumbo jets. Then it takes around 250 engineers about six months to put it back together. Six months? Just to unpack it? which makes this machine one of the most powerful objects in world politics. Under pressure from the United States, the Netherlands has never let ASML sell one of these machines to China. Not one. Wait, a whole country just can't buy one? Because whoever has these machines makes the chips that run AI, smartphones, and modern weapons. And most of the world's most advanced chips come from one company in Taiwan. TSMC, running fleets of them. So China tried to build its own. In late 2025, Reuters reported a secret prototype in Shenzhen, built partly with former ASML engineers. It can make the light. But it hasn't made chips yet. The target is 2028. Many experts say later. So the whole world's waiting on a few factories in Europe? Pretty much. And ASML isn't standing still. Its newest machines, called HiNA, cost around 400 million dollars and print lines as fine as 8 nanometers. And an even bigger version is already being designed for the 2030s. In 2025, ASML delivered 48 of its EUV machines. That's the entire planet's supply of the most advanced chip printers. Fewer than one a week. So think about it. The chip in your phone. The servers running every AI you've ever talked to. They all passed through a beam of light born from a drop of tin, bounced off the flattest mirrors ever made, and landed within a few atoms of where it was meant to go. No single country made that possible. It took Dutch, German, American, Japanese, and Korean work, and decades of people refusing to quit. The most advanced machine humans have ever built is really a team. A team that makes stars for a living. And if you want to know how we'd spot aliens who never send a message at all by the heat they can't hide, that story is right here.",
+  "segments": [
+    {
+      "id": 0,
+      "start": 0.0,
+      "end": 3.98,
+      "text": "Inside your phone is a chip about the size of a fingernail."
+    },
+    {
+      "id": 1,
+      "start": 4.52,
+      "end": 7.28,
+      "text": "On it are roughly 20 billion switches."
+    },
+    {
+      "id": 2,
+      "start": 8.0,
+      "end": 10.72,
+      "text": "Every one of them was printed with light."
+    },
+    {
+      "id": 3,
+      "start": 11.36,
+      "end": 13.9,
+      "text": "The smallest of those switches are so tiny"
+    },
+    {
+      "id": 4,
+      "start": 13.9,
+      "end": 17.86,
+      "text": "that more than a hundred could line up across a single red blood cell."
+    },
+    {
+      "id": 5,
+      "start": 18.42,
+      "end": 22.08,
+      "text": "The most advanced of those chips are printed by one kind of machine."
+    },
+    {
+      "id": 6,
+      "start": 22.56,
+      "end": 26.6,
+      "text": "It's bigger than a bus, it costs up to 400 million dollars,"
+    },
+    {
+      "id": 7,
+      "start": 26.6,
+      "end": 29.54,
+      "text": "and only one company on Earth can build it."
+    },
+    {
+      "id": 8,
+      "start": 29.63,
+      "end": 32.43,
+      "text": "One? In the whole world?"
+    },
+    {
+      "id": 9,
+      "start": 32.43,
+      "end": 33.35,
+      "text": "One."
+    },
+    {
+      "id": 10,
+      "start": 33.35,
+      "end": 36.03,
+      "text": "A Dutch company called ASML."
+    },
+    {
+      "id": 11,
+      "start": 36.03,
+      "end": 39.67,
+      "text": "And to make it work, they had to do something absurd."
+    },
+    {
+      "id": 12,
+      "start": 39.67,
+      "end": 41.59,
+      "text": "Make a tiny star."
+    },
+    {
+      "id": 13,
+      "start": 41.59,
+      "end": 44.91,
+      "text": "50,000 times every second."
+    },
+    {
+      "id": 14,
+      "start": 44.91,
+      "end": 47.03,
+      "text": "Countries have tried to copy it."
+    },
+    {
+      "id": 15,
+      "start": 47.03,
+      "end": 50.79,
+      "text": "Spies, sanctions and secret labs have chased it."
+    },
+    {
+      "id": 16,
+      "start": 50.79,
+      "end": 54.59,
+      "text": "So what makes this one machine so impossible to copy?"
+    },
+    {
+      "id": 17,
+      "start": 54.59,
+      "end": 58.39,
+      "text": "The answer is stranger than any single invention."
+    },
+    {
+      "id": 18,
+      "start": 59.18,
+      "end": 60.88,
+      "text": "How do you print a chip at all?"
+    },
+    {
+      "id": 19,
+      "start": 61.32,
+      "end": 62.42,
+      "text": "You use a stencil."
+    },
+    {
+      "id": 20,
+      "start": 63.02,
+      "end": 65.94,
+      "text": "Shine light through a pattern, shrink the image with optics,"
+    },
+    {
+      "id": 21,
+      "start": 66.24,
+      "end": 70.2,
+      "text": "and project it onto a silicon disc coated in a light-sensitive film."
+    },
+    {
+      "id": 22,
+      "start": 70.62,
+      "end": 72.86,
+      "text": "Where the light lands, the film changes."
+    },
+    {
+      "id": 23,
+      "start": 73.58,
+      "end": 75.2,
+      "text": "Wash, etch, repeat."
+    },
+    {
+      "id": 24,
+      "start": 75.64,
+      "end": 79.06,
+      "text": "Dozens of layers, stacked like the floors of a skyscraper."
+    },
+    {
+      "id": 25,
+      "start": 79.46,
+      "end": 82.38,
+      "text": "So it's basically a really fancy slide projector."
+    },
+    {
+      "id": 26,
+      "start": 83.52,
+      "end": 84.08,
+      "text": "Basically."
+    },
+    {
+      "id": 27,
+      "start": 84.58,
+      "end": 87.24,
+      "text": "Just a few billion times more precise."
+    },
+    {
+      "id": 28,
+      "start": 87.65,
+      "end": 89.65,
+      "text": "But there's a hard limit."
+    },
+    {
+      "id": 29,
+      "start": 89.65,
+      "end": 92.65,
+      "text": "You can't draw a line thinner than the light you draw it with."
+    },
+    {
+      "id": 30,
+      "start": 92.65,
+      "end": 95.65,
+      "text": "It's like trying to sign your name with a paint roller."
+    },
+    {
+      "id": 31,
+      "start": 95.65,
+      "end": 102.65,
+      "text": "For years, chip makers used deep ultraviolet light, 193 nanometers long."
+    },
+    {
+      "id": 32,
+      "start": 102.65,
+      "end": 106.65,
+      "text": "With clever tricks, they pushed it amazingly far."
+    },
+    {
+      "id": 33,
+      "start": 106.65,
+      "end": 111.65,
+      "text": "But the tricks meant printing the same layer two, three, even four times."
+    },
+    {
+      "id": 34,
+      "start": 111.65,
+      "end": 114.65,
+      "text": "Slow, expensive, error-prone."
+    },
+    {
+      "id": 35,
+      "start": 115.98,
+      "end": 119.9,
+      "text": "Four times for one layer? That sounds painful."
+    },
+    {
+      "id": 36,
+      "start": 119.9,
+      "end": 122.22,
+      "text": "They needed a finer pen."
+    },
+    {
+      "id": 37,
+      "start": 123.02,
+      "end": 128.66,
+      "text": "So they picked light just 13.5 nanometers long, 14 times shorter."
+    },
+    {
+      "id": 38,
+      "start": 129.34,
+      "end": 131.2,
+      "text": "Extreme Ultraviolet."
+    },
+    {
+      "id": 39,
+      "start": 131.78,
+      "end": 135.38,
+      "text": "With it, you can draw lines about 13 nanometers wide."
+    },
+    {
+      "id": 40,
+      "start": 135.92,
+      "end": 140.78,
+      "text": "6,000 of them, side by side, would fit across a single human hair."
+    },
+    {
+      "id": 41,
+      "start": 141.9,
+      "end": 143.34,
+      "text": "There was just one problem."
+    },
+    {
+      "id": 42,
+      "start": 143.7,
+      "end": 147.72,
+      "text": "Extreme ultraviolet light is swallowed by almost everything."
+    },
+    {
+      "id": 43,
+      "start": 148.28,
+      "end": 152.88,
+      "text": "Glass, air, even a few centimeters of ordinary air will eat it."
+    },
+    {
+      "id": 44,
+      "start": 153.26,
+      "end": 155.5,
+      "text": "Wait, it can't even get through air?"
+    },
+    {
+      "id": 45,
+      "start": 156.02,
+      "end": 156.52,
+      "text": "Nope."
+    },
+    {
+      "id": 46,
+      "start": 157.04,
+      "end": 159.48,
+      "text": "So the whole light path lives in a vacuum."
+    },
+    {
+      "id": 47,
+      "start": 160.06,
+      "end": 162.52,
+      "text": "No lenses, because glass would absorb it."
+    },
+    {
+      "id": 48,
+      "start": 162.94,
+      "end": 163.82,
+      "text": "Only mirrors."
+    },
+    {
+      "id": 49,
+      "start": 164.4,
+      "end": 166.94,
+      "text": "And first, you have to make the light itself."
+    },
+    {
+      "id": 50,
+      "start": 167.44,
+      "end": 170.94,
+      "text": "Which, it turns out, almost nothing on Earth does naturally."
+    },
+    {
+      "id": 51,
+      "start": 171.2,
+      "end": 173.14,
+      "text": "So, let's go inside."
+    },
+    {
+      "id": 52,
+      "start": 173.5,
+      "end": 177.4,
+      "text": "Imagine for a moment that you're a drop of molten tin."
+    },
+    {
+      "id": 53,
+      "start": 177.98,
+      "end": 180.5,
+      "text": "You're about a third the width of a human hair."
+    },
+    {
+      "id": 54,
+      "start": 180.98,
+      "end": 187.38,
+      "text": "You've just been fired out of the nozzle at around 250 kilometers per hour into total darkness."
+    },
+    {
+      "id": 55,
+      "start": 187.9,
+      "end": 190.84,
+      "text": "Okay, why is it so dark in here?"
+    },
+    {
+      "id": 56,
+      "start": 191.28,
+      "end": 197.7,
+      "text": "Then a laser hits you, a weak one, just enough to flatten you into a pancake."
+    },
+    {
+      "id": 57,
+      "start": 198.34,
+      "end": 200.52,
+      "text": "Hey, I was round a second ago!"
+    },
+    {
+      "id": 58,
+      "start": 200.52,
+      "end": 202.84,
+      "text": "Then the real one arrives."
+    },
+    {
+      "id": 59,
+      "start": 203.2,
+      "end": 209.3,
+      "text": "A pulse from a laser so powerful, it's amplified more than 10,000 times on the way in."
+    },
+    {
+      "id": 60,
+      "start": 209.3,
+      "end": 217.04,
+      "text": "You're blasted into plasma at over 200,000 degrees, roughly 40 times hotter than the surface of the sun."
+    },
+    {
+      "id": 61,
+      "start": 217.48,
+      "end": 219.06,
+      "text": "A star?"
+    },
+    {
+      "id": 62,
+      "start": 219.4,
+      "end": 221.1,
+      "text": "For a moment, yes."
+    },
+    {
+      "id": 63,
+      "start": 221.62,
+      "end": 227.82,
+      "text": "And as you explode, you glow with exactly the light we need, 13.5 nanometers."
+    },
+    {
+      "id": 64,
+      "start": 228.5,
+      "end": 232.64,
+      "text": "Then you're gone, and the next droplet is already on its way."
+    },
+    {
+      "id": 65,
+      "start": 232.96,
+      "end": 239.96,
+      "text": "That happens 50,000 times every second, hour after hour, day after day."
+    },
+    {
+      "id": 66,
+      "start": 239.96,
+      "end": 243.96,
+      "text": "The laser comes from a German company called Trumpf."
+    },
+    {
+      "id": 67,
+      "start": 243.96,
+      "end": 247.96,
+      "text": "The light source was built by an American firm, CYMA, in San Diego."
+    },
+    {
+      "id": 68,
+      "start": 247.96,
+      "end": 254.96,
+      "text": "Before this, the main way to make light like this was a particle accelerator the size of a football field."
+    },
+    {
+      "id": 69,
+      "start": 254.96,
+      "end": 257.96,
+      "text": "There's a messier problem too."
+    },
+    {
+      "id": 70,
+      "start": 263.05,
+      "end": 266.87,
+      "text": "Left alone, it would coat every mirror in the machine within hours."
+    },
+    {
+      "id": 71,
+      "start": 267.37,
+      "end": 270.29,
+      "text": "So, the chamber is flushed with hydrogen gas."
+    },
+    {
+      "id": 72,
+      "start": 270.69,
+      "end": 275.87,
+      "text": "The hydrogen grabs the stray tin, turns it into a gas, and carries it out to the pumps."
+    },
+    {
+      "id": 73,
+      "start": 276.29,
+      "end": 279.77,
+      "text": "The machine is constantly cleaning up after its own stars."
+    },
+    {
+      "id": 74,
+      "start": 280.56,
+      "end": 284.04,
+      "text": "So it's a star factory, with a cleaning crew!"
+    },
+    {
+      "id": 75,
+      "start": 284.3,
+      "end": 289.06,
+      "text": "Now you have the light, but it explodes outward in every direction."
+    },
+    {
+      "id": 76,
+      "start": 289.54,
+      "end": 292.24,
+      "text": "You need to catch it, shape it, and aim it."
+    },
+    {
+      "id": 77,
+      "start": 292.43,
+      "end": 293.87,
+      "text": "With mirrors."
+    },
+    {
+      "id": 78,
+      "start": 293.87,
+      "end": 298.75,
+      "text": "These mirrors come from Zeiss, in a small German town called Oberkochen."
+    },
+    {
+      "id": 79,
+      "start": 298.75,
+      "end": 303.87,
+      "text": "Each one is built from around a hundred layers, alternating molybdenum and silicon,"
+    },
+    {
+      "id": 80,
+      "start": 303.87,
+      "end": 306.43,
+      "text": "each just a few nanometers thick."
+    },
+    {
+      "id": 81,
+      "start": 306.43,
+      "end": 308.03,
+      "text": "And they are flat."
+    },
+    {
+      "id": 82,
+      "start": 308.03,
+      "end": 309.63,
+      "text": "Absurdly flat."
+    },
+    {
+      "id": 83,
+      "start": 309.63,
+      "end": 312.91,
+      "text": "If one of these mirrors were stretched to the size of Germany,"
+    },
+    {
+      "id": 84,
+      "start": 312.91,
+      "end": 316.03,
+      "text": "its tallest bump would be about one millimeter high."
+    },
+    {
+      "id": 85,
+      "start": 317.15,
+      "end": 320.19,
+      "text": "One millimeter! Across a whole country!"
+    },
+    {
+      "id": 86,
+      "start": 320.75,
+      "end": 321.39,
+      "text": "Even so,"
+    },
+    {
+      "id": 87,
+      "start": 321.79,
+      "end": 324.83,
+      "text": "Each bounce loses about a third of the light."
+    },
+    {
+      "id": 88,
+      "start": 324.83,
+      "end": 327.95,
+      "text": "The light hits around 11 mirrors on its way."
+    },
+    {
+      "id": 89,
+      "start": 327.95,
+      "end": 332.11,
+      "text": "Do the math, and only about 2% makes it to the chip."
+    },
+    {
+      "id": 90,
+      "start": 332.11,
+      "end": 334.99,
+      "text": "That's why the star has to be so bright."
+    },
+    {
+      "id": 91,
+      "start": 334.99,
+      "end": 338.43,
+      "text": "Most of it is lost before it ever touches silicon."
+    },
+    {
+      "id": 92,
+      "start": 338.43,
+      "end": 340.67,
+      "text": "Even the stencil is a mirror."
+    },
+    {
+      "id": 93,
+      "start": 340.67,
+      "end": 345.39,
+      "text": "Light can't shine through it, so the chip pattern is printed on a reflective plate,"
+    },
+    {
+      "id": 94,
+      "start": 345.39,
+      "end": 349.63,
+      "text": "and the light bounces off it toward the wafer, carrying the design with it."
+    },
+    {
+      "id": 95,
+      "start": 350.13,
+      "end": 354.13,
+      "text": "But a perfect beam is useless if it lands in the wrong place."
+    },
+    {
+      "id": 96,
+      "start": 354.13,
+      "end": 356.63,
+      "text": "And the target isn't sitting still."
+    },
+    {
+      "id": 97,
+      "start": 356.63,
+      "end": 360.63,
+      "text": "The stencil and the wafer race back and forth in perfect sync,"
+    },
+    {
+      "id": 98,
+      "start": 360.63,
+      "end": 364.13,
+      "text": "every layer landing on the last within a couple of nanometers."
+    },
+    {
+      "id": 99,
+      "start": 364.13,
+      "end": 366.13,
+      "text": "That's just a handful of atoms."
+    },
+    {
+      "id": 100,
+      "start": 366.13,
+      "end": 372.63,
+      "text": "It does that for around 200 wafers every hour, each one holding hundreds of chips."
+    },
+    {
+      "id": 101,
+      "start": 372.63,
+      "end": 377.13,
+      "text": "To keep that up, parts of the machine accelerate harder than a fighter jet,"
+    },
+    {
+      "id": 102,
+      "start": 379.66,
+      "end": 382.38,
+      "text": "without shaking anything by more than a few atoms."
+    },
+    {
+      "id": 103,
+      "start": 382.96,
+      "end": 386.88,
+      "text": "And the whole thing sits on its own floor, isolated from the building,"
+    },
+    {
+      "id": 104,
+      "start": 387.2,
+      "end": 389.98,
+      "text": "because a passing truck outside could ruin the print."
+    },
+    {
+      "id": 105,
+      "start": 390.52,
+      "end": 395.8,
+      "text": "Okay, but if it's just lasers, tin, and mirrors, why can't anyone else build one?"
+    },
+    {
+      "id": 106,
+      "start": 396.14,
+      "end": 397.18,
+      "text": "Plenty tried."
+    },
+    {
+      "id": 107,
+      "start": 397.18,
+      "end": 400.18,
+      "text": "The idea began in Japan in the mid-1980s."
+    },
+    {
+      "id": 108,
+      "start": 401.2,
+      "end": 405.74,
+      "text": "In the 90s, American national labs and Intel poured money into it."
+    },
+    {
+      "id": 109,
+      "start": 405.94,
+      "end": 410.5,
+      "text": "Nikon and Canon, the giants of lithography back then, chased it too."
+    },
+    {
+      "id": 110,
+      "start": 411.12,
+      "end": 414.02,
+      "text": "ASML started its program in 1997."
+    },
+    {
+      "id": 111,
+      "start": 414.76,
+      "end": 416.6,
+      "text": "Back then, it was the smaller player."
+    },
+    {
+      "id": 112,
+      "start": 417.06,
+      "end": 420.46,
+      "text": "Its first production machine didn't ship until 2013."
+    },
+    {
+      "id": 113,
+      "start": 421.16,
+      "end": 425.44,
+      "text": "The first phone with EUV-made chips arrived in 2019."
+    },
+    {
+      "id": 114,
+      "start": 426.1,
+      "end": 429.1,
+      "text": "22 years? For one machine?"
+    },
+    {
+      "id": 115,
+      "start": 429.1,
+      "end": 435.6,
+      "text": "And the bill was so big that in 2012, ASML's own customers chipped in."
+    },
+    {
+      "id": 116,
+      "start": 435.87,
+      "end": 442.77,
+      "text": "Intel, Samsung and TSNC put in billions of euros just to make sure the machine would exist."
+    },
+    {
+      "id": 117,
+      "start": 443.47,
+      "end": 444.87,
+      "text": "Here's the real secret."
+    },
+    {
+      "id": 118,
+      "start": 445.47,
+      "end": 447.97,
+      "text": "ASML doesn't build this machine alone."
+    },
+    {
+      "id": 119,
+      "start": 448.47,
+      "end": 451.63,
+      "text": "It assembles parts from about 5,000 suppliers."
+    },
+    {
+      "id": 120,
+      "start": 452.25,
+      "end": 456.77,
+      "text": "And for the hardest parts, there is exactly one company in the world that can make them."
+    },
+    {
+      "id": 121,
+      "start": 457.23,
+      "end": 459.85,
+      "text": "So to copy it, you wouldn't copy one machine."
+    },
+    {
+      "id": 122,
+      "start": 460.27,
+      "end": 462.85,
+      "text": "You'd have to copy Zeiss and Tomf."
+    },
+    {
+      "id": 123,
+      "start": 463.07,
+      "end": 468.83,
+      "text": "and hundreds of tiny specialist companies, and 40 years of mistakes nobody wrote down."
+    },
+    {
+      "id": 124,
+      "start": 469.47,
+      "end": 475.79,
+      "text": "Even delivering it as an operation. The newest version weighs about 150 tons."
+    },
+    {
+      "id": 125,
+      "start": 475.79,
+      "end": 484.03,
+      "text": "It ships in 250 crates on several cargo jumbo jets. Then it takes around 250 engineers about"
+    },
+    {
+      "id": 126,
+      "start": 484.03,
+      "end": 488.99,
+      "text": "six months to put it back together. Six months? Just to unpack it?"
+    },
+    {
+      "id": 127,
+      "start": 489.31,
+      "end": 493.63,
+      "text": "which makes this machine one of the most powerful objects in world politics."
+    },
+    {
+      "id": 128,
+      "start": 494.43,
+      "end": 496.43,
+      "text": "Under pressure from the United States,"
+    },
+    {
+      "id": 129,
+      "start": 496.43,
+      "end": 501.39,
+      "text": "the Netherlands has never let ASML sell one of these machines to China."
+    },
+    {
+      "id": 130,
+      "start": 501.39,
+      "end": 502.11,
+      "text": "Not one."
+    },
+    {
+      "id": 131,
+      "start": 502.67,
+      "end": 506.19,
+      "text": "Wait, a whole country just can't buy one?"
+    },
+    {
+      "id": 132,
+      "start": 506.19,
+      "end": 512.75,
+      "text": "Because whoever has these machines makes the chips that run AI, smartphones, and modern weapons."
+    },
+    {
+      "id": 133,
+      "start": 513.31,
+      "end": 517.79,
+      "text": "And most of the world's most advanced chips come from one company in Taiwan."
+    },
+    {
+      "id": 134,
+      "start": 518.16,
+      "end": 521.44,
+      "text": "TSMC, running fleets of them."
+    },
+    {
+      "id": 135,
+      "start": 521.44,
+      "end": 524.08,
+      "text": "So China tried to build its own."
+    },
+    {
+      "id": 136,
+      "start": 524.08,
+      "end": 529.2,
+      "text": "In late 2025, Reuters reported a secret prototype in Shenzhen,"
+    },
+    {
+      "id": 137,
+      "start": 529.2,
+      "end": 532.4,
+      "text": "built partly with former ASML engineers."
+    },
+    {
+      "id": 138,
+      "start": 532.4,
+      "end": 534.0,
+      "text": "It can make the light."
+    },
+    {
+      "id": 139,
+      "start": 534.0,
+      "end": 536.08,
+      "text": "But it hasn't made chips yet."
+    },
+    {
+      "id": 140,
+      "start": 536.08,
+      "end": 538.4,
+      "text": "The target is 2028."
+    },
+    {
+      "id": 141,
+      "start": 538.4,
+      "end": 540.08,
+      "text": "Many experts say later."
+    },
+    {
+      "id": 142,
+      "start": 540.72,
+      "end": 544.4,
+      "text": "So the whole world's waiting on a few factories in Europe?"
+    },
+    {
+      "id": 143,
+      "start": 544.4,
+      "end": 544.96,
+      "text": "Pretty much."
+    },
+    {
+      "id": 144,
+      "start": 545.52,
+      "end": 548.48,
+      "text": "And ASML isn't standing still."
+    },
+    {
+      "id": 145,
+      "start": 548.48,
+      "end": 554.32,
+      "text": "Its newest machines, called HiNA, cost around 400 million dollars"
+    },
+    {
+      "id": 146,
+      "start": 554.32,
+      "end": 557.6,
+      "text": "and print lines as fine as 8 nanometers."
+    },
+    {
+      "id": 147,
+      "start": 557.6,
+      "end": 561.68,
+      "text": "And an even bigger version is already being designed for the 2030s."
+    },
+    {
+      "id": 148,
+      "start": 562.32,
+      "end": 568.0,
+      "text": "In 2025, ASML delivered 48 of its EUV machines."
+    },
+    {
+      "id": 149,
+      "start": 568.0,
+      "end": 572.32,
+      "text": "That's the entire planet's supply of the most advanced chip printers."
+    },
+    {
+      "id": 150,
+      "start": 572.32,
+      "end": 573.92,
+      "text": "Fewer than one a week."
+    },
+    {
+      "id": 151,
+      "start": 574.45,
+      "end": 575.95,
+      "text": "So think about it."
+    },
+    {
+      "id": 152,
+      "start": 575.95,
+      "end": 577.45,
+      "text": "The chip in your phone."
+    },
+    {
+      "id": 153,
+      "start": 577.45,
+      "end": 580.95,
+      "text": "The servers running every AI you've ever talked to."
+    },
+    {
+      "id": 154,
+      "start": 580.95,
+      "end": 584.95,
+      "text": "They all passed through a beam of light born from a drop of tin,"
+    },
+    {
+      "id": 155,
+      "start": 584.95,
+      "end": 587.45,
+      "text": "bounced off the flattest mirrors ever made,"
+    },
+    {
+      "id": 156,
+      "start": 587.45,
+      "end": 590.95,
+      "text": "and landed within a few atoms of where it was meant to go."
+    },
+    {
+      "id": 157,
+      "start": 591.45,
+      "end": 593.95,
+      "text": "No single country made that possible."
+    },
+    {
+      "id": 158,
+      "start": 593.95,
+      "end": 598.95,
+      "text": "It took Dutch, German, American, Japanese, and Korean work,"
+    },
+    {
+      "id": 159,
+      "start": 598.95,
+      "end": 601.45,
+      "text": "and decades of people refusing to quit."
+    },
+    {
+      "id": 160,
+      "start": 601.79,
+      "end": 606.71,
+      "text": "The most advanced machine humans have ever built is really a team."
+    },
+    {
+      "id": 161,
+      "start": 607.13,
+      "end": 609.39,
+      "text": "A team that makes stars for a living."
+    },
+    {
+      "id": 162,
+      "start": 609.93,
+      "end": 613.69,
+      "text": "And if you want to know how we'd spot aliens who never send a message at all"
+    },
+    {
+      "id": 163,
+      "start": 613.69,
+      "end": 617.71,
+      "text": "by the heat they can't hide, that story is right here."
+    }
+  ]
+}

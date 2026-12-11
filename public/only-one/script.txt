@@ -1,0 +1,127 @@
+[NARRATOR] [calm] Inside your phone is a chip about the size of a fingernail. On it are roughly twenty billion switches. Every one of them was printed... with light.
+
+[NARRATOR] The smallest of those switches are so tiny that more than a hundred could line up across a single red blood cell.
+
+[NARRATOR] The most advanced of those chips are printed by one kind of machine. It's bigger than a bus, it costs up to four hundred million dollars... and only one company on Earth can build it.
+
+[VIEWER] [surprised] One? In the whole world?
+
+[NARRATOR] One. A Dutch company called ASML. And to make it work, they had to do something absurd. Make a tiny star... fifty thousand times every second.
+
+[NARRATOR] [serious] Countries have tried to copy it. Spies, sanctions and secret labs have chased it. So what makes this one machine so impossible to copy? The answer is stranger than any single invention.
+
+[NARRATOR] [curious] First, how do you print a chip at all? You use a stencil. Shine light through a pattern, shrink the image with optics, and project it onto a silicon disc coated in a light-sensitive film. Where the light lands, the film changes.
+
+[NARRATOR] Wash, etch, repeat. Dozens of layers, stacked like the floors of a skyscraper.
+
+[VIEWER] [curious] So it's basically a really fancy slide projector.
+
+[NARRATOR] [laughs softly] Basically. Just a few billion times more precise.
+
+[NARRATOR] But there's a hard limit. You can't draw a line thinner than the light you draw it with. It's like trying to sign your name with a paint roller.
+
+[NARRATOR] For years, chipmakers used deep ultraviolet light, one hundred ninety-three nanometers long. With clever tricks, they pushed it amazingly far. But the tricks meant printing the same layer two, three, even four times. Slow. Expensive. Error-prone.
+
+[VIEWER] [sighs] Four times for one layer? That sounds painful.
+
+[NARRATOR] They needed a finer pen. So they picked light just thirteen and a half nanometers long. Fourteen times shorter. Extreme ultraviolet.
+
+[NARRATOR] With it, you can draw lines about thirteen nanometers wide. Six thousand of them, side by side, would fit across a single human hair.
+
+[NARRATOR] [pause] There was just one problem. Extreme ultraviolet light is swallowed by almost everything. Glass. Air. Even a few centimeters of ordinary air will eat it.
+
+[VIEWER] Wait. It can't even get through air?
+
+[NARRATOR] Nope. So the whole light path lives in a vacuum. No lenses, because glass would absorb it. Only mirrors. And first you have to make the light itself... which, it turns out, almost nothing on Earth does naturally.
+
+[NARRATOR] [calm] So let's go inside. Imagine, for a moment, that you're a drop of molten tin.
+
+[NARRATOR] You're about a third the width of a human hair. You've just been fired out of a nozzle at around two hundred fifty kilometers per hour, into total darkness.
+
+[VIEWER] [nervous] Okay... why is it so dark in here?
+
+[NARRATOR] Then a laser hits you. A weak one. Just enough to flatten you... into a pancake.
+
+[VIEWER] [muffled] Hey! I was round a second ago!
+
+[NARRATOR] [whispers] Then the real one arrives.
+
+[NARRATOR] [excited] A pulse from a laser so powerful it's amplified more than ten thousand times on the way in. You're blasted into plasma at over two hundred thousand degrees. Roughly forty times hotter than the surface of the Sun.
+
+[VIEWER] [shocked] I'm... a star?
+
+[NARRATOR] For a moment, yes. And as you explode, you glow with exactly the light we need. Thirteen and a half nanometers. Then you're gone... and the next droplet is already on its way.
+
+[NARRATOR] [calm] That happens fifty thousand times every second. Hour after hour. Day after day.
+
+[NARRATOR] The laser comes from a German company called Trumpf. The light source was built by an American firm, Cymer, in San Diego. Before this, the main way to make light like this was a particle accelerator the size of a football field.
+
+[NARRATOR] [laughs softly] There's a messier problem too. Fifty thousand tiny explosions a second spray tin everywhere. Left alone, it would coat every mirror in the machine within hours.
+
+[NARRATOR] So the chamber is flushed with hydrogen gas. The hydrogen grabs the stray tin, turns it into a gas, and carries it out to the pumps. The machine is constantly cleaning up after its own stars.
+
+[VIEWER] [laughs] So it's a star factory... with a cleaning crew.
+
+[NARRATOR] Now you have the light. But it explodes outward in every direction. You need to catch it, shape it, and aim it. With mirrors.
+
+[NARRATOR] These mirrors come from Zeiss, in a small German town called Oberkochen. Each one is built from around a hundred layers, alternating molybdenum and silicon, each just a few nanometers thick.
+
+[NARRATOR] [awed] And they are flat. Absurdly flat. If one of these mirrors were stretched to the size of Germany, its tallest bump would be about one millimeter high.
+
+[VIEWER] [laughs softly] One millimeter. Across a whole country.
+
+[NARRATOR] Even so, each bounce loses about a third of the light. The light hits around eleven mirrors on its way. Do the math, and only about two percent makes it to the chip.
+
+[NARRATOR] That's why the star has to be so bright. Most of it is lost before it ever touches silicon.
+
+[NARRATOR] Even the stencil is a mirror. Light can't shine through it, so the chip pattern is printed on a reflective plate, and the light bounces off it toward the wafer, carrying the design with it.
+
+[NARRATOR] [pause] But a perfect beam is useless if it lands in the wrong place.
+
+[NARRATOR] [curious] And the target isn't sitting still. The stencil and the wafer race back and forth in perfect sync, every layer landing on the last within a couple of nanometers. That's just a handful of atoms.
+
+[NARRATOR] It does that for around two hundred wafers every hour. Each one holding hundreds of chips.
+
+[NARRATOR] To keep that up, parts of the machine accelerate harder than a fighter jet, then stop dead, again and again, without shaking anything by more than a few atoms. And the whole thing sits on its own floor, isolated from the building, because a passing truck outside could ruin the print.
+
+[VIEWER] [skeptical] Okay, but if it's just lasers, tin and mirrors... why can't anyone else build one?
+
+[NARRATOR] [calm] Plenty tried. The idea began in Japan in the mid nineteen-eighties. In the nineties, American national labs and Intel poured money into it. Nikon and Canon, the giants of lithography back then, chased it too.
+
+[NARRATOR] ASML started its program in nineteen ninety-seven. Back then it was the smaller player. Its first production machine didn't ship until two thousand thirteen. The first phone with EUV-made chips arrived in two thousand nineteen.
+
+[VIEWER] Twenty-two years? For one machine?
+
+[NARRATOR] [serious] And the bill was so big that in two thousand twelve, ASML's own customers chipped in. Intel, Samsung and TSMC put in billions of euros, just to make sure the machine would exist.
+
+[NARRATOR] Here's the real secret. ASML doesn't build this machine alone. It assembles parts from about five thousand suppliers. And for the hardest parts, there is exactly one company in the world that can make them.
+
+[NARRATOR] So to copy it, you wouldn't copy one machine. You'd have to copy Zeiss. And Trumpf. And hundreds of tiny specialist companies. And forty years of mistakes nobody wrote down.
+
+[NARRATOR] [awed] Even delivering it is an operation. The newest version weighs about one hundred fifty tonnes. It ships in two hundred fifty crates, on several cargo jumbo jets. Then it takes around two hundred fifty engineers about six months to put it back together.
+
+[VIEWER] [amazed] Six months... just to unpack it?
+
+[NARRATOR] [serious] Which makes this machine one of the most powerful objects in world politics.
+
+[NARRATOR] Under pressure from the United States, the Netherlands has never let ASML sell one of these machines to China. Not one.
+
+[VIEWER] [surprised] Wait, a whole country just... can't buy one?
+
+[NARRATOR] Because whoever has these machines makes the chips that run AI, smartphones and modern weapons. And most of the world's most advanced chips come from one company in Taiwan, TSMC, running fleets of them.
+
+[NARRATOR] So China tried to build its own. In late twenty twenty-five, Reuters reported a secret prototype in Shenzhen, built partly with former ASML engineers. It can make the light. But it hasn't made chips yet. The target is twenty twenty-eight. Many experts say later.
+
+[VIEWER] [quietly] So the whole world's waiting on a few factories in Europe.
+
+[NARRATOR] [calm] Pretty much. And ASML isn't standing still. Its newest machines, called High-NA, cost around four hundred million dollars and print lines as fine as eight nanometers. And an even bigger version is already being designed for the twenty-thirties.
+
+[NARRATOR] In twenty twenty-five, ASML delivered forty-eight of its EUV machines. That's the entire planet's supply of the most advanced chip printers. Fewer than one a week.
+
+[NARRATOR] [calm] So think about it. The chip in your phone. The servers running every AI you've ever talked to. They all passed through a beam of light born from a drop of tin, bounced off the flattest mirrors ever made, and landed within a few atoms of where it was meant to go.
+
+[NARRATOR] [awed] No single country made that possible. It took Dutch, German, American, Japanese and Korean work, and decades of people refusing to quit. The most advanced machine humans have ever built... is really a team.
+
+[VIEWER] [smiles] A team that makes stars for a living.
+
+[NARRATOR] [calm] And if you want to know how we'd spot aliens who never send a message at all, by the heat they can't hide... that story is right here.

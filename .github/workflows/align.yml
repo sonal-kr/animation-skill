@@ -1,0 +1,46 @@
+# Word-level voiceover timestamps in the cloud (faster-whisper on CPU).
+#
+#   gh workflow run align.yml -f audio=public/only-one/voiceover.mp3 -f prompt="ASML, Zeiss, Trumpf, Cymer"
+#   gh run download <run-id> -n align -D out/align
+
+name: align
+
+on:
+  workflow_dispatch:
+    inputs:
+      audio:
+        description: Audio path in the repo
+        required: true
+      model:
+        description: Whisper model
+        default: small.en
+      prompt:
+        description: Initial prompt (names and spellings to expect)
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  align:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install faster-whisper
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet faster-whisper
+      - name: Align
+        env:
+          AUDIO: ${{ inputs.audio }}
+          MODEL: ${{ inputs.model }}
+          PROMPT: ${{ inputs.prompt }}
+        run: |
+          mkdir -p out/align
+          .venv/bin/python scripts/align.py "$AUDIO" out/align/words.json "$MODEL" "$PROMPT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: align
+          path: out/align/words.json
+          retention-days: 3
