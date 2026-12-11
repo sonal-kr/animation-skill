@@ -104,3 +104,36 @@ finer than its tip; the old pen needed four passes; the new pen is a needle.
 Part 4 (131.50 s, "With it, you can draw lines about 13 nanometers wide.") opens on S12's top-down desk: the EUV pen
 lying at left (tip at x 290, y 660, glowing), the title EXTREME ULTRAVIOLET at the top, hair-fine lines being drawn
 to the right of the tip; camera pushed ~1.3× toward the tip.
+
+## Part 4 · 131.50–171.38 s (global 7890–10283) · comp `OnlyOne-P4`
+
+S13 → whip(left) → S14 → whip(right) → S15. Colour script: S12's walnut desk under the amber lamp (EUV violet
+in the lines) → the macro hair, warm brown filled with violet → the night print shop, one pendant lamp, a violet beam
+that dies in the air → the amber bay, x-ray into the cutaway: navy haze → black vacuum → violet beam through silver
+mirrors → a near-black source chamber with one glowing "?". The drawing metaphor closes here (the pen's line, the
+hair) and the machine takes over (vacuum, mirrors, the missing light), handing Part 5 an empty socket to fill.
+
+| Scene | Frames | Words | Environment / metaphor | Camera | Lead |
+|---|---|---|---|---|---|
+| S13 Six Thousand Across a Hair | 7890–8516 | 13 nanometers wide, 6,000 side by side, a single human hair | S12 keeps running under it (the same desk, pen, fine lines; seam is S12's own next frame); title + waves fade; a brass reading loupe slides over the fine lines, one line bracketed "13 nm" in the magnified view; a single hair drifts down onto the paper, the loupe glides onto it (a brown band with cuticle scales under the lens); dive through the lens; violet lines stack across the hair's width while a counter runs to 6,000; bracket + "1 human hair" | from S12's end (1.3×) → 1.6× on the lines → 2× on the loupe → 2.1× on the hair → dive 7.2× through the lens | — |
+| S14 Swallowed by Air | 8490–9410 | one problem, swallowed by almost everything, Glass, air, a few centimetres, "Wait, it can't even get through air?", Nope. | the night print shop again (S11's room, quiet): the EUV pen clamped in a brass optics holder aimed at a paper target, steel ruler in cm under the beam path; she clicks it on: the beam dies a few cm from the tip; callout bubble: photons vanish where air molecules swallow them; she slides her water glass in by the rim: the beam stops dead at the glass wall (✕ glass), slides it out: the beam fizzles in open air (✕ air); bracket "a few cm" on the ruler; she waves her hand through the empty air past the beam's end; "Nope.": the pen sputters off, she slumps | 1× → 1.22× → 1.8–1.95× on the beam end → 1.2× two-shot for her line | speaks her line (lip-sync); both arms by 2-bone IK (pen button, glass rim, wave), seated behind the desk |
+| S15 Only Mirrors | 9384–10283 | the whole light path lives in a vacuum, No lenses, glass would absorb, only mirrors, make the light itself, almost nothing on Earth does naturally | the EUV machine in the amber bay; an x-ray scan turns it into the cutaway (look-sheet frame 3) full of drifting air molecules + haze; a turbo pump in the floor sucks them out, gauge AIR → VACUUM, inside goes black; a glass lens drops into the beam: the beam dies inside it, the glass glows hot, ✕, it falls away; the collector and mirror chain snap in one by one and the beam runs to the wafer ("only mirrors"); the beam fades; push into the source chamber: empty, dashed socket, glowing "?"; a flame, a firefly and a lightning bolt drift up to it and go grey one by one | 0.94× → 1× for the scan → 1.75× on the lens → 1.02× wide for the mirrors → 1.85× into the source chamber → 2.35× on the "?" | — |
+
+### Critique rounds (rejected options)
+- S13: *hair cross-section (a disc) filled with lines* (shot list) → rejected: an end-on circle doesn't read as
+  "hair" in one second; a strand seen side-on with cuticle scales does, and "side by side across" becomes literal.
+  *A bracket on the 2 px line* → too small to read; the loupe is a real desk object and makes the magnification
+  physical. *A cut to a new scene* → rejected: S12 itself keeps running under S13, so the seam is exact.
+- S14: *beam fading into a void diagram* (shot list) → rejected for a real bench on her desk: the pen she was just
+  given is the light, a ruler gives "a few centimetres" a scale, a water glass gives "glass", her hand gives "air".
+  First stills: her forearm crossed the beam while she moved the glass → she now holds it by the rim, arm above
+  the beam; her lean was too strong (sprawled) → 0–7°.
+- S15: *a cross-section diagram from the start* → rejected: the x-ray scan over the real machine (as S01's phone
+  x-ray) makes "lives in a vacuum" a place, not a chart. *Mirrors present from the start* → they snap in on "only
+  mirrors" so the line is the reveal. *A star already in the socket* → rejected: Part 5/6 make the light; here the
+  socket is empty, and the natural candidates going grey show "almost nothing on Earth does".
+
+### Hand-off to Part 5
+Part 5 (171.38 s, "So, let's go inside.") opens on S15's last frame: the cutaway's source chamber at 2.35× on PLASMA
+(440, 640), collector at left, dashed socket with the glowing "?", bay dimmed to near black, the mirror chain faint
+on the right. A STAR IN A BOX (chapter two card, a cut-through steel plate like S07's) follows.
