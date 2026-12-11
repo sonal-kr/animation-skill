@@ -15,6 +15,15 @@ model_name = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] else "small.en"
 prompt = sys.argv[4] if len(sys.argv) > 4 and sys.argv[4] else None
 
 model = WhisperModel(model_name, device="cpu", compute_type="int8")
+if audio.lower().endswith(".wav"):
+    # read a 16 kHz mono WAV directly (sidesteps PyAV version mismatches)
+    import wave
+
+    import numpy as np
+
+    with wave.open(audio) as w:
+        assert w.getframerate() == 16000 and w.getnchannels() == 1, "need 16 kHz mono"
+        audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
 segments, info = model.transcribe(
     audio,
     word_timestamps=True,
