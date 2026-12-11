@@ -35,3 +35,38 @@ curtain → porthole → pin → the star.
 ### Hand-off to Part 2
 Part 2 (44.74 s, "Countries have tried to copy it.") opens inside S05's strobing vessel (flash timing:
 `flashFrames()` in S05; by the seam it is a continuous 2-frame strobe).
+
+## Part 2 · 44.73–87.63 s (global 2684–5258) · comp `OnlyOne-P2`
+
+S06 → whip(up) → S07 → zDive(die) → S08. Colour script: Part 1's violet strobe → cold teal office lit by one warm
+desk lamp (spy wall) → dimmed room, violet title → amber lithography light (chapter one) → dusk-violet slide of the
+skyscraper → amber bay. EUV violet stays the thread: the strobe in the photo → the title's scan light → the light
+through the stencil → the machine's beam on "a few billion times".
+
+| Scene | Frames | Words | Environment / metaphor | Camera | Lead |
+|---|---|---|---|---|---|
+| S06 Copy It | 2684–3482 | copy it, spies, sanctions, secret labs, impossible to copy?, stranger than any single invention | opens on Part 1's live strobe seen through a long-lens viewfinder (REC, focus box locks green); shutter snaps on "copy" → white flash → the frame is a print pinned to an evidence wall: corkboard, printed world map, pins + red string from far-off places; cards slap on (trench-coat spy photo, export licence stamped DENIED + padlock, lab door with keypad); "HOW?" sticky note; room dims, title printed across the board by a sweeping violet light | print fills the frame → pull-back 4× → 1×; kicks on each card; push in + rack focus on the question; slow push under the title | — |
+| S07 Printing With Light | 3456–4570 | First, stencil, shine light through a pattern, shrink with optics, project onto a silicon disc, film, where the light lands, wash, etch, repeat | chapter card = a steel plate with CHAPTER ONE / PRINTING WITH LIGHT cut through it, light switches on behind the letters; the plate lifts to reveal a projection bench in amber light: lamp → circuit stencil slides into its holder → striped beam → tapered lens barrel squeezes it → cone onto the wafer; orange film spins on; flash prints the pattern on one die; rinse band, lines etch gold, film recoats, the stage steps the pattern die after die | follows the light down the column (mask → lens → wafer), push to the die on "lands", wider for wash/etch, push 3× into the last die | — |
+| S08 A Really Fancy Slide Projector | 4530–5258 | dozens of layers, floors of a skyscraper, "So it's basically a really fancy slide projector?", Basically., a few billion times more precise | the die from S07 in iso; 43 layer slabs drop on, accelerating, sides lit like office windows, set-backs, spire + red beacon on "skyscraper", dusk skyline rises; pull back: it was a slide projected on a dark panel in the amber bay by the vintage carousel projector she holds (clean-room suit), the EUV machine beside her; "Basically." = projector clack + her pleased nod; "a few billion": camera widens, the machine's beam blazes, pill tag | slide-internal crane up the tower; pull-back 2.78× → 1×; widen to 0.8× onto the two-shot | speaks her line (lip-sync), arms held on the projector, turns to the machine on "few billion" |
+
+### Critique rounds (rejected options)
+- S06: *silhouettes of a spy, a padlock and a lab door on black* (shot list) → rejected: three icons on a void have no
+  room, no light, no story link. The evidence wall keeps all three, gives them a place and lets red strings show
+  "chased it". *Hard cut from the vessel to the board* → replaced by the viewfinder + shutter: the strobe becomes the
+  surveillance photo, so the seam with Part 1 is continuous. *Country flags on the map pins* → rejected: geopolitics
+  is Part 13–14's job; here unlabeled pins only. *Title as a flat card* → rejected; the title is printed by a
+  violet light sweep, which sets up "printing with light".
+- S07: *the chapter title as a plain card, then a cut to the bench* → rejected: the card is itself a stencil (light
+  through cut letters), so the chapter's idea is the title's design. *A projector-and-screen diagram* → rejected
+  for a bench that reads as a real tool (lamp, mask stage, lens barrel, wafer chuck) in amber bay light (real litho
+  bays are yellow-lit). Stencil + wafer foreshortening was too flat in the first stills (pattern unreadable) →
+  taller mask, rounder wafer, closer push.
+- S08: *the layers as a generic stack* → rejected for windows on the slab sides so "floors of a skyscraper" reads
+  without a label. *Her holding a projector next to the machine from the first frame* (shot list) → rejected: the
+  pull-back reveal ("the skyscraper was a slide") makes her joke land as a visual punchline. *Projection straight
+  onto the amber wall* → too faint in the first stills; now on a dark matte panel. Her talk gestures dropped the
+  projector → arms held while she speaks.
+
+### Hand-off to Part 3
+Part 3 (87.63 s, "But there's a hard limit.") opens on the S08 two-shot in the amber bay: her with the projector
+(left of frame centre), the machine at left with its beam glowing, the skyscraper slide on the panel at right.
