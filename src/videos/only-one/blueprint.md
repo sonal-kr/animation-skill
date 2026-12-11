@@ -281,3 +281,41 @@ wafer) at left, STAR FACTORY + CLEANING CREW pills top-left, the lead at right (
 - The turbo pump hung below the x-rayed machine onto the clean-room floor → the cutaway is clipped to its shell.
 - Sn/H atoms were small in the magnifier → bigger.
 Draft 1 run 48851805250 (out/cloud/OnlyOne-P7-draft1.mp4).
+
+## Part 8 · 284.33–320.63 s (global 17060–19238) · comp `OnlyOne-P8`
+
+Chapter three, THE FLATTEST THING EVER MADE. S27 → whip(left) → S28 → zDive(the plant) → S29 → matchMorph(the round
+mirror → Germany) → S30 → zDive(the bump) → S31. Colour script: S26's white clean room → a polished chrome plate
+with violet light behind the title → the near-black cutaway, violet rays → morning gold and green in a wooded valley
+→ a steel-blue optics hall, chrome and iridescent multilayer → a sunlit map, Germany in silver → a bright sky and its
+perfect reflection. Company names stay plain-text wordmarks (ZEISS tag, German flag, "Oberkochen, Germany").
+
+| Scene | Frames | Words | Environment / metaphor | Camera | Lead |
+|---|---|---|---|---|---|
+| S27 Catch It, Shape It, Aim It | 17060–17770 | Now you have the light but it explodes outward in every direction. You need to catch it, shape it and aim it with mirrors. These mirrors come from Zeiss | S26 keeps playing, then the CHAPTER THREE plate rises (polished mirror, title cut through, a glint sweeps it); "the light": violet light behind the letters; "explodes": the plate is flung off → the source chamber (cutaway): 44 rays burst out and splash on the walls; "catch": the collector lights up, the rays that hit it fold to one point, the rest fade (wasted); "shape": the intermediate focus flares; "aim": the beam runs down the mirror chain; "with mirrors": glints in turn; "Zeiss": dashed rings on the mirrors (not the mask/wafer), ZEISS tag + "Oberkochen, Germany" types on | 1.75 on the star → 1.28 → 1.0 full cutaway → 1.06 → whip | — |
+| S28 A Small German Town | 17746–17946 | in a small German town called Oberkochen. | spring morning in a wooded Swabian Jura valley: low sun + haze, ridges, conifer slopes, limestone outcrop, mist, red roofs + church spire, the long glass optics plant glowing faintly violet; the yellow town-entry sign OBERKOCHEN · Ostalbkreis | dolly down the road (5 parallax planes), sign slides past; push on the plant → zDive | — |
+| S29 A Hundred Layers | 17916–18716 | Each one is built from around 100 layers, alternating molybdenum and silicon, each just a few nanometers thick, and they are flat. Absurdly flat! If one of these mirrors were stretched | the optics hall (look-sheet frame 5): mirror blank on a granite table under a metrology bridge, ceiling panels reflected dead straight; a wedge slides out like cake; push into the cut face, counter → ≈ 100 layers; close-up of the stack: Mo (dark) / Si (pale) bands with atoms, labels, "a few nm" bracket over one pair; 13.5 nm light bounces a little off every interface and adds up (why so many layers); back out, wedge home, glint, FLAT; "Absurdly flat!": SURFACE HEIGHT trace zooms ×1 → ×1,000,000 and stays a straight line; crane overhead until the mirror is a circle | 1.0 → 4.4 into the face → stack → 1.0 → 1.06 → crane (ellipse → circle, r 330) → morph | — |
+| S30 The Size of Germany | 18680–18880 | to the size of Germany, its tallest bump | sunlit map (hand-placed lon/lat outlines): Germany made of mirror, clouds drift across its reflection, iridescent rim; Oberkochen pin; "Germany": shine + ≈ 870 km bracket; "its tallest bump?": a glint + ring near the middle | still → push 2.4 on the bump → zDive | — |
+| S31 One Millimeter | 18850–19238 | would be about one millimeter high. "One millimeter! Across a whole country!" | ant's-eye on the country-size mirror: sky + its perfect reflection, an ant walks up to a gentle swelling, "1 mm" bracket (lower than the ant's back); the view shrinks into her magnifier's lens; she stands on the endless mirror in her suit, reflection beneath; her line; on "Across" the camera flies back (she shrinks, the horizon stays); pill 1 mm over ≈ 870 km | macro full frame → lens; 2.6 → 1.0 pull-out from the lens → 0.58 fly-back | in her suit, magnifier held low, looks up at us amazed ("One millimeter!"), lip-sync |
+
+### Critique rounds (rejected options)
+- S27: *chapter card on a black card* → the plate series is cut steel; this chapter's plate is a polished mirror (its own
+  subject) with the same cut-through letters and light behind. *Burst as a glow only* → "every direction" needs rays
+  you can follow to the walls; the collector then visibly *catches* only the rays that hit it (true: the rest is lost).
+  *Rings on the collector too* → no: the line is about the mirror chain; the collector's maker isn't stated.
+- S28: *globe pin* (as P1) → saved for P12/P16; *a tag only* → "a small German town" is a place: a valley town with the
+  yellow town-entry sign says "small", "German" and the name in one second, no logo needed.
+- S29: *a cutaway diagram of layers* → the look sheet's cake slice is physical and pays off "built from"; the close-up
+  then shows *why* 100 layers (each interface reflects a little). *A ruler for "flat"* → a trace whose zoom keeps
+  growing while the line stays straight makes "absurdly" visible.
+- S30: *a disc laid over the map* → the round mirror morphing into the country's shape *is* "stretched to the size of
+  Germany". Bump placed mid-country (the line doesn't say where).
+- S31: *she kneels with a ruler* (shot list) → the rig can't kneel (speech gestures override the crouch); she stands
+  with a magnifier, and the ant's-eye shot becomes the view in her lens, which ties the macro and the human scale.
+  *Arm sweep on "Across"* → speech gestures override arms; a fly-back camera move says "a whole country" instead.
+
+### Hand-off to Part 9
+Part 9 (320.64 s, "Even so, each bounce loses about a third of the light.") opens on S31's last frame: the endless
+mirror plain (horizon y 470), the lead small at centre-right (pulled back to 0.58), magnifier in her left hand,
+pill "1 mm over ≈ 870 km" top-centre. A natural next move: dive into her magnifier / up into the sky to the cutaway's
+mirror chain for the 11 bounces.

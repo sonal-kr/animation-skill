@@ -47,7 +47,7 @@ const Macro: React.FC<{ frame: number; t: number; mm: number }> = ({ frame, t, m
         </g>
         <line x1={BUMP.x} y1={BUMP.y - BUMP.h} x2={1520} y2={BUMP.y - BUMP.h} stroke="#FFE36A" strokeWidth={3} strokeDasharray="10 8" opacity={Math.min(1, mm * 2)} />
         <line x1={BUMP.x + BUMP.w / 2} y1={BUMP.y} x2={1520} y2={BUMP.y} stroke="#FFE36A" strokeWidth={3} strokeDasharray="10 8" opacity={Math.min(1, mm * 2)} />
-        <VBracket x={1540} y0={BUMP.y - BUMP.h} y1={BUMP.y} color="#FFE36A" label="1 mm" p={mm} size={64} />
+        <VBracket x={1540} y0={BUMP.y - BUMP.h} y1={BUMP.y} color="#FFE36A" label="1 mm" p={mm} size={84} />
       </svg>
     </AbsoluteFill>
   );
