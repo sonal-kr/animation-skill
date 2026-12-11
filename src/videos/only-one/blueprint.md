@@ -272,3 +272,11 @@ now (logo files need the user's OK before download; the tag has a slot for them)
 Part 8 (284.52 s, "Now you have the light but it explodes outward in every direction.") opens on S26's last frame:
 the white clean room at 1.06×, the x-rayed machine (cutaway, scale 0.72, star strobing, H₂ streams, beam to the
 wafer) at left, STAR FACTORY + CLEANING CREW pills top-left, the lead at right (1640, 1000) grinning at camera.
+
+### Stills pass 1 → fixes
+- The aerial's ground read as a brick wall (an even grid of field rectangles) → fields in perspective with hedgerows,
+  crop rows, varied widths/colours and horizon haze; roads run to the vanishing point.
+- Her gloves floated off her hands when she faced left → SuitLeadFigure mirrors the hood + gloves with the rig.
+- The turbo pump hung below the x-rayed machine onto the clean-room floor → the cutaway is clipped to its shell.
+- Sn/H atoms were small in the magnifier → bigger.
+Draft 1 run 48851805250 (out/cloud/OnlyOne-P7-draft1.mp4).
