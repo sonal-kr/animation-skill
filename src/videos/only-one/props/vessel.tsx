@@ -11,7 +11,7 @@ import { HairBand } from "./absorb";
 import { TinDroplet } from "./droplet";
 
 export const LASER = "#FF2A3A";
-export const STEEL = { hi: "#C9CEE4", mid: "#6A7098", lo: "#22243C" };
+export const STEEL = { hi: "#8C92B4", mid: "#4A5074", lo: "#181A2E" };
 
 /** CHAPTER TWO plate: steel, the title cut through it, violet-white light behind the letters with a red edge. */
 export const ChapterPlate: React.FC<{ light: number; lift: number; t: number; shake?: number }> = ({ light, lift, t, shake = 0 }) => {
@@ -136,7 +136,8 @@ export const Nozzle: React.FC<{ x: number; tipY: number; ring: number; pulse?: n
         <linearGradient id={`${id}-st`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor={STEEL.lo} />
           <stop offset="0.28" stopColor={STEEL.hi} />
-          <stop offset="0.45" stopColor="#FFFFFF" />
+          <stop offset="0.36" stopColor="#D8DCEC" />
+          <stop offset="0.44" stopColor={STEEL.hi} />
           <stop offset="0.62" stopColor={STEEL.mid} />
           <stop offset="1" stopColor="#14162A" />
         </linearGradient>
@@ -146,6 +147,15 @@ export const Nozzle: React.FC<{ x: number; tipY: number; ring: number; pulse?: n
       <rect x={x - 110} y={bodyBot - 330} width={220} height={40} rx={8} fill={`url(#${id}-st)`} />
       <rect x={x - 74} y={bodyBot - 290} width={148} height={290} fill={`url(#${id}-st)`} />
       <path d={`M ${x - 74} ${bodyBot} L ${x - 8} ${tipY - 6} Q ${x} ${tipY + 2} ${x + 8} ${tipY - 6} L ${x + 74} ${bodyBot} Z`} fill={`url(#${id}-st)`} />
+      {/* machined grooves + a seam, so it reads as a steel part */}
+      {Array.from({ length: 14 }, (_, i) => <rect key={i} x={x - 96} y={bodyBot - 360 - i * 64} width={192} height={5} fill="#0E1020" opacity={0.55} />)}
+      {[0.25, 0.5, 0.75].map((k, i) => {
+        const yy = bodyBot + 230 * k, hw = 74 - 64 * k;
+        return <line key={i} x1={x - hw} y1={yy} x2={x + hw} y2={yy} stroke="#0E1020" strokeWidth={4} opacity={0.6} />;
+      })}
+      <rect x={x - 74} y={bodyBot - 200} width={148} height={34} fill="#2A2C48" />
+      <rect x={x - 74} y={bodyBot - 200} width={148} height={4} fill="#8C92B4" opacity={0.6} />
+      <text x={x} y={bodyBot - 176} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={18} letterSpacing={3} fill="#E8B020">Sn</text>
       {/* flange bolts + a cable */}
       {[-90, -45, 0, 45, 90].map((dx, i) => <circle key={i} cx={x + dx} cy={bodyBot - 310} r={6} fill="#2A2C48" />)}
       <path d={`M ${x + 96} ${bodyBot - 420} C ${x + 220} ${bodyBot - 380}, ${x + 260} ${bodyBot - 700}, ${x + 420} ${bodyBot - 1100}`} fill="none" stroke="#1A1630" strokeWidth={18} />
@@ -309,16 +319,22 @@ export const PrePulse: React.FC<{ x0: number; x1: number; y: number; p: number; 
 /** The main pulse: a towering red wall of light rolling in from the left; `front` = its leading edge x. */
 export const MainPulseWall: React.FC<{ front: number; y: number; h: number; o: number; t: number }> = ({ front, y, h, o, t }) => {
   if (o <= 0.01) return null;
+  const top = y - h / 2;
   return (
     <AbsoluteFill style={{ pointerEvents: "none", opacity: o }}>
-      <div style={{ position: "absolute", left: -400, top: y - h * 0.9, width: front + 400, height: h * 1.8, background: `linear-gradient(90deg, ${rgba("#5A0610", 0.0)} 0%, ${rgba("#C0101E", 0.35)} 45%, ${rgba(LASER, 0.6)} 85%, ${rgba("#FFB0B6", 0.9)} 100%)`, filter: "blur(30px)", mixBlendMode: "screen" }} />
-      <div style={{ position: "absolute", left: -400, top: y - h / 2, width: front + 400, height: h, background: `linear-gradient(90deg, ${rgba("#8A0A16", 0.2)} 0%, ${rgba(LASER, 0.55)} 70%, ${rgba("#FFE0E2", 0.95)} 100%)`, borderRadius: `0 ${h / 2}px ${h / 2}px 0`, mixBlendMode: "screen" }} />
+      {/* the light it throws ahead of itself */}
+      <div style={{ position: "absolute", left: front - 200, top: top - 200, width: 900, height: h + 400, background: `linear-gradient(90deg, ${rgba(LASER, 0.45)} 0%, ${rgba(LASER, 0.12)} 40%, ${rgba(LASER, 0)} 100%)`, mixBlendMode: "screen" }} />
+      {/* the column itself */}
+      <div style={{ position: "absolute", left: -600, top, width: front + 600, height: h, background: `linear-gradient(90deg, ${rgba("#6A0812", 0.5)} 0%, ${rgba("#C0101E", 0.75)} 60%, ${rgba(LASER, 0.95)} 92%, #FFD6DA 100%)`, mixBlendMode: "screen" }} />
+      {/* hot leading edge */}
+      <div style={{ position: "absolute", left: front - 26, top, width: 34, height: h, background: `linear-gradient(90deg, ${rgba("#FFFFFF", 0)}, #FFFFFF 70%, ${rgba("#FFFFFF", 0)})`, filter: "blur(4px)", mixBlendMode: "screen" }} />
+      <div style={{ position: "absolute", left: front - 80, top, width: 160, height: h, background: rgba(LASER, 0.5), filter: "blur(40px)", mixBlendMode: "screen" }} />
       <svg width={1920} height={1080} style={{ ...SVG, mixBlendMode: "screen" }}>
-        {Array.from({ length: 14 }, (_, i) => {
-          const yy = y - h / 2 + 20 + ((h - 40) * i) / 13;
-          const L = 200 + 260 * rand(`mw${i}`);
-          const off = ((t * 9 + rand(`mwo${i}`) * 900) % (front + 400)) - 400;
-          return <line key={i} x1={off} y1={yy} x2={Math.min(front, off + L)} y2={yy} stroke="#FFD0D4" strokeWidth={3} opacity={0.35} strokeLinecap="round" />;
+        {Array.from({ length: 22 }, (_, i) => {
+          const yy = top + 20 + ((h - 40) * i) / 21;
+          const L = 220 + 300 * rand(`mw${i}`);
+          const off = ((t * 11 + rand(`mwo${i}`) * 900) % (front + 600)) - 600;
+          return <line key={i} x1={off} y1={yy} x2={Math.min(front - 10, off + L)} y2={yy} stroke="#FFD0D4" strokeWidth={3} opacity={0.4} strokeLinecap="round" />;
         })}
       </svg>
     </AbsoluteFill>

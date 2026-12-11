@@ -53,12 +53,13 @@ export const S18IntoTheDark: React.FC = () => {
   const glint = interpolate(frame, [L(W5.then), L(W5.laser) - 10, HIT], [0, 1, 1.4], clamp) * (frame < HIT + 4 ? 1 : 0);
   const packet = interpolate(frame, [HIT - 20, HIT], [0, 1], clamp);
   const packetFade = interpolate(frame, [HIT, HIT + 14], [1, 0], clamp);
-  const flash = frame >= HIT ? Math.exp(-(frame - HIT) / 16) : 0;
+  const flash = frame >= HIT ? Math.exp(-(frame - HIT) / 30) : 0;
   const after = frame >= HIT ? interpolate(frame, [HIT, HIT + 30], [0, 1], clamp) : 0;
   // the chamber's light: 0 in the dark, flash on the hit, then a dim red ambience; the wall lights it more at the end
   const REAL = L(W5.then2);
   const wallP = ease(interpolate(frame, [REAL - 4, P5.S18.duration + 40], [0, 1], clamp));
-  const lit = Math.min(1, Math.max(flash, 0.42 * after) + 0.5 * wallP);
+  const lit = Math.min(1, Math.max(flash, 0.55 * after) + 0.5 * wallP);
+  const dark = frame < HIT ? interpolate(frame, [INTO, DARK], [0, 1], clamp) : Math.max(0, 1 - lit * 2.2);
   const red = Math.min(1, flash * 1.2 + 0.7 * after);
   const jolt = frame >= HIT ? Math.sin((frame - HIT) * 0.9) * 16 * Math.exp(-(frame - HIT) / 8) : 0;
   const weakP = springAt(frame, fps, "SNAPPY_POP", L(W5.weak) - 8) * interpolate(frame, [L(W5.just) + 30, L(W5.flatten)], [1, 0], clamp);
@@ -83,7 +84,7 @@ export const S18IntoTheDark: React.FC = () => {
   } else if (frame < L(W5.flatten) - 6) face = { eyeOpen: 1.38 - blink * 0.5, brow: 1, browAngle: 0.4, smile: -0.25, jaw: 0.35 * flash, look: { x: -0.9, y: 0 } };
   else if (frame < L(W5.herHey) - 6) face = { eyeOpen: 0.7, squint: 0.4, brow: 0.3, browAngle: 0.3, smile: -0.4, look: { x: -0.4, y: 0.2 } };
   else if (frame < REAL - 4) face = { eyeOpen: 1.1 - blink, brow: 0.2, browAngle: -0.9, smile: -0.55, jaw, look: { x: 0, y: 0 } };
-  else face = { eyeOpen: 1.4, brow: 1, browAngle: 0.6, smile: -0.3, jaw: 0.45, look: { x: -1, y: 0 } };
+  else face = { eyeOpen: 1.4, brow: 1, browAngle: 0.6, smile: -0.5, jaw: 0.4, look: { x: -1, y: 0 } };
 
   // ── camera ──
   const cam = springTrack(frame, fps, [
@@ -143,14 +144,14 @@ export const S18IntoTheDark: React.FC = () => {
                 <circle cx={C.x} cy={C.y - R - R * 0.12} r={R * 0.26} fill="none" stroke="#E9C4FF" strokeWidth={4} strokeDasharray="10 9" />
               </g>
             ) : null}
-            <TinDroplet id="s18drop" x={C.x + jolt} y={C.y} r={R} squash={squash} face={face} rim={rim} env={{ sky: mix("#6A3AD8", "#C0202E", red), ground: "#06030F" }} t={t} />
+            <TinDroplet dark={dark * 0.92} id="s18drop" x={C.x + jolt} y={C.y} r={R} squash={squash} face={face} rim={rim} env={{ sky: mix("#6A3AD8", "#C0202E", red), ground: "#06030F" }} t={t} />
             {/* her own faint rim in the dark, so she never vanishes */}
-            <ellipse cx={C.x + jolt} cy={C.y} rx={R * (1 + 0.75 * Math.max(0, squash)) + 6} ry={R * (1 - 0.58 * squash) + 6} fill="none" stroke={rim} strokeWidth={4} opacity={0.35 * (1 - lit)} style={{ filter: "blur(3px)" }} />
+            <ellipse cx={C.x + jolt} cy={C.y} rx={R * (1 + 0.75 * Math.max(0, squash)) + 6} ry={R * (1 - 0.58 * squash) + 6} fill="none" stroke={rim} strokeWidth={4} opacity={0.5 * dark} style={{ filter: "blur(3px)" }} />
             {/* flatten push glow */}
             {push > 0.01 ? <ellipse cx={C.x - R * 1.4} cy={C.y} rx={R * 0.8} ry={R * 1.3} fill={LASER} opacity={0.35 * push} style={{ filter: "blur(30px)", mixBlendMode: "screen" }} /> : null}
           </svg>
           {flash > 0.02 ? <Flare x={C.x - R} y={C.y} color={LASER} size={0.6 + flash} streak={1400} opacity={0.8 * flash} ghosts={false} /> : null}
-          <MainPulseWall front={-260 + 760 * wallP} y={C.y} h={680} o={Math.min(1, wallP * 3)} t={t} />
+          <MainPulseWall front={-260 + 760 * wallP} y={C.y} h={1700} o={Math.min(1, wallP * 3)} t={t} />
         </FocusLayer>
       </DepthLayer>
       <DepthLayer depth="foreground">
@@ -160,10 +161,10 @@ export const S18IntoTheDark: React.FC = () => {
         </FocusLayer>
         <SpeedDial x={1640} y={250} value={dialV} p={dialP} />
         <PowerTag x={960} y={900} p={weakP} lit={1} label="weak pre-pulse" />
-        <Pill frame={frame} fps={fps} at={L(W5.pancake) - 4} out={L(W5.herHey) - 10} x={960} y={330} size={58} color="#FFE0E2" bg="rgba(40,8,14,0.86)">
+        <Pill frame={frame} fps={fps} at={L(W5.pancake) - 4} out={L(W5.herHey) - 10} x={960} y={800} size={58} color="#FFE0E2" bg="rgba(40,8,14,0.86)">
           pancake
         </Pill>
-        <Grade shadows="#0A0208" highlights="#FFE0E8" strength={0.35} />
+        <Grade shadows="#0A0208" highlights="#FFE0E8" strength={0.35 * (1 - dark)} />
       </DepthLayer>
     </TactileStage>
   );

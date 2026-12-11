@@ -46,7 +46,11 @@ export const TinDroplet: React.FC<{
   const sclera = mix("#FFFDF6", "#FFFFFF", P);
   const mouthY = ry * 0.4;
   const mw = rx * 0.26 * (1 + 0.4 * squash);
-  const mouth = jaw > 0.15
+  // unhappy + open → a round "oh" mouth, so a frown never reads as a grin
+  const oh = mouthY + r * 0.24 * jaw + r * 0.04;
+  const mouth = jaw > 0.15 && smile < -0.2
+    ? `M 0 ${mouthY - r * 0.02} C ${mw * 0.42} ${mouthY - r * 0.02}, ${mw * 0.42} ${oh}, 0 ${oh} C ${-mw * 0.42} ${oh}, ${-mw * 0.42} ${mouthY - r * 0.02}, 0 ${mouthY - r * 0.02} Z`
+    : jaw > 0.15
     ? `M ${-mw * 0.55} ${mouthY} Q 0 ${mouthY - r * 0.04} ${mw * 0.55} ${mouthY} Q ${mw * 0.5} ${mouthY + r * 0.28 * jaw} 0 ${mouthY + r * 0.3 * jaw} Q ${-mw * 0.5} ${mouthY + r * 0.28 * jaw} ${-mw * 0.55} ${mouthY} Z`
     : `M ${-mw} ${mouthY} Q 0 ${mouthY + r * 0.22 * smile} ${mw} ${mouthY}`;
 
@@ -114,6 +118,11 @@ export const TinDroplet: React.FC<{
         <circle cx={0} cy={-ry - r * 0.18 * (1 - squash)} r={r * 0.06} fill="#FFFFFF" opacity={0.9} />
       </g>
 
+      {/* darkness: the body falls into shadow, a thin rim survives */}
+      {dark > 0.01 ? <ellipse rx={rx} ry={ry} fill="#05030C" opacity={0.86 * dark} /> : null}
+      {dark > 0.01 ? <circle cx={0} cy={-ry - r * 0.12 * (1 - squash)} r={r * 0.27 * (1 - 0.6 * squash)} fill="#05030C" opacity={0.8 * dark} /> : null}
+      {dark > 0.01 ? <ellipse rx={rx - r * 0.03} ry={ry - r * 0.03} fill="none" stroke={rim} strokeWidth={r * 0.05} opacity={0.6 * dark} /> : null}
+
       {/* plasma ball */}
       {P > 0.01 ? <ellipse rx={rx * (1 + 0.5 * P) * pulse} ry={ry * (1 + 0.5 * P) * pulse + r * 0.5 * P * squash} fill={`url(#dp-${id})`} opacity={P} /> : null}
 
@@ -137,7 +146,7 @@ export const TinDroplet: React.FC<{
         ))}
         <path d={mouth} stroke={featureInk} strokeWidth={r * 0.06} strokeLinecap="round" fill={jaw > 0.15 ? mix("#7A1E3E", "#5A1AA8", P) : "none"} />
         {/* cheeks */}
-        {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * eyeDX * 1.25} cy={mouthY - r * 0.06} rx={r * 0.1} ry={r * 0.055} fill={rgba(mix("#FF8FA8", "#FFFFFF", P), 0.45)} />)}
+        {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * eyeDX * 1.25} cy={mouthY - r * 0.06} rx={r * 0.1} ry={r * 0.055} fill={rgba(mix("#FF8FA8", "#FFFFFF", P), 0.45 * (1 - 0.8 * dark))} />)}
       </g>
     </g>
   );

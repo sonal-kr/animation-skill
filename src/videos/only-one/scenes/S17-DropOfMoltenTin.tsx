@@ -120,7 +120,7 @@ export const S17DropOfMoltenTin: React.FC = () => {
     { frame: L(W5.drop) - 14, value: { z: 1.32, fx: 1000, fy: 590 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W5.tin) + 24, value: { z: 1.14, fx: 1090, fy: 570 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W5.youre2) - 6, value: { z: 0.9, fx: 1130, fy: 540 }, preset: "TACTILE_WEIGHT" },
-    { frame: L(W5.hair) + 6, value: { z: 1.0, fx: 1180, fy: 545 }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W5.hair) + 6, value: { z: 1.14, fx: 1200, fy: 545 }, preset: "TACTILE_WEIGHT" },
     { frame: FIRE + 2, value: { z: 1.1, fx: 1200, fy: 1150 }, preset: "TACTILE_WEIGHT" },
   ]);
   const zoom = cam.z * (1 + 0.003 * breathe(frame, fps, 5, "s17"));
@@ -171,7 +171,7 @@ export const S17DropOfMoltenTin: React.FC = () => {
                 <SuitLeadFigure x={HER.x} y={HER.y} h={HER.h} keys={KEYS} lookAt={look} rim="#B46BFF" keyLight="#FFE9C0" offset={o} />
               </AbsoluteFill>
               {silver > 0.001 ? (
-                <AbsoluteFill style={{ clipPath: silverClip, filter: "grayscale(1) brightness(1.5) contrast(1.35)" }}>
+                <AbsoluteFill style={{ clipPath: silverClip, filter: "grayscale(1) sepia(0.3) hue-rotate(190deg) contrast(1.9) brightness(0.78)" }}>
                   <SuitLeadFigure x={HER.x} y={HER.y} h={HER.h} keys={KEYS} lookAt={look} rim="#FFFFFF" keyLight="#FFFFFF" offset={o} />
                 </AbsoluteFill>
               ) : null}
