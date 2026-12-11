@@ -140,7 +140,7 @@ on the right. A STAR IN A BOX (chapter two card, a cut-through steel plate like 
 
 ## Part 5 · 171.38–203.18 s (global 10283–12191) · comp `OnlyOne-P5`
 
-S16 → zDive(the "?") → S17 → whip(down) → S18. Colour script: S15's near-black source chamber with the violet "?"
+S16 → zDive(the "?") → S17 → whip("up": the world rises, the camera falls) → S18. Colour script: S15's near-black source chamber with the violet "?"
 → CHAPTER TWO plate, violet-white light through the letters with a red edge (plasma + laser, the chapter's two
 colours) → inside the vessel at imagination scale: deep violet dark, one warm-white service ring on the droplet
 nozzle, the collector's iridescent rim glowing far below → she turns to liquid silver → a giant brown hair drifts
@@ -183,3 +183,11 @@ so it stays still across the whip); Part 6/7 peel it off when the real thing com
 Part 6 (203.18 s, "A pulse from a laser so powerful, it's amplified more than 10,000 times on the way in.") opens on
 S18's last frame: the pancake at frame centre, eyes wide and looking left, a red wall of light a third of the way in
 from the left edge, the collector's curve at left glowing red, queued drops above, IMAGINATION tag top-left.
+
+### Stills pass 1 → fixes
+- The nozzle read as a light beam (white gradient) → darker steel, machined grooves, a collar marked "Sn".
+- The silver melt read as a white ghost → a darker blue-grey chrome filter.
+- "Total darkness" still showed a fully lit drop → TinDroplet `dark` prop: the body falls into shadow, eyes + rim stay.
+- Frowns with an open jaw read as grins → an unhappy open mouth is now a round "oh".
+- The main pulse read as a pink planet → a full-height column with a hot straight leading edge.
+- "pancake" pill overlapped the queued drops → moved below her.
