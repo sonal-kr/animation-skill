@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4 } from "./cues";
+import { P1, P2, P3, P4, P5, W5 } from "./cues";
 import { S01InsideYourPhone } from "./scenes/S01-InsideYourPhone";
 import { S02TwentyBillionSwitches, S02_RBC_PATH } from "./scenes/S02-TwentyBillionSwitches";
 import { S03OneKindOfMachine, S03_PORT_PATH } from "./scenes/S03-OneKindOfMachine";
@@ -27,6 +27,11 @@ import { S13AcrossAHair } from "./scenes/S13-AcrossAHair";
 import { S14SwallowedByAir } from "./scenes/S14-SwallowedByAir";
 import { S15OnlyMirrors } from "./scenes/S15-OnlyMirrors";
 import { Part4Sound } from "./sound/Part4Sound";
+import { S16LetsGoInside } from "./scenes/S16-LetsGoInside";
+import { S17DropOfMoltenTin } from "./scenes/S17-DropOfMoltenTin";
+import { S18IntoTheDark } from "./scenes/S18-IntoTheDark";
+import { Part5Sound } from "./sound/Part5Sound";
+import { ImaginationOverlay } from "./props/imagination";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -188,6 +193,43 @@ export const OnlyOnePart4: React.FC<{ timeline: Timeline | null }> = ({ timeline
         </Sequence>
         <Audio src={staticFile("only-one/voiceover.mp3")} />
         <Part4Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 5: S16 (S15 continues, push into the "?") → zDive → S17 (CHAPTER TWO plate, the vessel, she melts into a
+ *  tin drop, the hair, fired) → whip (camera falls) → S18 (the dark, the pre-pulse, the pancake, the real one). */
+export const OnlyOnePart5Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S16-lets-go-inside",
+        durationInFrames: P5.S16.duration,
+        node: <S16LetsGoInside />,
+        out: { kind: "zDive", frames: P5.S16.out, props: { focusX: 0.5, focusY: 0.5, openX: 0.5, openY: 0.5, depth: 10, rim: "#C77BFF" } },
+      },
+      {
+        id: "S17-drop-of-molten-tin",
+        durationInFrames: P5.S17.duration,
+        node: <S17DropOfMoltenTin />,
+        out: { kind: "whip", frames: P5.S17.out, props: { direction: "up", slabColors: ["#C9A8FF", "#2A1460", "#06030F"] } },
+      },
+      { id: "S18-into-the-dark", durationInFrames: P5.S18.duration, node: <S18IntoTheDark /> },
+    ]}
+  />
+);
+
+export const OnlyOnePart5: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P5.start} durationInFrames={P5.start + P5.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("only-one/voiceover-amp.wav")}>
+        <Sequence from={P5.start} durationInFrames={P5.total} name="part-5">
+          <OnlyOnePart5Scenes />
+        </Sequence>
+        <ImaginationOverlay stampAt={W5.imagine} flyAt={W5.moment - 8} />
+        <Audio src={staticFile("only-one/voiceover.mp3")} />
+        <Part5Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>

@@ -348,3 +348,78 @@ export const W4 = {
   naturallyEnd: 10259,
   partEnd: 10283,
 } as const;
+
+/**
+ * Part 5 layout (global 10283–12191 = 171.38–203.18 s).
+ * S16 (S15 continues, dive into the "?") → zDive(28) → S17 (chapter plate, the vessel, she melts into a tin drop,
+ * the hair, fired) → whip down(26) → S18 (falling into the dark, pre-pulse, pancake, the real one arrives).
+ */
+export const P5 = {
+  start: 10283,
+  S16: { offset: 10283, duration: 110, out: 28 },
+  S17: { offset: 10365, duration: 565, out: 26 },
+  S18: { offset: 10904, duration: 1287 },
+  total: 1908,
+} as const;
+
+/** Part 5 word onsets (global frames). */
+export const W5 = {
+  so: 10297,
+  lets: 10328,
+  go: 10345,
+  inside: 10354,
+  insideEnd: 10400,
+  imagine: 10429,
+  moment: 10482,
+  that: 10517,
+  youre: 10528,
+  drop: 10552,
+  molten: 10588,
+  tin: 10607,
+  tinEnd: 10650,
+  youre2: 10676,
+  third: 10721,
+  width: 10747,
+  human: 10784,
+  hair: 10802,
+  hairEnd: 10840,
+  youve: 10856,
+  fired: 10898,
+  out: 10919,
+  nozzle: 10950,
+  n250: 10999,
+  kilometers: 11058,
+  per: 11092,
+  hour: 11118,
+  into: 11140,
+  total: 11168,
+  darkness: 11203,
+  darknessEnd: 11240,
+  /** viewer (the lead) */
+  herOkay: 11270,
+  herWhy: 11346,
+  herDark: 11396,
+  herHere: 11432,
+  herEnd: 11452,
+  then: 11452,
+  laser: 11526,
+  hits: 11550,
+  weak: 11626,
+  one: 11636,
+  just: 11688,
+  flatten: 11734,
+  pancake: 11836,
+  pancakeEnd: 11881,
+  /** viewer (the lead) */
+  herHey: 11903,
+  herI: 11936,
+  herRound: 11958,
+  herSecond: 11990,
+  herAgo: 12002,
+  herEnd2: 12030,
+  then2: 12060,
+  real: 12090,
+  arrives: 12130,
+  arrivesEnd: 12162,
+  partEnd: 12191,
+} as const;

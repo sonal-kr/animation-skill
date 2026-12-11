@@ -137,3 +137,49 @@ hair) and the machine takes over (vacuum, mirrors, the missing light), handing P
 Part 5 (171.38 s, "So, let's go inside.") opens on S15's last frame: the cutaway's source chamber at 2.35× on PLASMA
 (440, 640), collector at left, dashed socket with the glowing "?", bay dimmed to near black, the mirror chain faint
 on the right. A STAR IN A BOX (chapter two card, a cut-through steel plate like S07's) follows.
+
+## Part 5 · 171.38–203.18 s (global 10283–12191) · comp `OnlyOne-P5`
+
+S16 → zDive(the "?") → S17 → whip(down) → S18. Colour script: S15's near-black source chamber with the violet "?"
+→ CHAPTER TWO plate, violet-white light through the letters with a red edge (plasma + laser, the chapter's two
+colours) → inside the vessel at imagination scale: deep violet dark, one warm-white service ring on the droplet
+nozzle, the collector's iridescent rim glowing far below → she turns to liquid silver → a giant brown hair drifts
+through → fired down into black: the most saturated chapter starts from nothing, so the first red flash of the
+pre-pulse is the first colour in the dark, and the closing frame is a red wall of light rolling in.
+The IMAGINATION tag stamps onto the plate on "Imagine" and then rides in the top-left corner (part-level overlay,
+so it stays still across the whip); Part 6/7 peel it off when the real thing comes back.
+
+| Scene | Frames | Words | Environment / metaphor | Camera | Lead |
+|---|---|---|---|---|---|
+| S16 Let's Go Inside | 10283–10393 | So, let's go inside. | S15 keeps running past its end (seam = S15's own next frame): the empty socket, the "?" pulses brighter on "inside" | 2.35× (S15's end) → push 3.4× into the "?" → zDive through its white core | — |
+| S17 A Drop of Molten Tin | 10365–10930 | Imagine… you're a drop of molten tin, a third the width of a human hair, fired out of the nozzle | the dive opens on the CHAPTER TWO plate (steel, A STAR IN A BOX cut through it, light strobes on behind the letters three times like the plasma); IMAGINATION stamps onto it; the plate lifts: inside the vessel at her scale: curved ribbed walls, portholes, the collector rim glowing far below, the droplet nozzle coming down from the dark with a warm service ring; she stands at the end of a cantilevered service gantry beside the nozzle tip; on "drop" liquid silver runs down over her, on "molten" she slumps into a silver drop (her face, her bun bead), jiggles, hops up and hangs from the nozzle tip like a drop from a tap; a giant hair drifts through behind (cuticle scales, S13's hair); three dashed drops stack across its width, "⅓ of a hair"; pressure ring runs down the nozzle, she pinches off and shoots down | 1× on the plate → 1.0 wide in the vessel → 1.3× on her melt → 1.0× for the hop → 0.86× to fit the hair → tilt down after her; whip down | full body in her suit (SUIT + hood + gloves), looks to camera, hand to chest on "you're"; becomes the TinDroplet (face from the rig: blink, look) |
+| S18 Into Total Darkness | 10904–12191 | 250 km/h, total darkness, "Okay. Why is it so dark in here?", a laser hits you, a weak one, flatten you into a pancake, "Hey, I was round a second ago.", Then the real one arrives. | falling through the vessel: streaks rush up, the nozzle's ring shrinks above; speed dial spins to 250 km/h; the streaks thin out, the ring goes out: black, only her eyes and a faint rim; she opens her eyes and looks around (lip-sync); a red point far left, a thin red pulse streaks in and taps her: the red flash shows where she is for the first time (the collector's iridescent curve at left as in look-sheet frame 4, the nozzle above with the next drops queued, eyes shut); a dim red ambience stays; "weak pre-pulse" tag with a 1-of-5 power bar; on "flatten" she spreads into a pancake with a wobble, "pancake"; indignant pancake, a dashed ghost of her round self beside her; on "Then the real one arrives" the collector's centre glows deep red, a huge red wall of light starts to roll in from the left; her eyes go wide | tracking her fall (she holds frame centre) → 1.25× on her face in the dark → 0.92× wider on the flash → 1.15× on the pancake → slow push 1.2× with a low tremor as the wall comes | the drop: eyes squeeze shut in the fall, blink open on "Okay.", jaw from the lip-sync, darting looks; squashed face for "Hey…" |
+
+### Critique rounds (rejected options)
+- S16: *a plain fade to black before the chapter card* → rejected: S15 ended on a question mark; diving through it
+  answers "let's go inside" with a camera move. *A new shot of the machine's outside* → would undo the push we just made.
+- S17 chapter card: *title over black* → rejected for S07's cut-through steel plate (chapter cards must match); the light
+  behind the letters strobes like the 50,000/s plasma and carries the red of the laser on its edge.
+- S17 setting: *her in the amber bay, shrinking beside the machine* → rejected: we just went inside, so going back
+  out breaks the line; *a foundry crucible of molten tin* → literal "molten" but has nothing to do with the machine;
+  *the droplet already formed, no her* (shot list) → rejected: the audience must see that the drop IS her, so she melts
+  on camera, keeps her face and her bun bead. Chosen: inside the vessel at imagination scale, with a service gantry so
+  she stands on something (grounded, believable staging) and the nozzle is a real part of the machine.
+- S17 transformation: *a magic sparkle poof* → rejected for liquid silver running down over her (it reads "molten
+  metal" in one second), then the slump into a drop. *Being sucked into the nozzle* → rejected for a hop up to hang
+  from the tip like a drop from a tap: a familiar physical image, and it puts her exactly where "fired out of the
+  nozzle" needs her.
+- S17 hair: *a hair cross-section disc* → doesn't read; a strand side-on with cuticle scales (same look as S13) does,
+  and three dashed drops across its width make "a third" countable.
+- S18: *a black screen for "total darkness"* → rejected: we keep her eyes and a faint rim so the beat is her being
+  in the dark, not the film going blank; the darkness is earned by turning off the streaks and the nozzle's light.
+  *Showing the chamber from the start* → rejected: the pre-pulse's red flash is what lights it, so the laser also
+  "reveals" the room (collector, queued drops) for the first time. *The main pulse hitting in this part* → no: the
+  part cuts on "Then the real one arrives"; the wall is just rolling in, Part 6 lands the hit.
+- S18 direction: the laser comes from the left, through the collector's centre, as in the approved look-sheet frame 4,
+  so Part 6 can match it.
+
+### Hand-off to Part 6
+Part 6 (203.18 s, "A pulse from a laser so powerful, it's amplified more than 10,000 times on the way in.") opens on
+S18's last frame: the pancake at frame centre, eyes wide and looking left, a red wall of light a third of the way in
+from the left edge, the collector's curve at left glowing red, queued drops above, IMAGINATION tag top-left.
