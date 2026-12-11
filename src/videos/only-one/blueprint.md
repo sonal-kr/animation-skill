@@ -27,8 +27,8 @@ curtain → porthole → pin → the star.
   parked in a clean room* → rejected as absurd; a hologram bus reads as a comparison, not a story event. *White fab
   from the first frame* → changed to dark-then-lights-on, so "machine" lands as a reveal.
 - S04: *flat world map with one pin* → rejected: the shot list's "spins a globe looking for a second pin" needs a
-  physical globe she can spin; real coastlines so the Netherlands is recognisable. Logo: plain typeset name on the
-  tag until the official logo file is approved for download (see plan §3).
+  physical globe she can spin; real coastlines so the Netherlands is recognisable. Name: plain typeset text on the
+  tag, no logo (user's decision, 2026-12-11).
 - S05: *the tin-droplet lead with a face* → rejected for Part 1: that is Part 5's IMAGINATION reveal; here the star
   is shown as real (no face, no tag).
 
