@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, W5, P6, W6, P7, P8, P9, P10, P11, P12, P13, P14 } from "./cues";
+import { P1, P2, P3, P4, P5, W5, P6, W6, P7, P8, P9, P10, P11, P12, P13, P14, P15 } from "./cues";
 import { S01InsideYourPhone } from "./scenes/S01-InsideYourPhone";
 import { S02TwentyBillionSwitches, S02_RBC_PATH } from "./scenes/S02-TwentyBillionSwitches";
 import { S03OneKindOfMachine, S03_PORT_PATH } from "./scenes/S03-OneKindOfMachine";
@@ -81,6 +81,12 @@ import { S56ItsOwn } from "./scenes/S56-ItsOwn";
 import { S57NoChipsYet } from "./scenes/S57-NoChipsYet";
 import { S58WaitingOnEurope } from "./scenes/S58-WaitingOnEurope";
 import { Part14Sound } from "./sound/Part14Sound";
+import { S59PrettyMuch, S59_FOCUS } from "./scenes/S59-PrettyMuch";
+import { S60NotStandingStill } from "./scenes/S60-NotStandingStill";
+import { S61EightNanometers } from "./scenes/S61-EightNanometers";
+import { S62ForThe2030s, S62_STAMP_PATH } from "./scenes/S62-ForThe2030s";
+import { S63FewerThanOneAWeek, S63_HEADER_PATH } from "./scenes/S63-FewerThanOneAWeek";
+import { Part15Sound } from "./sound/Part15Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -705,6 +711,57 @@ export const OnlyOnePart14: React.FC<{ timeline: Timeline | null }> = ({ timelin
         </Sequence>
         <Audio src={staticFile("only-one/voiceover.mp3")} />
         <Part14Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 15 (what comes next, and how few there are): S59 (S58 plays on, "Pretty much.", push onto the ASML factory)
+ *  → zDive → S60 (the integration hall: the crane lowers the last module onto the High-NA, the price tag on the hook)
+ *  → zDive(the viewing window) → S61 (the lines in cross-section: 13 nm vs 8 nm) → whip(right) → S62 (the blueprint:
+ *  an even bigger outline, stamped 2030s) → matchMorph(the stamp → the 2025 header) → S63 (the dispatch office: 48
+ *  machines in a 52-week planner, the whole planet's supply, four empty weeks). */
+export const OnlyOnePart15Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S59-pretty-much",
+        durationInFrames: P15.S59.duration,
+        node: <S59PrettyMuch />,
+        out: { kind: "zDive", frames: P15.S59.out, props: { focusX: S59_FOCUS.x / 1920, focusY: S59_FOCUS.y / 1080, openX: 0.5, openY: 0.5, depth: 10, rim: "#FFE2B0" } },
+      },
+      {
+        id: "S60-not-standing-still",
+        durationInFrames: P15.S60.duration,
+        node: <S60NotStandingStill />,
+        out: { kind: "zDive", frames: P15.S60.out, props: { focusX: 0.5, focusY: 0.5, openX: 0.5, openY: 0.5, depth: 12, rim: "#C99BFF" } },
+      },
+      {
+        id: "S61-eight-nanometers",
+        durationInFrames: P15.S61.duration,
+        node: <S61EightNanometers />,
+        out: { kind: "whip", frames: P15.S61.out, props: { direction: "right", slabColors: ["#B46BFF", "#1F4E9C", "#3E2214"] } },
+      },
+      {
+        id: "S62-for-the-2030s",
+        durationInFrames: P15.S62.duration,
+        node: <S62ForThe2030s />,
+        out: { kind: "matchMorph", frames: P15.S62.out, props: { fromPath: S62_STAMP_PATH, toPath: S63_HEADER_PATH, fromColor: "#FF4A5A", toColor: "#1A1438", rim: "#FFC77A" } },
+      },
+      { id: "S63-fewer-than-one-a-week", durationInFrames: P15.S63.duration, node: <S63FewerThanOneAWeek /> },
+    ]}
+  />
+);
+
+export const OnlyOnePart15: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P15.start} durationInFrames={P15.start + P15.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("only-one/voiceover-amp.wav")}>
+        <Sequence from={P15.start} durationInFrames={P15.total} name="part-15">
+          <OnlyOnePart15Scenes />
+        </Sequence>
+        <Audio src={staticFile("only-one/voiceover.mp3")} />
+        <Part15Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>

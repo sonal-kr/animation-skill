@@ -1249,3 +1249,91 @@ export const W14 = {
   herEnd: 32640,
   partEnd: 32654,
 } as const;
+
+/**
+ * Part 15 (what comes next, and how few there are): 544.24–574.43 s, global 32654–34466 (1812 f).
+ * S59 opens on S58's last frame (S58 plays on; "Pretty much.", she sags a little; the camera pushes onto the ASML
+ * factory on the horizon) → zDive(the factory) → S60 the integration hall: the machine we know in its bay, the crane
+ * lowers the last module onto a bigger one, HIGH-NA, the price tag comes down on the hook (around $400,000,000) →
+ * zDive(the viewing window) → S61 the printed lines in cross-section under two light cones: 13 nm (EUV) vs 8 nm
+ * (High-NA) → whip(right) → S62 a blueprint on a drafting table: an even bigger outline drawn around the two, stamped
+ * 2030s → matchMorph(the stamp → the planner's 2025 header) → S63 the dispatch office at night: 48 machine magnets
+ * fill a 52-week planner, the dock outside loads a crate, the globe = the whole planet's supply, four empty weeks.
+ * "Pretty" really starts ≈ 32669 (the alignment puts it at 32638). "So" (P16) starts at 34480; the cut sits in the
+ * pause after "week." (34441–34480).
+ */
+export const P15 = {
+  start: 32654,
+  S59: { offset: 32654, duration: 110, out: 30 },
+  S60: { offset: 32734, duration: 528, out: 30 },
+  S61: { offset: 33232, duration: 238, out: 30 },
+  S62: { offset: 33440, duration: 320, out: 30 },
+  S63: { offset: 33730, duration: 736 },
+  total: 1812,
+} as const;
+
+/** Part 15 word onsets (global frames). */
+export const W15 = {
+  pretty: 32669,
+  much: 32682,
+  muchEnd: 32707,
+  and: 32748,
+  asml: 32755,
+  isnt: 32797,
+  standing: 32831,
+  still: 32858,
+  stillEnd: 32888,
+  its: 32920,
+  newest: 32930,
+  machines: 32954,
+  called: 33000,
+  highNa: 33019,
+  highNaEnd: 33072,
+  cost: 33092,
+  around: 33110,
+  n400: 33137,
+  million: 33175,
+  dollars: 33211,
+  dollarsEnd: 33246,
+  print: 33276,
+  lines: 33290,
+  fine: 33326,
+  n8: 33360,
+  nanometers: 33385,
+  nmEnd: 33427,
+  and3: 33462,
+  even: 33481,
+  bigger: 33496,
+  version: 33517,
+  already: 33560,
+  being: 33584,
+  designed: 33605,
+  designedEnd: 33629,
+  y2030s: 33652,
+  y2030sEnd: 33715,
+  in: 33746,
+  y2025: 33758,
+  y2025End: 33808,
+  asml2: 33857,
+  delivered: 33887,
+  n48: 33914,
+  n48End: 33950,
+  euv: 33989,
+  machines2: 34026,
+  machinesEnd: 34058,
+  thats: 34058,
+  entire: 34114,
+  planets: 34146,
+  supply: 34181,
+  most: 34223,
+  advanced: 34235,
+  chip: 34273,
+  printers: 34289,
+  printersEnd: 34315,
+  fewer: 34351,
+  than: 34361,
+  one: 34382,
+  week: 34422,
+  weekEnd: 34441,
+  partEnd: 34466,
+} as const;

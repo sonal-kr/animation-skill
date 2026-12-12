@@ -14,7 +14,7 @@ import { LEAD } from "../props/lead";
 import { Grade, SVG } from "../props/cine";
 import { withHands } from "../props/ik";
 import { MorningSky, Factories, FactoryTag, FACTORIES, Plaza, LaneBelts, QueuePiece, ServingSign, Ticket, along, whoAt, LANES, TOTAL } from "../props/queue";
-import { P14, W14 } from "../cues";
+import { P14, W14, W15 } from "../cues";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const S58_HER = { x: 1410, y: 1024, h: 600 };
@@ -56,6 +56,8 @@ export const S58WaitingOnEurope: React.FC = () => {
     { frame: L(W14.herSo) - 8, pose: { lean: -3, headTilt: -2, headTurn: -0.12, brow: 0.8, browAngle: 0.4, eyeOpen: 1.25, smile: -0.05, shrug: 0.2 } },
     { frame: L(W14.herFew) - 4, pose: { lean: -4, headTilt: 2, headTurn: -0.28, brow: 1, browAngle: 0.5, eyeOpen: 1.3, smile: -0.05, shrug: 0.45 } },
     { frame: L(W14.herEurope), pose: { lean: -3, headTilt: 7, headTurn: -0.14, brow: 1, browAngle: 0.65, eyeOpen: 1.3, smile: -0.1, shrug: 0.55 } },
+    // Part 15 plays S58 on (S59): "Pretty much.": she sags a little and looks back up the queue
+    { frame: L(W15.much) - 6, pose: { lean: -1, headTilt: -3, headTurn: -0.45, brow: 0.55, browAngle: -0.25, eyeOpen: 0.95, smile: -0.2, shrug: 0.1 } },
   ];
   const driven = useCharacterDrive("viewer", keys, o);
   const sm = (k: number) => k * k * (3 - 2 * k);
@@ -70,6 +72,8 @@ export const S58WaitingOnEurope: React.FC = () => {
     [0, { x: H.x + 60, y: 762 }],
     [L(W14.herWaiting) - 14, { x: H.x + 60, y: 760 }],
     [L(W14.herWaiting) + 6, { x: H.x + 84, y: 722 }],
+    [L(W15.much) - 6, { x: H.x + 84, y: 722 }],
+    [L(W15.muchEnd) + 10, { x: H.x + 66, y: 752 }],
   ]);
   // screen-left hand opens toward the factories on "a few factories in Europe", then settles
   const handL = track([
@@ -81,7 +85,7 @@ export const S58WaitingOnEurope: React.FC = () => {
   ]);
   const pose = withHands(driven.pose, H, { x: handR.x, y: handR.y + idle }, { x: handL.x, y: handL.y - idle });
   const drive = { ...driven, pose };
-  const lookAt = frame < L(W14.herSo) - 8 ? { x: -0.9, y: -0.05 } : { x: -0.12, y: 0 };
+  const lookAt = frame < L(W14.herSo) - 8 || frame > L(W15.much) - 4 ? { x: -0.9, y: -0.05 } : { x: -0.12, y: 0 };
   const show = springAt(frame, fps, "SNAPPY_POP", L(W14.herWaiting) - 8);
 
   return (
