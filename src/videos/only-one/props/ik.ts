@@ -21,7 +21,9 @@ export function reachArm(target: Pt, side: 1 | -1, pose: PoseParams, fig: Fig): 
   const dist = Math.max(Math.abs(U - F) + 1, Math.min(U + F - 0.5, Math.hypot(Dx, Dy)));
   const phi = Math.atan2(Dx, Dy);
   const alpha = Math.acos(Math.max(-1, Math.min(1, (U * U + dist * dist - F * F) / (2 * U * dist))));
-  const up = phi - alpha;
+  // two elbow solutions: keep the natural one (elbow out to the side and down), never folded in across the chest
+  const score = (u: number) => Math.sin(u) + 1.2 * Math.cos(u);
+  const up = score(phi - alpha) >= score(phi + alpha) ? phi - alpha : phi + alpha;
   const ex = Math.sin(up) * U, ey = Math.cos(up) * U;
   const k = dist / Math.hypot(Dx, Dy);
   const b = Math.atan2(Dx * k - ex, Dy * k - ey);
