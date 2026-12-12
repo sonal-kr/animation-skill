@@ -823,3 +823,65 @@ export const OnlyOnePart16: React.FC<{ timeline: Timeline | null }> = ({ timelin
     </Sequence>
   </AbsoluteFill>
 );
+
+/** Every part in order: its global start, length, scenes, sound, and any part-level overlay (global frames). */
+const PARTS: readonly { n: number; start: number; total: number; Scenes: React.FC; Sound: React.FC<{ timeline: Timeline | null }>; Overlay?: React.FC }[] = [
+  { n: 1, start: P1.start, total: P1.total, Scenes: OnlyOnePart1Scenes, Sound: Part1Sound },
+  { n: 2, start: P2.start, total: P2.total, Scenes: OnlyOnePart2Scenes, Sound: Part2Sound },
+  { n: 3, start: P3.start, total: P3.total, Scenes: OnlyOnePart3Scenes, Sound: Part3Sound },
+  { n: 4, start: P4.start, total: P4.total, Scenes: OnlyOnePart4Scenes, Sound: Part4Sound },
+  { n: 5, start: P5.start, total: P5.total, Scenes: OnlyOnePart5Scenes, Sound: Part5Sound, Overlay: () => <ImaginationOverlay stampAt={W5.imagine} flyAt={W5.moment - 8} /> },
+  { n: 6, start: P6.start, total: P6.total, Scenes: OnlyOnePart6Scenes, Sound: Part6Sound, Overlay: () => <ImaginationOverlay peelAt={W6.that - 2} /> },
+  { n: 7, start: P7.start, total: P7.total, Scenes: OnlyOnePart7Scenes, Sound: Part7Sound },
+  { n: 8, start: P8.start, total: P8.total, Scenes: OnlyOnePart8Scenes, Sound: Part8Sound },
+  { n: 9, start: P9.start, total: P9.total, Scenes: OnlyOnePart9Scenes, Sound: Part9Sound },
+  { n: 10, start: P10.start, total: P10.total, Scenes: OnlyOnePart10Scenes, Sound: Part10Sound },
+  { n: 11, start: P11.start, total: P11.total, Scenes: OnlyOnePart11Scenes, Sound: Part11Sound },
+  { n: 12, start: P12.start, total: P12.total, Scenes: OnlyOnePart12Scenes, Sound: Part12Sound },
+  { n: 13, start: P13.start, total: P13.total, Scenes: OnlyOnePart13Scenes, Sound: Part13Sound },
+  { n: 14, start: P14.start, total: P14.total, Scenes: OnlyOnePart14Scenes, Sound: Part14Sound },
+  { n: 15, start: P15.start, total: P15.total, Scenes: OnlyOnePart15Scenes, Sound: Part15Sound },
+  { n: 16, start: P16.start, total: P16.total, Scenes: OnlyOnePart16Scenes, Sound: Part16Sound },
+];
+
+// The parts must tile the timeline with no gap or overlap.
+PARTS.forEach((p, i) => {
+  const prev = PARTS[i - 1];
+  if (prev && prev.start + prev.total !== p.start) throw new Error(`Part ${p.n} starts at ${p.start}, part ${prev.n} ends at ${prev.start + prev.total}`);
+});
+
+export const ONLY_ONE_TOTAL = P16.start + P16.total;
+
+/**
+ * The whole video: one voiceover, every part's scenes on its own global range (exactly as each part comp was
+ * approved), part-level overlays clipped to their part, and every part's sound tree on global frames. A part's
+ * sound starts at its part but is not cut at its end, so music tails ring out over the seam.
+ */
+export const OnlyOneFull: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <VoiceoverProvider timeline={timeline} audioSrc={staticFile("only-one/voiceover-amp.wav")}>
+      {PARTS.map(({ n, start, total, Scenes }) => (
+        <Sequence key={`v${n}`} from={start} durationInFrames={total} name={`part-${n}`}>
+          <Scenes />
+        </Sequence>
+      ))}
+      {PARTS.map(({ n, start, total, Overlay }) =>
+        Overlay ? (
+          <Sequence key={`o${n}`} from={start} durationInFrames={total} name={`overlay-${n}`}>
+            <Sequence from={-start} name="global-time">
+              <Overlay />
+            </Sequence>
+          </Sequence>
+        ) : null,
+      )}
+      <Audio src={staticFile("only-one/voiceover.mp3")} />
+      {PARTS.map(({ n, start, Sound }) => (
+        <Sequence key={`a${n}`} from={start} layout="none" name={`sound-${n}`}>
+          <Sequence from={-start} layout="none" name="global-time">
+            <Sound timeline={timeline} />
+          </Sequence>
+        </Sequence>
+      ))}
+    </VoiceoverProvider>
+  </AbsoluteFill>
+);
