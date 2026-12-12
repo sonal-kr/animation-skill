@@ -690,3 +690,14 @@ rescaled ×0.743 from 36599 (cues + the music duck).
   "stars". *A plain end screen* → video 2's end-card layout (her left third, glowing 16:9 frame right, NEXT ▸) keeps
   the channel's end screens consistent and leaves room for the end-screen tile; the warm star sets up the next
   story (heat) without explaining it.
+
+### Stills pass 1–2 → fixes
+- S65: the data centre floated over open sky (the skyline gap) → it stands on a block of lit low warehouses.
+- S67: AMERICAN / KOREAN / JAPANESE tags overlapped → two heights; pills widened; the after-hours hall read as fog
+  (screen-blended spot and sky fall) → darker room, softer spot.
+- S68: holding the phone at chest height splayed her elbows up and out → phone at waist height (arms hang); the
+  lowered phone floated beside her hand → it now follows the hand.
+
+### After Part 16
+All parts built. Next: the user's notes on the P16 draft → approve → `OnlyOne-Full` (all 16 parts in one
+composition) → 4K 60 fps final render in the cloud → thumbnail (see the thumbnail-style rules).
