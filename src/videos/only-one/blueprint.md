@@ -602,3 +602,12 @@ by one violet star → a pale overcast European morning with warm factory window
 Part 15 ("Pretty much. And ASML isn't standing still.", ≈ 544.48 s) opens on S58's last frame: the plaza at
 `S58_CAM_END` (1.12 on 1080, 560), her (`S58_HER` 1410, 1024, h 600) at the back of the queue, the factory tags
 TRUMPF · ASML · ZEISS on the horizon, NOW SERVING 48; music holds an unresolved A minor add9 with a music-box tick-tock.
+
+### Stills pass 1 → fixes
+- S54: the gantry sat small in an empty hall → camera 1.16–1.34; the X-ray view let the container's lettering show
+  through → solid.
+- S55: the mountain spine's highlight read as a crease → only the soft shadow; park trees became big green blobs at
+  22× → small dots; fleet zoom 22 → 27 so the machines read.
+- S56: report band lost its spaces before "·" → non-breaking spaces; flat beige shopfronts → stocked shelves + glass.
+- S58: a queen behind her read as a hairdo and the far queue overlapped the factories → lanes end left of her
+  (X ≤ 1 m) and the single file stops at 130 m; her ticket arm bent up at the shoulder → hands lower and relaxed.
