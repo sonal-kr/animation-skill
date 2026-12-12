@@ -648,3 +648,45 @@ mis-aligned to 32638; it starts ≈ 32669. The cut into Part 16 sits in the paus
 Part 16 ("So think about it. The chip in your phone…", 574.43 s, global 34466) opens on S63's last frame: the office at
 `S63_CAM_END` (1.1 on 1250, 540), the planner full except four amber weeks, 48 MACHINES < 52 WEEKS under it, the globe
 at bottom left; music holds a thin G sus4 add9 (resolve it warmly in Part 16).
+
+## Part 16 · 574.43–620.70 s (global 34466–37242) · comp `OnlyOne-P16`
+
+The close. S64 → matchMorph(a machine magnet → her phone) → S65 → zDive(the point where the threads meet) → S66 →
+matchMorph(the lens → the machine's porthole) → S67 → matchMorph(the group photo → her phone's screen) → S68 (end card).
+Colour script: the plum night office → the S01 street at **dusk** after the rain (gold sky, violet chip, violet threads)
+→ the near-black cutaway with the violet beam → ASML's hall after hours (dim navy, one warm light, dusk in the high
+windows) warming as people arrive → the yard at dusk turning to night: gold → violet → star field, one warm (infrared
+orange) star → the end card. The violet thread that started in her phone in P1 ends in her phone in her hands.
+Speech really ends at 615.70 s (36942); the alignment stretches the last line to 617.68, so W16's end-line words are
+rescaled ×0.743 from 36599 (cues + the music duck).
+
+| Scene | Frames | Words | Environment / metaphor | Camera | Lead |
+|---|---|---|---|---|---|
+| S64 Think About It | 34466–34560 | So think about it. | S63 plays on past its end (full planner, four amber weeks); push onto one machine magnet (week 23), carried to the centre | hold, then 1 → 3.6 push + carry | — |
+| S65 In Your Phone | 34530–34905 | The chip in your phone, the servers running every AI you've ever talked to. They all | the S01 street again at dusk after the rain (same facades, warm overlay, gold wet road); her phone x-rays, the chip lights violet; a data centre on the skyline (roof fans, racks behind an x-ray wall); a signal arc with chat-dot bubbles both ways; racks light in a wave; violet threads rise from her chip, the racks and six lit windows to one point; a star forms | 2.6 on the phone (morph) → 1.12 on her → 1.0 wide holding for the threads | holds the phone (S01 pose), looks up to the skyline as the arc goes out, then up to the star |
+| S66 Born From A Drop | 34875–35470 | passed through a beam of light born from a drop of tin, bounced off the flattest mirrors ever made, and landed within a few atoms of where it was meant to go. | the cutaway (look-sheet frame 3) in one take: one drop falls from the nozzle; "born": laser pulse, burst, flare, shake, the source lights; the collector gathers to the intermediate focus; the beam runs down the chain, a glint per mirror, Part 8's dashed rings flash; the wafer lands; a lens opens: atom lattice, a dashed target band, the violet print settles inside with two spare atoms bracketed (a few atoms), ✓ ON TARGET | 2.3 on the nozzle following the drop → 1.45 → 1.02 → 1.08 along the chain → 2.3 down onto the wafer | — |
+| S67 Really A Team | 35440–36420 | No single country made that possible. It took Dutch, German, American, Japanese and Korean work and decades of people refusing to quit. The most advanced machine humans have ever built is really a team. | starts on the porthole (S03's reveal, answered), pull back to ASML's hall (S60's set) after hours: dim, one light, the machine alone; on each country word four people walk in with flag lanyards, a plain-text tag pops (DUTCH · GERMAN · AMERICAN · JAPANESE · KOREAN), lights come up; time-lapse: the high windows cycle day/night, YEAR 1985 → 2025, the floor fills row by row (48 people, mixed badges); everyone faces the camera, a few wave; "team": flash, a white photo border | 3.4 on the porthole → 1.0 wide → 1.04 group-photo framing | — |
+| S68 Stars For A Living | 36390–37242 | *A team that makes stars for a living.* And if you want to know how we'd spot aliens who never send a message at all, by the heat they can't hide, that story is right here. | the yard outside the hall at dusk: flat horizon (tree line, farm roofs, a spire), the hall's big door open with the team inside (the same photo), sodium lamps; she shows the photo on her phone (sparkle in the porthole on "stars"); night falls, stars come out; "heat": one star turns warm with a pulsing heat halo; "that story": it opens into the end card's 16:9 frame (same place as video 2's end card), NEXT ▸; she points on "right here" | 3.2 on the phone screen (morph) → 1.0 wide, then still for the end card | speaks her line holding the phone up (screen to us), lowers it into her left hand, looks up at the sky, then points at the frame with her right hand and grins at us |
+
+### Critique rounds (rejected options)
+- S64: *a new place straight away on "So think about it"* → the line is a pause for thought; staying on the planner
+  and picking out one machine keeps the seam exact and lets the next morph say "this machine → your phone".
+- S65: *a phone on a table, macro* → the closing line is "the chip in **your** phone": back to the first shot of the
+  film (her, the street, the x-ray) is the strongest bookend, now at dusk so the colour script reaches its closing gold.
+  *Server racks in a separate scene* → a data centre on the same skyline keeps one place and lets a signal arc join
+  "your phone" and "every AI" in one picture. "They all passed through" is drawn literally: every chip's light rises
+  to one point, which becomes the zDive.
+- S66: *the unrolled light road (S33)* → S33 told the 2 % loss; the closing recap needs the machine's own interior
+  (the look-sheet cutaway) so drop, star, mirrors and wafer are in one frame. *A caliper for "a few atoms"* → S36
+  used it; an atom lattice under a lens with a tolerance band shows the idea (landed inside its target, a few atoms
+  to spare) without numbers the narration doesn't say.
+- S67: *a globe with arcs from five countries* (plan) → globes were used in S04, S42, S46, S63; "it took … work and
+  decades of people" is about people, so the people walk in. Plain-text adjectives + flags, the words the narrator
+  says, no part assignments to Japan or Korea (the narration makes no part claim). *Engineers in suits only* → mixed
+  work clothes and clean-room suits read as a whole industry. The group photo makes "team" a picture, and the camera
+  flash is the beat.
+- S68: *the droplet glowing in her palm* (plan) → she took the photo: the phone (P1's object) in her hands, showing
+  the team, closes the film's loop more clearly than a new prop; the violet sparkle in the photo's porthole carries
+  "stars". *A plain end screen* → video 2's end-card layout (her left third, glowing 16:9 frame right, NEXT ▸) keeps
+  the channel's end screens consistent and leaves room for the end-screen tile; the warm star sets up the next
+  story (heat) without explaining it.

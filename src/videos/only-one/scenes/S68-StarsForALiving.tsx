@@ -20,8 +20,10 @@ import { P16, W16 } from "../cues";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const sm = (k: number) => k * k * (3 - 2 * k);
 const HER = { x: 600, y: 1104, h: 860 };
-const PH_S = 1.1;
-const PH = { x: HER.x + 14, y: HER.y - 0.6 * HER.h };
+const PH_S = 0.9;
+const PH = { x: HER.x + 6, y: HER.y - 0.52 * HER.h };
+/** where her screen-left hand rests once the phone is lowered */
+const DOWN_L = { x: HER.x - 105, y: HER.y - 0.44 * HER.h };
 const Z0 = 3.2;
 /** the phone's screen at S68's first frame (camera on the phone) — the matchMorph lands on it */
 export const S68_SCREEN_PATH = (() => {
@@ -76,14 +78,15 @@ export const S68StarsForALiving: React.FC = () => {
   const lw = sm(interpolate(frame, [LOWER, LOWER + 30], [0, 1], clamp));
   const pt = springAt(frame, fps, "SNAPPY_POP", POINT);
   // the phone: up at her chest (screen to us), then down into her left hand
+  const handLUp = { x: PH.x - 100, y: PH.y + 6 + idle };
+  const handL = { x: handLUp.x + (DOWN_L.x - handLUp.x) * lw, y: handLUp.y + (DOWN_L.y + idle * 0.5 - handLUp.y) * lw };
   const phone = {
-    x: PH.x + (HER.x - 150 - PH.x) * lw,
-    y: PH.y + idle + (HER.y - 0.4 * HER.h - PH.y) * lw,
-    s: PH_S * (1 - 0.3 * lw),
+    x: PH.x + (handL.x + 4 - PH.x) * lw,
+    y: PH.y + idle + (handL.y + 46 - PH.y - idle) * lw,
+    s: PH_S * (1 - 0.2 * lw),
     rot: -76 * lw,
   };
-  const handL = lw < 1 ? { x: phone.x - 128 * phone.s * (1 - lw) - 6 * lw, y: phone.y + 8 * (1 - lw) + 30 * lw } : { x: phone.x - 6, y: phone.y + 30 };
-  const restR = { x: phone.x + 128 * PH_S, y: phone.y + 8 };
+  const restR = { x: PH.x + 100, y: PH.y + 6 + idle };
   const sideR = { x: HER.x + 120, y: HER.y - 0.4 * HER.h + idle };
   const pointR = { x: HER.x + 330, y: HER.y - 0.8 * HER.h };
   const handR0 = { x: restR.x + (sideR.x - restR.x) * lw, y: restR.y + (sideR.y - restR.y) * lw };

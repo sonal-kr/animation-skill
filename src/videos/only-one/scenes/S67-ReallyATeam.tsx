@@ -52,12 +52,12 @@ const ROW_B: Slot[] = Array.from({ length: 15 }, (_, i) => ({ x: 190 + i * 110, 
 const ROW_A: Slot[] = Array.from({ length: 12 }, (_, i) => ({ x: 300 + i * 120, y: 1028, s: 1.02 }));
 const EDGES: Slot[] = [{ x: 110, y: 930, s: 0.88 }, { x: 1810, y: 930, s: 0.88 }, { x: 60, y: 1000, s: 0.98 }, { x: 1860, y: 1000, s: 0.98 }];
 
-const TEAMS: { flag: Flag; word: string; at: number; cx: number; from: number; a: number[]; b: number[] }[] = [
-  { flag: "NL", word: "DUTCH", at: W16.dutch, cx: 470, from: -1, a: [1, 2], b: [2, 3] },
-  { flag: "DE", word: "GERMAN", at: W16.german, cx: 1450, from: 1, a: [9, 10], b: [11, 12] },
-  { flag: "US", word: "AMERICAN", at: W16.american, cx: 770, from: -1, a: [3, 4], b: [5, 6] },
-  { flag: "JP", word: "JAPANESE", at: W16.japanese, cx: 1150, from: 1, a: [7, 8], b: [9, 10] },
-  { flag: "KR", word: "KOREAN", at: W16.korean, cx: 960, from: 1, a: [5, 6], b: [7, 8] },
+const TEAMS: { flag: Flag; word: string; at: number; cx: number; ty: number; from: number; a: number[]; b: number[] }[] = [
+  { flag: "NL", word: "DUTCH", at: W16.dutch, cx: 470, ty: 700, from: -1, a: [1, 2], b: [2, 3] },
+  { flag: "DE", word: "GERMAN", at: W16.german, cx: 1450, ty: 700, from: 1, a: [9, 10], b: [11, 12] },
+  { flag: "US", word: "AMERICAN", at: W16.american, cx: 770, ty: 596, from: -1, a: [3, 4], b: [5, 6] },
+  { flag: "JP", word: "JAPANESE", at: W16.japanese, cx: 1150, ty: 596, from: 1, a: [7, 8], b: [9, 10] },
+  { flag: "KR", word: "KOREAN", at: W16.korean, cx: 960, ty: 700, from: 1, a: [5, 6], b: [7, 8] },
 ];
 
 type Pdef = { slot: Slot; look: PersonLook; kind: "team"; team: number; k: number } | { slot: Slot; look: PersonLook; kind: "fill"; at: number };
@@ -187,7 +187,7 @@ export const S67ReallyATeam: React.FC = () => {
           <HallWorld f={frame} id="s67" />
           <svg width={1920} height={1080} style={SVG}>
             {TEAMS.map((tm, i) => (
-              <CountryTag key={i} x={tm.cx} y={700} p={springAt(frame, fps, "SNAPPY_POP", L(tm.at) - 4)} flag={tm.flag} word={tm.word} o={tagsOut} />
+              <CountryTag key={i} x={tm.cx} y={tm.ty} p={springAt(frame, fps, "SNAPPY_POP", L(tm.at) - 4)} flag={tm.flag} word={tm.word} o={tagsOut} />
             ))}
           </svg>
         </AbsoluteFill>

@@ -160,16 +160,16 @@ export const HallDusk: React.FC<{ dark: number; sky: string; skyGlow: number; sp
       </g>
     ))}
     {/* room dims */}
-    <rect x={-600} y={-500} width={4500} height={2200} fill="#120E2A" opacity={0.72 * dark} />
+    <rect x={-600} y={-500} width={4500} height={2200} fill="#120E2A" opacity={0.86 * dark} />
     {/* sky light falling in from the band */}
     <defs>
       <linearGradient id={`${id}-fall`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor={sky} stopOpacity={0.35 * skyGlow} />
+        <stop offset="0" stopColor={sky} stopOpacity={0.2 * skyGlow} />
         <stop offset="1" stopColor={sky} stopOpacity={0} />
       </linearGradient>
       <radialGradient id={`${id}-spot`} cx="0.5" cy="0.25" r="0.75">
-        <stop offset="0" stopColor="#FFF2DA" stopOpacity={0.5} />
-        <stop offset="0.6" stopColor="#FFD9A0" stopOpacity={0.14} />
+        <stop offset="0" stopColor="#FFF2DA" stopOpacity={0.34} />
+        <stop offset="0.6" stopColor="#FFD9A0" stopOpacity={0.08} />
         <stop offset="1" stopColor="#FFD9A0" stopOpacity={0} />
       </radialGradient>
     </defs>

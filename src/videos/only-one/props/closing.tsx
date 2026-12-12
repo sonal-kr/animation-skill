@@ -85,6 +85,12 @@ export const DataCentre: React.FC<{ xray: number; lit: (u: number) => number; t:
   const racks = 16;
   return (
     <g>
+      {/* the block it stands on: low warehouses down to the street */}
+      <rect x={x0 - 90} y={base - 4} width={W + 180} height={400} fill="#2A1C44" />
+      <rect x={x0 - 90} y={base - 4} width={W + 180} height={4} fill="#FFB27A" opacity={0.35} />
+      {Array.from({ length: 3 }, (_, r) => Array.from({ length: 14 }, (_, c) =>
+        rand(`dcb${r}-${c}`) > 0.62 ? <rect key={`${r}-${c}`} x={x0 - 70 + c * 44} y={base + 24 + r * 46} width={14} height={16} rx={2} fill="#FFD08A" opacity={0.5} /> : null,
+      ))}
       <defs>
         <clipPath id="dc-clip"><rect x={x0} y={top} width={W} height={H} rx={6} /></clipPath>
       </defs>
