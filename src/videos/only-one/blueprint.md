@@ -354,6 +354,15 @@ iridescent mask, cyan layer below, a red ✕. No lead lines in this part; she re
 
 ### Hand-off to Part 10
 Part 10 (354.08 s, "And the target isn't sitting still.") opens on S34's last frame: the camera craned in at 3.0
-over the centre die of the wafer (W 3150, 960 in S34 world, plane scale 0.8), cyan pads, dashed outline, violet print
+over the centre die of the wafer (zoom 4.2, W 3150, 960 in S34 world, plane scale 0.8), cyan pads, dashed outline, violet print
 off by (62, 44) pattern units, red ✕ + "off target". A natural next move: pull back and up to reveal the wafer stage
 and the mask stage above, both starting to race.
+
+### Stills pass 1 → fixes
+- S32: the mirror plain's bottom edge showed under the push → the plain scales with the push (about the horizon,
+  identical to S31 at frame 0); the lift hid the lost-light glow → gentler, later lift; the glow is now warm and
+  visible on the bright mirror (normal blend + screen).
+- S33: the star's flare drew a horizontal laser line through the tunnel → no streak line; the heat in each mirror was
+  too small to see in the wide shot → a warm halo per mirror for "Most of it is lost"; the 2 % pill ran off frame.
+- S34: the close-up was pale and small → darker silicon dies, bright cyan pads, solid violet print, crane to 4.2×.
+Draft 1 run 48938170226 (out/cloud/OnlyOne-P9-draft1.mp4).
