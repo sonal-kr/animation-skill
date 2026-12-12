@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, W5, P6, W6, P7, P8, P9, P10, P11, P12, P13, P14, P15 } from "./cues";
+import { P1, P2, P3, P4, P5, W5, P6, W6, P7, P8, P9, P10, P11, P12, P13, P14, P15, P16 } from "./cues";
 import { S01InsideYourPhone } from "./scenes/S01-InsideYourPhone";
 import { S02TwentyBillionSwitches, S02_RBC_PATH } from "./scenes/S02-TwentyBillionSwitches";
 import { S03OneKindOfMachine, S03_PORT_PATH } from "./scenes/S03-OneKindOfMachine";
@@ -87,6 +87,12 @@ import { S61EightNanometers } from "./scenes/S61-EightNanometers";
 import { S62ForThe2030s, S62_STAMP_PATH } from "./scenes/S62-ForThe2030s";
 import { S63FewerThanOneAWeek, S63_HEADER_PATH } from "./scenes/S63-FewerThanOneAWeek";
 import { Part15Sound } from "./sound/Part15Sound";
+import { S64ThinkAboutIt, S64_MAGNET_PATH } from "./scenes/S64-ThinkAboutIt";
+import { S65InYourPhone, S65_PHONE_PATH, S65_FOCUS } from "./scenes/S65-InYourPhone";
+import { S66BornFromADrop, S66_LENS_PATH } from "./scenes/S66-BornFromADrop";
+import { S67ReallyATeam, S67_PORT_PATH, S67_PHOTO_PATH } from "./scenes/S67-ReallyATeam";
+import { S68StarsForALiving, S68_SCREEN_PATH } from "./scenes/S68-StarsForALiving";
+import { Part16Sound } from "./sound/Part16Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -762,6 +768,57 @@ export const OnlyOnePart15: React.FC<{ timeline: Timeline | null }> = ({ timelin
         </Sequence>
         <Audio src={staticFile("only-one/voiceover.mp3")} />
         <Part15Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 16 (the close): S64 (S63 plays on, push onto one machine magnet) → matchMorph(magnet → phone) → S65 (the S01
+ *  street at dusk: the chip in your phone, the data centre, threads rising to one point) → zDive(the point) → S66 (the
+ *  light's whole journey in the cutaway: drop → star → mirrors → wafer, a few atoms) → matchMorph(the lens → the
+ *  porthole) → S67 (ASML's hall: the teams walk in by country, decades pass, the group photo) → matchMorph(the photo →
+ *  her phone's screen) → S68 (the yard at dusk: her line, night, the warm star, the end card). */
+export const OnlyOnePart16Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S64-think-about-it",
+        durationInFrames: P16.S64.duration,
+        node: <S64ThinkAboutIt />,
+        out: { kind: "matchMorph", frames: P16.S64.out, props: { fromPath: S64_MAGNET_PATH, toPath: S65_PHONE_PATH, fromColor: "#FFFFFF", toColor: "#2C2A4A", rim: "#C99BFF" } },
+      },
+      {
+        id: "S65-in-your-phone",
+        durationInFrames: P16.S65.duration,
+        node: <S65InYourPhone />,
+        out: { kind: "zDive", frames: P16.S65.out, props: { focusX: S65_FOCUS.x / 1920, focusY: S65_FOCUS.y / 1080, openX: 0.5, openY: 0.5, depth: 12, rim: "#E2B4FF" } },
+      },
+      {
+        id: "S66-born-from-a-drop",
+        durationInFrames: P16.S66.duration,
+        node: <S66BornFromADrop />,
+        out: { kind: "matchMorph", frames: P16.S66.out, props: { fromPath: S66_LENS_PATH, toPath: S67_PORT_PATH, fromColor: "#24305A", toColor: "#9B4DFF", rim: "#F0E6FF" } },
+      },
+      {
+        id: "S67-really-a-team",
+        durationInFrames: P16.S67.duration,
+        node: <S67ReallyATeam />,
+        out: { kind: "matchMorph", frames: P16.S67.out, props: { fromPath: S67_PHOTO_PATH, toPath: S68_SCREEN_PATH, fromColor: "#FBF8F0", toColor: "#1A1430", rim: "#FFE2B0" } },
+      },
+      { id: "S68-stars-for-a-living", durationInFrames: P16.S68.duration, node: <S68StarsForALiving /> },
+    ]}
+  />
+);
+
+export const OnlyOnePart16: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P16.start} durationInFrames={P16.start + P16.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("only-one/voiceover-amp.wav")}>
+        <Sequence from={P16.start} durationInFrames={P16.total} name="part-16">
+          <OnlyOnePart16Scenes />
+        </Sequence>
+        <Audio src={staticFile("only-one/voiceover.mp3")} />
+        <Part16Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>

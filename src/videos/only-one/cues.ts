@@ -1337,3 +1337,113 @@ export const W15 = {
   weekEnd: 34441,
   partEnd: 34466,
 } as const;
+
+/**
+ * Part 16 (the close): 574.43–620.70 s, global 34466–37242 (2776 f; speech ends 615.70 s = 36942, then a 5 s hold).
+ * S64 opens on S63's last frame (S63 plays on; "So think about it.": the camera pushes onto one machine magnet) →
+ * matchMorph(the magnet → her phone) → S65 the S01 street again, now at dusk after the rain: x-ray, the chip glows;
+ * "the servers": a data centre on the skyline, a signal arc, its racks light; "They all": violet threads rise from
+ * everything to one point in the sky → zDive(the point) → S66 the light's whole journey inside the cutaway: one drop
+ * falls, the laser lights the star on "born", the beam bounces down the mirror chain, lands on the wafer; a lens over
+ * the landing shows the print inside its target, a few atoms to spare → matchMorph(the lens → the machine's porthole)
+ * → S67 ASML's hall after hours: the machine alone; the teams walk in on each country's name (DUTCH · GERMAN ·
+ * AMERICAN · JAPANESE · KOREAN), decades pass in a time-lapse, the crowd grows, a group photo flashes on "team" →
+ * matchMorph(the photo → her phone's screen) → S68 her outside the hall at dusk, showing the photo: "A team that makes
+ * stars for a living."; night falls, one warm star, the end card (16:9 frame for the next-video tile).
+ * The alignment stretches the last narrator line to 617.68 s; the audio ends 615.70 s, so W16's end-line words are
+ * rescaled (×0.743 from 36599).
+ */
+export const P16 = {
+  start: 34466,
+  S64: { offset: 34466, duration: 94, out: 30 },
+  S65: { offset: 34530, duration: 375, out: 30 },
+  S66: { offset: 34875, duration: 595, out: 30 },
+  S67: { offset: 35440, duration: 980, out: 30 },
+  S68: { offset: 36390, duration: 852 },
+  total: 2776,
+} as const;
+
+/** Part 16 word onsets (global frames). */
+export const W16 = {
+  so: 34480,
+  think: 34493,
+  it: 34525,
+  itEnd: 34545,
+  chip: 34574,
+  phone: 34608,
+  phoneEnd: 34641,
+  servers: 34666,
+  running: 34692,
+  every: 34712,
+  ai: 34744,
+  ever: 34790,
+  talked: 34807,
+  toEnd: 34844,
+  they: 34862,
+  all: 34874,
+  passed: 34895,
+  beam: 34942,
+  light: 34964,
+  born: 34985,
+  drop: 35038,
+  tin: 35064,
+  tinEnd: 35088,
+  bounced: 35110,
+  flattest: 35144,
+  mirrors: 35176,
+  made: 35214,
+  madeEnd: 35244,
+  landed: 35269,
+  within: 35292,
+  few: 35323,
+  atoms: 35340,
+  where: 35382,
+  meant: 35411,
+  go: 35436,
+  goEnd: 35458,
+  no: 35486,
+  single: 35509,
+  country: 35538,
+  possible: 35606,
+  possibleEnd: 35640,
+  took: 35669,
+  dutch: 35682,
+  german: 35740,
+  american: 35791,
+  japanese: 35836,
+  korean: 35862,
+  work: 35888,
+  decades: 35946,
+  people: 35993,
+  refusing: 36014,
+  quit: 36068,
+  quitEnd: 36092,
+  most: 36125,
+  advanced: 36139,
+  machine: 36169,
+  humans: 36200,
+  built: 36262,
+  builtEnd: 36289,
+  is: 36315,
+  really: 36325,
+  team: 36368,
+  teamEnd: 36406,
+  /** viewer (the lead) */
+  herA: 36432,
+  herStars: 36487,
+  herLiving: 36547,
+  herEnd: 36573,
+  /** the end line (rescaled) */
+  and: 36599,
+  aliens: 36664,
+  never: 36695,
+  message: 36728,
+  heat: 36787,
+  hide: 36831,
+  that: 36862,
+  story: 36875,
+  right: 36908,
+  here: 36925,
+  speechEnd: 36942,
+  partEnd: 37242,
+} as const;
