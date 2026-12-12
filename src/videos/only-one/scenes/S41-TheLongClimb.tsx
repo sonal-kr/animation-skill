@@ -21,7 +21,7 @@ import { SVG } from "../props/cine";
 import { EuvMachine } from "../props/machine";
 import { circlePath } from "../props/mirrors";
 import { YearGauge, FilmLook, yearOfY, yOfYear } from "../props/history";
-import { SkyBack, FarRanges, Peak, Clouds, Ledge, Tent, Flag, Lantern, Climber, RopeTeam, TrailSign, Banner, CoinPour, trailSeg, CAMP } from "../props/mountain";
+import { SkyBack, FarRanges, Peak, Clouds, Ledge, Tent, Flag, Lantern, Climber, RopeTeam, TrailSign, Banner, CoinPour, trailSeg, trailPt, trailDir, CAMP } from "../props/mountain";
 import { P11, W11 } from "../cues";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -54,11 +54,11 @@ export const S41TheLongClimb: React.FC = () => {
   // ── camera ──
   const cam = springTrack(frame, fps, [
     { frame: 0, value: { z: 0.25, fx: 1000, fy: -1050 } },
-    { frame: 14, value: { z: 1.05, fx: JP.x - 60, fy: JP.y - 60 } },
-    { frame: L(W11.nineties) - 14, value: { z: 0.88, fx: US.x - 120, fy: US.y - 90 } },
+    { frame: 14, value: { z: 1.15, fx: JP.x - 160, fy: JP.y - 90 } },
+    { frame: L(W11.nineties) - 14, value: { z: 0.88, fx: US.x - 160, fy: US.y - 120 } },
     { frame: L(W11.nikon) - 26, value: { z: 0.66, fx: 950, fy: -1360 } },
     { frame: L(W11.chased) - 6, value: { z: 0.6, fx: 960, fy: -1640 } },
-    { frame: L(W11.asml) - 10, value: { z: 1.3, fx: AS.x + 20, fy: AS.y - 60 } },
+    { frame: L(W11.asml) - 10, value: { z: 1.25, fx: AS.x - 20, fy: AS.y - 80 } },
     { frame: L(W11.backThen2) - 6, value: { z: 0.5, fx: 1000, fy: -1180 } },
     { frame: CLIMB0, value: { z: 0.62, fx: 900, fy: -1000 } },
     { frame: CLIMB0 + 50, value: { z: 0.62, fx: 1000, fy: yOfYear(2003.5) } },
@@ -122,26 +122,22 @@ export const S41TheLongClimb: React.FC = () => {
         </AbsoluteFill>
         <AbsoluteFill style={world}>
           <Peak dawn={dawn} trailLit={0} t={t} />
-          {/* the small team's route glows behind it */}
-          {ya > 1997.05 ? (
-            <svg width={1920} height={1080} style={SVG}>
-              <path d={trailSeg(1997, ya)} fill="none" stroke="#B46BFF" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" opacity={0.85} />
-              <path d={trailSeg(1997, ya)} fill="none" stroke="#B46BFF" strokeWidth={30} strokeLinecap="round" strokeLinejoin="round" opacity={0.18} style={{ filter: "blur(6px)" }} />
-            </svg>
-          ) : null}
           <svg width={1920} height={1080} style={SVG}>
             {/* JAPAN, mid-1980s */}
-            <Ledge x={JP.x} y={JP.y} w={200} />
+            <g transform={`translate(${JP.x} ${JP.y}) scale(1.6) translate(${-JP.x} ${-JP.y})`}>
+<Ledge x={JP.x} y={JP.y} w={200} />
             <Tent x={JP.x - 80} y={JP.y} w={92} color="#C8B49A" glow={litJP * 0.6} />
             <Tent x={JP.x + 30} y={JP.y} w={78} color="#B89A86" glow={litJP * 0.4} />
             <Flag x={JP.x + 130} y={JP.y} pole={150} w={74} kind="jp" t={t} />
             <Lantern x={JP.x - 150} y={JP.y} lit={litJP} t={t} snuff={frame - fJP} />
             {idle(JP.x - 10, JP.y + 2, "#E8E2D8", 3, "jpi")}
-            <TrailSign x={JP.x - 300} y={JP.y + 40} title="JAPAN" sub="mid-1980s" size={46} p={signJP} flag="jp" />
+            </g>
+            <TrailSign x={JP.x - 420} y={JP.y + 60} title="JAPAN" sub="mid-1980s" size={46} p={signJP} flag="jp" />
             {frame >= L(W11.japan) - 4 && frame < L(W11.japan) + 30 ? <circle cx={JP.x - 150} cy={JP.y - 68} r={(frame - L(W11.japan) + 4) * 6} fill="none" stroke="#D9B8FF" strokeWidth={4} opacity={1 - (frame - L(W11.japan) + 4) / 34} /> : null}
 
             {/* US NATIONAL LABS + INTEL, 1990s */}
-            <Ledge x={US.x} y={US.y} w={300} />
+            <g transform={`translate(${US.x} ${US.y}) scale(1.5) translate(${-US.x} ${-US.y})`}>
+<Ledge x={US.x} y={US.y} w={300} />
             <Tent x={US.x - 150} y={US.y} w={110} color="#8A9AB8" glow={litUS * 0.5} />
             <Tent x={US.x - 30} y={US.y} w={96} color="#7A88A8" glow={litUS * 0.4} />
             <Tent x={US.x + 80} y={US.y} w={104} color="#9AA6C0" glow={litUS * 0.5} />
@@ -150,19 +146,23 @@ export const S41TheLongClimb: React.FC = () => {
             <Lantern x={US.x - 230} y={US.y} lit={litUS} t={t} snuff={frame - fUS} />
             {idle(US.x, US.y + 2, "#3A5AA8", 4, "usi")}
             <CoinPour x={US.x + 330} y={US.y + 20} k={pourK} />
-            <TrailSign x={US.x - 470} y={US.y + 30} title="US NATIONAL LABS + INTEL" sub="1990s" size={44} p={signUS} flag="us" />
+            </g>
+            <TrailSign x={US.x - 640} y={US.y + 50} title="US NATIONAL LABS + INTEL" sub="1990s" size={44} p={signUS} flag="us" />
 
             {/* ASML, 1997: the smaller player */}
-            <Ledge x={AS.x} y={AS.y} w={110} />
+            <g transform={`translate(${AS.x} ${AS.y}) scale(1.35) translate(${-AS.x} ${-AS.y})`}>
+<Ledge x={AS.x} y={AS.y} w={110} />
             <Tent x={AS.x - 20} y={AS.y} w={60} color="#E8A060" glow={litAS * 0.6} />
             <Flag x={AS.x + 50} y={AS.y} pole={86} w={42} kind="nl" t={t} />
             <Lantern x={AS.x - 70} y={AS.y} lit={frame < CLIMB0 ? litAS : 0.25} t={t} s={0.8} />
             {frame < CLIMB0 ? idle(AS.x + 10, AS.y + 2, "#FF8A3A", 3, "asi", 40) : null}
-            <TrailSign x={AS.x - 200} y={AS.y + 34} title="ASML" sub="1997" size={40} p={signAS} flag="nl" />
-            {ring > 0.01 ? <ellipse cx={AS.x} cy={AS.y - 40} rx={210 * Math.min(1.08, ring)} ry={150 * Math.min(1.08, ring)} fill="none" stroke="#FFD27A" strokeWidth={10} strokeDasharray="34 20" strokeDashoffset={-frame * 2} opacity={Math.min(1, ring)} /> : null}
+            </g>
+            <TrailSign x={AS.x - 250} y={AS.y + 44} title="ASML" sub="1997" size={40} p={signAS} flag="nl" />
+            {ring > 0.01 ? <ellipse cx={AS.x} cy={AS.y - 50} rx={260 * Math.min(1.08, ring)} ry={180 * Math.min(1.08, ring)} fill="none" stroke="#FFD27A" strokeWidth={10} strokeDasharray="34 20" strokeDashoffset={-frame * 2} opacity={Math.min(1, ring)} /> : null}
 
             {/* NIKON (2000) and CANON (2001.5): the giants */}
-            <Ledge x={NK.x} y={NK.y} w={330} snow />
+            <g transform={`translate(${(NK.x + CN.x) / 2} ${(NK.y + CN.y) / 2}) scale(1.12) translate(${-(NK.x + CN.x) / 2} ${-(NK.y + CN.y) / 2})`}>
+<Ledge x={NK.x} y={NK.y} w={330} snow />
             <Ledge x={CN.x} y={CN.y} w={330} snow />
             {[[-200, 120, "#D8B860"], [-60, 136, "#C8A850"], [90, 124, "#E0C070"], [220, 112, "#C8A850"]].map(([dx, w, c], i) => <Tent key={`n${i}`} x={NK.x + (dx as number)} y={NK.y} w={w as number} color={c as string} glow={litNK * 0.5} />)}
             {[[-220, 118, "#C86A5A"], [-80, 134, "#B85A4A"], [70, 126, "#D07A6A"], [200, 110, "#B85A4A"]].map(([dx, w, c], i) => <Tent key={`c${i}`} x={CN.x + (dx as number)} y={CN.y} w={w as number} color={c as string} glow={litCN * 0.5} />)}
@@ -177,13 +177,14 @@ export const S41TheLongClimb: React.FC = () => {
             {teamsOn ? <RopeTeam lead={leadNK} n={6} gap={0.28} h={44} jacket="#D8A830" t={t} lantern={litNK} down={back > 0.05} floor={CAMP.nikon.year} /> : null}
             {teamsOn ? <RopeTeam lead={leadCN} n={6} gap={0.28} h={44} jacket="#C84A3A" t={t} lantern={litCN} down={back > 0.05} floor={CAMP.canon.year} /> : null}
 
+            </g>
             {/* the small team climbs */}
             {frame >= CLIMB0 ? <RopeTeam lead={ya} n={3} gap={0.35} h={42} jacket="#FF8A3A" t={t} lantern={1} floor={1997} /> : null}
 
             {/* the summit: the machine lands, the flag goes up */}
             {land > 0.001 ? (
               <g transform={`translate(0 ${(1 - Math.min(1, land)) * -420})`}>
-                <EuvMachine x={MXY.x} y={MXY.y} s={MS} t={t} glow={1.1} keyLight="#FFE2B0" ambient="#FFB27A" id="s41m" />
+                <EuvMachine x={MXY.x} y={MXY.y} s={MS} t={t} glow={1.1} keyLight="#FFE2B0" ambient="#FFB27A" id="s41m" pipes={false} />
               </g>
             ) : null}
             {flagUp > 0.01 ? <g transform={`translate(${MXY.x + 1500 * MS + 24} ${MXY.y}) scale(1 ${Math.min(1.08, flagUp)}) translate(${-(MXY.x + 1500 * MS + 24)} ${-MXY.y})`}><Flag x={MXY.x + 1500 * MS + 24} y={MXY.y} pole={120} w={56} kind="nl" t={t} /></g> : null}
@@ -209,6 +210,31 @@ export const S41TheLongClimb: React.FC = () => {
             <circle cx={960} cy={540} r={120 * bloom} fill="#E9D4FF" opacity={0.7} />
           </svg>
         ) : null}
+      </AbsoluteFill>
+      {/* the violet idea keeps its colour through the archive film: lanterns + the small team's route */}
+      <AbsoluteFill style={world}>
+        {/* the small team's route glows behind it */}
+          {ya > 1997.05 ? (
+            <svg width={1920} height={1080} style={{ ...SVG, mixBlendMode: "screen" }}>
+              <path d={trailSeg(1997, ya)} fill="none" stroke="#B46BFF" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" opacity={0.85} />
+              <path d={trailSeg(1997, ya)} fill="none" stroke="#B46BFF" strokeWidth={30} strokeLinecap="round" strokeLinejoin="round" opacity={0.18} style={{ filter: "blur(6px)" }} />
+            </svg>
+          ) : null}
+          <svg width={1920} height={1080} style={{ ...SVG, mixBlendMode: "screen" }}>
+            {[
+              { p: { x: JP.x - 150 * 1.6, y: JP.y - 68 * 1.6 }, lit: litJP, r: 90 },
+              { p: { x: US.x - 230 * 1.5, y: US.y - 68 * 1.5 }, lit: litUS, r: 90 },
+              { p: { x: AS.x - 70 * 1.35, y: AS.y - 55 * 1.35 }, lit: frame < CLIMB0 ? litAS : 0, r: 60 },
+              { p: { x: (NK.x + CN.x) / 2 + (NK.x - 300 - (NK.x + CN.x) / 2) * 1.12, y: (NK.y + CN.y) / 2 + (NK.y - 80 - (NK.y + CN.y) / 2) * 1.12 }, lit: litNK, r: 100 },
+              { p: { x: (NK.x + CN.x) / 2 + (CN.x + 300 - (NK.x + CN.x) / 2) * 1.12, y: (NK.y + CN.y) / 2 + (CN.y - 80 - (NK.y + CN.y) / 2) * 1.12 }, lit: litCN, r: 100 },
+              ...(frame >= CLIMB0 ? [{ p: { x: trailPt(ya).x + 13 * trailDir(ya), y: trailPt(ya).y - 36 }, lit: 1, r: 70 }] : []),
+            ].map((l, i) => (l.lit > 0.01 ? (
+              <g key={i}>
+                <circle cx={l.p.x} cy={l.p.y} r={l.r * l.lit * (0.9 + 0.1 * Math.sin(t * 0.9 + i))} fill="#B46BFF" opacity={0.4} style={{ filter: "blur(16px)" }} />
+                <circle cx={l.p.x} cy={l.p.y} r={l.r * 0.22 * l.lit} fill="#C98CFF" opacity={0.9} />
+              </g>
+            ) : null))}
+          </svg>
       </AbsoluteFill>
       <FilmLook frame={frame} amount={sep} />
       <YearGauge year={camYear} p={springAt(frame, fps, "SNAPPY_POP", 24) * interpolate(frame, [1300, 1330], [1, 0], clamp)} hot={dawn} />

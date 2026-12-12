@@ -144,7 +144,8 @@ export const Peak: React.FC<{ dawn: number; trailLit: number; t: number }> = ({ 
         {/* strata + crags */}
         {Array.from({ length: 34 }, (_, i) => {
           const y = -2900 + i * 120, x = 1000 + rand(`cg${i}`, -900, 900) * Math.min(1, (y + 3100) / 3000);
-          return <path key={i} d={`M ${x - 60} ${y + 40} L ${x} ${y - 30} L ${x + 50} ${y + 40} Z`} fill={x < 900 ? shade(rockLo, 0.2) : rockHi} opacity={0.45} />;
+          const w = rand(`cgw${i}`, 50, 120), h = rand(`cgh${i}`, 14, 30);
+          return <path key={i} d={`M ${x - w} ${y + h} Q ${x - w * 0.3} ${y - h * 0.4} ${x + w * 0.1} ${y - h} Q ${x + w * 0.5} ${y} ${x + w} ${y + h * 0.6} Z`} fill={x < 900 ? shade(rockLo, 0.25) : rockHi} opacity={0.22} />;
         })}
         {/* snow (its shadow side tinted) */}
         <path d={snowEdge} fill={snow} />

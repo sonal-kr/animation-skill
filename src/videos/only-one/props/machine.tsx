@@ -62,7 +62,9 @@ export const EuvMachine: React.FC<{
   vpScreen?: V;
   logo?: React.ReactNode;
   id?: string;
-}> = ({ x, y, s = 1, glow = 1, t = 0, keyLight = "#FFE7B0", ambient = "#F2B24A", vpScreen, logo, id = "m" }) => {
+  /** pipes rising to the ceiling (off when the machine stands outdoors) */
+  pipes?: boolean;
+}> = ({ x, y, s = 1, glow = 1, t = 0, keyLight = "#FFE7B0", ambient = "#F2B24A", vpScreen, logo, id = "m", pipes = true }) => {
   const vp: V = vpScreen ? { x: (vpScreen.x - x) / s, y: (vpScreen.y - y) / s } : { x: 750, y: -400 };
   const WHITE = "#EEF0F7";
   const GRAPH = "#363955";
@@ -111,7 +113,7 @@ export const EuvMachine: React.FC<{
       </defs>
 
       {/* pipes and cable trays rising to the ceiling */}
-      {[{ px: 120, w: 34, top: -460 }, { px: 200, w: 22, top: -460 }, { px: 520, w: 30, top: -650 }, { px: 760, w: 22, top: -650 }, { px: 1050, w: 34, top: -650 }, { px: 1330, w: 24, top: -470 }].map((p, i) => (
+      {!pipes ? null : [{ px: 120, w: 34, top: -460 }, { px: 200, w: 22, top: -460 }, { px: 520, w: 30, top: -650 }, { px: 760, w: 22, top: -650 }, { px: 1050, w: 34, top: -650 }, { px: 1330, w: 24, top: -470 }].map((p, i) => (
         <g key={i}>
           <rect x={p.px} y={-1400} width={p.w} height={1400 + p.top} rx={p.w / 2} fill={tone("#C9CEDF", 0.22)} />
           <rect x={p.px + p.w * 0.18} y={-1400} width={p.w * 0.22} height={1400 + p.top} rx={3} fill="#FFFFFF" opacity={0.45} />

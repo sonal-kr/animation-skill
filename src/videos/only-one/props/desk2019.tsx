@@ -37,9 +37,10 @@ export const PhoneBoxFront: React.FC<{ x: number; y: number }> = ({ x, y }) => {
 export const PhoneBoxLid: React.FC<{ x: number; y: number; lift: number; glow: number }> = ({ x, y, lift, glow }) => {
   const pts = lidOutline(x, y);
   const top = y - BOX.h;
-  const dy = -lift * 260, dx = lift * 230, rot = lift * 16;
+  const dy = -lift * 820, dx = lift * 560, rot = lift * 38;
+  if (lift > 0.98) return null;
   return (
-    <g transform={`translate(${dx} ${dy}) rotate(${rot} ${x} ${top})`}>
+    <g transform={`translate(${dx} ${dy}) rotate(${rot} ${x} ${top})`} opacity={Math.min(1, (1 - lift) * 3)}>
       {glow > 0.01 ? <ellipse cx={x} cy={top - 10} rx={200} ry={40} fill="#B46BFF" opacity={0.35 * glow} style={{ filter: "blur(18px)", mixBlendMode: "screen" }} /> : null}
       <path d={`M ${pts.map((p) => `${p.x} ${p.y}`).join(" L ")} Z`} fill="#F6F4FC" />
       <path d={`M ${x - 136} ${top} L ${x + 136} ${top} L ${x + 136} ${top + 36} L ${x - 136} ${top + 36} Z`} fill="#E2DFF0" />

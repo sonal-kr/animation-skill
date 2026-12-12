@@ -417,3 +417,36 @@ the history (Japan, mid-1980s) in warm archival tones.
   clipped to the building, the outside is masked; the floor outline lingered into her line → fades after "print";
   the "if it shook" bubble covered her → moved over the sub-fab, the SHAKE card gives way to it.
 Draft 1 run 48942493073 (out/cloud/OnlyOne-P10-draft1.mp4); the P9 → P10 seam frame matches exactly.
+
+## Part 11 · 396.03–429.48 s (global 23762–25769) · comp `OnlyOne-P11`
+
+Chapter four, WHY ONLY ONE. S40 → zDive(the disc's ▲) → S41 → matchMorph(the porthole's glow → the phone box lid)
+→ S42. Colour script (plan: "warm archival tones for the 1980s–90s, sharpening to modern colour at 2013/2019"): S39's
+white clean room drains to sepia behind a brass disc → a sepia archive-film mountain (flicker, dust, crackle) that
+clears to full colour at dawn on the summit in 2013 → her violet-and-lamp-lit apartment at night, 2019.
+
+| Scene | Frames | Words | Environment / metaphor | Camera | Lead |
+|---|---|---|---|---|---|
+| S40 Plenty Tried | 23762–23912 | Plenty tried. | S39 plays on past its end (strobe, breathing); the lasers · tin · mirrors pills drop; her amber "?" lifts to the centre flipping like a coin and, edge-on, becomes a brass survey benchmark disc that slams face-on; the room behind drains to sepia, dims, defocuses (going back in time); engraving cascades: CHAPTER FOUR · ▲ · WHY · ONLY ONE · ELEVATION IN YEARS; sheen; a violet point wakes in the ▲ | locked on S39's frame, then a slow push 1 → 1.06 on the disc → zDive into the ▲ | S39's pose, out of focus |
+| S41 The Long Climb | 23882–25264 | The idea began in Japan in the mid-1980s. … didn't ship until 2013. | a mountain whose altitude is time (YEAR altimeter on the left, stone milestones 1985…2010, summit = 2013); camps where each contender joined: JAPAN (first violet lantern at the trailhead), US NATIONAL LABS + INTEL (coins pour, tents pop), NIKON + CANON (giant camps, huge banners, rope teams race up), ASML 1997 (one small tent, a little lantern); pull back: the tiny camp under the giants (the smaller player); the small team climbs, its route glowing violet; the other lanterns go out one by one, the giants' banners lower, their teams turn back; through the cloud band to dawn; the machine lands on the summit, a Dutch flag | one continuous crane: 0.25 establishing → 1.05 Japan → 0.88 the 90s → 0.66 the giants → 1.3 ASML → 0.5 comparison → follow the team at ~0.62 → 0.98 summit → 2.6 into the machine's porthole; its glow fills the frame | — |
+| S42 Twenty-Two Years | 25234–25769 | The first phone with EUV-made chips arrived in 2019. / *Twenty-two years? For one machine?* | her apartment (S04's set): a new phone's box, the lid lifts, the phone rises, an x-ray finds the violet chip (EUV-made chips); the flip YEAR calendar runs on from the summit's 2013 to 2019; on her line it riffles back to 1997 and flips up all 22 years (1997 → 2019 · 22 years); "one": the globe's lone pin (Part 1) flares | 2.3 on the lid → 1.7/2.0 on the phone → 1.08 desk two-shot → 1.28 on her + calendar → 1.12 easing right to the globe | behind her desk in her own clothes; watches the box, looks to the calendar, incredulous on her line (speech gestures; camera does the moving) |
+
+### Critique rounds (rejected options)
+- S40: *a full-frame plate like chapters two and three* → the disc is set over the dimming room instead, so the
+  move into the past is visible; the "?" flipping into the disc keeps her question as the hinge into the chapter.
+  *Steel or mirror again* → brass, and a survey benchmark disc in particular, because the chapter is a climb (its ▲ is
+  the mountain the zDive enters; "ELEVATION IN YEARS" seeds the metaphor).
+- S41: *a timeline ribbon with runners* (shot list) → a race reads as speed; this story is about difficulty and
+  endurance over decades, so a climb, with altitude = year, makes "22 years", "smaller player" and "only one made
+  it" readable at once. *Camera-shaped runners for Nikon/Canon* → rejected (gimmicky, brand-shaped); plain-text
+  banners on giant camps. *Separate scenes per era* → one continuous crane keeps the time axis physical. The
+  drop-outs are shown, not stated (lanterns go out, teams turn back), which is why the small camp ends alone.
+- S42: *her at the summit* → the 2019 payoff is a phone in someone's life, so her own desk (Part 1's globe with one
+  pin is the callback); a flip calendar makes "twenty-two years" countable (22 flips, 22 rising notes). The
+  hair-growing gag from the shot list is skipped (the rig cannot grow hair; the riffle carries the joke).
+
+### Hand-off to Part 12
+Part 12 (429.48 s, "And the bill was so big that in 2012, ASML's own customers chipped in.") opens on S42's last
+frame: the apartment at 1.12 on (1070, 545), her behind the desk at left, the phone standing in its open box, the
+flip calendar on 2019 with the "1997 → 2019 · 22 years" pill above it, the globe's pin glowing. A natural move: the
+calendar riffles back to 2012; music ends on a held A sus2/E.

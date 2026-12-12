@@ -43,7 +43,7 @@ export const S42TwentyTwoYears: React.FC = () => {
   const cam = springTrack(frame, fps, [
     { frame: 0, value: CAM0 },
     { frame: L(W11.the) - 6, value: { z: 1.7, fx: BX + 20, fy: BY - 190 } },
-    { frame: L(W11.euvMade) - 16, value: { z: 2.0, fx: BX, fy: BY - 230 } },
+    { frame: L(W11.euvMade) - 16, value: { z: 2.0, fx: BX + 110, fy: BY - 230 } },
     { frame: L(W11.y2019) - 34, value: { z: 1.08, fx: 1050, fy: 560 } },
     { frame: L(W11.herTwentyTwo) - 22, value: { z: 1.28, fx: 900, fy: 540 } },
     { frame: L(W11.herFor) - 8, value: { z: 1.12, fx: 1070, fy: 545 } },
@@ -125,7 +125,7 @@ export const S42TwentyTwoYears: React.FC = () => {
         <Pill frame={frame} fps={fps} at={L(W11.euvMade) + 20} out={L(W11.y2019) - 30} x={toScreen(chip).x + 300} y={toScreen(chip).y} color="#E9D4FF" bg="rgba(20,10,44,0.88)" size={42}>
           EUV-made chips
         </Pill>
-        <Pill frame={frame} fps={fps} at={L(W11.y2019) - 4} out={L(W11.herTwentyTwo) - 34} x={toScreen({ x: CAL.x, y: CAL.y - 230 }).x} y={toScreen({ x: CAL.x, y: CAL.y - 230 }).y} color="#FFE2B0" bg="rgba(30,16,40,0.88)" size={38}>
+        <Pill frame={frame} fps={fps} at={L(W11.y2019) - 4} out={L(W11.herTwentyTwo) - 34} x={toScreen({ x: CAL.x - 80, y: CAL.y - 300 }).x} y={toScreen({ x: CAL.x - 80, y: CAL.y - 300 }).y} color="#FFE2B0" bg="rgba(30,16,40,0.88)" size={38}>
           first phone with EUV-made chips
         </Pill>
         {spanP > 0.01 ? (

@@ -83,7 +83,7 @@ export const BenchmarkDisc: React.FC<{ cx: number; cy: number; r: number; light:
       {engrave("ONLY ONE", cx, cy + 152 * k, 100 * k, reveal[2], 6)}
       {/* engraving catches the light */}
       {light > 0.01 ? (
-        <g opacity={light * 0.35} style={{ mixBlendMode: "screen" }}>
+        <g opacity={light * 0.12} style={{ mixBlendMode: "screen" }}>
           <text x={cx} y={cy + 32 * k} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={132 * k} letterSpacing={10 * k} fill="#FFE0A0" style={{ filter: `blur(${10 * k}px)` }}>WHY</text>
         </g>
       ) : null}
