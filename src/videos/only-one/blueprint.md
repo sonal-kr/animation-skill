@@ -611,3 +611,40 @@ TRUMPF · ASML · ZEISS on the horizon, NOW SERVING 48; music holds an unresolve
 - S56: report band lost its spaces before "·" → non-breaking spaces; flat beige shopfronts → stocked shelves + glass.
 - S58: a queen behind her read as a hairdo and the far queue overlapped the factories → lanes end left of her
   (X ≤ 1 m) and the single file stops at 130 m; her ticket arm bent up at the shoulder → hands lower and relaxed.
+
+## Part 15 · 544.24–574.43 s (global 32654–34466) · comp `OnlyOne-P15`
+
+What comes next, and how few there are. S59 → zDive(the ASML factory) → S60 → zDive(the High-NA's viewing window) →
+S61 → whip(right) → S62 → matchMorph(the 2030s stamp → the 2025 header) → S63. Colour script: the pale European
+morning → a bright white integration hall with yellow crane steel → a violet macro void → a cyan blueprint under a warm
+lamp → a plum-dark night office with a lit planner and an amber close. Narrator only; she reacts in S59. "Pretty" is
+mis-aligned to 32638; it starts ≈ 32669. The cut into Part 16 sits in the pause after "week." (34441–34480).
+
+| Scene | Frames | Words | Environment / metaphor | Camera | Lead |
+|---|---|---|---|---|---|
+| S59 Pretty Much | 32654–32764 | Pretty much. | S58 plays on past its end (queue, NOW SERVING 48); then a push up the queue onto the ASML factory | hold, then 1 → 2.7 push on the factory | at the back of the queue: sags a little, looks back up the line, ticket lowered |
+| S60 Not Standing Still | 32734–33262 | And ASML isn't standing still. Its newest machines, called High-NA, cost around 400 million dollars | ASML's integration hall, side-on: roof trusses, yellow crane runway, ribbed walls, painted bays 7 and 8, hazard columns, glossy floor; bay 7 = the machine we know (EUV band); a floor cart and technicians keep moving; in bay 8 the crane lowers the last optics module onto a bigger machine (lands on "newest", the hall jolts); its band lights HIGH-NA + plain-text tag; the empty hook comes back with the S03 price tag (AROUND, counts to $400,000,000) | tracking side-scroll 1.04 on bay 7 → 0.86 track right to bay 8 → 0.9 up for the tag → 1.32 push into the window | — |
+| S61 Eight Nanometers | 33232–33470 | and print lines as fine as 8 nanometers. | macro cross-section: silicon slab, resist ridges; overhead each machine's last mirror as a chrome dish; EUV: narrow cone, 13 nm lines (Part 4's number); High-NA: a wider dish and cone scans across and finer lines grow behind it, hot then settling; 8 nm bracket slams, the 13 nm side dims | wide 1.0 → 1.06 → 1.24 on the new lines | — |
+| S62 For The 2030s | 33440–33760 | And an even bigger version is already being designed for the 2030s. | top-down drafting table at night: blueprint under a warm lamp; EUV and HIGH-NA already on the sheet as dashed outlines from one corner; a pencil draws a much bigger third outline (NEXT) around both, then its window and porthole; a scale figure; title block NEXT GENERATION · IN DESIGN; red stamp 2030s in the FOR box | top-down 1.0 → 1.08 following the pencil → 1.4 on the title block | — |
+| S63 Fewer Than One A Week | 33730–34466 | In 2025, ASML delivered 48 of its EUV machines. That's the entire planet's supply of the most advanced chip printers, fewer than one a week. | ASML's dispatch office at night: a 52-week magnetic planner (4 quarters × 13 weeks), header 2025, EUV MACHINES DELIVERED + counter; 48 machine magnets click in 3 frames apart (counter reaches 48 on "48"); a window onto the dock where a crate rolls into a trailer; the desk globe lights, WHOLE PLANET'S SUPPLY · 48; four weeks stay empty and flash amber; 48 MACHINES < 52 WEEKS | 1.6 on the header (morph) → 1.0 pull back → 0.98 to include the globe → 1.1 on the board | — |
+
+### Critique rounds (rejected options)
+- S59: *cut straight to a new place on "Pretty much"* → the line answers her question, so it lands on her; then the
+  camera travels up the queue to the very factory she is waiting on, which is where the next sentence happens.
+- S60: *a High-NA beside a bus, like S03* → repeats S03; *the same clean room as S03/S22* → this is the maker's own
+  hall, so a side-on integration hall with a crane is new and real. "Isn't standing still" is told by motion: a module
+  being lowered, a cart, people walking, the camera tracking from today's machine to the next. The price reuses S03's
+  tag (same object, new number) so "around 400 million" reads as a callback.
+- S61: *a ruler with two marks* → flat; *the hair from S13 again* → the hair shows thousands of lines, not a smaller
+  line. A cross-section with two cones shows the actual idea of High-NA (a wider cone of light focuses finer) without
+  a word of optics, and the 13 nm side ties back to Part 4.
+- S62: *a hologram of a giant machine* → abstract; a blueprint makes "being designed" literal, and drawing it around
+  the two known outlines makes "even bigger" a comparison you can see. The stamp puts the date in one beat.
+- S63: *48 crates leaving a dock* → shows 48 but not "fewer than one a week"; a 52-week planner shows both at once:
+  48 filled, 4 empty. The dock outside keeps "delivered" physical; the globe (S04's prop family) carries "the entire
+  planet's supply". The 48 also answers S58's NOW SERVING 48.
+
+### Hand-off to Part 16
+Part 16 ("So think about it. The chip in your phone…", 574.43 s, global 34466) opens on S63's last frame: the office at
+`S63_CAM_END` (1.1 on 1250, 540), the planner full except four amber weeks, 48 MACHINES < 52 WEEKS under it, the globe
+at bottom left; music holds a thin G sus4 add9 (resolve it warmly in Part 16).
