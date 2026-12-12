@@ -104,3 +104,10 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - only-one · S45 · voidNight · creeping push under one spotlight → exploded-view pull-back · graphite studio, round stage, the machine split along clip lines, part tags + mini flags, spray of small parts into a round cloud, supplier counter · centre/none · matchMorph(cloud→globe)
 - only-one · S46 · voidNight · orbital wide on the night Earth → slow push · ~1,800 supplier lights on land, violet supply arcs to one pin, greys out, red ONLY ONE flares + tags · centre globe + side tags/none · whip(right)
 - only-one · S47 · voidNight · ¾ oblique on a floor copier → pull back → push on a held-up sheet · night copy room (blinds, corkboard, reams), lid on a scale model, display, factory copies ZEISS/TRUMPF, sheet storm, blank MISTAKES sheet, amber ORIGINAL NOT FOUND · centre copier + foreground sheets/none · continues (Part 13)
+
+<!-- only-one (video 3), part 13 -->
+- only-one · S48 · voidNight · previous frame plays on → push onto a held sheet · night copy room, blank MISTAKES sheet · centre sheet/none · matchMorph(sheet→display)
+- only-one · S49 · dayBloom · display insert → apron pull-back → lateral pan to a jet · blue-hour cargo apron, weighbridge + LED display, crate block, belt loader, nose-open cargo jet, taxiing jets, floodlights · left scale → right jet/none · whip(up)
+- only-one · S50 · labViolet · through-glass wide → push onto her · receiving bay, glass wall onto a white clean room, time-lapse crew + modules locking in, DAY board, crate pile + bubble wrap, booklet · centre machine + right lead/mid · matchMorph(booklet→board)
+- only-one · S51 · voidNight · perspective crane from top-down to low angle · chessboard with brass chapter plate, machine on a round base, flag-coloured billboard pieces, pressure chevrons, blocked dashed path · centre board/none · whip(right)
+- only-one · S52 · voidNight · side wide → push onto a padlock → two-shot · rainy port export gate, barbed fence, cranes, box truck SHIP TO CHINA, chain + padlock, red stop lamp, empty shopping bag · left truck + centre gate + right lead/low · continues (Part 14)

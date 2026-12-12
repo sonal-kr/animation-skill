@@ -549,3 +549,11 @@ red rim for "world politics" → a rainy teal port at night with one red stop la
 Part 14 (506.30 s, "Because whoever has these machines makes the chips that run AI, smartphones and modern weapons.")
 opens on S52's last frame: the rainy export gate at 1.18 on (1380, 590) (`S52_CAM_END`), padlock shut, the truck gone,
 her at foreground right (`S52_HER`) holding the empty bag, red stop lamp on; music holds an unresolved D sus2.
+
+### Stills pass 1 → fixes
+- S51: the plate's title words overlapped and were too small → wider near border, one fitted title line; the machine
+  sat small on a big dark disc → bigger machine on a slimmer, lighter base; the ✕ now sits on the blocked path.
+- S52: the truck had already stopped by the end of the whip → it drives in over 1.6 s; the chain was a scribble →
+  two neat wraps of small links.
+- S50: her right forearm crossed her chest in the wide shot → that hand rests behind the crates.
+Draft 1: coldframe run 48953033060 (OnlyOne-P13-draft1.mp4).
