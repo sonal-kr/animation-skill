@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, W5, P6, W6, P7, P8, P9, P10, P11 } from "./cues";
+import { P1, P2, P3, P4, P5, W5, P6, W6, P7, P8, P9, P10, P11, P12 } from "./cues";
 import { S01InsideYourPhone } from "./scenes/S01-InsideYourPhone";
 import { S02TwentyBillionSwitches, S02_RBC_PATH } from "./scenes/S02-TwentyBillionSwitches";
 import { S03OneKindOfMachine, S03_PORT_PATH } from "./scenes/S03-OneKindOfMachine";
@@ -62,6 +62,12 @@ import { S40PlentyTried, S40_MARK } from "./scenes/S40-PlentyTried";
 import { S41TheLongClimb, S41_GLOW_PATH } from "./scenes/S41-TheLongClimb";
 import { S42TwentyTwoYears, S42_LID_PATH } from "./scenes/S42-TwentyTwoYears";
 import { Part11Sound } from "./sound/Part11Sound";
+import { S43BackTo2012, S43_CAL_PATH } from "./scenes/S43-BackTo2012";
+import { S44ChippedIn, S44_FOLDER_PATH } from "./scenes/S44-ChippedIn";
+import { S45NotAlone, S45_CLOUD_PATH } from "./scenes/S45-NotAlone";
+import { S46ExactlyOne } from "./scenes/S46-ExactlyOne";
+import { S47CantPhotocopyIt } from "./scenes/S47-CantPhotocopyIt";
+import { Part12Sound } from "./sound/Part12Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -527,6 +533,57 @@ export const OnlyOnePart11: React.FC<{ timeline: Timeline | null }> = ({ timelin
         </Sequence>
         <Audio src={staticFile("only-one/voiceover.mp3")} />
         <Part11Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 12 (the bill + the supplier web): S43 (S42 plays on; the calendar riffles back to 2012) → matchMorph(the
+ *  calendar → the bill folder) → S44 (the dinner table: three place cards chip in, the machine rises over the tray)
+ *  → whip(right) → S45 (the real secret: the machine comes apart, 5,000 suppliers) → matchMorph(the parts' cloud →
+ *  the globe) → S46 (the night globe of suppliers; exactly one for the hardest parts) → whip(right) → S47 (the
+ *  copier that cannot copy it). */
+export const OnlyOnePart12Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S43-back-to-2012",
+        durationInFrames: P12.S43.duration,
+        node: <S43BackTo2012 />,
+        out: { kind: "matchMorph", frames: P12.S43.out, props: { fromPath: S43_CAL_PATH, toPath: S44_FOLDER_PATH, fromColor: "#1A1422", toColor: "#5A2A18", rim: "#FFD27A" } },
+      },
+      {
+        id: "S44-chipped-in",
+        durationInFrames: P12.S44.duration,
+        node: <S44ChippedIn />,
+        out: { kind: "whip", frames: P12.S44.out, props: { direction: "right", slabColors: ["#FFC24A", "#B46BFF", "#14101A"] } },
+      },
+      {
+        id: "S45-not-alone",
+        durationInFrames: P12.S45.duration,
+        node: <S45NotAlone />,
+        out: { kind: "matchMorph", frames: P12.S45.out, props: { fromPath: S45_CLOUD_PATH, toPath: S45_CLOUD_PATH, fromColor: "#1A3A6A", toColor: "#0B1A3E", rim: "#9FD8FF" } },
+      },
+      {
+        id: "S46-exactly-one",
+        durationInFrames: P12.S46.duration,
+        node: <S46ExactlyOne />,
+        out: { kind: "whip", frames: P12.S46.out, props: { direction: "right", slabColors: ["#FF4A5A", "#5BE0FF", "#0E1A1E"] } },
+      },
+      { id: "S47-cant-photocopy-it", durationInFrames: P12.S47.duration, node: <S47CantPhotocopyIt /> },
+    ]}
+  />
+);
+
+export const OnlyOnePart12: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P12.start} durationInFrames={P12.start + P12.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("only-one/voiceover-amp.wav")}>
+        <Sequence from={P12.start} durationInFrames={P12.total} name="part-12">
+          <OnlyOnePart12Scenes />
+        </Sequence>
+        <Audio src={staticFile("only-one/voiceover.mp3")} />
+        <Part12Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
