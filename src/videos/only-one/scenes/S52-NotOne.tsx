@@ -43,12 +43,12 @@ export const S52NotOne: React.FC = () => {
   const toScreen = (p: { x: number; y: number }) => ({ x: 960 + (p.x - cam.fx) * z, y: 540 + (p.y - cam.fy) * z });
 
   // ── the truck ──
-  const arrive = springAt(frame, fps, "TACTILE_WEIGHT", 6);
+  const arrive = interpolate(frame, [0, 96], [0, 1], { ...clamp, easing: (k) => 1 - Math.pow(1 - k, 3) });
   const BACK0 = L(W13.one2End) + 10;
   const back = interpolate(frame, [BACK0, BACK0 + 150], [0, 1], { ...clamp, easing: (k) => k * k });
-  const tx = -760 + (TRUCK.stop + 760) * Math.min(1.02, arrive) - 1700 * back;
+  const tx = -760 + (TRUCK.stop + 760) * arrive - 1700 * back;
   const spin = tx * 1.6;
-  const bounce = frame > 40 && frame < 90 ? -4 * Math.exp(-(frame - 60) * (frame - 60) / 120) : 0;
+  const bounce = frame > 80 && frame < 130 ? -5 * Math.exp(-(frame - 100) * (frame - 100) / 120) : 0;
   const placard = { x: tx - 150 * TRUCK.s, y: TRUCK.y - 168 * TRUCK.s };
   const placHi = interpolate(frame, [L(W13.china) - 10, L(W13.china) + 4, L(W13.china) + 50], [0, 1, 0.3], clamp);
 

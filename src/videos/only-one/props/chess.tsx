@@ -32,7 +32,9 @@ const poly = (pts: S[]) => pts.map((p, i) => `${i ? "L" : "M"} ${p.x.toFixed(1)}
 
 export const BOARD_HALF = 4;
 export const FRAME_HALF = 4.75;
-export const PLATE = { x0: -2.9, x1: 2.9, z0: 4.08, z1: 4.66 };
+export const NEAR = 5.4; // the near border is wider: it carries the plate
+export const PLATE = { x0: -3.6, x1: 3.6, z0: 4.24, z1: 5.24 };
+const PH = 139; // plate local height (1000 wide), keeps the engraving undistorted
 
 /** the board, its frame and the brass plate */
 export const Board: React.FC<{ cam: Cam; light: number; red: number; plate: number[]; sheen: number }> = ({ cam, light, red, plate, sheen }) => {
@@ -52,14 +54,14 @@ export const Board: React.FC<{ cam: Cam; light: number; red: number; plate: numb
     }
   // the plate's affine frame: local (0..1000, 0..100) → screen
   const A = P(PLATE.x0, PLATE.z0), B = P(PLATE.x1, PLATE.z0), Cc = P(PLATE.x0, PLATE.z1);
-  const m = `matrix(${(B.x - A.x) / 1000} ${(B.y - A.y) / 1000} ${(Cc.x - A.x) / 100} ${(Cc.y - A.y) / 100} ${A.x} ${A.y})`;
+  const m = `matrix(${(B.x - A.x) / 1000} ${(B.y - A.y) / 1000} ${(Cc.x - A.x) / PH} ${(Cc.y - A.y) / PH} ${A.x} ${A.y})`;
   const words = ["CHAPTER FIVE", "THE MOST", "FOUGHT-OVER", "MACHINE"];
   return (
     <g>
       {/* the board's side (thickness) toward us */}
-      <path d={poly([P(-fh, fh), P(fh, fh), P(fh, fh, -0.35), P(-fh, fh, -0.35)])} fill="#140C08" />
-      <path d={poly([P(fh, -fh), P(fh, fh), P(fh, fh, -0.35), P(fh, -fh, -0.35)])} fill="#0E0806" />
-      <path d={poly([P(-fh, -fh), P(fh, -fh), P(fh, fh), P(-fh, fh)])} fill={`rgb(${Math.round(58 * (0.4 + 0.6 * light))}, ${Math.round(32 * (0.4 + 0.6 * light))}, ${Math.round(18 * (0.4 + 0.6 * light))})`} />
+      <path d={poly([P(-fh, NEAR), P(fh, NEAR), P(fh, NEAR, -0.35), P(-fh, NEAR, -0.35)])} fill="#140C08" />
+      <path d={poly([P(fh, -fh), P(fh, NEAR), P(fh, NEAR, -0.35), P(fh, -fh, -0.35)])} fill="#0E0806" />
+      <path d={poly([P(-fh, -fh), P(fh, -fh), P(fh, NEAR), P(-fh, NEAR)])} fill={`rgb(${Math.round(58 * (0.4 + 0.6 * light))}, ${Math.round(32 * (0.4 + 0.6 * light))}, ${Math.round(18 * (0.4 + 0.6 * light))})`} />
       <path d={poly([P(-4.12, -4.12), P(4.12, -4.12), P(4.12, 4.12), P(-4.12, 4.12)])} fill="#C8A060" opacity={0.55} />
       {squares}
       {/* the brass plate */}
@@ -76,18 +78,21 @@ export const Board: React.FC<{ cam: Cam; light: number; red: number; plate: numb
             <stop offset="0.5" stopColor="#FFFFFF" stopOpacity={0.55} />
             <stop offset="1" stopColor="#FFFFFF" stopOpacity={0} />
           </linearGradient>
-          <clipPath id="ch-plate"><rect x={0} y={0} width={1000} height={100} rx={8} /></clipPath>
+          <clipPath id="ch-plate"><rect x={0} y={0} width={1000} height={PH} rx={10} /></clipPath>
         </defs>
-        <rect x={0} y={0} width={1000} height={100} rx={8} fill="url(#ch-brass)" />
-        <rect x={8} y={8} width={984} height={84} rx={5} fill="none" stroke="#6A4416" strokeWidth={3} opacity={0.6} />
-        {[18, 982].map((x) => <circle key={x} cx={x} cy={50} r={5} fill="#6A4416" />)}
-        <text x={120} y={64} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={24} letterSpacing={3} fill="#4A2E0E" opacity={plate[0]}>{words[0]}</text>
-        <text x={330} y={70} textAnchor="start" fontFamily={FONT} fontWeight={900} fontSize={46} letterSpacing={2} fill="#3A2208" opacity={plate[1]}>{words[1]}</text>
-        <text x={530} y={70} textAnchor="start" fontFamily={FONT} fontWeight={900} fontSize={46} letterSpacing={2} fill="#3A2208" opacity={plate[2]}>{words[2]}</text>
-        <text x={800} y={70} textAnchor="start" fontFamily={FONT} fontWeight={900} fontSize={46} letterSpacing={2} fill="#3A2208" opacity={plate[3]}>{words[3]}</text>
-        <rect x={230} y={20} width={4} height={60} fill="#6A4416" opacity={0.5} />
+        <rect x={0} y={0} width={1000} height={PH} rx={10} fill="url(#ch-brass)" />
+        <rect x={10} y={10} width={980} height={PH - 20} rx={6} fill="none" stroke="#6A4416" strokeWidth={3} opacity={0.6} />
+        {[22, 978].map((x) => <circle key={x} cx={x} cy={PH / 2} r={6} fill="#6A4416" />)}
+        <text x={150} y={62} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={30} letterSpacing={4} fill="#4A2E0E" opacity={plate[0]}>CHAPTER</text>
+        <text x={150} y={100} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={30} letterSpacing={4} fill="#4A2E0E" opacity={plate[0]}>FIVE</text>
+        <text x={290} y={88} fontFamily={FONT} fontWeight={900} fontSize={54} textLength={670} lengthAdjust="spacingAndGlyphs" fill="#3A2208">
+          <tspan fillOpacity={plate[1]}>{words[1]} </tspan>
+          <tspan fillOpacity={plate[2]}>{words[2]} </tspan>
+          <tspan fillOpacity={plate[3]}>{words[3]}</tspan>
+        </text>
+        <rect x={262} y={24} width={4} height={PH - 48} fill="#6A4416" opacity={0.5} />
         <g clipPath="url(#ch-plate)">
-          <rect x={-300 + 1600 * sheen} y={-20} width={220} height={140} fill="url(#ch-sheen)" transform="skewX(-20)" />
+          <rect x={-300 + 1600 * sheen} y={-20} width={220} height={PH + 40} fill="url(#ch-sheen)" transform="skewX(-20)" />
         </g>
       </g>
     </g>

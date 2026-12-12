@@ -14,14 +14,14 @@ import { TactileStage, DepthLayer, springAt, springTrack, ImpactBurst } from "..
 import { Grade, SVG, Motes } from "../props/cine";
 import { Pill } from "../props/camera";
 import { EuvMachine } from "../props/machine";
-import { Board, Piece, project, F, FRAME_HALF, type Cam, type Flag, type Kind } from "../props/chess";
+import { Board, Piece, project, F, FRAME_HALF, NEAR, type Cam, type Flag, type Kind } from "../props/chess";
 import { P13, W13 } from "../cues";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const CAM0: Cam = { phi: 89.9, D: 14, tx: 0, tz: 0, yaw: 0 };
+const CAM0: Cam = { phi: 89.9, D: 14.6, tx: 0, tz: 0.32, yaw: 0 };
 /** the board's outer frame on screen at frame 0 (matchMorph target) */
 export const S51_BOARD_PATH = (() => {
-  const c = [project({ x: -FRAME_HALF, y: 0, z: -FRAME_HALF }, CAM0), project({ x: FRAME_HALF, y: 0, z: -FRAME_HALF }, CAM0), project({ x: FRAME_HALF, y: 0, z: FRAME_HALF }, CAM0), project({ x: -FRAME_HALF, y: 0, z: FRAME_HALF }, CAM0)];
+  const c = [project({ x: -FRAME_HALF, y: 0, z: -FRAME_HALF }, CAM0), project({ x: FRAME_HALF, y: 0, z: -FRAME_HALF }, CAM0), project({ x: FRAME_HALF, y: 0, z: NEAR }, CAM0), project({ x: -FRAME_HALF, y: 0, z: NEAR }, CAM0)];
   return `M ${c.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" L ")} Z`;
 })();
 
@@ -40,7 +40,7 @@ const RING: PieceDef[] = [
   { id: "nl2", flag: "NL", kind: "pawn", H: 0.95, X: -1.5, Z: -2.5 },
   { id: "kr2", flag: "KR", kind: "pawn", H: 0.95, X: -3.5, Z: -2.5 },
 ];
-const MW = 3.0, MH = MW * (660 / 1500), MB = 0.22;
+const MW = 3.5, MH = MW * (660 / 1500), MB = 0.12;
 
 export const S51FoughtOver: React.FC = () => {
   const frame = useCurrentFrame();
@@ -51,7 +51,7 @@ export const S51FoughtOver: React.FC = () => {
 
   const camT = springTrack(frame, fps, [
     { frame: 0, value: CAM0 },
-    { frame: 40, value: { phi: 89.9, D: 13.2, tx: 0, tz: 0.15, yaw: 0 } },
+    { frame: 40, value: { phi: 89.9, D: 12.4, tx: 0, tz: 1.3, yaw: 0 } },
     { frame: L(W13.machine) + 6, value: { phi: 44, D: 12.6, tx: 0, tz: 0.7, yaw: -8 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W13.world) - 10, value: { phi: 30, D: 11.4, tx: 0, tz: 0.6, yaw: -14 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W13.under) - 12, value: { phi: 26, D: 10.2, tx: -0.9, tz: 1.4, yaw: -18 }, preset: "TACTILE_WEIGHT" },
@@ -107,7 +107,7 @@ export const S51FoughtOver: React.FC = () => {
     const g = project({ x: 0, y: 0, z: 0 }, cam);
     const top = project({ x: 0, y: mLift + MB + MH, z: 0 }, cam);
     const bt = project({ x: 0, y: mLift + MB, z: 0 }, cam);
-    const rx = (F / b.d) * 1.8;
+    const rx = (F / b.d) * 1.95;
     const sinp = Math.max(0.12, Math.sin((cam.phi * Math.PI) / 180));
     const sxm = ((F / b.d) * MW) / 1500;
     const sym = Math.max(0.01, (bt.y - top.y) / 660);
@@ -116,9 +116,9 @@ export const S51FoughtOver: React.FC = () => {
       node: (
         <g key="machine" opacity={mO}>
           <ellipse cx={g.x + rx * 0.3} cy={g.y + 6} rx={rx * 1.15} ry={rx * sinp * 1.15} fill="#05030A" opacity={0.6} style={{ filter: "blur(6px)" }} />
-          <ellipse cx={b.x} cy={b.y} rx={rx} ry={rx * sinp} fill="#1A1424" />
+          <ellipse cx={b.x} cy={b.y} rx={rx} ry={rx * sinp} fill="#2A2238" />
           <rect x={b.x - rx} y={bt.y} width={rx * 2} height={Math.max(0, b.y - bt.y)} fill="#241C30" />
-          <ellipse cx={bt.x} cy={bt.y} rx={rx} ry={rx * sinp} fill="#3A2E4A" stroke="#B46BFF" strokeOpacity={0.5} strokeWidth={3} />
+          <ellipse cx={bt.x} cy={bt.y} rx={rx} ry={rx * sinp} fill="#4A3E5E" stroke="#C99BFF" strokeOpacity={0.7} strokeWidth={3} />
           <g transform={`translate(${bt.x} ${bt.y}) scale(${sxm} ${sym}) translate(-750 0)`}>
             <EuvMachine x={0} y={0} s={1} t={t} glow={1} pipes={false} id="s51m" keyLight="#DFF6FF" ambient="#5A4A8A" />
           </g>
@@ -133,6 +133,7 @@ export const S51FoughtOver: React.FC = () => {
   const pa = project({ x: 0.95, y: 0.02, z: 0.95 }, cam), pb = project({ x: 2.2, y: 0.02, z: 2.2 }, cam);
   const nlNow = pos(RING[2]);
   const bx = project({ x: nlNow.X, y: 1.6, z: nlNow.Z }, cam);
+  const xMark = project({ x: 2.05, y: 0.35, z: 2.05 }, cam);
   const usNow = pos(RING[1]);
   const usTop = project({ x: usNow.X, y: 2.3, z: usNow.Z }, cam);
   const machineScreen = project({ x: 0, y: MB + MH * 0.6, z: 0 }, cam);
@@ -162,7 +163,7 @@ export const S51FoughtOver: React.FC = () => {
             ) : null}
             {items.map((it) => it.node)}
             {blocked > 0.01 ? (
-              <g transform={`translate(${bx.x} ${bx.y - 30}) scale(${Math.min(1.08, blocked)})`}>
+              <g transform={`translate(${xMark.x} ${xMark.y}) scale(${Math.min(1.08, blocked)})`}>
                 <circle r={40} fill="#FF3A4A" opacity={0.25} style={{ filter: "blur(6px)" }} />
                 <path d="M -22 -22 L 22 22 M 22 -22 L -22 22" stroke="#FF4A5A" strokeWidth={11} strokeLinecap="round" />
               </g>

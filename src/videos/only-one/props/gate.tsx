@@ -114,14 +114,17 @@ export const FenceGate: React.FC<{ lamp: number; t: number }> = ({ lamp, t }) =>
 /** the chain round the latch post + the padlock; `shut` 0 (shackle up, open) → 1 (snapped) */
 export const ChainLock: React.FC<{ shut: number; wrap: number; glint: number }> = ({ shut, wrap, glint }) => {
   const { x, y } = LOCK;
-  const links = Math.round(10 * wrap);
+  // the chain: two wraps of small links round the post and the gate's end bar, laid link by link
+  const N = 26;
+  const links = Math.round(N * wrap);
   const up = 22 * (1 - Math.min(1, shut));
   return (
     <g>
       {Array.from({ length: links }, (_, i) => {
-        const a = (i / 10) * Math.PI * 2;
-        const cx = x - 4 + Math.cos(a) * 44, cy = y - 50 + Math.sin(a) * 14 + i * 3;
-        return <ellipse key={i} cx={cx} cy={cy} rx={12} ry={7} fill="none" stroke={i % 2 ? "#9AA8B0" : "#C8D2D8"} strokeWidth={5} transform={`rotate(${(a * 180) / Math.PI + 90} ${cx} ${cy})`} />;
+        const a = (i / 13) * Math.PI * 2 + Math.PI / 2;
+        const cx = x + 6 + Math.cos(a) * 46, cy = y - 34 + Math.sin(a) * 9 + Math.floor(i / 13) * 14;
+        const front = Math.sin(a) > 0;
+        return <ellipse key={i} cx={cx} cy={cy} rx={7} ry={4.5} fill="none" stroke={front ? "#D8E0E6" : "#7A8890"} strokeWidth={3.4} transform={`rotate(${i % 2 ? 0 : 90} ${cx} ${cy})`} />;
       })}
       {wrap > 0.3 ? (
         <g opacity={Math.min(1, (wrap - 0.3) * 3)}>

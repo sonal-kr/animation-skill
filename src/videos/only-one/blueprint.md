@@ -508,3 +508,44 @@ fluttering, sheets on the floor; music holds an unresolved B♭ add♯11.
 - S46: the desk globe's varnish highlight looked wrong on a planet in space → `gloss` prop (0), dimmer rim.
 - S47: the scale model was a speck on the glass → 0.15, lid propped higher.
 Draft 1: coldframe run 48948954848 (OnlyOne-P12-draft1.mp4).
+
+## Part 13 · 469.31–506.22 s (global 28159–30373) · comp `OnlyOne-P13`
+
+Delivering it, then CHAPTER FIVE (the most fought-over machine). S48 → matchMorph(the blank sheet → the weighbridge's
+display) → S49 → whip(up) → S50 → matchMorph(the booklet → the chessboard) → S51 → whip(right) → S52. Colour script:
+the teal copy room → a blue-hour apron (night-blue sky, peach horizon, sodium floodlights, wet tarmac) → a cool
+receiving bay looking into a bright white clean room → a dark room, one cold spotlight on a walnut-and-maple board, a
+red rim for "world politics" → a rainy teal port at night with one red stop lamp and a brass padlock. She speaks twice
+(S50 among the crates, S52 at the gate).
+
+| Scene | Frames | Words | Environment / metaphor | Camera | Lead |
+|---|---|---|---|---|---|
+| S48 Nothing To Copy | 28159–28219 | Even | S47 plays on past its end; the camera pushes onto the blank MISTAKES sheet | 1 → 1.42 push on the sheet | — |
+| S49 Heavy Cargo | 28189–28870 | Even delivering it is an operation. The newest version weighs about 150 tons. It ships in 250 crates on several cargo jumbo jets. | the sheet becomes a weighbridge's GROSS WEIGHT display; an airport cargo apron at blue hour; the machine strapped on the weighbridge; the display counts to 150 t, the plate sinks; the machine sinks into a block of 250 crates that pop up column by column (counter); a generic cargo jumbo jet's nose swings up, crates ride a belt loader into the lit hold; more jets taxi, one takes off | 2.25 on the display → 1.0 apron wide → 1.14 on the scale → 0.8 pan right to the jet | — |
+| S50 Six Months | 28840–29380 | Then it takes around 250 engineers about six months to put it back together. / *Six months… just to unpack it?* | the customer fab's receiving bay: a long glass wall onto the clean room; time-lapse behind it: tiny engineers jump about, the machine's modules rise from crates and lock in one by one (the real drawing clipped into modules), DAY ON SITE races to ~180, six month chips light, the window glows on "together"; in front, opened crates, foam, bubble wrap and her, buried in the pile with a tiny INSTRUCTIONS booklet ("step 1 of …") | 1.0 → 1.12 on the crew → 1.0 → 1.48/1.6 push onto her | buried to the waist in crates; reads the booklet, looks up at the glass, turns to us on her line and holds the booklet up (left arm by IK) |
+| S51 Fought Over | 29350–29860 | which makes this machine one of the most powerful objects in world politics. Under pressure from the United States, the Netherlands | CHAPTER FIVE: the booklet becomes a chessboard seen straight down, a brass plate in its near border engraves CHAPTER FIVE · THE MOST FOUGHT-OVER MACHINE; the machine lands in the centre on a round base (window glowing violet); flag-coloured pieces (US, NL, CN, JP, DE, KR, flag band + flag disc) slam down around it; "world politics": cold light + a red rim on every piece; a dashed path from the machine to the red CN piece; a tall US queen slides up against the orange NL rook, which leans (red chevrons, "US pressure"); "the Netherlands": the rook slides into the path, ✕ | a real perspective camera: top-down 90° → crane down to 44° → 30° → 26° on the US/NL pair → 29° | — |
+| S52 Not One | 29830–30373 | has never let ASML sell one of these machines to China, not one. / *Wait, a whole country just can't buy one?* | a port's export gate on a rainy night: cranes and containers behind a barbed fence, EXPORT CONTROL sign, red stop lamp; a box truck with a SHIP TO · CHINA placard pulls up and stops; a chain wraps the latch post; "not one": the padlock snaps shut (sold to China: 0); the truck backs away (reverse beeps) | 1.0 → 1.32 on the placard → 2.4 on the padlock → 1.18 two-shot | foreground right in the rain with an empty paper shopping bag; watches the gate, flinches at the lock, turns to us on her line and lifts the empty bag |
+
+### Critique rounds (rejected options)
+- S48: *a hard whip out of the copy room* → the blank sheet is the hinge: an empty page becoming an empty display that
+  then fills with 150 t keeps the eye on one rectangle across the seam.
+- S49: *crates loaded in a hangar* (shot list) → the apron gives the scale of the jets and the operation at once; a
+  weighbridge makes "150 tons" a number we watch arrive instead of a caption. *The machine already in crates* → it
+  sinks into its own crates, so "it ships in 250 crates" reads as the same object taken apart. The jet is generic (no
+  livery, no name); the jet count is left as "several" as in the narration.
+- S50: *calendar pages tearing off* → a flip calendar was used in S42/S43; a DAY board with month chips and a
+  time-lapse crew read "six months" without repeating the prop. *Her inside the clean room in a suit* → the joke
+  "just to unpack it?" needs crates and bubble wrap, which live outside the clean room, so she stands in the receiving
+  bay in her own clothes, with the rebuild seen through the glass behind her.
+- S51: *a flat chapter card* → chapters two–four were physical plates; here the plate is part of the chessboard, so
+  the chapter title and the metaphor arrive together. *Pieces with country names* → flag colours + a flag disc only
+  (shot list: "simple flag colors"). *A top-down board only* → the crane down to a low angle turns a diagram into a
+  confrontation and lets the US queen tower over the NL rook. Taiwan is left for Part 14.
+- S52: *the gate at the factory* → an export gate at a port says "can't leave the country" more plainly; the placard
+  says where it was going; the padlock is the full stop on "not one". *Her behind the gate* → in front of it, so she
+  is the one locked out with the empty bag (the shot list's "empty shopping bag").
+
+### Hand-off to Part 14
+Part 14 (506.30 s, "Because whoever has these machines makes the chips that run AI, smartphones and modern weapons.")
+opens on S52's last frame: the rainy export gate at 1.18 on (1380, 590) (`S52_CAM_END`), padlock shut, the truck gone,
+her at foreground right (`S52_HER`) holding the empty bag, red stop lamp on; music holds an unresolved D sus2.

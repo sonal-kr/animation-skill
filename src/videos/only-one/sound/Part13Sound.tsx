@@ -70,7 +70,7 @@ const CUES: Cue[] = [
   // S52 · the rain, the truck, the chain, the lock
   ...[0, 1, 2].map((i) => ({ at: S52 + i * 300, src: A("sfx-rain.wav"), vol: 0.05, len: 360 })),
   { at: S52, src: A("sfx-rumble.wav"), vol: 0.035, len: 120 },
-  { at: S52 + 56, src: A("sfx-brake.wav"), vol: 0.05 },
+  { at: S52 + 92, src: A("sfx-brake.wav"), vol: 0.05 },
   { at: W13.sell - 6, src: A("sfx-chain.wav"), vol: 0.06 },
   { at: W13.machines, src: A("sfx-chain.wav"), vol: 0.04 },
   { at: SNAP, src: A("sfx-padlock.wav"), vol: 0.12 },

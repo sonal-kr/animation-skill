@@ -99,8 +99,8 @@ export const S50SixMonths: React.FC = () => {
   const shake = frame > L(W13.herJust) && frame < L(W13.herIt) - 6 ? Math.sin(frame * 0.9) * 5 : 0;
   const bk = { x: book.x + shake, y: book.y };
   const handR = lerpKeys([
-    [0, { x: 1730, y: 836 }],
-    [L(W13.herSix) - 6, { x: 1736, y: 832 }],
+    [0, { x: 1800, y: 900 }],
+    [L(W13.herSix) - 6, { x: 1800, y: 896 }],
     [L(W13.herJust) - 4, { x: 1790, y: 740 }],
     [L(W13.herIt) + 4, { x: 1760, y: 790 }],
   ]);
