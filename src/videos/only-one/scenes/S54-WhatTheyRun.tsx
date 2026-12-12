@@ -62,9 +62,9 @@ export const S54WhatTheyRun: React.FC = () => {
 
   // ── camera ──
   const cam = springTrack(frame, fps, [
-    { frame: 0, value: { z: 1.0, fx: 960, fy: 560 } },
-    { frame: L(W14.chips) - 20, value: { z: 1.1, fx: 960, fy: 600 } },
-    { frame: L(W14.modern) - 10, value: { z: 1.16, fx: 990, fy: 610 } },
+    { frame: 0, value: { z: 1.16, fx: 960, fy: 580 } },
+    { frame: L(W14.chips) - 20, value: { z: 1.28, fx: 960, fy: 610 } },
+    { frame: L(W14.modern) - 10, value: { z: 1.34, fx: 990, fy: 615 } },
     { frame: L(PUSH_AT), value: { z: Z_END, fx: CHIP_W.x, fy: CHIP_W.y }, preset: "TACTILE_WEIGHT" },
   ]);
   const z = cam.z * (1 + 0.002 * Math.sin(frame / 37));

@@ -139,7 +139,7 @@ export const XrayContents: React.FC<{ x: number; y: number; kind: 0 | 1 | 2; chi
   const pop = (i: number, n: number) => Math.max(0, Math.min(1, chips * (n + 3) - i));
   return (
     <g transform={`translate(${x} ${y})`}>
-      <rect x={-w / 2} y={-h} width={w} height={h} fill={XRAY.deep} opacity={0.92} />
+      <rect x={-w / 2} y={-h} width={w} height={h} fill={XRAY.deep} />
       {/* container frame in x-ray */}
       <rect x={-w / 2 + 4} y={-h + 4} width={w - 8} height={h - 8} fill="none" stroke={XRAY.line} strokeWidth={3} opacity={0.5} />
       {kind === 0 ? (

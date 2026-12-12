@@ -16,7 +16,7 @@ export type GP = { x: number; y: number; s: number };
 export const gp = (X: number, Z: number, Y = 0): GP => ({ x: 960 + (X * FOC) / Z, y: HORIZON + ((EYE - Y) * FOC) / Z, s: FOC / Z });
 
 const LANES = [4.5, 6.5, 9, 12.5, 17, 24, 34, 46];
-const XR = 3, XL = -7;
+const XR = 1, XL = -7.5;
 /** the queue path in ground coords, from the tail (near her) to the factories */
 const PATH: { X: number; Z: number }[] = (() => {
   const p: { X: number; Z: number }[] = [];
@@ -24,7 +24,7 @@ const PATH: { X: number; Z: number }[] = (() => {
     const a = i % 2 === 0 ? XR : XL, b = i % 2 === 0 ? XL : XR;
     p.push({ X: a, Z }, { X: b, Z });
   });
-  p.push({ X: -0.3 * 260, Z: 260 });
+  p.push({ X: -0.29 * 130, Z: 130 });
   return p;
 })();
 const SEGLEN = PATH.slice(1).map((q, i) => Math.hypot(q.X - PATH[i].X, q.Z - PATH[i].Z));

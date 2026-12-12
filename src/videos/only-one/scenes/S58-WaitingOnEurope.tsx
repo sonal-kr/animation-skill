@@ -69,14 +69,14 @@ export const S58WaitingOnEurope: React.FC = () => {
   const handR = track([
     [0, { x: H.x + 60, y: 762 }],
     [L(W14.herWaiting) - 14, { x: H.x + 60, y: 760 }],
-    [L(W14.herWaiting) + 6, { x: H.x + 98, y: 690 }],
+    [L(W14.herWaiting) + 6, { x: H.x + 84, y: 722 }],
   ]);
   // screen-left hand opens toward the factories on "a few factories in Europe", then settles
   const handL = track([
     [0, { x: H.x - 60, y: 762 }],
     [L(W14.herFew) - 10, { x: H.x - 60, y: 762 }],
-    [L(W14.herFactories), { x: H.x - 178, y: 664 }],
-    [L(W14.herEnd) - 2, { x: H.x - 170, y: 672 }],
+    [L(W14.herFactories), { x: H.x - 168, y: 728 }],
+    [L(W14.herEnd) - 2, { x: H.x - 160, y: 734 }],
     [L(W14.herEnd) + 16, { x: H.x - 92, y: 730 }],
   ]);
   const pose = withHands(driven.pose, H, { x: handR.x, y: handR.y + idle }, { x: handL.x, y: handL.y - idle });

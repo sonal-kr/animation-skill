@@ -59,8 +59,8 @@ export const S56ItsOwn: React.FC = () => {
   const band = springAt(frame, fps, "TACTILE_WEIGHT", L(W14.late) - 6) * interpolate(frame, [L(W14.engineers) - 6, L(W14.engineers) + 10], [1, 0], clamp);
   const seg = (a: string, from: number, to: number) => a.slice(0, Math.round(a.length * interpolate(frame, [from, to], [0, 1], clamp)));
   const s1 = seg("LATE 2025", L(W14.late) - 2, L(W14.y2025End));
-  const s2 = seg(" · SECRET PROTOTYPE", L(W14.secret) - 4, L(W14.prototype) + 30);
-  const s3 = seg(" · SHENZHEN", L(W14.shenzhen) - 2, L(W14.shenzhenEnd));
+  const s2 = seg("\u00a0·\u00a0SECRET PROTOTYPE", L(W14.secret) - 4, L(W14.prototype) + 30);
+  const s3 = seg("\u00a0·\u00a0SHENZHEN", L(W14.shenzhen) - 2, L(W14.shenzhenEnd));
 
   return (
     <TactileStage mode="magentaPlasma" baseColor="#0A0620" palette={{ shadow: "#05030C", accents: ["#FF4AD8", "#4AE8FF", "#B46BFF"] }} vignette={0.55} grain={0.06}>

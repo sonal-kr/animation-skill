@@ -557,3 +557,48 @@ her at foreground right (`S52_HER`) holding the empty bag, red stop lamp on; mus
   two neat wraps of small links.
 - S50: her right forearm crossed her chest in the wide shot → that hand rests behind the crates.
 Draft 1: coldframe run 48953033060 (OnlyOne-P13-draft1.mp4).
+
+## Part 14 · 506.22–544.24 s (global 30373–32654) · comp `OnlyOne-P14`
+
+Why it matters, Taiwan, and China's own attempt. S53 → zDive(the gate's mesh) → S54 → matchMorph(the missile's chip →
+Taiwan's outline) → S55 → whip(left, across the strait) → S56 → zDive(a frosted window) → S57 → whip(left, west to
+Europe) → S58. Colour script: the rainy teal gate → a sodium-lit steel X-ray hall with cyan scan light and violet chips →
+a deep-navy night map with warm city lights and violet routes → Shenzhen magenta haze and neon → a cold concrete lab lit
+by one violet star → a pale overcast European morning with warm factory windows. She speaks once (S58). Cut into Part
+15 sits in the audio pause 544.01–544.48 s ("Pretty" is mis-aligned to 32638 in the word alignment; it starts ≈ 32669).
+
+| Scene | Frames | Words | Environment / metaphor | Camera | Lead |
+|---|---|---|---|---|---|
+| S53 Whoever Has Them | 30373–30433 | Because whoever | S52 plays on past its end; the camera pushes through the gate's mesh | 1 → 1.5 push on the gate | in frame from S52 |
+| S54 What They Run | 30403–30795 | has these machines makes the chips that run AI, smartphones and modern weapons. | a port's container X-ray hall at night: the gantry powers up, three containers stop in it one by one; inside the window they turn to X-ray, every chip glowing violet: server racks (AI), boxed phones, an unmarked missile on a cradle | side wide 1.0 → 1.16 → 3.2 push onto the missile's guidance chip | — |
+| S55 Fleets In Taiwan | 30765–31290 | And most of the world's most advanced chips come from one company in Taiwan, TSMC, running fleets of them. | night map (hand-placed coastlines): chip routes leave Hsinchu for every edge; "one company": one flare, the rest dim; TAIWAN lettering; plain-text TSMC tag (island glyph, no flag); one continuous zoom (log-space) into the science park, the main fab's roof cut away, 28 machines lighting in a wave | top-down map 1.0 → 0.8 → 1.4 → 22× zoom | — |
+| S56 Its Own | 31260–31935 | So China tried to build its own. In late 2025, Reuters reported a secret prototype in Shenzhen, built partly with former ASML engineers. | a Shenzhen backstreet at night (lit towers, shophouses with shape-only neon, wet road, e-scooter); a grey block with frosted windows; a violet machine outline draws itself behind the glass; CN tag types "Shenzhen, China"; a REPORT band (LATE 2025 · SECRET PROTOTYPE · SHENZHEN, no outlet named on screen); the roller shutter rolls down on "secret", light leaking under it; four silhouettes, two tagged "former ASML" | street wide 1.0 → 1.3 on the block → 1.5 on the windows → 3.0 into the centre window | — |
+| S57 No Chips Yet | 31905–32420 | It can make the light, but it hasn't made chips yet. The target is 2028, many experts say later. | the prototype lab: concrete, flickering tube, an improvised machine (bolted vessel, drive laser, open aluminium beamline with cables and tape); the porthole ignites (light ✓), the beam runs down the line, the wafer stays blank and the chip tray empty (chips: 0); split-flap SCHEDULE board: FIRST CHIPS 2028 → 2029 → 20??, status TARGET → LATER (amber, blinking) | ¾ side 1.12 on the vessel → 1.34 on the porthole → track right to the tray → tilt up to the board | — |
+| S58 Waiting On Europe | 32390–32654 | *So the whole world's waiting on a few factories in Europe?* | a paved plaza on a pale morning; belt stanchions in switchback lanes; a queue of person-sized chess-piece figures (grey, US, JP, KR; no CN, since it cannot buy) in single file to the horizon; three small factories with plain-text tags TRUMPF · ASML · ZEISS; NOW SERVING 48 | wide 1.0 → 1.17 on her → 1.12 easing toward the factories | at the very back of the queue in her own clothes with a paper ticket (97); looks up the line, turns to us, shows the ticket, opens her other hand toward the factories |
+
+### Critique rounds (rejected options)
+- S53: *a hard whip out of the rain* → Part 13 ended on her at the gate; pushing through the same gate keeps the seam
+  exact and turns "because" into "here is why the gate is shut".
+- S54: *icons of a brain, a phone and a jet fed by the machine* (shot list) → flat icons in a void break the grounded
+  look; the port is already our setting, and customs X-ray portals are real: what crosses borders, and what it holds,
+  is the export-control story. The violet chip glow carries "whoever has these machines" without a caption.
+  *A fighter jet* → used in S38; a missile in a crate reads "weapons" at a glance and fits a container.
+- S55: *the desk globe or the night Earth again* → used in S04/S42/S46; a regional map shows the strait (which the
+  whip then crosses to Shenzhen) and lets one continuous zoom go from the island to a fab floor, so "fleets" is a
+  visible number of machines, not a word. *A Taiwan flag on the tag* → an island glyph says "Taiwan" without a flag.
+- S56: *a lab interior straight away* → "secret" needs an outside first: a closed building, frosted glass, a shutter
+  that rolls down. The outline drawing itself behind the glass makes "build its own" literal. The outlet's name stays
+  in the narration only (no brand names on screen); "REPORT" marks it as reported, not confirmed. "Partly": two of four
+  silhouettes are tagged.
+- S57: *a calendar drifting from 2028 to 2030* (shot list) → flip calendars were used in S42/S43; a split-flap
+  schedule board slipping is the universal picture of "delayed". It lands on 20?? + LATER rather than a specific year,
+  because the narration only says "later". The improvised look (tape, cables, open frame) says "prototype" next to the
+  polished machine we know.
+- S58: *her at a globe with every arrow pointing to Europe* (shot list) → another globe; a queue makes "waiting"
+  physical. The CHAPTER FIVE pieces return at person size as "the whole world"; China is left out of the queue (it
+  cannot buy). She is at the very back with a deli ticket, which sets up Part 15's delivery count (NOW SERVING 48).
+
+### Hand-off to Part 15
+Part 15 ("Pretty much. And ASML isn't standing still.", ≈ 544.48 s) opens on S58's last frame: the plaza at
+`S58_CAM_END` (1.12 on 1080, 560), her (`S58_HER` 1410, 1024, h 600) at the back of the queue, the factory tags
+TRUMPF · ASML · ZEISS on the horizon, NOW SERVING 48; music holds an unresolved A minor add9 with a music-box tick-tock.

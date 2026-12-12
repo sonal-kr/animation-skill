@@ -83,7 +83,6 @@ export const Island: React.FC<{ glow: number }> = ({ glow }) => {
       <path d={TAIWAN_D} fill="#2A6A5A" opacity={0.35 * glow} filter="url(#tw-soft)" transform="translate(0 0)" />
       <path d={TAIWAN_D} fill="url(#tw-land)" />
       <path d={`M ${spine.map((q) => `${q.x} ${q.y}`).join(" L ")}`} fill="none" stroke="#0A1A16" strokeWidth={26} strokeLinecap="round" strokeLinejoin="round" opacity={0.6} filter="url(#tw-soft)" />
-      <path d={`M ${spine.map((q) => `${q.x - 6} ${q.y - 2}`).join(" L ")}`} fill="none" stroke="#3A6A5A" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" opacity={0.35} />
       <path d={TAIWAN_D} fill="none" stroke="#7ADAB8" strokeWidth={2.5} opacity={0.55 + 0.35 * glow} />
     </g>
   );
@@ -192,7 +191,7 @@ export const Campus: React.FC<{ c: Pt; o: number; wave: number; on: number; t: n
     <g transform={`translate(${c.x} ${c.y})`} opacity={o}>
       {/* park ground + roads */}
       <rect x={-70} y={-44} width={140} height={88} rx={6} fill="#14261E" />
-      {Array.from({ length: 40 }, (_, i) => <circle key={i} cx={rand(`tr${i}`, -68, 68)} cy={rand(`ty${i}`, -42, 42)} r={rand(`trr${i}`, 1.2, 2.6)} fill="#1E3A2A" />)}
+      {Array.from({ length: 40 }, (_, i) => <circle key={i} cx={rand(`tr${i}`, -68, 68)} cy={rand(`ty${i}`, -42, 42)} r={rand(`trr${i}`, 0.5, 0.9)} fill="#1A3224" />)}
       {[-26, 12].map((yy) => <rect key={yy} x={-70} y={yy} width={140} height={1.4} fill="#3A4448" />)}
       {[-28, 24].map((xx) => <rect key={xx} x={xx} y={-44} width={1.4} height={88} fill="#3A4448" />)}
       {[-26, 12].map((yy) => Array.from({ length: 30 }, (_, i) => <circle key={`${yy}${i}`} cx={-68 + i * 4.6} cy={yy + 0.7} r={0.22} fill="#FFD49A" opacity={0.8} />))}
@@ -227,7 +226,7 @@ export const Campus: React.FC<{ c: Pt; o: number; wave: number; on: number; t: n
               <rect x={0} y={0} width={mw} height={mh} rx={0.25} fill="#F6F7FB" />
               <rect x={0.25} y={0.25} width={mw * 0.35} height={mh - 0.5} rx={0.15} fill="#D8DCE8" />
               <rect x={mw * 0.45} y={mh + 0.2} width={mw * 0.42} height={0.55} rx={0.12} fill="#B46BFF" opacity={0.4 + 0.6 * k} />
-              <circle cx={mw * 0.66} cy={mh + 0.5} r={1.4} fill="#B46BFF" opacity={0.35 * k}/>
+              <circle cx={mw * 0.66} cy={mh + 0.5} r={0.8} fill="#B46BFF" opacity={0.3 * k} />
             </g>
           );
         })}

@@ -16,6 +16,10 @@ export const winRect = (r: number, c: number) => ({ x: WINDOWS.x0 + c * WINDOWS.
 export const NeonSky: React.FC<{ t: number }> = ({ t }) => (
   <g>
     <defs>
+      <linearGradient id="sz-glass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#FFFFFF" stopOpacity={0.18} />
+        <stop offset="0.5" stopColor="#FFFFFF" stopOpacity={0} />
+      </linearGradient>
       <linearGradient id="sz-sky" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor="#0A0620" />
         <stop offset="0.55" stopColor="#2A0E48" />
@@ -79,7 +83,11 @@ export const Shophouses: React.FC<{ t: number }> = ({ t }) => (
         )))}
         {/* awning + lit shopfront */}
         <rect x={x} y={STREET_Y - 170} width={380} height={170} fill="#FFB070" opacity={0.25} />
-        <rect x={x + 20} y={STREET_Y - 150} width={340} height={150} fill="#FFDCA8" opacity={0.35} />
+        <rect x={x + 20} y={STREET_Y - 150} width={340} height={150} fill="#3A2418" />
+        <rect x={x + 20} y={STREET_Y - 150} width={340} height={150} fill="#FFB070" opacity={0.28} />
+        {[0, 1, 2].map((k) => <rect key={k} x={x + 34} y={STREET_Y - 130 + k * 40} width={312} height={6} fill="#5A3A28" />)}
+        {Array.from({ length: 21 }, (_, k) => <rect key={k} x={x + 40 + (k % 7) * 44} y={STREET_Y - 150 + Math.floor(k / 7) * 40} width={rand(`sb${i}${k}`, 14, 30)} height={18} rx={3} fill={["#E86A5A", "#5AB8E8", "#F2D06A", "#8AE07A"][k % 4]} opacity={0.75} />)}
+        <rect x={x + 20} y={STREET_Y - 150} width={340} height={150} fill="url(#sz-glass)" />
         <path d={`M ${x - 10} ${STREET_Y - 186} L ${x + 390} ${STREET_Y - 186} L ${x + 370} ${STREET_Y - 160} L ${x + 10} ${STREET_Y - 160} Z`} fill={["#1E6A6A", "#7A2A4A", "#2A4A8A"][i]} />
         <Neon x={x + 190} y={340 + i * 20} kind={(i * 2) % 5} color={["#FF4AD8", "#4AE8FF", "#7AFF8A"][i]} t={t} seed={i * 3} />
         <Neon x={x + 330} y={520 + i * 20} kind={(i * 2 + 1) % 5} color={["#4AE8FF", "#FFB84A", "#FF4AD8"][i]} t={t} seed={i * 3 + 1} />

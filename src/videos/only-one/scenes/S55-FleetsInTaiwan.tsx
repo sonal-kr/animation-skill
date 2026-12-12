@@ -32,7 +32,7 @@ export const S55FleetsInTaiwan: React.FC = () => {
     { frame: L(W14.most) - 14, value: { lz: Math.log(0.8), fx: 1030, fy: 560 } },
     { frame: L(W14.one) - 8, value: { lz: Math.log(1.12), fx: 1070, fy: 480 } },
     { frame: L(W14.tsmc) - 12, value: { lz: Math.log(1.4), fx: 1130, fy: 410 } },
-    { frame: L(W14.running) - 24, value: { lz: Math.log(22), fx: H.x, fy: H.y }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W14.running) - 24, value: { lz: Math.log(27), fx: H.x, fy: H.y }, preset: "TACTILE_WEIGHT" },
   ]);
   const z = Math.exp(cam.lz) * (1 + 0.003 * Math.sin(frame / 43));
   const mapT = `translate(${960 - cam.fx * z} ${540 - cam.fy * z}) scale(${z})`;
