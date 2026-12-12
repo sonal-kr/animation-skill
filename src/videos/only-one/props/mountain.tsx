@@ -359,7 +359,7 @@ export const CoinPour: React.FC<{ x: number; y: number; k: number; n?: number; d
   if (k < 0) return null;
   const FALL = 30;
   const landed = Math.max(0, Math.min(n, Math.floor((k - FALL) / 1.4) + 1));
-  const heapH = 10 + landed * 1.6, heapW = 60 + landed * 3.2;
+  const heapH = 8 + landed * 0.9, heapW = 50 + landed * 1.7;
   return (
     <g>
       {landed > 0 ? (

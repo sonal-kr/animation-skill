@@ -32,7 +32,7 @@ const US = { x: CAMP.us.x - 40, y: CAMP.us.y };
 const AS = { x: CAMP.asml.x - 110, y: CAMP.asml.y };
 const NK = { x: CAMP.nikon.x + 190, y: CAMP.nikon.y };
 const CN = { x: CAMP.canon.x - 190, y: CAMP.canon.y };
-const MS = 0.14;
+const MS = 0.16;
 const MXY = { x: 1000 - (1500 * MS) / 2, y: -3000 };
 const PORT = { x: MXY.x + 160 * MS, y: MXY.y - 290 * MS };
 export const S41_GLOW_PATH = circlePath(960, 540, 210);
@@ -147,7 +147,7 @@ export const S41TheLongClimb: React.FC = () => {
             {idle(US.x, US.y + 2, "#3A5AA8", 4, "usi")}
             <CoinPour x={US.x + 330} y={US.y + 20} k={pourK} />
             </g>
-            <TrailSign x={US.x - 640} y={US.y + 50} title="US NATIONAL LABS + INTEL" sub="1990s" size={44} p={signUS} flag="us" />
+            <TrailSign x={US.x - 820} y={US.y + 60} title="US NATIONAL LABS + INTEL" sub="1990s" size={44} p={signUS} flag="us" />
 
             {/* ASML, 1997: the smaller player */}
             <g transform={`translate(${AS.x} ${AS.y}) scale(1.35) translate(${-AS.x} ${-AS.y})`}>
