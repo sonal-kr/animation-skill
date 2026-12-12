@@ -897,3 +897,79 @@ export const W10 = {
   herEnd: 23747,
   partEnd: 23762,
 } as const;
+
+/**
+ * Part 11 (WHY ONLY ONE): 396.03–429.48 s, global 23762–25769 (2007 f). S40 opens on S39's last frame (S39 plays on
+ * past its end), the "?" flips into the CHAPTER FOUR benchmark disc → zDive(the ▲) → S41 the mountain whose altitude
+ * is time (one continuous crane, 1985 → 2013) → matchMorph(the summit's violet glow → the phone box's lid) → S42 her
+ * apartment desk: the 2019 phone, the flip calendar, her line.
+ */
+export const P11 = {
+  start: 23762,
+  S40: { offset: 23762, duration: 150, out: 30 },
+  S41: { offset: 23882, duration: 1382, out: 30 },
+  S42: { offset: 25234, duration: 535 },
+  total: 2007,
+} as const;
+
+/** Part 11 word onsets (global frames). */
+export const W11 = {
+  plenty: 23779,
+  tried: 23798,
+  triedEnd: 23826,
+  idea: 23872,
+  japan: 23928,
+  mid1980s: 23977,
+  mid1980sEnd: 24049,
+  nineties: 24086,
+  american: 24132,
+  national: 24161,
+  labs: 24187,
+  intel: 24229,
+  poured: 24259,
+  money: 24288,
+  intoIt: 24307,
+  intoItEnd: 24346,
+  nikon: 24378,
+  canon: 24409,
+  giants: 24455,
+  lithography: 24499,
+  backThen1: 24529,
+  chased: 24578,
+  too: 24608,
+  tooEnd: 24628,
+  asml: 24628,
+  started: 24698,
+  program: 24751,
+  y1997: 24790,
+  y1997End: 24850,
+  backThen2: 24887,
+  smaller: 24949,
+  player: 24973,
+  playerEnd: 24995,
+  its: 25024,
+  first: 25031,
+  production: 25050,
+  machine: 25079,
+  ship: 25123,
+  until: 25140,
+  y2013: 25160,
+  y2013End: 25229,
+  the: 25268,
+  first2: 25276,
+  phone: 25294,
+  euvMade: 25328,
+  chips: 25387,
+  arrived: 25406,
+  y2019: 25459,
+  y2019End: 25531,
+  /** viewer (the lead) */
+  herTwentyTwo: 25568,
+  herYears: 25616,
+  herYearsEnd: 25648,
+  herFor: 25675,
+  herOne: 25691,
+  herMachine: 25714,
+  herEnd: 25750,
+  partEnd: 25769,
+} as const;

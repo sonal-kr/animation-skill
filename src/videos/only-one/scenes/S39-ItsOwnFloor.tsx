@@ -62,7 +62,16 @@ const IconMirror = () => (
   </svg>
 );
 
-export const S39ItsOwnFloor: React.FC = () => {
+/** the amber "?" exactly as S39 draws it (S40 carries on with the same element) */
+export const S39_Q = { left: 1390, top: 110, size: 170 };
+export const QMark: React.FC<{ p: number; extra?: string; opacity?: number }> = ({ p, extra = "", opacity }) => (
+  <div style={{ position: "absolute", left: S39_Q.left, top: S39_Q.top, transform: `${extra} scale(${Math.min(1.15, p)}) rotate(${(1 - Math.min(1, p)) * -20}deg)`, transformOrigin: "50% 80%", opacity: opacity ?? Math.min(1, p * 2), fontFamily: FONT, fontWeight: 900, fontSize: S39_Q.size, lineHeight: 1, color: AMBER, textShadow: `0 0 30px ${rgba(AMBER, 0.6)}, 0 6px 0 #6A4A10` }}>
+    ?
+  </div>
+);
+
+/** `tail`: S40 plays this scene on past its end; from local frame `tail` the pills leave and the "?" is S40's. */
+export const S39ItsOwnFloor: React.FC<{ tail?: number }> = ({ tail }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const o = P10.S39.offset;
@@ -296,20 +305,16 @@ export const S39ItsOwnFloor: React.FC = () => {
           </svg>
         ) : null}
         {/* her line */}
-        <Pill frame={frame} fps={fps} at={L(W10.herLasers) - 4} x={620} y={190} color="#FFC8CC" bg="rgba(30,10,16,0.88)" size={44}>
+        <Pill frame={frame} fps={fps} at={L(W10.herLasers) - 4} out={tail !== undefined ? tail + 2 : undefined} x={620} y={190} color="#FFC8CC" bg="rgba(30,10,16,0.88)" size={44}>
           <IconLaser />lasers
         </Pill>
-        <Pill frame={frame} fps={fps} at={L(W10.herTin) - 4} x={900} y={190} color="#E6ECF8" bg="rgba(16,18,30,0.88)" size={44}>
+        <Pill frame={frame} fps={fps} at={L(W10.herTin) - 4} out={tail !== undefined ? tail + 6 : undefined} x={900} y={190} color="#E6ECF8" bg="rgba(16,18,30,0.88)" size={44}>
           <IconTin />tin
         </Pill>
-        <Pill frame={frame} fps={fps} at={L(W10.herMirrors) - 4} x={1170} y={190} color="#D9CCFF" bg="rgba(14,8,40,0.88)" size={44}>
+        <Pill frame={frame} fps={fps} at={L(W10.herMirrors) - 4} out={tail !== undefined ? tail + 10 : undefined} x={1170} y={190} color="#D9CCFF" bg="rgba(14,8,40,0.88)" size={44}>
           <IconMirror />mirrors
         </Pill>
-        {qP > 0.01 ? (
-          <div style={{ position: "absolute", left: 1390, top: 110, transform: `scale(${Math.min(1.15, qP)}) rotate(${(1 - Math.min(1, qP)) * -20}deg)`, transformOrigin: "50% 80%", opacity: Math.min(1, qP * 2), fontFamily: FONT, fontWeight: 900, fontSize: 170, lineHeight: 1, color: AMBER, textShadow: `0 0 30px ${rgba(AMBER, 0.6)}, 0 6px 0 #6A4A10` }}>
-            ?
-          </div>
-        ) : null}
+        {qP > 0.01 && (tail === undefined || frame < tail) ? <QMark p={qP} /> : null}
         <Grade shadows="#2A1A6A" highlights="#FFFFFF" strength={0.3} />
       </DepthLayer>
     </TactileStage>

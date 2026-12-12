@@ -56,7 +56,7 @@ export const ApartmentWall: React.FC<{ t: number }> = ({ t }) => (
 );
 
 /** desk top + front, lamp, phone, books, plant (the globe is drawn by the scene between layers) */
-export const Desk: React.FC<{ t: number; lamp?: number }> = ({ t, lamp = 1 }) => {
+export const Desk: React.FC<{ t: number; lamp?: number; phone?: boolean; books?: boolean }> = ({ t, lamp = 1, phone = true, books = true }) => {
   const wood = "#7A4A2E";
   return (
     <svg width={1920} height={1080} style={SVG}>
@@ -77,7 +77,7 @@ export const Desk: React.FC<{ t: number; lamp?: number }> = ({ t, lamp = 1 }) =>
       <rect x={-40} y={DESK_Y + 120} width={2000} height={200} fill={shade(wood, 0.45)} />
       <rect x={-40} y={DESK_Y + 120} width={2000} height={8} fill={shade(wood, 0.2)} />
       {/* books */}
-      {[["#5BE0FF", 34], ["#FF6A8A", 28], ["#FFD36A", 30]].map(([c, h], i) => (
+      {books && [["#5BE0FF", 34], ["#FF6A8A", 28], ["#FFD36A", 30]].map(([c, h], i) => (
         <g key={i}>
           <rect x={1560 + i * 6} y={DESK_Y + 30 - 34 * (i + 1) + 34} width={250 - i * 14} height={h as number} rx={5} fill={shade(c as string, 0.35)} />
           <rect x={1560 + i * 6} y={DESK_Y + 30 - 34 * (i + 1) + 34} width={250 - i * 14} height={6} rx={3} fill={c as string} opacity={0.8} />
@@ -98,6 +98,8 @@ export const Desk: React.FC<{ t: number; lamp?: number }> = ({ t, lamp = 1 }) =>
         <path d="M -70 0 L 70 0 L 40 -90 L -40 -90 Z" fill="#E86A4A" />
         <ellipse cx={0} cy={0} rx={70} ry={16} fill="#FFE6B0" opacity={lamp} />
       </g>
+{phone ? (
+        <g>
       {/* her phone lying face-up, screen glowing */}
       <g transform={`translate(800 ${DESK_Y + 58}) skewX(-30)`}>
         <rect x={-90} y={-26} width={180} height={52} rx={12} fill="#2C2A4A" />
@@ -105,6 +107,8 @@ export const Desk: React.FC<{ t: number; lamp?: number }> = ({ t, lamp = 1 }) =>
         <rect x={-82} y={-20} width={164} height={40} rx={9} fill="#B46BFF" opacity={0.3 + 0.1 * Math.sin(t / 20)} />
       </g>
       <ellipse cx={800} cy={DESK_Y + 30} rx={200} ry={40} fill={rgba("#B46BFF", 0.12)} />
+        </g>
+      ) : null}
     </svg>
   );
 };

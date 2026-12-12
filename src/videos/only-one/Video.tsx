@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, W5, P6, W6, P7, P8, P9, P10 } from "./cues";
+import { P1, P2, P3, P4, P5, W5, P6, W6, P7, P8, P9, P10, P11 } from "./cues";
 import { S01InsideYourPhone } from "./scenes/S01-InsideYourPhone";
 import { S02TwentyBillionSwitches, S02_RBC_PATH } from "./scenes/S02-TwentyBillionSwitches";
 import { S03OneKindOfMachine, S03_PORT_PATH } from "./scenes/S03-OneKindOfMachine";
@@ -58,6 +58,10 @@ import { S37TwoHundredAnHour } from "./scenes/S37-TwoHundredAnHour";
 import { S38HarderThanAFighterJet } from "./scenes/S38-HarderThanAFighterJet";
 import { S39ItsOwnFloor } from "./scenes/S39-ItsOwnFloor";
 import { Part10Sound } from "./sound/Part10Sound";
+import { S40PlentyTried, S40_MARK } from "./scenes/S40-PlentyTried";
+import { S41TheLongClimb, S41_GLOW_PATH } from "./scenes/S41-TheLongClimb";
+import { S42TwentyTwoYears, S42_LID_PATH } from "./scenes/S42-TwentyTwoYears";
+import { Part11Sound } from "./sound/Part11Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -485,6 +489,44 @@ export const OnlyOnePart10: React.FC<{ timeline: Timeline | null }> = ({ timelin
         </Sequence>
         <Audio src={staticFile("only-one/voiceover.mp3")} />
         <Part10Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 11 (WHY ONLY ONE): S40 (S39 plays on; the "?" flips into the CHAPTER FOUR benchmark disc) → zDive(its ▲)
+ *  → S41 (the mountain whose altitude is time: Japan, the US labs + Intel, Nikon and Canon, the small ASML camp;
+ *  one team reaches the summit in 2013) → matchMorph(the porthole's glow → the phone box lid) → S42 (2019: the
+ *  first phone with EUV-made chips; her line: twenty-two years? for one machine?). */
+export const OnlyOnePart11Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S40-plenty-tried",
+        durationInFrames: P11.S40.duration,
+        node: <S40PlentyTried />,
+        out: { kind: "zDive", frames: P11.S40.out, props: { focusX: S40_MARK.x / 1920, focusY: (540 + (S40_MARK.y - 540) * 1.06) / 1080, openX: 0.5, openY: 0.5, depth: 10, rim: "#FFE6A0" } },
+      },
+      {
+        id: "S41-the-long-climb",
+        durationInFrames: P11.S41.duration,
+        node: <S41TheLongClimb />,
+        out: { kind: "matchMorph", frames: P11.S41.out, props: { fromPath: S41_GLOW_PATH, toPath: S42_LID_PATH, fromColor: "#9A4AF0", toColor: "#F6F4FC", rim: "#E9C4FF" } },
+      },
+      { id: "S42-twenty-two-years", durationInFrames: P11.S42.duration, node: <S42TwentyTwoYears /> },
+    ]}
+  />
+);
+
+export const OnlyOnePart11: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P11.start} durationInFrames={P11.start + P11.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("only-one/voiceover-amp.wav")}>
+        <Sequence from={P11.start} durationInFrames={P11.total} name="part-11">
+          <OnlyOnePart11Scenes />
+        </Sequence>
+        <Audio src={staticFile("only-one/voiceover.mp3")} />
+        <Part11Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
