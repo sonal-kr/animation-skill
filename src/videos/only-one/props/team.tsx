@@ -130,7 +130,7 @@ export const Person: React.FC<{ x: number; y: number; s?: number; look: PersonLo
 export const CountryTag: React.FC<{ x: number; y: number; p: number; flag: Flag; word: string; o?: number }> = ({ x, y, p, flag, word, o = 1 }) => {
   if (p <= 0.01 || o <= 0.01) return null;
   const size = 34;
-  const W = word.length * size * 0.66 + 110;
+  const W = word.length * size * 0.74 + 116;
   const s = Math.min(1.08, p);
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`} opacity={Math.min(1, p * 1.6) * o}>

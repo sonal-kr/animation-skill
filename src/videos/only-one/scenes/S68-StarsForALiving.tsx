@@ -21,7 +21,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const sm = (k: number) => k * k * (3 - 2 * k);
 const HER = { x: 600, y: 1104, h: 860 };
 const PH_S = 0.9;
-const PH = { x: HER.x + 6, y: HER.y - 0.52 * HER.h };
+const PH = { x: HER.x + 6, y: HER.y - 0.47 * HER.h };
 /** where her screen-left hand rests once the phone is lowered */
 const DOWN_L = { x: HER.x - 105, y: HER.y - 0.44 * HER.h };
 const Z0 = 3.2;
