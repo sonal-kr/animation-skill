@@ -68,12 +68,35 @@ export const S52NotOne: React.FC = () => {
   ];
   const driven = useCharacterDrive("viewer", keys, o);
   const lift = springAt(frame, fps, "SNAPPY_POP", L(W13.herCant) - 10);
-  const bagShake = frame > L(W13.herBuy) - 4 && frame < L(W13.herEnd2) + 6 ? Math.sin(frame * 0.8) * 6 : 0;
-  const handL = { x: S52_HER.x - 128 - 26 * lift + bagShake, y: 930 - 90 * lift };
-  const pose = withHands(driven.pose, S52_HER, undefined, handL);
+  // both arms placed: hands hang relaxed at her sides; on her line the bag lifts a little (a slow waggle, no fast
+  // shaking) and the free hand opens out toward the gate
+  const sm = (k: number) => k * k * (3 - 2 * k);
+  const track = (pts: [number, { x: number; y: number }][]) => {
+    const xs = pts.map((q) => q[0]);
+    return { x: interpolate(frame, xs, pts.map((q) => q[1].x), { ...clamp, easing: sm }), y: interpolate(frame, xs, pts.map((q) => q[1].y), { ...clamp, easing: sm }) };
+  };
+  const wagK = interpolate(frame, [L(W13.herBuy) - 8, L(W13.herBuy) + 4, L(W13.herEnd2), L(W13.herEnd2) + 12], [0, 1, 1, 0], clamp);
+  const bagShake = wagK * Math.sin((frame - L(W13.herBuy)) * 0.22) * 8;
+  const idle = Math.sin(frame / 40) * 3;
+  const bagHand = track([
+    [0, { x: S52_HER.x - 104, y: 952 }],
+    [L(W13.herCant) - 12, { x: S52_HER.x - 106, y: 950 }],
+    [L(W13.herCant) + 8, { x: S52_HER.x - 140, y: 880 }],
+  ]);
+  const handL = { x: bagHand.x + bagShake, y: bagHand.y + idle };
+  const handR = track([
+    [0, { x: S52_HER.x + 128, y: 958 }],
+    [SNAP - 2, { x: S52_HER.x + 128, y: 958 }],
+    [SNAP + 8, { x: S52_HER.x + 140, y: 930 }],
+    [L(W13.herWait) - 10, { x: S52_HER.x + 130, y: 954 }],
+    [L(W13.herWhole) - 4, { x: S52_HER.x + 200, y: 872 }],
+    [L(W13.herCant) + 4, { x: S52_HER.x + 196, y: 880 }],
+    [L(W13.herEnd2) + 14, { x: S52_HER.x + 132, y: 952 }],
+  ]);
+  const pose = withHands(driven.pose, S52_HER, { x: handR.x, y: handR.y - idle }, handL);
   const drive = { ...driven, pose };
   const lookAt = frame < L(W13.herWait) - 8 ? { x: -0.9, y: 0.05 } : { x: -0.15, y: 0 };
-  const sway = 4 * Math.sin(frame / 22) - 10 * lift + bagShake * 0.8;
+  const sway = 3 * Math.sin(frame / 30) - 8 * lift + bagShake * 0.6;
 
   return (
     <TactileStage mode="voidNight" baseColor="#06121A" palette={{ shadow: "#03080C", accents: ["#CFF2FF", "#FF2A3A", "#E8B830"] }} vignette={0.55} grain={0.06}>

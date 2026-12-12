@@ -96,13 +96,17 @@ export const S50SixMonths: React.FC = () => {
     [L(W13.herUnpack) - 4, { x: 1380, y: 676 }],
     [L(W13.herIt) - 4, BOOK_END],
   ]);
-  const shake = frame > L(W13.herJust) && frame < L(W13.herIt) - 6 ? Math.sin(frame * 0.9) * 5 : 0;
+  // a slow, small waggle of the booklet on "just to unpack it" (no fast shaking)
+  const wagK = interpolate(frame, [L(W13.herJust) - 4, L(W13.herJust) + 8, L(W13.herIt) - 16, L(W13.herIt) - 4], [0, 1, 1, 0], clamp);
+  const shake = wagK * Math.sin((frame - L(W13.herJust)) * 0.2) * 7;
   const bk = { x: book.x + shake, y: book.y };
   const handR = lerpKeys([
-    [0, { x: 1800, y: 900 }],
-    [L(W13.herSix) - 6, { x: 1800, y: 896 }],
-    [L(W13.herJust) - 4, { x: 1790, y: 740 }],
-    [L(W13.herIt) + 4, { x: 1760, y: 790 }],
+    // resting on the crate in front of her, an open-palm lift on "just", back to the crate
+    [0, { x: 1790, y: 814 }],
+    [L(W13.herJust) - 10, { x: 1792, y: 812 }],
+    [L(W13.herJust) + 6, { x: 1828, y: 764 }],
+    [L(W13.herIt) - 2, { x: 1822, y: 772 }],
+    [L(W13.herIt) + 22, { x: 1796, y: 812 }],
   ]);
   const pose = withHands(driven.pose, HER, handR, { x: bk.x + 4, y: bk.y + 36 });
   const drive = { ...driven, pose };
