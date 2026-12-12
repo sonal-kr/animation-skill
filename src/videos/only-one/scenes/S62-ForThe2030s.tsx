@@ -70,20 +70,13 @@ export const S62ForThe2030s: React.FC = () => {
             {/* known machines: dashed */}
             <path d={polyD(outlinePts(K.euv))} stroke={LINE} strokeWidth={3} strokeDasharray="12 9" fill="none" opacity={0.75 * Math.min(1, old1)} />
             <path d={polyD(outlinePts(K.hna))} stroke={LINE} strokeWidth={3} strokeDasharray="12 9" fill="none" opacity={0.75 * Math.min(1, old2)} />
-            <Label x={ORIGIN_X + 380 * K.euv} y={GROUND - 650 * K.euv - 14} text="EUV" p={old1} size={34} />
-            <Label x={ORIGIN_X + 380 * K.hna} y={GROUND - 650 * K.hna - 14} text="HIGH-NA" p={old2} size={34} />
+            <Label x={ORIGIN_X + 800 * K.euv} y={GROUND - 330 * K.euv} text="EUV" p={old1} size={38} />
+            <Label x={ORIGIN_X + 900 * K.hna} y={GROUND - 650 * K.euv - 22} text="HIGH-NA" p={old2} size={38} />
             {/* the next one */}
             <path d={big.d} stroke={LINE} strokeWidth={6} fill="none" strokeLinejoin="round" strokeLinecap="round" />
             {det > 0 ? <path d={win.d} stroke={LINE} strokeWidth={4} fill="none" strokeLinejoin="round" /> : null}
             {det > 0 ? <circle cx={port.x} cy={port.y} r={port.r} stroke={LINE} strokeWidth={4} fill="none" strokeDasharray={`${2 * Math.PI * port.r * det} 2000`} /> : null}
-            <Label x={ORIGIN_X + 380 * K.next} y={GROUND - 650 * K.next - 18} text="NEXT" p={springAt(frame, fps, "SNAPPY_POP", D1 - 10)} size={50} />
-            {/* height arrows: each one taller */}
-            {[K.euv, K.hna, K.next].map((k, i) => {
-              const p = i < 2 ? Math.min(1, [old1, old2][i]) : det;
-              const x = ORIGIN_X + 1490 * K.next + 28 + i * 0;
-              return p > 0.01 ? <line key={i} x1={x - 12} x2={x + 12} y1={GROUND - 650 * k} y2={GROUND - 650 * k} stroke={LINE} strokeWidth={3} opacity={0.8 * p} /> : null;
-            })}
-            <line x1={ORIGIN_X + 1490 * K.next + 28} y1={GROUND} x2={ORIGIN_X + 1490 * K.next + 28} y2={GROUND - 650 * K.next * det} stroke={LINE} strokeWidth={2.5} opacity={0.7} />
+            <Label x={ORIGIN_X + 900 * K.next} y={GROUND - 650 * K.hna - 28} text="NEXT" p={springAt(frame, fps, "SNAPPY_POP", D1 - 10)} size={50} />
             <ScaleFigure x={238} y={GROUND} h={105} p={Math.min(1, old1)} />
             <TitleBlock p={titleP} />
             <Stamp p={stampP} text="2030s" />

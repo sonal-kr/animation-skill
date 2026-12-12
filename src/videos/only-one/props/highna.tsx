@@ -253,7 +253,7 @@ export const SafetyRail: React.FC<{ x0: number; x1: number; y: number }> = ({ x0
 };
 
 export const plateText = (txt: string, on: number, size = 40) => (
-  <text x={10} y={40} fontFamily={FONT} fontWeight={900} fontSize={size} letterSpacing={6} fill="#FFFFFF" opacity={0.25 + 0.75 * on} style={{ filter: on > 0.5 ? `drop-shadow(0 0 ${8 * on}px ${rgba("#FFFFFF", 0.8)})` : undefined }}>
+  <text x={10} y={40} fontFamily={FONT} fontWeight={900} fontSize={size} letterSpacing={6} fill="#FFFFFF" opacity={on} style={{ filter: on > 0.5 ? `drop-shadow(0 0 ${8 * on}px ${rgba("#FFFFFF", 0.8)})` : undefined }}>
     {txt}
   </text>
 );

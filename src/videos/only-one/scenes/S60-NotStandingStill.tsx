@@ -115,7 +115,7 @@ export const S60NotStandingStill: React.FC = () => {
           </svg>
           {/* the price tag rides the hook (HTML, like S03's) */}
           {frame >= L(W15.cost) - 6 ? (
-            <PriceTag x={craneX + swing * 2} top={hookY + 22} cord={34} angle={swing} value={`$${commas(value)}`} caption="AROUND" />
+            <PriceTag x={craneX + swing * 2} top={hookY + 22} cord={34} angle={swing} value={`$${commas(value)}`} caption="AROUND" cordColor="#4A4E60" />
           ) : null}
           <Motes seed="s60m" n={40} color="#FFFFFF" t={t} area={{ x: 0, y: 0, w: 3300, h: 900 }} size={2.5} opacity={0.4} />
         </AbsoluteFill>

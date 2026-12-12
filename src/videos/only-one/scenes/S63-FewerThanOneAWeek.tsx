@@ -70,6 +70,7 @@ export const S63FewerThanOneAWeek: React.FC = () => {
 
   // ── the whole planet ──
   const planet = springAt(frame, fps, "SNAPPY_POP", L(W15.entire) - 4);
+  const planetOut = 1 - springAt(frame, fps, "SNAPPY_POP", L(W15.fewer) - 16);
   const lon0 = 10 + frame * 0.25 + 40 * sm(interpolate(frame, [L(W15.entire) - 4, L(W15.supply) + 20], [0, 1], clamp));
   const globeGlow = Math.min(1, planet);
 
@@ -111,7 +112,7 @@ export const S63FewerThanOneAWeek: React.FC = () => {
             {globeGlow > 0.01 ? <circle cx={GLOBE.x} cy={GLOBE.y} r={GLOBE.r * (1.25 + 0.05 * pulse)} fill="#B46BFF" opacity={0.22 * globeGlow} style={{ filter: "blur(18px)" }} /> : null}
             <WorldGlobe id="s63g" cx={GLOBE.x} cy={GLOBE.y} r={GLOBE.r} lon0={lon0} lat0={22} ocean="#1E4A7A" land="#E9D6A6" lightDir={{ x: 0.6, y: -0.5 }} rim={globeGlow > 0.5 ? "#E2B4FF" : "#B46BFF"} />
             <GlobeArc x={GLOBE.x} y={GLOBE.y} r={GLOBE.r} />
-            <TagPill x={GLOBE.x + 30} y={GLOBE.y - GLOBE.r - 66} p={planet} text="WHOLE PLANET'S SUPPLY · 48" size={28} color="#E2B4FF" />
+            <TagPill x={GLOBE.x + 30} y={GLOBE.y - GLOBE.r - 66} p={planet * Math.max(0, planetOut)} text="WHOLE PLANET'S SUPPLY · 48" size={28} color="#E2B4FF" />
           </svg>
         </AbsoluteFill>
       </DepthLayer>

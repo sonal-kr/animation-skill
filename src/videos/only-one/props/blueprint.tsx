@@ -117,7 +117,7 @@ export const TitleBlock: React.FC<{ p: number }> = ({ p }) => {
 };
 
 /** red rubber-stamp impression; `p` = HEAVY_SLAM progress (drops from above, overshoots, settles) */
-export const STAMP = { x: 1530, y: 902, w: 270, h: 92, rot: -5 };
+export const STAMP = { x: 1566, y: 902, w: 270, h: 92, rot: -5 };
 export const Stamp: React.FC<{ p: number; text: string }> = ({ p, text }) => {
   if (p <= 0.01) return null;
   const S = STAMP;
@@ -178,5 +178,5 @@ export const ScaleFigure: React.FC<{ x: number; y: number; h: number; p: number 
 
 export const Label: React.FC<{ x: number; y: number; text: string; p: number; size?: number }> = ({ x, y, text, p, size = 40 }) =>
   p <= 0.01 ? null : (
-    <text x={x} y={y} fontFamily={HAND} fontWeight={700} fontSize={size} fill={LINE} opacity={Math.min(1, p * 1.5)} transform={`translate(${x} ${y}) scale(${Math.min(1.08, p)}) translate(${-x} ${-y})`}>{text}</text>
+    <text x={x} y={y} fontFamily={HAND} fontWeight={700} fontSize={size} fill={LINE} textAnchor="middle" opacity={Math.min(1, p * 1.5)} transform={`translate(${x} ${y}) scale(${Math.min(1.08, p)}) translate(${-x} ${-y})`}>{text}</text>
   );

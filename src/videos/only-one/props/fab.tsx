@@ -99,11 +99,11 @@ export const HoloBus: React.FC<{ x: number; y: number; o?: number; t: number; sx
 };
 
 /** paper price tag on a cord, pivot at the cord's top (x, top); `angle` = pendulum swing */
-export const PriceTag: React.FC<{ x: number; top: number; cord: number; angle: number; value: string; caption?: string; o?: number }> = ({ x, top, cord, angle, value, caption = "UP TO", o = 1 }) => {
+export const PriceTag: React.FC<{ x: number; top: number; cord: number; angle: number; value: string; caption?: string; o?: number; cordColor?: string }> = ({ x, top, cord, angle, value, caption = "UP TO", o = 1, cordColor }) => {
   const TW = 560, TH = 170;
   return (
     <div style={{ position: "absolute", left: x, top, width: 0, height: 0, transform: `rotate(${angle}deg)`, transformOrigin: "0 0", opacity: o }}>
-      <div style={{ position: "absolute", left: -2, top: 0, width: 4, height: cord, background: "linear-gradient(90deg, #C8CCE0, #FFFFFF, #A8AECA)", borderRadius: 2 }} />
+      <div style={{ position: "absolute", left: -2, top: 0, width: 4, height: cord, background: cordColor ?? "linear-gradient(90deg, #C8CCE0, #FFFFFF, #A8AECA)", borderRadius: 2 }} />
       <div
         style={{
           position: "absolute",
