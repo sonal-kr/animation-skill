@@ -78,20 +78,21 @@ export const S52NotOne: React.FC = () => {
   const wagK = interpolate(frame, [L(W13.herBuy) - 8, L(W13.herBuy) + 4, L(W13.herEnd2), L(W13.herEnd2) + 12], [0, 1, 1, 0], clamp);
   const bagShake = wagK * Math.sin((frame - L(W13.herBuy)) * 0.22) * 8;
   const idle = Math.sin(frame / 40) * 3;
+  // arms hang almost straight (shoulders ≈ ±90 px, arm ≈ 375 px); on her line she holds the empty bag up to show it
   const bagHand = track([
-    [0, { x: S52_HER.x - 104, y: 952 }],
-    [L(W13.herCant) - 12, { x: S52_HER.x - 106, y: 950 }],
-    [L(W13.herCant) + 8, { x: S52_HER.x - 140, y: 880 }],
+    [0, { x: S52_HER.x - 112, y: 1012 }],
+    [L(W13.herWait) - 12, { x: S52_HER.x - 112, y: 1010 }],
+    [L(W13.herWait) + 10, { x: S52_HER.x - 150, y: 905 }],
   ]);
   const handL = { x: bagHand.x + bagShake, y: bagHand.y + idle };
   const handR = track([
-    [0, { x: S52_HER.x + 128, y: 958 }],
-    [SNAP - 2, { x: S52_HER.x + 128, y: 958 }],
-    [SNAP + 8, { x: S52_HER.x + 140, y: 930 }],
-    [L(W13.herWait) - 10, { x: S52_HER.x + 130, y: 954 }],
-    [L(W13.herWhole) - 4, { x: S52_HER.x + 200, y: 872 }],
-    [L(W13.herCant) + 4, { x: S52_HER.x + 196, y: 880 }],
-    [L(W13.herEnd2) + 14, { x: S52_HER.x + 132, y: 952 }],
+    [0, { x: S52_HER.x + 108, y: 1014 }],
+    [SNAP - 2, { x: S52_HER.x + 108, y: 1014 }],
+    [SNAP + 8, { x: S52_HER.x + 122, y: 996 }],
+    [L(W13.herWait) - 10, { x: S52_HER.x + 110, y: 1012 }],
+    [L(W13.herWhole) - 4, { x: S52_HER.x + 215, y: 905 }],
+    [L(W13.herCant) + 4, { x: S52_HER.x + 210, y: 912 }],
+    [L(W13.herEnd2) + 14, { x: S52_HER.x + 112, y: 1010 }],
   ]);
   const pose = withHands(driven.pose, S52_HER, { x: handR.x, y: handR.y - idle }, handL);
   const drive = { ...driven, pose };
