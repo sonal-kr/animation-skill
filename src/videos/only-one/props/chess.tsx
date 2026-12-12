@@ -103,7 +103,7 @@ export type Flag = "US" | "NL" | "CN" | "JP" | "DE" | "KR";
 export type Kind = "pawn" | "rook" | "bishop" | "queen" | "king";
 
 /** silhouettes, local units: base centre at (0, 0), up = −y, ~60 wide */
-const SIL: Record<Kind, { d: string; h: number; band: number }> = {
+export const SIL: Record<Kind, { d: string; h: number; band: number }> = {
   pawn: { h: 96, band: 52, d: "M -30 0 L 30 0 C 30 -10 22 -14 16 -18 C 12 -34 12 -46 14 -54 L 18 -56 C 20 -62 14 -64 10 -64 C 18 -70 20 -78 20 -82 C 20 -92 10 -96 0 -96 C -10 -96 -20 -92 -20 -82 C -20 -78 -18 -70 -10 -64 C -14 -64 -20 -62 -18 -56 L -14 -54 C -12 -46 -12 -34 -16 -18 C -22 -14 -30 -10 -30 0 Z" },
   rook: { h: 118, band: 62, d: "M -34 0 L 34 0 C 34 -12 26 -16 22 -20 L 20 -82 L 26 -88 L 26 -118 L 14 -118 L 14 -106 L 5 -106 L 5 -118 L -5 -118 L -5 -106 L -14 -106 L -14 -118 L -26 -118 L -26 -88 L -20 -82 L -22 -20 C -26 -16 -34 -12 -34 0 Z" },
   bishop: { h: 132, band: 64, d: "M -32 0 L 32 0 C 32 -12 24 -16 18 -20 C 14 -40 12 -60 14 -76 L 20 -80 C 22 -86 16 -88 12 -88 C 22 -98 24 -108 18 -118 C 14 -124 6 -128 4 -130 C 6 -134 4 -138 0 -138 C -4 -138 -6 -134 -4 -130 C -14 -124 -24 -112 -20 -100 C -18 -94 -14 -90 -12 -88 C -16 -88 -22 -86 -20 -80 L -14 -76 C -12 -60 -14 -40 -18 -20 C -24 -16 -32 -12 -32 0 Z" },
@@ -111,7 +111,7 @@ const SIL: Record<Kind, { d: string; h: number; band: number }> = {
   king: { h: 170, band: 78, d: "M -36 0 L 36 0 C 36 -14 26 -18 20 -22 C 14 -50 12 -84 16 -104 L 22 -108 C 24 -114 18 -116 14 -116 C 22 -126 24 -136 16 -142 L 6 -146 L 6 -154 L 14 -154 L 14 -162 L 6 -162 L 6 -170 L -6 -170 L -6 -162 L -14 -162 L -14 -154 L -6 -154 L -6 -146 L -16 -142 C -24 -136 -22 -126 -14 -116 C -18 -116 -24 -114 -22 -108 L -16 -104 C -12 -84 -14 -50 -20 -22 C -26 -18 -36 -14 -36 0 Z" },
 };
 
-const BODY: Record<Flag, { hi: string; mid: string; lo: string }> = {
+export const BODY: Record<Flag, { hi: string; mid: string; lo: string }> = {
   US: { hi: "#5A6CC0", mid: "#2E3C86", lo: "#141C48" },
   NL: { hi: "#FFB060", mid: "#FF7A1A", lo: "#A8460A" },
   CN: { hi: "#FF6A5A", mid: "#D8261E", lo: "#7A0E0A" },

@@ -1151,3 +1151,101 @@ export const W13 = {
   herEnd2: 30361,
   partEnd: 30373,
 } as const;
+
+/**
+ * Part 14 (why it matters, Taiwan, China's own attempt): 506.22–544.24 s, global 30373–32654 (2281 f).
+ * S53 opens on S52's last frame (S52 plays on, the camera pushes through the fence) → zDive → S54 the port's
+ * container X-ray hall: AI, smartphones, modern weapons, each with a violet chip inside → matchMorph(the missile's chip
+ * → Taiwan's outline) → S55 the night map of Taiwan: chips stream out to the world, one company, TSMC, the zoom down
+ * into a fab full of machines ("fleets") → whip(left) across the strait → S56 a Shenzhen backstreet at night: a grey
+ * block with frosted windows, a violet outline being built inside, LATE 2025 report band, former ASML engineers →
+ * zDive(window) → S57 the prototype lab: it makes the light ✓, the chip tray stays empty, the split-flap board slips
+ * 2028 → later → whip(left) → S58 a long queue in front of a few factories in Europe, her line with a ticket.
+ * "Pretty" (P15) starts at 544.48 s; the audio pause 544.01–544.48 holds the cut.
+ */
+export const P14 = {
+  start: 30373,
+  S53: { offset: 30373, duration: 60, out: 30 },
+  S54: { offset: 30403, duration: 392, out: 30 },
+  S55: { offset: 30765, duration: 525, out: 30 },
+  S56: { offset: 31260, duration: 675, out: 30 },
+  S57: { offset: 31905, duration: 515, out: 30 },
+  S58: { offset: 32390, duration: 264 },
+  total: 2281,
+} as const;
+
+/** Part 14 word onsets (global frames). */
+export const W14 = {
+  because: 30378,
+  whoever: 30395,
+  machines: 30461,
+  makes: 30492,
+  chips: 30541,
+  run: 30577,
+  ai: 30590,
+  aiEnd: 30622,
+  smartphones: 30650,
+  modern: 30710,
+  weapons: 30731,
+  weaponsEnd: 30761,
+  and: 30804,
+  most: 30816,
+  worlds: 30847,
+  advanced: 30884,
+  chips2: 30914,
+  come: 30940,
+  one: 30971,
+  company: 30989,
+  taiwan: 31036,
+  taiwanEnd: 31067,
+  tsmc: 31117,
+  tsmcEnd: 31158,
+  running: 31182,
+  fleets: 31194,
+  them: 31240,
+  themEnd: 31259,
+  so: 31301,
+  china: 31304,
+  build: 31368,
+  own: 31393,
+  ownEnd: 31416,
+  late: 31462,
+  y2025: 31472,
+  y2025End: 31534,
+  reported: 31582,
+  secret: 31628,
+  prototype: 31649,
+  shenzhen: 31705,
+  shenzhenEnd: 31742,
+  built: 31754,
+  partly: 31770,
+  former: 31818,
+  asml: 31840,
+  engineers: 31882,
+  engineersEnd: 31915,
+  light: 31998,
+  lightEnd: 32016,
+  but: 32042,
+  hasnt: 32064,
+  made: 32086,
+  chips3: 32102,
+  yet: 32122,
+  yetEnd: 32144,
+  target: 32180,
+  y2028: 32224,
+  y2028End: 32284,
+  many: 32314,
+  experts: 32324,
+  later: 32382,
+  laterEnd: 32412,
+  /** viewer (the lead) */
+  herSo: 32450,
+  herWhole: 32470,
+  herWorlds: 32492,
+  herWaiting: 32519,
+  herFew: 32556,
+  herFactories: 32573,
+  herEurope: 32620,
+  herEnd: 32640,
+  partEnd: 32654,
+} as const;

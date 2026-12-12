@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, W5, P6, W6, P7, P8, P9, P10, P11, P12, P13 } from "./cues";
+import { P1, P2, P3, P4, P5, W5, P6, W6, P7, P8, P9, P10, P11, P12, P13, P14 } from "./cues";
 import { S01InsideYourPhone } from "./scenes/S01-InsideYourPhone";
 import { S02TwentyBillionSwitches, S02_RBC_PATH } from "./scenes/S02-TwentyBillionSwitches";
 import { S03OneKindOfMachine, S03_PORT_PATH } from "./scenes/S03-OneKindOfMachine";
@@ -74,6 +74,13 @@ import { S50SixMonths, S50_BOOK_PATH } from "./scenes/S50-SixMonths";
 import { S51FoughtOver, S51_BOARD_PATH } from "./scenes/S51-FoughtOver";
 import { S52NotOne } from "./scenes/S52-NotOne";
 import { Part13Sound } from "./sound/Part13Sound";
+import { S53WhoeverHasThem, S53_FOCUS } from "./scenes/S53-WhoeverHasThem";
+import { S54WhatTheyRun, S54_CHIP_PATH } from "./scenes/S54-WhatTheyRun";
+import { S55FleetsInTaiwan, S55_ISLAND_PATH } from "./scenes/S55-FleetsInTaiwan";
+import { S56ItsOwn } from "./scenes/S56-ItsOwn";
+import { S57NoChipsYet } from "./scenes/S57-NoChipsYet";
+import { S58WaitingOnEurope } from "./scenes/S58-WaitingOnEurope";
+import { Part14Sound } from "./sound/Part14Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -641,6 +648,63 @@ export const OnlyOnePart13: React.FC<{ timeline: Timeline | null }> = ({ timelin
         </Sequence>
         <Audio src={staticFile("only-one/voiceover.mp3")} />
         <Part13Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 14 (why it matters, Taiwan, China's own attempt): S53 (S52 plays on, push through the gate) → zDive → S54 (the
+ *  container X-ray hall: AI, smartphones, modern weapons) → matchMorph(the missile's chip → Taiwan) → S55 (the night
+ *  map: chips to the world, TSMC, the zoom into a fab fleet) → whip(left) → S56 (a Shenzhen backstreet: the outline
+ *  built behind frosted glass, the report band, former ASML engineers) → zDive(window) → S57 (the prototype lab: light
+ *  ✓, chips 0, the board slips 2028 → later) → whip(left) → S58 (the queue to a few factories in Europe, her line). */
+export const OnlyOnePart14Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S53-whoever-has-them",
+        durationInFrames: P14.S53.duration,
+        node: <S53WhoeverHasThem />,
+        out: { kind: "zDive", frames: P14.S53.out, props: { focusX: S53_FOCUS.x / 1920, focusY: S53_FOCUS.y / 1080, openX: 0.5, openY: 0.5, depth: 10, rim: "#BFF4FF" } },
+      },
+      {
+        id: "S54-what-they-run",
+        durationInFrames: P14.S54.duration,
+        node: <S54WhatTheyRun />,
+        out: { kind: "matchMorph", frames: P14.S54.out, props: { fromPath: S54_CHIP_PATH, toPath: S55_ISLAND_PATH, fromColor: "#E9D6FF", toColor: "#1E3A34", rim: "#B46BFF" } },
+      },
+      {
+        id: "S55-fleets-in-taiwan",
+        durationInFrames: P14.S55.duration,
+        node: <S55FleetsInTaiwan />,
+        out: { kind: "whip", frames: P14.S55.out, props: { direction: "left", slabColors: ["#FF4AD8", "#2A0E48", "#4AE8FF"] } },
+      },
+      {
+        id: "S56-its-own",
+        durationInFrames: P14.S56.duration,
+        node: <S56ItsOwn />,
+        out: { kind: "zDive", frames: P14.S56.out, props: { focusX: 0.5, focusY: 0.5, openX: 0.5, openY: 0.5, depth: 12, rim: "#C99BFF" } },
+      },
+      {
+        id: "S57-no-chips-yet",
+        durationInFrames: P14.S57.duration,
+        node: <S57NoChipsYet />,
+        out: { kind: "whip", frames: P14.S57.out, props: { direction: "left", slabColors: ["#EFE4D4", "#8E9CB0", "#C8C0B4"] } },
+      },
+      { id: "S58-waiting-on-europe", durationInFrames: P14.S58.duration, node: <S58WaitingOnEurope /> },
+    ]}
+  />
+);
+
+export const OnlyOnePart14: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P14.start} durationInFrames={P14.start + P14.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("only-one/voiceover-amp.wav")}>
+        <Sequence from={P14.start} durationInFrames={P14.total} name="part-14">
+          <OnlyOnePart14Scenes />
+        </Sequence>
+        <Audio src={staticFile("only-one/voiceover.mp3")} />
+        <Part14Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
