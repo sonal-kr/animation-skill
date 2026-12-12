@@ -5,8 +5,8 @@ import { CharacterSheet } from "./videos/warm-stars/sheet/CharacterSheet";
 import { WarmStarsThumbnail } from "./videos/warm-stars/thumbnail/Thumbnail";
 import { WarmStarsThumbnailV2 } from "./videos/warm-stars/thumbnail/ThumbnailV2";
 import { OnlyOneLookSheet, LOOK_SHEET_FRAMES } from "./videos/only-one/sheet/LookSheet";
-import { OnlyOnePart1, OnlyOnePart2, OnlyOnePart3, OnlyOnePart4, OnlyOnePart5, OnlyOnePart6, OnlyOnePart7, OnlyOnePart8, OnlyOnePart9 } from "./videos/only-one/Video";
-import { P1 as OO_P1, P2 as OO_P2, P3 as OO_P3, P4 as OO_P4, P5 as OO_P5, P6 as OO_P6, P7 as OO_P7, P8 as OO_P8, P9 as OO_P9 } from "./videos/only-one/cues";
+import { OnlyOnePart1, OnlyOnePart2, OnlyOnePart3, OnlyOnePart4, OnlyOnePart5, OnlyOnePart6, OnlyOnePart7, OnlyOnePart8, OnlyOnePart9, OnlyOnePart10 } from "./videos/only-one/Video";
+import { P1 as OO_P1, P2 as OO_P2, P3 as OO_P3, P4 as OO_P4, P5 as OO_P5, P6 as OO_P6, P7 as OO_P7, P8 as OO_P8, P9 as OO_P9, P10 as OO_P10 } from "./videos/only-one/cues";
 import { loadTimeline, type Timeline } from "./components/hybrid-kit";
 import { WarmStarsPart1, WarmStarsPart2, WarmStarsPart3, WarmStarsPart4, WarmStarsPart5, WarmStarsPart6, WarmStarsPart7, WarmStarsPart8, WarmStarsPart9, WarmStarsPart10, WarmStarsPart11, WarmStarsPart12, WarmStarsPart13, WarmStarsPart14, WarmStarsPart15, WarmStarsPart16, WarmStarsPart17, WarmStarsFull, WARM_STARS_TOTAL } from "./videos/warm-stars/Video";
 import { P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13, P14, P15, P16, P17 } from "./videos/warm-stars/cues";
@@ -143,6 +143,19 @@ export const RemotionRoot: React.FC = () => (
       calculateMetadata={async () => {
         const timeline = await loadTimeline("only-one/timestamps.json", { fps: 60 });
         return { durationInFrames: OO_P9.total, props: { timeline } };
+      }}
+    />
+    <Composition
+      id="OnlyOne-P10"
+      component={OnlyOnePart10}
+      fps={60}
+      width={1920}
+      height={1080}
+      durationInFrames={OO_P10.total}
+      defaultProps={{ timeline: null as Timeline | null }}
+      calculateMetadata={async () => {
+        const timeline = await loadTimeline("only-one/timestamps.json", { fps: 60 });
+        return { durationInFrames: OO_P10.total, props: { timeline } };
       }}
     />
     <Composition id="OnlyOne-LookSheet" component={OnlyOneLookSheet} fps={60} width={1920} height={1080} durationInFrames={LOOK_SHEET_FRAMES} />

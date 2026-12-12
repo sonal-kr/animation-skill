@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, W5, P6, W6, P7, P8, P9 } from "./cues";
+import { P1, P2, P3, P4, P5, W5, P6, W6, P7, P8, P9, P10 } from "./cues";
 import { S01InsideYourPhone } from "./scenes/S01-InsideYourPhone";
 import { S02TwentyBillionSwitches, S02_RBC_PATH } from "./scenes/S02-TwentyBillionSwitches";
 import { S03OneKindOfMachine, S03_PORT_PATH } from "./scenes/S03-OneKindOfMachine";
@@ -52,6 +52,12 @@ import { S32AThirdLost } from "./scenes/S32-AThirdLost";
 import { S33ElevenMirrors } from "./scenes/S33-ElevenMirrors";
 import { S34TheStencilIsAMirror } from "./scenes/S34-TheStencilIsAMirror";
 import { Part9Sound } from "./sound/Part9Sound";
+import { S35InPerfectSync } from "./scenes/S35-InPerfectSync";
+import { S36AHandfulOfAtoms } from "./scenes/S36-AHandfulOfAtoms";
+import { S37TwoHundredAnHour } from "./scenes/S37-TwoHundredAnHour";
+import { S38HarderThanAFighterJet } from "./scenes/S38-HarderThanAFighterJet";
+import { S39ItsOwnFloor } from "./scenes/S39-ItsOwnFloor";
+import { Part10Sound } from "./sound/Part10Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -427,6 +433,58 @@ export const OnlyOnePart9: React.FC<{ timeline: Timeline | null }> = ({ timeline
         </Sequence>
         <Audio src={staticFile("only-one/voiceover.mp3")} />
         <Part9Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 10 (precision): S35 (S34 continues: the target moves; stencil and wafer race in opposite directions under
+ *  the fixed slit, in perfect sync) → zDive(the wafer) → S36 (one die from above: layer after layer lands on the last,
+ *  ≈ 2 nm, 8 atoms) → whip(left) → S37 (a time-lapse hour: 200 wafers; one wafer, hundreds of chips) → zDive(the
+ *  wafer) → S38 (the stage: harder than a fighter jet, stop dead, again and again, a coin on its edge never wobbles)
+ *  → whip(down: the camera rises) → S39 (its own floor, isolated; a passing truck shakes the building, not the
+ *  machine; her line: why can't anyone else build one?). */
+export const OnlyOnePart10Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S35-in-perfect-sync",
+        durationInFrames: P10.S35.duration,
+        node: <S35InPerfectSync />,
+        out: { kind: "zDive", frames: P10.S35.out, props: { focusX: 0.81, focusY: 0.65, openX: 0.5, openY: 0.5, depth: 9, rim: "#5BE0FF" } },
+      },
+      {
+        id: "S36-a-handful-of-atoms",
+        durationInFrames: P10.S36.duration,
+        node: <S36AHandfulOfAtoms />,
+        out: { kind: "whip", frames: P10.S36.out, props: { direction: "left", slabColors: ["#5BE0FF", "#B46BFF", "#14161F"] } },
+      },
+      {
+        id: "S37-two-hundred-an-hour",
+        durationInFrames: P10.S37.duration,
+        node: <S37TwoHundredAnHour />,
+        out: { kind: "zDive", frames: P10.S37.out, props: { focusX: 0.5, focusY: 0.48, openX: 0.38, openY: 0.58, depth: 9, rim: "#B46BFF" } },
+      },
+      {
+        id: "S38-harder-than-a-fighter-jet",
+        durationInFrames: P10.S38.duration,
+        node: <S38HarderThanAFighterJet />,
+        out: { kind: "whip", frames: P10.S38.out, props: { direction: "down", slabColors: ["#5BE0FF", "#FFC24A", "#14161F"] } },
+      },
+      { id: "S39-its-own-floor", durationInFrames: P10.S39.duration, node: <S39ItsOwnFloor /> },
+    ]}
+  />
+);
+
+export const OnlyOnePart10: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P10.start} durationInFrames={P10.start + P10.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("only-one/voiceover-amp.wav")}>
+        <Sequence from={P10.start} durationInFrames={P10.total} name="part-10">
+          <OnlyOnePart10Scenes />
+        </Sequence>
+        <Audio src={staticFile("only-one/voiceover.mp3")} />
+        <Part10Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
