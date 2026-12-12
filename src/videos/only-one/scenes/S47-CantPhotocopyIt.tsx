@@ -42,7 +42,7 @@ export const S47CantPhotocopyIt: React.FC = () => {
 
   // ── lid, start, scans ──
   const close = springAt(frame, fps, "HEAVY_SLAM", L(W12.copy) - 8);
-  const lidDeg = 90 - 60 * close;
+  const lidDeg = 90 - 52 * close;
   const start = interpolate(frame, [L(W12.copy) + 10, L(W12.copy) + 16, L(W12.copy) + 50], [0, 1, 0.2], clamp);
   const sweep = (f0: number, f1: number) => {
     const k = interpolate(frame, [f0, f1], [0, 1], clamp);
@@ -125,7 +125,7 @@ export const S47CantPhotocopyIt: React.FC = () => {
             <CopierBody scan={scan.on} scanX={scan.x} shake={shake} display={display} beacon={beacon} start={start} />
             <CopierLid deg={lidDeg} leak={scan.on} shake={shake} />
             <g transform={`translate(${shake * 3} ${-Math.abs(shake) * 2})`}>
-              <EuvMachine x={985} y={560} s={0.11} t={t} pipes={false} id="s47m" keyLight="#DFFFF0" ambient="#7FC8C0" />
+              <EuvMachine x={948} y={562} s={0.15} t={t} pipes={false} id="s47m" keyLight="#DFFFF0" ambient="#7FC8C0" />
             </g>
             {/* the pile on the output tray */}
             {Array.from({ length: Math.min(22, Math.max(0, Math.round((copies - 2) / 14))) }, (_, i) => (

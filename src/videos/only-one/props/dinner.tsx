@@ -108,8 +108,8 @@ export const DiningRoom: React.FC<{ t: number; city: number }> = ({ t, city }) =
           const fl = 0.85 + 0.15 * Math.sin(t * 0.3 + z);
           return (
             <g key={`${sd}${z}`}>
-              <circle cx={p.x} cy={p.y} r={180 * p.s} fill={rgba("#FFB45A", 0.16 * fl)} />
-              <circle cx={p.x} cy={p.y} r={60 * p.s} fill={rgba("#FFD890", 0.35 * fl)} />
+              <circle cx={p.x} cy={p.y} r={180 * p.s} fill={rgba("#FFB45A", 0.16 * fl)} style={{ filter: "blur(18px)" }} />
+              <circle cx={p.x} cy={p.y} r={60 * p.s} fill={rgba("#FFD890", 0.35 * fl)} style={{ filter: "blur(6px)" }} />
               <rect x={p.x - 9 * p.s} y={p.y - 20 * p.s} width={18 * p.s} height={40 * p.s} rx={6 * p.s} fill="#FFE8B8" />
             </g>
           );
@@ -301,11 +301,11 @@ export const RECEIPT_LINES: { a: string; b: string }[] = [
   { a: "TOTAL", b: "€ BILLIONS" },
 ];
 export const Receipt: React.FC<{ len: number; total: number; paid: number }> = ({ len, total, paid }) => {
-  const zTop = FOLDER.z0 + 30, W = 58;
+  const zTop = FOLDER.z0 + 30, W = 70;
   const zEnd = Math.max(TABLE.z0, zTop - len);
   const drop = Math.max(0, len - (zTop - TABLE.z0)); // hangs over the front edge
   const a = P(-W, 6, zTop), b = P(W, 6, zTop), c = P(W, 6, zEnd), d = P(-W, 6, zEnd);
-  const lines = RECEIPT_LINES.map((l, i) => ({ ...l, z: zTop - 50 - i * 46 }));
+  const lines = RECEIPT_LINES.map((l, i) => ({ ...l, z: zTop - 50 - i * 44 - (i === RECEIPT_LINES.length - 1 ? 14 : 0) }));
   return (
     <g>
       <polygon points={pts([a, b, c, d])} fill="#FBF8EE" />
@@ -318,18 +318,27 @@ export const Receipt: React.FC<{ len: number; total: number; paid: number }> = (
         return (
           <g key={i} transform={`translate(${p.x} ${p.y}) scale(${p.s} ${p.s * p.k * 1.25})`}>
             {isTotal ? <line x1={-W + 6} y1={-30} x2={W - 6} y2={-30} stroke="#8A7A60" strokeWidth={2} strokeDasharray="4 4" /> : null}
-            <text x={-W + 6} y={0} fontFamily={FONT} fontWeight={isTotal ? 900 : 700} fontSize={isTotal ? 15 : 12} fill="#3A2E24">{l.a}</text>
-            <text x={W - 6} y={0} textAnchor="end" fontFamily={FONT} fontWeight={900} fontSize={isTotal ? 15 : 12} fill={isTotal ? mix("#3A2E24", "#C0302A", total) : "#3A2E24"}>{l.b}</text>
+            {isTotal ? (
+              <>
+                <text x={0} y={-10} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={11} letterSpacing={3} fill="#3A2E24">{l.a}</text>
+                <text x={0} y={10} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={17} fill={mix("#3A2E24", "#C0302A", total)}>{l.b}</text>
+              </>
+            ) : (
+              <>
+                <text x={-W + 6} y={0} fontFamily={FONT} fontWeight={700} fontSize={11} fill="#3A2E24">{l.a}</text>
+                <text x={W - 6} y={0} textAnchor="end" fontFamily={FONT} fontWeight={900} fontSize={11} fill="#3A2E24">{l.b}</text>
+              </>
+            )}
           </g>
         );
       })}
       {paid > 0.01
         ? (() => {
-            const p = P(0, 6, zTop - 170);
+            const p = P(28, 6, zTop - 330);
             const s = p.s * (1 + 0.6 * Math.max(0, 1 - paid)) ;
             return (
-              <g transform={`translate(${p.x} ${p.y}) rotate(-12) scale(${s} ${s * p.k * 1.25})`} opacity={Math.min(1, paid * 1.5)}>
-                <rect x={-50} y={-22} width={100} height={40} rx={8} fill="none" stroke="#C0302A" strokeWidth={5} />
+              <g transform={`translate(${p.x} ${p.y}) rotate(-14) scale(${s * 1.15} ${s * p.k * 1.4})`} opacity={Math.min(1, paid * 1.5)}>
+                <rect x={-50} y={-22} width={100} height={40} rx={8} fill="rgba(255,240,236,0.7)" stroke="#C0302A" strokeWidth={5} />
                 <text x={0} y={10} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={28} letterSpacing={3} fill="#C0302A">PAID</text>
               </g>
             );

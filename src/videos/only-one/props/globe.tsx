@@ -112,7 +112,9 @@ export const WorldGlobe: React.FC<{
   lightDir?: { x: number; y: number };
   rim?: string;
   grid?: number;
-}> = ({ id, cx, cy, r, lon0, lat0 = 28, ocean = "#1E6A9A", land = "#E9D6A6", lightDir = { x: -0.55, y: -0.5 }, rim = "#B46BFF", grid = 0.22 }) => {
+  /** varnish highlight strength (0 for a planet in space) */
+  gloss?: number;
+}> = ({ id, cx, cy, r, lon0, lat0 = 28, ocean = "#1E6A9A", land = "#E9D6A6", lightDir = { x: -0.55, y: -0.5 }, rim = "#B46BFF", grid = 0.22, gloss = 0.22 }) => {
   const lx = 0.5 + lightDir.x * 0.32, ly = 0.5 + lightDir.y * 0.32;
   const merid = Array.from({ length: 12 }, (_, i) => i * 30 - 180);
   const paral = [-60, -30, 0, 30, 60];
@@ -155,7 +157,7 @@ export const WorldGlobe: React.FC<{
         {/* lamp shading + terminator */}
         <circle r={r} fill={`url(#gs-${id})`} />
         {/* glossy varnish highlight */}
-        <ellipse cx={(lx - 0.5) * 2 * r * 0.75} cy={(ly - 0.5) * 2 * r * 0.75} rx={r * 0.3} ry={r * 0.18} fill="#FFFFFF" opacity={0.22} transform={`rotate(-35 ${(lx - 0.5) * 2 * r * 0.75} ${(ly - 0.5) * 2 * r * 0.75})`} />
+        <ellipse cx={(lx - 0.5) * 2 * r * 0.75} cy={(ly - 0.5) * 2 * r * 0.75} rx={r * 0.3} ry={r * 0.18} fill="#FFFFFF" opacity={gloss} transform={`rotate(-35 ${(lx - 0.5) * 2 * r * 0.75} ${(ly - 0.5) * 2 * r * 0.75})`} />
       </g>
       {/* rim light */}
       <circle r={r - r * 0.012} fill="none" stroke={rim} strokeOpacity={0.55} strokeWidth={r * 0.024} strokeDasharray={`${r * 2.2} ${r * 10}`} transform="rotate(10)" />

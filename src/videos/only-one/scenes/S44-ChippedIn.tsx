@@ -111,8 +111,8 @@ export const S44ChippedIn: React.FC = () => {
             <Plate X={SEATS.samsung.X} Z={SEATS.samsung.Z} jig={jig * 0.4} />
             <Plate X={SEATS.intel.X} Z={SEATS.intel.Z} jig={jig * 0.6} />
             <Plate X={SEATS.tsmc.X} Z={SEATS.tsmc.Z} jig={jig * 0.6} />
-            <Candle X={-250} Z={1020} t={t} seed={4} gust={jig} />
-            <Candle X={250} Z={1020} t={t} seed={5} gust={jig} />
+            <Candle X={-200} Z={1620} t={t} seed={4} gust={jig * 0.6} />
+            <Candle X={200} Z={1620} t={t} seed={5} gust={jig * 0.6} />
             <PlaceCard X={SEATS.samsung.X} Z={SEATS.samsung.Z - 120} name="SAMSUNG" hi={stacks[1].hi} color={GUESTS[1].color} />
             <PlaceCard X={SEATS.intel.X + 60} Z={SEATS.intel.Z - 90} name="INTEL" hi={stacks[0].hi} color={GUESTS[0].color} />
             <PlaceCard X={SEATS.tsmc.X - 60} Z={SEATS.tsmc.Z - 90} name="TSMC" hi={stacks[2].hi} color={GUESTS[2].color} />

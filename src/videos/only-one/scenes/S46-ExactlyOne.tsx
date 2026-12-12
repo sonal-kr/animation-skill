@@ -64,7 +64,7 @@ export const S46ExactlyOne: React.FC = () => {
             {/* atmosphere */}
             <circle cx={G.x} cy={G.y} r={G.r + 22} fill="none" stroke="#5BE0FF" strokeWidth={26} opacity={0.12} style={{ filter: "blur(10px)" }} />
             <circle cx={G.x} cy={G.y} r={G.r + 6} fill="none" stroke="#7FD8FF" strokeWidth={4} opacity={0.35} />
-            <WorldGlobe id="s46" cx={G.x} cy={G.y} r={G.r} lon0={lon0} lat0={G.lat0} ocean="#0B1A3E" land="#1E2A50" lightDir={{ x: -0.6, y: -0.5 }} rim="#5BE0FF" grid={0.07} />
+            <WorldGlobe id="s46" cx={G.x} cy={G.y} r={G.r} lon0={lon0} lat0={G.lat0} ocean="#0B1A3E" land="#1E2A50" lightDir={{ x: -0.6, y: -0.5 }} rim="#2A6A8A" grid={0.07} gloss={0} />
             <SupplierLights cx={G.x} cy={G.y} r={G.r} lon0={lon0} lat0={G.lat0} hub={PLACES.veldhoven} on={on} dim={dim} arcs={arcs} flow={t} />
             <GlobePin cx={G.x} cy={G.y} r={G.r} lon0={lon0} lat0={G.lat0} at={PLACES.veldhoven} size={0.8} drop={1} glow={1 - 0.6 * dim} squash={0} />
             {/* hard parts: red flares, with their lines into the pin */}

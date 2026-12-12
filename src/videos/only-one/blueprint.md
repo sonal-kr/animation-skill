@@ -461,3 +461,41 @@ calendar riffles back to 2012; music ends on a held A sus2/E.
   face → framed past her; pills moved clear of the calendar.
 - Pass 2: the coin heap grew bigger than the camp → smaller heap; the US sign sat under its lantern → moved left;
   summit machine 0.14 → 0.16. P10 → P11 seam frame matches exactly.
+
+## Part 12 · 429.48–469.31 s (global 25769–28159) · comp `OnlyOne-P12`
+
+Why only one, continued: money, then the supplier web, then why it can't be copied. S43 → matchMorph(the calendar's
+frame → the bill folder) → S44 → whip(right) → S45 → matchMorph(the parts' cloud → the globe) → S46 → whip(right) →
+S47. Colour script: her violet-and-lamp apartment (2012) → a candle-lit burgundy dining room, gold coins, a violet
+hologram → a graphite studio under one cool spotlight → the night side of the Earth (warm supplier lights, violet
+arcs, red ONLY ONE flares) → a teal fluorescent copy room that ends on amber. Narrator only; she appears in S43.
+
+| Scene | Frames | Words | Environment / metaphor | Camera | Lead |
+|---|---|---|---|---|---|
+| S43 Back to 2012 | 25769–25995 | And the bill was so big that in 2012, | S42 plays on past its end; the "1997 → 2019" pill drops, she turns to the YEAR calendar, the tiles riffle back from 2019 and land on 2012 with the word (flash, jolt) | 1.12 → 1.45 → 2.5 on the calendar | behind her desk, turns to the calendar (no line) |
+| S44 Chipped In | 25965–26600 | ASML's own customers chipped in. Intel, Samsung, and TSMC put in billions of euros just to make sure the machine would exist. | the bill, literally: a private dining room, a long walnut table from the host's seat (ASML place card), the leather bill folder on a silver tray; the receipt unrolls toward us and drops off the table (light source · mirrors · vacuum · stages · R&D · TOTAL € BILLIONS); place cards INTEL · SAMSUNG · TSMC light on their names and each slides a stack of euro coins onto the tray (Intel's tallest); "billions": coins rain, PAID stamp; "would exist": the pile turns into a violet hologram of the machine rising over the tray, solid on "exist" | 2.7 on the folder → 1.0 table wide → 1.32 on the tray → 1.62 tilt up to the machine | — |
+| S45 Not Alone | 26570–27128 | Here's the real secret. ASML doesn't build this machine alone. It assembles parts from about 5,000 suppliers. | a dark graphite studio, the machine on a round stage; a spotlight clicks on for "the real secret"; the plain-text ASML band glows; on "alone" the machine comes apart along its parting lines (each module is the real machine drawing, clipped), tags cascade (flags only where well known: optics DE, light source US, frame NL); every module sheds small parts that settle into one round cloud, counter → ≈ 5,000 suppliers | 1.3 → 1.4 creep → 0.9 burst → 1.0 | — |
+| S46 Exactly One | 27098–27435 | And for the hardest parts, there is exactly one company in the world that can make them. | the cloud becomes the night side of the Earth in space: ~1,800 supplier lights on real land, violet supply arcs into one pin at Veldhoven; "hardest parts": every light greys; red flares one per word, mirrors (Oberkochen) · laser (Ditzingen) · light source (San Diego), each tagged ONLY ONE, three unnamed red points, "exactly one company in the world" | 1.0 → 1.14 slow push | — |
+| S47 Can't Photocopy It | 27405–28159 | So to copy it, you wouldn't copy one machine. You'd have to copy Zeiss and Trumpf and hundreds of tiny specialist companies and 40 years of mistakes nobody wrote down, | a night copy room, a floor copier with a scale model of the machine on its glass; lid props on the model, START, COPY ×1 · 1 MACHINE struck out; the copies come out as factories: ZEISS (Oberkochen) and TRUMPF (Ditzingen) held up to us; overdrive, sheets of small workshops (valves, sensors, ceramics…) fill the room, COPIES counting; dead stop: 40 YEARS OF MISTAKES, a sheet rises with that header and a blank page, ORIGINAL NOT FOUND in amber, blank sheets flutter | 1.3 on the platen → 1.0 → 0.94 overdrive → 1.08 on the blank sheet | — |
+
+### Critique rounds (rejected options)
+- S43: *cut straight to money* → Part 11 handed over a calendar on 2019; riffling it back to 2012 is the seamless
+  move and dates the deal before any money appears.
+- S44: *three buildings feeding a piggy bank* (shot list) → a bank reads as saving, not paying a bill; the narration's
+  "bill" and "chipped in" are a restaurant bill split by the guests, so a dinner table makes both words literal. Place
+  cards carry the plain-text names (no logos, no people needed). *A poker table* → reads as competing, not
+  cooperating. The coins turning into the machine pays "just to make sure the machine would exist". No per-company
+  euro figures on screen (the equity/R&D split is easy to misstate); stack heights only (Intel's largest).
+- S45: *a world map from the start* → the "secret" needs a reveal: one machine under a spotlight that turns out to be
+  many parts. Splitting the real machine drawing along clip lines (instead of new art) keeps it recognisably the same
+  machine. Country flags only where the supplier is well known; the rest are honest generic part names.
+- S46: *the desk globe again* → used in S04/S42; the night Earth in space gives "in the world" its scale, and lights on
+  land read instantly as places. Named flares reuse the film's own places (Zeiss, Trumpf, Cymer towns).
+- S47: *a stack of crumpled failure notes* (shot list) → "mistakes nobody wrote down" is sharper as a copy that comes
+  out blank (header, no content) and a copier that cannot find its original; the copies of the machine coming out as
+  factories makes "you'd have to copy Zeiss and Trumpf…" literal.
+
+### Hand-off to Part 13
+Part 13 (469.31 s, "Even delivering it is an operation.") opens on S47's last frame: the copy room at 1.08 on
+(960, 520), the copier blinking amber (ORIGINAL NOT FOUND), the blank MISTAKES sheet held at centre, blank sheets
+fluttering, sheets on the floor; music holds an unresolved B♭ add♯11.

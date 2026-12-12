@@ -55,7 +55,7 @@ export const S45NotAlone: React.FC = () => {
   // ── 5,000 suppliers: the spray of parts settles into a round cloud ──
   const SPRAY = L(W12.assembles) - 4;
   const count = interpolate(frame, [L(W12.about), L(W12.suppliers) + 4], [0, 5000], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 2) });
-  const ghost = interpolate(frame, [L(W12.n5000), L(W12.suppliersEnd) - 4], [1, 0.12], clamp);
+  const ghost = interpolate(frame, [L(W12.n5000), L(W12.suppliersEnd) - 4], [1, 0.04], clamp);
   const tagsOut = interpolate(frame, [L(W12.parts) - 6, L(W12.parts) + 10], [1, 0], clamp);
   const rim = interpolate(frame, [L(W12.suppliers) + 6, P12.S45.duration - 30], [0, 1], clamp);
 

@@ -14,13 +14,13 @@ export type Module = { id: string; x0: number; x1: number; y0: number; y1: numbe
 
 /** offsets are screen px at full burst; tag = where the tag sits relative to the module centre (screen px) */
 export const MODULES: Module[] = [
-  { id: "src", x0: -40, x1: 362, y0: -700, y1: -40, off: { x: -300, y: -30 }, label: "light source", flag: "US", tag: { x: -40, y: -250 } },
-  { id: "top", x0: 362, x1: 1240, y0: -700, y1: -540, off: { x: 20, y: -220 }, label: "frame", flag: "NL", tag: { x: 0, y: -100 } },
+  { id: "src", x0: -10, x1: 362, y0: -480, y1: -40, off: { x: -300, y: -30 }, label: "light source", flag: "US", tag: { x: -40, y: -250 } },
+  { id: "top", x0: 362, x1: 1240, y0: -660, y1: -540, off: { x: 20, y: -220 }, label: "frame", flag: "NL", tag: { x: 0, y: -100 } },
   { id: "win", x0: 362, x1: 1240, y0: -540, y1: -272, off: { x: 0, y: -70 }, label: "optics", flag: "DE", tag: { x: 430, y: -40 } },
   { id: "lowL", x0: 362, x1: 870, y0: -272, y1: -40, off: { x: -130, y: 95 }, label: "vacuum", flag: null, tag: { x: -150, y: 120 } },
   { id: "lowR", x0: 870, x1: 1240, y0: -272, y1: -40, off: { x: 110, y: 95 }, label: "electronics", flag: null, tag: { x: 60, y: 140 } },
-  { id: "whT", x0: 1240, x1: 1540, y0: -700, y1: -280, off: { x: 310, y: -130 }, label: "wafer stage", flag: null, tag: { x: 40, y: -230 } },
-  { id: "whB", x0: 1240, x1: 1540, y0: -280, y1: -40, off: { x: 330, y: 60 }, label: "robotics", flag: null, tag: { x: 150, y: 150 } },
+  { id: "whT", x0: 1240, x1: 1500, y0: -670, y1: -280, off: { x: 310, y: -130 }, label: "wafer stage", flag: null, tag: { x: 40, y: -230 } },
+  { id: "whB", x0: 1240, x1: 1500, y0: -280, y1: -40, off: { x: 330, y: 60 }, label: "robotics", flag: null, tag: { x: 150, y: 150 } },
   { id: "plinth", x0: -40, x1: 1540, y0: -40, y1: 12, off: { x: 0, y: 175 }, label: "isolation", flag: null, tag: { x: -420, y: 70 } },
 ];
 
@@ -38,8 +38,6 @@ export const ExplodedMachine: React.FC<{ x: number; y: number; s: number; burst:
           <g clipPath={`url(#xm-${m.id})`}>
             <EuvMachine x={x} y={y} s={s} t={t} glow={glow} pipes={false} id={`xm${m.id}`} keyLight="#E6ECFF" ambient="#7A86C8" logo={logo} />
           </g>
-          {/* a thin bright parting edge once it separates */}
-          {burst > 0.05 ? <rect x={x + m.x0 * s} y={y + m.y0 * s} width={(m.x1 - m.x0) * s} height={(m.y1 - m.y0) * s} fill="none" stroke="#9FD8FF" strokeOpacity={0.35 * Math.min(1, burst)} strokeWidth={2} rx={6} /> : null}
         </g>
       );
     })}
