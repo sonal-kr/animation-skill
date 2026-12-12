@@ -499,3 +499,12 @@ arcs, red ONLY ONE flares) → a teal fluorescent copy room that ends on amber. 
 Part 13 (469.31 s, "Even delivering it is an operation.") opens on S47's last frame: the copy room at 1.08 on
 (960, 520), the copier blinking amber (ORIGINAL NOT FOUND), the blank MISTAKES sheet held at centre, blank sheets
 fluttering, sheets on the floor; music holds an unresolved B♭ add♯11.
+
+### Stills pass 1 → fixes
+- S44: two near candles stood under the INTEL/TSMC cards (read as card stands) → moved behind the tray; receipt
+  TOTAL and € BILLIONS overlapped → own centred lines; PAID now stamps beside the total; sconce glows softened.
+- S45: clip boxes left empty outline rectangles → tight module regions, no outlines; the ghosted modules now fade
+  almost out under the cloud.
+- S46: the desk globe's varnish highlight looked wrong on a planet in space → `gloss` prop (0), dimmer rim.
+- S47: the scale model was a speck on the glass → 0.15, lid propped higher.
+Draft 1: coldframe run 48948954848 (OnlyOne-P12-draft1.mp4).
