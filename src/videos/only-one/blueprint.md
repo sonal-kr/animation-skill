@@ -366,3 +366,53 @@ and the mask stage above, both starting to race.
   too small to see in the wide shot → a warm halo per mirror for "Most of it is lost"; the 2 % pill ran off frame.
 - S34: the close-up was pale and small → darker silicon dies, bright cyan pads, solid violet print, crane to 4.2×.
 Draft 1 run 48938170226 (out/cloud/OnlyOne-P9-draft1.mp4).
+
+## Part 10 · 354.08–396.03 s (global 21245–23762) · comp `OnlyOne-P10`
+
+Precision coda of chapter three. S35 → zDive(the wafer) → S36 → whip(left) → S37 → zDive(the hero wafer) → S38 →
+whip(down: the camera rises) → S39. Colour script (plan: "Precision: graphite, cyan measurement HUD, amber
+warnings"): S34's violet reticle stage → graphite die + cyan HUD → graphite wafer hall → graphite stage hall with a
+dusk-sky split → the white clean room in section at dusk, amber ground waves. Her one line closes the part.
+
+| Scene | Frames | Words | Environment / metaphor | Camera | Lead |
+|---|---|---|---|---|---|
+| S35 In Perfect Sync | 21245–21640 | And the target isn't sitting still. The stencil and the wafer race back and forth in perfect sync, | S34's last frame redrawn exactly (same world, same die, ✕ "off target"); the ✕ and the bad print wash away; the mask plate and the wafer stage shuttle in opposite directions under the fixed slit (the beams never move), speed streaks; yellow/cyan outlines name them; SCAN SYNC scope: two traces snap into one, LOCKED ✓ | crane back up 4.2 → 0.52 (S34's wide view, wafer anchored on screen) → zDive | — |
+| S36 A Handful of Atoms | 21610–21990 | every layer landing on the last within a couple of nanometers. That's just a handful of atoms. | one die from above; S34's dashed target again, the violet lines now snap inside it (✓ on target, the callback to ✕); 4 more layers land from alternate sides (LAYER 2…6); caliper on one corner "≈ 2 nm"; atoms: the line's last column vs the layer below, 8 atoms counted across the gap, "2 nm ≈ 8 atoms" | flat, push 1 → 4.2 (corner) → 14 (dissolves into the atom view) → whip | — |
+| S37 Two Hundred an Hour | 21966–22350 | It does that for around 200 wafers every hour, each one holding hundreds of chips. | the machine's wafer handler: graphite hall, OUT slot glowing violet, a lit track to an output tower; a time-lapse hour (stopwatch), wafers out faster and faster into a stream, the stack grows, WAFERS 0 → 200; one more wafer stops at centre, lifts, turns face-on, the hall dims, ~500 dies light up from the centre, counted | slow push 1 → 1.05 → zDive into the wafer | — |
+| S38 Harder Than a Fighter Jet | 22320–22960 | To keep that up, parts of the machine accelerate harder than a fighter jet, then stop dead, again and again, without shaking anything by more than a few atoms. | the wafer stage on its granite bed (ruler, magnet track, red interferometer beam, start/stop marks); strokes: hard acceleration, cruise, a one-frame stop; split screen on "harder": a generic delta-wing jet in a 9 g pull-up over a dusk sky (its dial ≈ 9 g), the stage's dial swings past the jet mark; "stop dead": split closes, STOP stamp; strokes again and again; a coin stood on its edge rides the stage, the camera rides with it, the coin never wobbles; SHAKE card: a normal machine jagged, this stage flat, "< a few atoms" | 1.45 on the stage → 1.0 (whole bed) → split → 1.75 riding the stage → whip | — |
+| S39 Its Own Floor | 22936–23762 | And the whole thing sits on its own floor, isolated from the building, because a passing truck outside could ruin the print. / *Okay, but if it's just lasers, tin and mirrors, why can't anyone else build one?* | S22's white clean room at real scale, then the fab cut open: under the machine a separate block of floor, its own columns through the sub-fab, its own foundation, a gap all round (cyan, "its own floor"); a dusk street with a box truck, amber ground waves; the building (walls, floor, her) shakes, the machine and its block do not; SHAKE card building vs machine; "if it shook…" bubble: the lines doubled and smeared, ⚠ ruined print; back to her: lasers · tin · mirrors pills, then an amber "?" | 1.5 on the machine → 0.78 section → 0.9 pedestal → 0.42 wide with the street → push into the room 1.25 → 1.4 on her | in her suit beside the machine; watches it, startles with the quake, asks her line (speech gestures; camera does the moving) |
+
+### Critique rounds (rejected options)
+- S35: *cut to a new two-stage diagram* → Part 9 ended inside this exact world; pulling the same camera back is the
+  seamless move and the target "not sitting still" happens to the very die we just saw missed. *Both stages moving
+  the same way* → in a scanner they run in opposite directions (the image is inverted), and opposite motion reads
+  better as "in sync" with the scope. *A metronome for sync* → the scope traces merging into one line is more exact.
+- S36: *overlay shown as numbers only* → stacking real layers onto S34's pattern makes "landing on the last" visible
+  and pays off S34's ✕ with a ✓. The caliper corner sits clear of the later layers so the gap is readable. *A ruler
+  of atoms with no context* → atoms are drawn as the two materials meeting at their edges; 2 nm ≈ 8 silicon spacings.
+- S37: *a counter on a black card* → the wafers physically stack into a column (200 × the thickness), so "200 an
+  hour" has a size; the hero wafer turning face-on makes "hundreds of chips" countable (~500 dies on the wafer).
+- S38: *a drag race on a runway* → a jet's take-off acceleration is not what "harder than a fighter jet" means; the
+  comparison is g-force, so the jet pulls a 9 g turn (the human limit) and the stage's needle swings past that mark
+  (peak-hold so it stays readable). *A glass of water on the stage* → used in Part 4; a coin balanced on its edge is
+  new and is the classic test for "no vibration".
+- S39: *a seismograph only* → the section view shows *why* (a separate floor, a gap) and *what* (the building shakes,
+  the machine does not) in one picture; the truck stays on its own street (never drives into the building). Her line
+  ends on lasers · tin · mirrors (the three things the film has shown) and a "?", the hand-off to "WHY ONLY ONE".
+
+### Hand-off to Part 11
+Part 11 (396.03 s, "Plenty tried.") opens on S39's last frame: the clean room at 1.4× on (1480, 790), the lead in her
+suit at (1600, 1000) facing left beside the machine, three pills (lasers · tin · mirrors) top-centre and an amber "?"
+top-right; music ends on an unresolved Gsus4. Natural next move: the "?" becomes the chapter card WHY ONLY ONE and
+the history (Japan, mid-1980s) in warm archival tones.
+
+### Stills pass 1 → fixes
+- S36: the caliper corner sat under the pink top metal → moved to a clear corner, bolder hairlines; atom view got
+  edge labels (the line's edge / the layer below).
+- S37: the WAFERS counter showed through the face-on wafer → it now fades out completely.
+- S38: the stage's needle only spiked for a few frames → decaying peak-hold, so it visibly passes the jet mark; the
+  coin read as a gold rod → drawn face-on, standing on its edge.
+- S38 (pass 2): the live needle still sat under the jet mark mid-stroke → a "peak" marker holds the stroke's 15 g.
+- S39: ceiling tiles spilled outside the cut building and the sub-fab floor poked out under the street → the room is
+  clipped to the building, the outside is masked; the floor outline lingered into her line → fades after "print";
+  the "if it shook" bubble covered her → moved over the sub-fab, the SHAKE card gives way to it.

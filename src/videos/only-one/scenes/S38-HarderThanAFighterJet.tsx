@@ -49,7 +49,7 @@ function stageAt(f: number, list: Stroke[]) {
     if (f <= st.e) {
       const u = (f - st.s) / (st.e - st.s);
       const sp = strokeSpeed(u, A, B);
-      const g = u < A ? 15 : u > 1 - B ? 20 : 0.6;
+      const g = u < A ? 15 : u > 1 - B ? 15 : 0.6;
       return { x: from + (to - from) * strokePos(u, A, B), v: sp * st.dir, g, moving: true };
     }
     x = to;
@@ -130,7 +130,12 @@ export const S38HarderThanAFighterJet: React.FC = () => {
   const list = strokes(L);
   const st = stageAt(frame, list);
   let g3 = 0;
-  for (let k = 0; k < 30; k++) g3 = Math.max(g3, stageAt(frame - k, list).g * Math.exp(-k / 14));
+  let peak = 0;
+  for (let k = 0; k < 90; k++) {
+    const gk = stageAt(frame - k, list).g;
+    if (k < 30) g3 = Math.max(g3, gk * Math.exp(-k / 14));
+    peak = Math.max(peak, gk);
+  }
 
   // ── split screen: the jet above, the stage below ──
   const split = springAt(frame, fps, "TACTILE_WEIGHT", L(W10.harder) - 22) - springAt(frame, fps, "TACTILE_WEIGHT", L(W10.jetEnd) + 8);
@@ -210,7 +215,7 @@ export const S38HarderThanAFighterJet: React.FC = () => {
         {sp > 0.02 ? <div style={{ position: "absolute", left: 0, top: 540 * sp - 3, width: 1920, height: 6, background: CYAN, boxShadow: `0 0 18px ${CYAN}`, opacity: sp }} /> : null}
       </DepthLayer>
       <DepthLayer depth="foreground">
-        <GMeter x={1690} y={sp > 0.5 ? 960 : 960} r={120} g={g3} label="STAGE" color={CYAN} p={dialP * (1 - 0.8 * track)} />
+        <GMeter x={1690} y={sp > 0.5 ? 960 : 960} r={120} g={g3} peak={peak} label="STAGE" color={CYAN} p={dialP * (1 - 0.8 * track)} />
         <Pill frame={frame} fps={fps} at={L(W10.parts) - 4} out={L(W10.accelerate) - 4} x={760} y={430} color="#BFF4FF" bg="rgba(6,20,34,0.88)" size={46}>
           the stage · it carries the wafer
         </Pill>

@@ -117,7 +117,7 @@ export const ScopeCard: React.FC<{
 };
 
 /** a 0–20 g dial (semicircle), needle at `g`, an amber mark at the fighter jet's ≈ 9 g */
-export const GMeter: React.FC<{ x: number; y: number; r: number; g: number; label: string; color: string; p: number; mark?: boolean; readout?: string }> = ({ x, y, r, g, label, color, p, mark = true, readout }) => {
+export const GMeter: React.FC<{ x: number; y: number; r: number; g: number; label: string; color: string; p: number; mark?: boolean; readout?: string; peak?: number }> = ({ x, y, r, g, label, color, p, mark = true, readout, peak = 0 }) => {
   if (p <= 0.01) return null;
   const ang = (v: number) => Math.PI - (Math.PI * Math.max(0, Math.min(21, v))) / 20;
   const pt = (v: number, rr: number) => ({ x: Math.cos(ang(v)) * rr, y: -Math.sin(ang(v)) * rr });
@@ -146,6 +146,15 @@ export const GMeter: React.FC<{ x: number; y: number; r: number; g: number; labe
             <g>
               <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={AMBER} strokeWidth={6} strokeLinecap="round" />
               <text x={q.x} y={q.y} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={20} fill={AMBER}>jet</text>
+            </g>
+          );
+        })() : null}
+        {peak > 0.5 ? (() => {
+          const a = pt(peak, r + 6), b = pt(peak, r - 26), q = pt(peak, r + 30);
+          return (
+            <g>
+              <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeWidth={7} strokeLinecap="round" />
+              <text x={q.x} y={q.y} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={20} fill={color}>peak</text>
             </g>
           );
         })() : null}

@@ -190,6 +190,7 @@ export const S39ItsOwnFloor: React.FC = () => {
               {[WALL_L - 2, WALL_R - 2].map((x, k) => <rect key={k} x={x} y={ROOF} width={4} height={FOUND - ROOF} fill="#FFFFFF" opacity={0.8} />)}
               {/* building columns + foundation */}
               {BLD_COLS.map((x, k) => <rect key={k} x={x} y={SLAB_BOT} width={100} height={GROUND - SLAB_BOT} fill="url(#s39-wall)" />)}
+              <rect x={WALL_L} y={FOUND} width={WALL_R - WALL_L} height={260} fill="url(#s39-soil)" />
               <rect x={WALL_L} y={GROUND} width={WALL_R - WALL_L} height={FOUND - GROUND} fill="url(#s39-found)" />
               <rect x={WALL_L} y={GROUND} width={WALL_R - WALL_L} height={4} fill="#5A5E78" />
             </svg>
