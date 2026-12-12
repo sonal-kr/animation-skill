@@ -254,10 +254,14 @@ export const StageBlock: React.FC<{ x: number; y: number; t: number; hi?: number
       <ellipse cx={x} cy={y - H - 13} rx={136} ry={14} fill="none" stroke="#FFFFFF" strokeOpacity={0.5} strokeWidth={2} />
       {/* the coin, balanced on its edge */}
       {coin > 0.01 ? (
-        <g opacity={Math.min(1, coin)}>
-          <ellipse cx={x} cy={y - H - 14} rx={20} ry={4} fill="#000" opacity={0.3} />
-          <rect x={x - 9} y={y - H - 14 - 84 * Math.min(1, coin)} width={18} height={84 * Math.min(1, coin)} rx={9} fill={`url(#cn-${id})`} />
-          <rect x={x - 3} y={y - H - 10 - 84 * Math.min(1, coin)} width={4} height={76 * Math.min(1, coin)} rx={2} fill="#FFF6CC" opacity={0.7} />
+        <g opacity={Math.min(1, coin * 2)} transform={`translate(${x} ${y - H - 14 - 46 - 60 * (1 - Math.min(1, coin))})`}>
+          {/* face-on: a coin standing on its edge, touching the wafer at one point */}
+          <ellipse cx={0} cy={46 + 60 * (1 - Math.min(1, coin))} rx={18} ry={4} fill="#000" opacity={0.35 * Math.min(1, coin)} />
+          <circle r={46} fill="#8A5E14" />
+          <circle r={44} fill={`url(#cn-${id})`} />
+          <circle r={34} fill="none" stroke="#B88422" strokeWidth={4} />
+          <path d="M 0 -18 L 5 -6 L 18 -6 L 8 2 L 12 15 L 0 7 L -12 15 L -8 2 L -18 -6 L -5 -6 Z" fill="#B88422" opacity={0.85} />
+          <ellipse cx={-14} cy={-18} rx={14} ry={8} fill="#FFFFFF" opacity={0.45} transform="rotate(-30 -14 -18)" />
         </g>
       ) : null}
       {hi > 0.01 ? <rect x={x - W / 2 - 12} y={y - H - 40} width={W + 24} height={H + 44} rx={20} fill="none" stroke={CYAN} strokeWidth={5} strokeDasharray="18 12" opacity={Math.min(1, hi)} transform={`rotate(0)`} strokeDashoffset={-t * 1.5} /> : null}

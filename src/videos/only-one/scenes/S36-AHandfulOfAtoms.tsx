@@ -37,8 +37,8 @@ const LAYERS: { rs: R[]; fill: string; edge: string; from: number; name: string;
   { rs: TOP, fill: "#FF8AC8", edge: "#FFD8EE", from: -1, name: "top metal", o: 0.7 },
   { rs: CAP, fill: "#BFD4FF", edge: "#FFFFFF", from: 1, name: "cap", o: 0.12 },
 ];
-/** the measured corner (unit space): gate line 4's right edge over pad 4 */
-const E = { u: 128 + 3 * 120 + 34, v: 260 + 25 };
+/** the measured corner (unit space): gate line 3's right edge over pad 3 (clear of the later layers) */
+const E = { u: 128 + 2 * 120 + 34, v: 640 + 25 };
 const EP = { x: D.x + E.u * D.s, y: D.y + E.v * D.s };
 const N_ATOMS = 8;
 
@@ -137,10 +137,10 @@ export const S36AHandfulOfAtoms: React.FC = () => {
             {/* caliper on the corner */}
             {calP > 0.01 ? (
               <g opacity={Math.min(1, calP)} transform={`translate(${EP.x} ${EP.y})`}>
-                <line x1={0} y1={-34} x2={0} y2={34} stroke="#FFFFFF" strokeWidth={0.8} />
-                <line x1={2.2} y1={-34} x2={2.2} y2={34} stroke={CYAN} strokeWidth={0.8} />
-                <path d="M -6 -26 L 0 -26 M 8.2 -26 L 2.2 -26" stroke={CYAN} strokeWidth={0.7} />
-                <path d="M -3 -28 L 0 -26 L -3 -24 M 5.2 -28 L 2.2 -26 L 5.2 -24" fill="none" stroke={CYAN} strokeWidth={0.6} />
+                <line x1={0} y1={-34} x2={0} y2={34} stroke="#FFFFFF" strokeWidth={1.4} />
+                <line x1={3} y1={-34} x2={3} y2={34} stroke={CYAN} strokeWidth={1.4} />
+                <path d="M -6 -26 L 0 -26 M 9 -26 L 3 -26" stroke={CYAN} strokeWidth={0.7} />
+                <path d="M -3 -28 L 0 -26 L -3 -24 M 6 -28 L 3 -26 L 6 -24" fill="none" stroke={CYAN} strokeWidth={0.6} />
                 <rect x={8} y={-40} width={30} height={12} rx={6} fill="rgba(6,20,34,0.9)" stroke={CYAN} strokeWidth={0.6} />
                 <text x={23} y={-31.2} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={8} fill="#E8FBFF">≈ 2 nm</text>
               </g>
@@ -162,6 +162,8 @@ export const S36AHandfulOfAtoms: React.FC = () => {
               {/* the two edges */}
               <line x1={e1} y1={120} x2={e1} y2={1000} stroke="#E9C4FF" strokeWidth={4} strokeDasharray="14 10" opacity={0.8} />
               <line x1={e2} y1={120} x2={e2} y2={1000} stroke={CYAN} strokeWidth={4} strokeDasharray="14 10" opacity={0.8} />
+              <text x={e1 - 16} y={1040} textAnchor="end" fontFamily={FONT} fontWeight={900} fontSize={30} fill="#E9C4FF">the line's edge</text>
+              <text x={e2 + 16} y={1040} fontFamily={FONT} fontWeight={900} fontSize={30} fill="#BFF4FF">the layer below</text>
               {/* count the gap */}
               {Array.from({ length: N_ATOMS }, (_, k) => {
                 const p = lit(k);

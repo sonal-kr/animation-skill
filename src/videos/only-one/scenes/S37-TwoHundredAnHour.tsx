@@ -178,14 +178,14 @@ export const S37TwoHundredAnHour: React.FC = () => {
         <Bokeh seed="s37fg" n={5} colors={[CYAN, "#FFFFFF"]} rMin={40} rMax={90} area={{ x: 0, y: 0, w: 1920, h: 300 }} opacity={0.12} blur={12} />
         {/* the counter + the stopwatch */}
         {counterP > 0.01 ? (
-          <div style={{ position: "absolute", left: 960, top: 70, transform: `translateX(-50%) scale(${Math.min(1.06, counterP) * (1 + 0.08 * Math.sin(counterPop * Math.PI))})`, opacity: Math.min(1, counterP * 1.5) * (1 - tilt * 0.85), fontFamily: FONT, textAlign: "center", background: "rgba(8,14,24,0.86)", border: `3px solid ${rgba(CYAN, 0.45)}`, borderRadius: 26, padding: "14px 40px 18px", boxShadow: `0 0 36px ${rgba(CYAN, 0.25)}` }}>
+          <div style={{ position: "absolute", left: 960, top: 70, transform: `translateX(-50%) scale(${Math.min(1.06, counterP) * (1 + 0.08 * Math.sin(counterPop * Math.PI))})`, opacity: Math.min(1, counterP * 1.5) * (1 - tilt), fontFamily: FONT, textAlign: "center", background: "rgba(8,14,24,0.86)", border: `3px solid ${rgba(CYAN, 0.45)}`, borderRadius: 26, padding: "14px 40px 18px", boxShadow: `0 0 36px ${rgba(CYAN, 0.25)}` }}>
             <div style={{ color: "#BFEFFF", fontWeight: 900, fontSize: 26, letterSpacing: 3 }}>WAFERS</div>
             <div style={{ color: "#FFFFFF", fontWeight: 900, fontSize: 100, lineHeight: 1, fontVariantNumeric: "tabular-nums", textShadow: `0 0 24px ${rgba(CYAN, 0.6)}` }}>{count}</div>
             <div style={{ color: CYAN, fontWeight: 900, fontSize: 28 }}>in one hour</div>
           </div>
         ) : null}
         {counterP > 0.01 ? (
-          <svg width={1920} height={1080} style={SVG} opacity={Math.min(1, counterP) * (1 - tilt * 0.85)}>
+          <svg width={1920} height={1080} style={SVG} opacity={Math.min(1, counterP) * (1 - tilt)}>
             <g transform="translate(1310 170)">
               <circle r={78} fill="rgba(8,14,24,0.88)" stroke={rgba(CYAN, 0.5)} strokeWidth={4} />
               <rect x={-12} y={-100} width={24} height={16} rx={5} fill="#3A4660" />

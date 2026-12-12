@@ -85,13 +85,14 @@ export const S39ItsOwnFloor: React.FC = () => {
   // ── beats ──
   const strobe = frame % 2 === 0 ? 1 : 0.55;
   const glow = 1.15 * (0.85 + 0.15 * strobe);
-  const pedHi = springAt(frame, fps, "SNAPPY_POP", L(W10.own) - 6);
+  const fadeOut = interpolate(frame, [L(W10.printEnd), L(W10.printEnd) + 30], [1, 0], clamp);
+  const pedHi = springAt(frame, fps, "SNAPPY_POP", L(W10.own) - 6) * fadeOut;
   const gapHi = interpolate(frame, [L(W10.isolated) - 6, L(W10.isolated) + 14], [0, 1], clamp);
   const truckX = interpolate(frame, [L(W10.because) - 10, L(W10.printEnd) + 30], [-2700, -720], clamp);
   const quake = interpolate(frame, [L(W10.passing) - 6, L(W10.truck) + 10, L(W10.print), L(W10.printEnd) + 30], [0, 1, 1, 0], clamp);
   const shake = { x: Math.sin(frame * 1.9) * 9 * quake + Math.sin(frame * 3.7) * 4 * quake, y: Math.sin(frame * 2.6 + 1) * 6 * quake };
-  const seam = gapHi * (0.7 + 0.3 * Math.sin(frame / 6)) + quake * (0.5 + 0.5 * Math.abs(Math.sin(frame * 1.3)));
-  const vibeP = springAt(frame, fps, "SNAPPY_POP", L(W10.passing) - 4) * interpolate(frame, [L(W10.printEnd) + 4, L(W10.printEnd) + 24], [1, 0], clamp);
+  const seam = (gapHi * (0.7 + 0.3 * Math.sin(frame / 6)) + quake * (0.5 + 0.5 * Math.abs(Math.sin(frame * 1.3)))) * fadeOut;
+  const vibeP = springAt(frame, fps, "SNAPPY_POP", L(W10.passing) - 4) * interpolate(frame, [L(W10.could) - 12, L(W10.could) + 6], [1, 0], clamp);
   const ifP = springAt(frame, fps, "SNAPPY_POP", L(W10.could) - 8) * interpolate(frame, [L(W10.printEnd) + 8, L(W10.printEnd) + 26], [1, 0], clamp);
   const qP = springAt(frame, fps, "ELASTIC_SQUASH", L(W10.herWhy) - 4);
 
@@ -165,7 +166,9 @@ export const S39ItsOwnFloor: React.FC = () => {
 
           {/* the building: it shakes */}
           <AbsoluteFill style={{ transform: `translate(${shake.x}px, ${shake.y}px)` }}>
-            <WhiteFabRoom lights={() => 1} />
+            <AbsoluteFill style={{ clipPath: `polygon(${WALL_L + 60}px ${ROOF + 90}px, ${WALL_R - 60}px ${ROOF + 90}px, ${WALL_R - 60}px ${CUT_Y}px, ${WALL_L + 60}px ${CUT_Y}px)` }}>
+              <WhiteFabRoom lights={() => 1} />
+            </AbsoluteFill>
             <Shaft id="s39g1" x1={420} y1={40} x2={380} y2={900} w1={160} w2={420} color="#FFFFFF" opacity={0.12} />
             <Shaft id="s39g2" x1={1500} y1={40} x2={1560} y2={900} w1={160} w2={420} color="#FFFFFF" opacity={0.1} />
             <SubFabSection lit={1} id="s39sf" />
@@ -177,6 +180,8 @@ export const S39ItsOwnFloor: React.FC = () => {
               {/* the sub-fab hall must not spill outside the walls */}
               <rect x={-700} y={CUT_Y - 4} width={WALL_L + 700} height={GROUND - CUT_Y + 4} fill="url(#s39-sky)" />
               <rect x={WALL_R} y={CUT_Y - 4} width={500} height={GROUND - CUT_Y + 4} fill="url(#s39-sky)" />
+              <rect x={-700} y={GROUND} width={WALL_L + 700} height={260} fill="url(#s39-soil)" />
+              <rect x={WALL_R} y={GROUND} width={500} height={260} fill="url(#s39-soil)" />
               {/* walls + roof (cut) */}
               <rect x={WALL_L} y={ROOF} width={60} height={FOUND - ROOF} fill="url(#s39-wall)" />
               <rect x={WALL_R - 60} y={ROOF} width={60} height={FOUND - ROOF} fill="url(#s39-wall)" />
@@ -267,7 +272,7 @@ export const S39ItsOwnFloor: React.FC = () => {
         {/* "could ruin the print": what a shake would do */}
         {ifP > 0.01 ? (
           <svg width={1920} height={1080} style={SVG}>
-            <g transform={`translate(1500 600) scale(${Math.min(1.08, ifP)})`} opacity={Math.min(1, ifP * 1.6)}>
+            <g transform={`translate(1080 760) scale(${Math.min(1.08, ifP)})`} opacity={Math.min(1, ifP * 1.6)}>
               <circle r={190} fill="rgba(10,10,24,0.92)" stroke={AMBER} strokeWidth={6} strokeDasharray="20 14" />
               <clipPath id="s39-ifclip"><circle r={180} /></clipPath>
               <g clipPath="url(#s39-ifclip)">

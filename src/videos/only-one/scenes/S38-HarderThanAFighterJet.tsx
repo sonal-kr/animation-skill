@@ -129,7 +129,8 @@ export const S38HarderThanAFighterJet: React.FC = () => {
   const L = (g: number) => g - o;
   const list = strokes(L);
   const st = stageAt(frame, list);
-  const g3 = (stageAt(frame, list).g + stageAt(frame - 1, list).g + stageAt(frame - 2, list).g) / 3;
+  let g3 = 0;
+  for (let k = 0; k < 30; k++) g3 = Math.max(g3, stageAt(frame - k, list).g * Math.exp(-k / 14));
 
   // ── split screen: the jet above, the stage below ──
   const split = springAt(frame, fps, "TACTILE_WEIGHT", L(W10.harder) - 22) - springAt(frame, fps, "TACTILE_WEIGHT", L(W10.jetEnd) + 8);
@@ -192,7 +193,7 @@ export const S38HarderThanAFighterJet: React.FC = () => {
           </AbsoluteFill>
         </AbsoluteFill>
         {/* the jet lane (top, slides in from above) */}
-        {sp > 0.005 ? (
+        {sp > 0.02 ? (
           <AbsoluteFill style={{ clipPath: `inset(0 0 ${1080 - 540 * sp}px 0)` }}>
             <AbsoluteFill style={{ transform: `translateY(${-160 - 540 * (1 - sp)}px)` }}>
               <JetSky t={frame} />
@@ -206,7 +207,7 @@ export const S38HarderThanAFighterJet: React.FC = () => {
             <GMeter x={250} y={420} r={120} g={jetG} label="FIGHTER JET" color={AMBER} p={sp} mark={false} readout="≈ 9 g" />
           </AbsoluteFill>
         ) : null}
-        {sp > 0.005 ? <div style={{ position: "absolute", left: 0, top: 540 * sp - 3, width: 1920, height: 6, background: CYAN, boxShadow: `0 0 18px ${CYAN}`, opacity: sp }} /> : null}
+        {sp > 0.02 ? <div style={{ position: "absolute", left: 0, top: 540 * sp - 3, width: 1920, height: 6, background: CYAN, boxShadow: `0 0 18px ${CYAN}`, opacity: sp }} /> : null}
       </DepthLayer>
       <DepthLayer depth="foreground">
         <GMeter x={1690} y={sp > 0.5 ? 960 : 960} r={120} g={g3} label="STAGE" color={CYAN} p={dialP * (1 - 0.8 * track)} />
