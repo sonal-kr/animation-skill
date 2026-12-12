@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, W5, P6, W6, P7, P8, P9, P10, P11, P12 } from "./cues";
+import { P1, P2, P3, P4, P5, W5, P6, W6, P7, P8, P9, P10, P11, P12, P13 } from "./cues";
 import { S01InsideYourPhone } from "./scenes/S01-InsideYourPhone";
 import { S02TwentyBillionSwitches, S02_RBC_PATH } from "./scenes/S02-TwentyBillionSwitches";
 import { S03OneKindOfMachine, S03_PORT_PATH } from "./scenes/S03-OneKindOfMachine";
@@ -68,6 +68,12 @@ import { S45NotAlone, S45_CLOUD_PATH } from "./scenes/S45-NotAlone";
 import { S46ExactlyOne } from "./scenes/S46-ExactlyOne";
 import { S47CantPhotocopyIt } from "./scenes/S47-CantPhotocopyIt";
 import { Part12Sound } from "./sound/Part12Sound";
+import { S48NothingToCopy, S48_SHEET_PATH } from "./scenes/S48-NothingToCopy";
+import { S49HeavyCargo, S49_DISPLAY_PATH } from "./scenes/S49-HeavyCargo";
+import { S50SixMonths, S50_BOOK_PATH } from "./scenes/S50-SixMonths";
+import { S51FoughtOver, S51_BOARD_PATH } from "./scenes/S51-FoughtOver";
+import { S52NotOne } from "./scenes/S52-NotOne";
+import { Part13Sound } from "./sound/Part13Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -584,6 +590,57 @@ export const OnlyOnePart12: React.FC<{ timeline: Timeline | null }> = ({ timelin
         </Sequence>
         <Audio src={staticFile("only-one/voiceover.mp3")} />
         <Part12Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 13 (delivering it + CHAPTER FIVE): S48 (S47 plays on, push onto the blank sheet) → matchMorph(the sheet → the
+ *  weighbridge display) → S49 (the cargo apron: 150 t, 250 crates, jumbo jets) → whip(up) → S50 (the receiving bay:
+ *  six months of time-lapse, 250 engineers, her line with the booklet) → matchMorph(the booklet → the chessboard) →
+ *  S51 (CHAPTER FIVE: the machine on a chessboard, the US leans on the Netherlands) → whip(right) → S52 (the export
+ *  gate: the truck for China, the padlock on "not one", her line with an empty bag). */
+export const OnlyOnePart13Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S48-nothing-to-copy",
+        durationInFrames: P13.S48.duration,
+        node: <S48NothingToCopy />,
+        out: { kind: "matchMorph", frames: P13.S48.out, props: { fromPath: S48_SHEET_PATH, toPath: S49_DISPLAY_PATH, fromColor: "#FBFCF8", toColor: "#0A0606", rim: "#FFB070" } },
+      },
+      {
+        id: "S49-heavy-cargo",
+        durationInFrames: P13.S49.duration,
+        node: <S49HeavyCargo />,
+        out: { kind: "whip", frames: P13.S49.out, props: { direction: "up", slabColors: ["#FFC27A", "#5A7AC8", "#0A1030"] } },
+      },
+      {
+        id: "S50-six-months",
+        durationInFrames: P13.S50.duration,
+        node: <S50SixMonths />,
+        out: { kind: "matchMorph", frames: P13.S50.out, props: { fromPath: S50_BOOK_PATH, toPath: S51_BOARD_PATH, fromColor: "#F4F6FA", toColor: "#3A2012", rim: "#C99BFF" } },
+      },
+      {
+        id: "S51-fought-over",
+        durationInFrames: P13.S51.duration,
+        node: <S51FoughtOver />,
+        out: { kind: "whip", frames: P13.S51.out, props: { direction: "right", slabColors: ["#FF4A5A", "#BFF6FF", "#06121A"] } },
+      },
+      { id: "S52-not-one", durationInFrames: P13.S52.duration, node: <S52NotOne /> },
+    ]}
+  />
+);
+
+export const OnlyOnePart13: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P13.start} durationInFrames={P13.start + P13.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("only-one/voiceover-amp.wav")}>
+        <Sequence from={P13.start} durationInFrames={P13.total} name="part-13">
+          <OnlyOnePart13Scenes />
+        </Sequence>
+        <Audio src={staticFile("only-one/voiceover.mp3")} />
+        <Part13Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>

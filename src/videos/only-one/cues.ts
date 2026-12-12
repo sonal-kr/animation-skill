@@ -1059,3 +1059,95 @@ export const W12 = {
   downEnd: 28153,
   partEnd: 28159,
 } as const;
+
+/**
+ * Part 13 (delivering it + CHAPTER FIVE, the most fought-over machine): 469.31–506.22 s, global 28159–30373 (2214 f).
+ * S48 opens on S47's last frame (S47 plays on, the camera pushes onto the blank sheet) → matchMorph(the sheet → the
+ * weighbridge's display) → S49 the cargo apron at blue hour: 150 t on the scale, 250 crates, jumbo jets → whip(up)
+ * → S50 the destination fab's receiving bay: six months of time-lapse behind the clean-room glass, 250 engineers, her
+ * line among the crates with a tiny booklet → matchMorph(the booklet → the chessboard) → S51 CHAPTER FIVE: the machine
+ * is the king on a chessboard of flag-coloured pieces, the US leans on the Netherlands → whip(right) → S52 the night
+ * export gate: a truck with a crate for China, the padlock on "not one", her line with an empty shopping bag.
+ */
+export const P13 = {
+  start: 28159,
+  S48: { offset: 28159, duration: 60, out: 30 },
+  S49: { offset: 28189, duration: 681, out: 30 },
+  S50: { offset: 28840, duration: 540, out: 30 },
+  S51: { offset: 29350, duration: 510, out: 30 },
+  S52: { offset: 29830, duration: 543 },
+  total: 2214,
+} as const;
+
+/** Part 13 word onsets (global frames). */
+export const W13 = {
+  even: 28170,
+  delivering: 28193,
+  operation: 28262,
+  operationEnd: 28295,
+  newest: 28342,
+  weighs: 28387,
+  n150: 28426,
+  tons: 28483,
+  tonsEnd: 28517,
+  ships: 28565,
+  n250: 28601,
+  crates: 28650,
+  cratesEnd: 28685,
+  several: 28711,
+  cargo: 28741,
+  jumbo: 28768,
+  jets: 28793,
+  jetsEnd: 28811,
+  then: 28837,
+  takes: 28876,
+  n250b: 28909,
+  engineers: 28961,
+  six: 29035,
+  months: 29060,
+  put: 29101,
+  back: 29119,
+  together: 29130,
+  togetherEnd: 29161,
+  /** viewer (the lead) */
+  herSix: 29186,
+  herMonths: 29220,
+  herJust: 29252,
+  herUnpack: 29297,
+  herIt: 29328,
+  herEnd: 29348,
+  which: 29348,
+  machine: 29410,
+  most: 29466,
+  powerful: 29480,
+  objects: 29509,
+  world: 29561,
+  politics: 29579,
+  politicsEnd: 29621,
+  under: 29672,
+  pressure: 29683,
+  united: 29726,
+  states: 29743,
+  statesEnd: 29779,
+  netherlands: 29804,
+  has: 29825,
+  never: 29844,
+  asml: 29888,
+  sell: 29934,
+  one: 29958,
+  machines: 29989,
+  china: 30029,
+  chinaEnd: 30050,
+  not: 30082,
+  one2: 30101,
+  one2End: 30134,
+  /** viewer (the lead) */
+  herWait: 30157,
+  herWhole: 30214,
+  herCountry: 30232,
+  herCant: 30280,
+  herBuy: 30325,
+  herOne: 30340,
+  herEnd2: 30361,
+  partEnd: 30373,
+} as const;
