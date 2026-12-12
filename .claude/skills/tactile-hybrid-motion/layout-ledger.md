@@ -87,3 +87,8 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - warm-stars · S62 · magentaPlasma · slow push → ease back while the axis stretches · neon growth chart (I/II/III, glow line, two paths, squeezed time) · centre-right → left/none · matchMorph(our dot→whiteboard star)
 - warm-stars · S63 · labViolet · board insert → long lateral dolly → push into the window · home lab, crossed-off board + sticky notes, city window, dotted mirror arc · left → right/mid · zDive(window sky)
 - warm-stars · S64 · voidNight · slow drift → long tilt down · three red dwarfs with halos, STILL… readout, night ridge with domes + radio dish · upper centre → low ridge/low · continues (Part 17)
+
+<!-- only-one (video 3), part 9 -->
+- only-one · S32 · dayBloom · eye-level wide on the endless mirror → settle push → lift along the beam · sky + reflection, violet beam strike, warm loss glow, ripples, 100/67/−⅓ chips · left-low strike + right-centre lead/mid · whip(left)
+- only-one · S33 · voidNight · tracking side-scroll beside the beam → full pull-back → push onto one mirror · unrolled vacuum tunnel, collector + 10 edge-on mirrors zigzag, LIGHT LEFT card, heat halos, 98 % bracket · moving centre → long horizontal strip/none · zDive(mask)
+- only-one · S34 · voidNight · high ¾ macro on a plate → wide three-point frame → crane in over a die · reticle stage, iridescent mask, absorber pattern, striped beam, fold mirror, wafer dies, dashed target vs violet print ✕ · centre-left plate → right wafer → centre die/none · continues (Part 10)

@@ -88,11 +88,10 @@ export const S32AThirdLost: React.FC = () => {
       <DepthLayer depth="subject">
         <FocusLayer zoom={zoom} focus={focus} carry={carry}>
           <AbsoluteFill style={{ transform: `translateY(${shake}px)` }}>
-            <svg width={1920} height={1080} style={SVG}>
-              <rect x={-600} y={-700} width={3120} height={720} fill="#2E6AC8" />
-              <rect x={-600} y={1060} width={3120} height={700} fill="#2A5CB4" />
-            </svg>
-            <MirrorPlain t={t} horizon={HORIZON} />
+            {/* the plain grows with the push so its edges never show (identical to S31 at frame 0) */}
+            <AbsoluteFill style={{ transform: `scale(${1 + 0.35 * push + 0.1 * lift})`, transformOrigin: `960px ${HORIZON}px` }}>
+              <MirrorPlain t={t} horizon={HORIZON} />
+            </AbsoluteFill>
             <FocusLayer zoom={PBZ} focus={PB} p={1}>
               <AbsoluteFill style={{ transform: `translateY(${2 * HER.y}px) scaleY(-1)`, transformOrigin: "0 0", opacity: 0.38 }}>{herLayer}</AbsoluteFill>
               {herLayer}
