@@ -319,3 +319,41 @@ Part 9 (320.64 s, "Even so, each bounce loses about a third of the light.") open
 mirror plain (horizon y 470), the lead small at centre-right (pulled back to 0.58), magnifier in her left hand,
 pill "1 mm over ≈ 870 km" top-centre. A natural next move: dive into her magnifier / up into the sky to the cutaway's
 mirror chain for the 11 bounces.
+
+## Part 9 · 320.63–354.08 s (global 19238–21245) · comp `OnlyOne-P9`
+
+Still chapter three: the light's long road. S32 → whip(left: we chase the beam) → S33 → zDive(the mask) → S34.
+Colour script: S31's bright sky and its reflection, a violet beam, a warm glow where light is lost → a near-black
+vacuum tunnel, violet beam, orange heat in the mirrors, the star flaring white → a graphite reticle stage, the
+iridescent mask, cyan layer below, a red ✕. No lead lines in this part; she reacts in S32 only.
+
+| Scene | Frames | Words | Environment / metaphor | Camera | Lead |
+|---|---|---|---|---|---|
+| S32 A Third Lost | 19238–19528 | Even so, each bounce loses about a third of the light. | S31's endless mirror plain at its last framing (seam exact: same plain, her pose, magnifier, pill); the pill drops; a violet beam falls out of the sky and strikes the mirror in front of her (flash, ripples, a small camera kick, she flinches); it leaves up-right thinner and dimmer; the third it keeps soaks into the mirror as a warm glow; 100 % · ≈ 67 % · − ⅓ lost | settle push 1.12 toward the strike, then lift along the outgoing beam → whip | in her suit, flinches at the strike, watches the glow with a worried brow, then follows the beam up |
+| S33 Eleven Mirrors | 19504–20336 | The light hits around 11 mirrors on its way. Do the math, and only about 2% makes it to the chip. That's why the star has to be so bright. Most of it is lost before it ever touches silicon. | the light path unrolled into one straight vacuum tunnel (ribbed ceiling/floor, coolant lines, far frames, foreground struts): star in its collector (1), mirrors 2–11 ceiling/floor zigzag, mirror 6 has a patterned face; each bounce flashes, throws sparks, leaves a heat glow, beam thinner (0.7ⁿ); instrument card LIGHT LEFT 100 → 2 %, BOUNCE n/11; "0.7 × 0.7 × … 11 times ≈ 0.02"; ≈ 2 % reaches the chip; pull back: blazing star vs thread; star flares on "star"/"bright"; heat cascade + "≈ 98 % lost along the way"; wafer pulses on "silicon"; ring on mirror 6 | tracking side-scroll beside the beam head (0.8) → pull back to the whole road (0.27) → push onto mirror 6 (0.95) → zDive | — |
+| S34 The Stencil Is a Mirror | 20306–21245 | Even the stencil is a mirror. Light can't shine through it, so the chip pattern is printed on a reflective plate, and the light bounces off it toward the wafer, carrying the design with it. But a perfect beam is useless if it lands in the wrong place. | the reticle stage: the mask on its carrier from a high ¾ angle, iridescent mirror face, sheen; a beam from above stops dead ("no way through" ✕ under it); Part 2's chip pattern prints on the mirror as dark absorber (cascade), second sheen; a slanted beam leaves striped with the pattern's lines, over a fold mirror (+ 5 more mirrors) down to the wafer; the design rides the beam as a glowing slide, shrinking; crane in over one die: cyan pads of the layer below, dashed outline where the lines belong, the violet print half a pitch off → ✕ off target | 1.25 → 1.0 on the plate → wide 0.55 (plate · fold · wafer) → crane in 3.0 over the die (wafer plane 0.32 → 0.8) | — |
+
+### Critique rounds (rejected options)
+- S32: *straight into the cutaway with a "−⅓" label* → we have used the cutaway four times; "Even so" is a turn
+  against the flattest mirror we just admired, so the loss happens *on that mirror*, in front of her, and the lost
+  third is visible as light soaking in (it becomes heat). *A second and third bounce here* → one bounce is the rule;
+  the count belongs to S33.
+- S33: *the beam zigzag inside the cutaway* (shot list) → in the cutaway's frame the mirrors are tiny and the beam's
+  thinning is hard to follow; unrolling the path into a straight road lets the camera ride beside the light, each
+  bounce gets its own beat, and the pull-back gives the script's "bright plasma left, faint thread right" for free.
+  *A bucket-brigade metaphor* → charming but one step removed; the real beam thinning is already the metaphor.
+  *−⅓ per bounce* → the 2 % figure is 0.7¹¹, so the card shows 70 %, 49 %… and "0.7 × … 11 times"; "about a third"
+  still reads true. Mirror 6 is drawn as the mask from the start (patterned face), so "Even the stencil is a mirror"
+  is a reveal of something already on screen (the same order as the machine: collector, 4 illuminator mirrors, mask,
+  5 projection mirrors).
+- S34: *a transmissive stencil flipped over* → "can't shine through" is shown directly: a beam drops onto the plate
+  and nothing comes out underneath (Part 4 already taught that glass swallows this light). The pattern is Part 2's
+  stencil drawing, so the viewer recognises "the chip pattern". *A target with a bullseye for "wrong place"* (shot
+  list) → a chip layer is the real target: the lines must land on the pads of the layer beneath, so the miss is shown
+  as half a pitch off; that sets up Part 10's "every layer landing on the last within a couple of nanometers".
+
+### Hand-off to Part 10
+Part 10 (354.08 s, "And the target isn't sitting still.") opens on S34's last frame: the camera craned in at 3.0
+over the centre die of the wafer (W 3150, 960 in S34 world, plane scale 0.8), cyan pads, dashed outline, violet print
+off by (62, 44) pattern units, red ✕ + "off target". A natural next move: pull back and up to reveal the wafer stage
+and the mask stage above, both starting to race.

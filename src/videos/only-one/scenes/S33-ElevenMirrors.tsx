@@ -15,7 +15,7 @@ import { useCurrentFrame, useVideoConfig } from "remotion";
 import { TactileStage, DepthLayer, springAt, rand } from "../../../components/hybrid-kit";
 import { Pill } from "../props/camera";
 import { Grade, SVG, Flare, FONT } from "../props/cine";
-import { ROAD, ROAD_PTS, I_AFTER, RoadMirror, RoadCollector, RoadTunnel, RoadFar, RoadWafer, LightMeter, Beam, VIOLET, HEAT, type Pt } from "../props/lightroad";
+import { ROAD, ROAD_PTS, I_AFTER, RoadMirror, RoadCollector, RoadTunnel, RoadFar, RoadWafer, LightMeter, Beam, LossGlow, VIOLET, HEAT, type Pt } from "../props/lightroad";
 import { P9, W9 } from "../cues";
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -150,6 +150,10 @@ export const S33ElevenMirrors: React.FC = () => {
                 />
               );
             })}
+            {/* the lost light, big enough to read in the wide shot */}
+            {[ROAD.collector, ...ROAD.mirrors].map((m, k) => (
+              <LossGlow key={k} x={k === 0 ? m.x + 40 : m.x} y={m.y} rx={260} ry={200} p={clamp01((frame - lostAt - k * 5) / 14) * 0.9 * (1 - push)} id={`s33h${k}`} t={t + k * 9} normal />
+            ))}
             <RoadWafer at={ROAD.wafer} hit={waferHit * (1 + 2 * siliconPulse)} t={t} />
             {/* lost light: sparks at each bounce */}
             {ROAD.mirrors.map((m, k) => <g key={k} style={{ mixBlendMode: "screen" }}>{sparks(m, arrive(k + 1), `sp${k}`)}</g>)}
@@ -157,12 +161,12 @@ export const S33ElevenMirrors: React.FC = () => {
             {frame > SEG0 && frame < LAST_END + 6 ? <circle cx={hd.x} cy={hd.y} r={24} fill="#FFFFFF" opacity={0.85} style={{ filter: "blur(6px)" }} /> : null}
           </g>
         </svg>
-        {boost > 0.05 ? <Flare x={starS.x} y={starS.y} color={VIOLET} size={0.8 + 1.4 * boost} streak={900 + 900 * boost} opacity={Math.min(1, boost)} ghosts={false} /> : null}
+        {boost > 0.05 ? <Flare x={starS.x} y={starS.y} color={VIOLET} size={0.8 + 1.4 * boost} streak={500 + 400 * boost} opacity={Math.min(1, boost)} ghosts={false} line={false} /> : null}
       </DepthLayer>
       {/* foreground struts rushing past (1.5× parallax) */}
       <DepthLayer depth="foreground">
         <svg width={1920} height={1080} style={SVG}>
-          <g transform={`translate(960 540) scale(${zoom * 1.25}) translate(${-camX * 1.5} ${-camY})`} opacity={0.85 * (1 - pull)}>
+          <g transform={`translate(960 540) scale(${zoom * 1.25}) translate(${-camX * 1.5} ${-camY})`} opacity={0.6 * (1 - pull)}>
             {Array.from({ length: 9 }, (_, i) => {
               const x = 2400 + i * 1500;
               return <rect key={i} x={x} y={-1400} width={120} height={3400} rx={50} fill="#05040E" style={{ filter: "blur(10px)" }} />;
@@ -184,7 +188,7 @@ export const S33ElevenMirrors: React.FC = () => {
           </svg>
         ) : null}
         {twoP > 0.01 ? (
-          <div style={{ position: "absolute", left: Math.min(1660, waferS.x), top: waferS.y + 90 * Math.max(zoom, 0.6), transform: `translate(-50%, 0) scale(${Math.min(1.08, twoP)})`, opacity: Math.min(1, twoP), fontFamily: FONT, fontWeight: 900, fontSize: 46, color: "#E9C4FF", background: "rgba(40,16,90,0.85)", border: "3px solid rgba(233,196,255,0.5)", borderRadius: 999, padding: "8px 26px", whiteSpace: "nowrap" }}>
+          <div style={{ position: "absolute", left: Math.min(1590, waferS.x), top: waferS.y + 90 * Math.max(zoom, 0.6), transform: `translate(-50%, 0) scale(${Math.min(1.08, twoP)})`, opacity: Math.min(1, twoP), fontFamily: FONT, fontWeight: 900, fontSize: 46, color: "#E9C4FF", background: "rgba(40,16,90,0.85)", border: "3px solid rgba(233,196,255,0.5)", borderRadius: 999, padding: "8px 26px", whiteSpace: "nowrap" }}>
             ≈ 2 % reaches the chip
           </div>
         ) : null}

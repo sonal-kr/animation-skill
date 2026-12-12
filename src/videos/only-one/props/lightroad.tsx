@@ -44,11 +44,11 @@ export const Beam: React.FC<{ a: Pt; b: Pt; I: number; reveal?: number; scale?: 
 };
 
 /** the light a bounce keeps: a warm glow soaking into a surface (rx × ry ellipse), p 0..1, pulse optional */
-export const LossGlow: React.FC<{ x: number; y: number; rx: number; ry: number; p: number; id: string; t?: number }> = ({ x, y, rx, ry, p, id, t = 0 }) => {
+export const LossGlow: React.FC<{ x: number; y: number; rx: number; ry: number; p: number; id: string; t?: number; normal?: boolean }> = ({ x, y, rx, ry, p, id, t = 0, normal = false }) => {
   if (p <= 0.01) return null;
   const br = 0.85 + 0.15 * Math.sin(t / 7);
   return (
-    <g style={{ mixBlendMode: "screen" }} opacity={Math.min(1, p) * br}>
+    <g style={normal ? undefined : { mixBlendMode: "screen" }} opacity={Math.min(1, p) * br}>
       <defs>
         <radialGradient id={`lg-${id}`}>
           <stop offset="0" stopColor="#FFE2B8" stopOpacity={0.95} />

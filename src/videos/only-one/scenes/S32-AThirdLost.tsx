@@ -67,10 +67,10 @@ export const S32AThirdLost: React.FC = () => {
 
   // camera: settle push toward the strike, then lift along the outgoing beam
   const push = springAt(frame, fps, "TACTILE_WEIGHT", strike - 6);
-  const lift = springAt(frame, fps, "TACTILE_WEIGHT", L(W9.light) - 30);
+  const lift = springAt(frame, fps, "TACTILE_WEIGHT", L(W9.light) - 8);
   const zoom = 1 + 0.12 * push + 0.06 * lift;
-  const focus = { x: interpolate(lift, [0, 1], [HIT.x, 1150]), y: interpolate(lift, [0, 1], [HIT.y, 380]) };
-  const carry = 0.18 * push + 0.25 * lift;
+  const focus = { x: interpolate(lift, [0, 1], [HIT.x, 1000]), y: interpolate(lift, [0, 1], [HIT.y, 640]) };
+  const carry = 0.18 * push + 0.12 * lift;
   const shake = frame >= hitAt && frame < hitAt + 14 ? Math.sin((frame - hitAt) * 2.4) * 6 * Math.exp(-(frame - hitAt) / 5) : 0;
 
   const herLayer = (
@@ -88,6 +88,10 @@ export const S32AThirdLost: React.FC = () => {
       <DepthLayer depth="subject">
         <FocusLayer zoom={zoom} focus={focus} carry={carry}>
           <AbsoluteFill style={{ transform: `translateY(${shake}px)` }}>
+            <svg width={1920} height={1080} style={SVG}>
+              <rect x={-600} y={-700} width={3120} height={720} fill="#2E6AC8" />
+              <rect x={-600} y={1060} width={3120} height={700} fill="#2A5CB4" />
+            </svg>
             <MirrorPlain t={t} horizon={HORIZON} />
             <FocusLayer zoom={PBZ} focus={PB} p={1}>
               <AbsoluteFill style={{ transform: `translateY(${2 * HER.y}px) scaleY(-1)`, transformOrigin: "0 0", opacity: 0.38 }}>{herLayer}</AbsoluteFill>
@@ -95,7 +99,8 @@ export const S32AThirdLost: React.FC = () => {
             </FocusLayer>
             <svg width={1920} height={1080} style={SVG}>
               {/* the third it keeps: soaking into the mirror */}
-              <LossGlow x={HIT.x} y={HIT.y + 6} rx={340} ry={70} p={loss} id="s32loss" t={frame} />
+              <LossGlow x={HIT.x} y={HIT.y + 6} rx={360} ry={74} p={loss * 0.8} id="s32loss" t={frame} normal />
+              <LossGlow x={HIT.x} y={HIT.y + 6} rx={300} ry={60} p={loss} id="s32loss2" t={frame} />
               <LossGlow x={HIT.x} y={HIT.y + 4} rx={90} ry={22} p={flash * 2 + loss * 0.6} id="s32core" t={frame} />
               {[0, 1, 2].map(ripple)}
               <Beam a={SRC} b={HIT} I={1} reveal={inReveal} id="s32in" />

@@ -78,7 +78,7 @@ export const S34TheStencilIsAMirror: React.FC = () => {
   const a = springAt(frame, fps, "TACTILE_WEIGHT", L(W9.toward) - 30);
   const b = springAt(frame, fps, "TACTILE_WEIGHT", L(W9.but) - 16);
   const arrive = 1 - springAt(frame, fps, "TACTILE_WEIGHT", 0);
-  const zoom = (1 + 0.25 * arrive) * Math.pow(0.55, a) * Math.pow(3.0 / 0.55, b);
+  const zoom = (1 + 0.25 * arrive) * Math.pow(0.55, a) * Math.pow(4.2 / 0.55, b);
   const camX = mixN(mixN(960, 1880, a), W.x, b);
   const camY = mixN(mixN(560, 560, a), W.y, b);
   const world = { transform: `translate(960px, 540px) scale(${zoom}) translate(${-camX}px, ${-camY}px)`, transformOrigin: "0 0" } as const;
@@ -166,13 +166,13 @@ export const S34TheStencilIsAMirror: React.FC = () => {
                 <rect x={W.x - 560} y={W.y + 30} width={1120} height={600} rx={30} fill="#1C1A3C" />
                 <ellipse cx={W.x} cy={W.y + 30} rx={520} ry={520 * vs} fill="#2C2A58" />
                 <ellipse cx={W.x} cy={W.y + 16} rx={WAFER_R} ry={WAFER_R * vs} fill="#4A5A98" />
-                <ellipse cx={W.x} cy={W.y} rx={WAFER_R} ry={WAFER_R * vs} fill="#8FA4DC" />
+                <ellipse cx={W.x} cy={W.y} rx={WAFER_R} ry={WAFER_R * vs} fill="#3E4A86" />
                 {dies.map(({ u, v }, i) => (
                   <g key={i}>
-                    <polygon points={[wp(u - DIE / 2 + 6, v - DIE / 2 + 6), wp(u + DIE / 2 - 6, v - DIE / 2 + 6), wp(u + DIE / 2 - 6, v + DIE / 2 - 6), wp(u - DIE / 2 + 6, v + DIE / 2 - 6)].map((p) => `${p.x},${p.y}`).join(" ")} fill={u === 0 && v === 0 ? "#A9BCEC" : "#9CB0E4"} stroke="#6A7EC0" strokeWidth={2} />
+                    <polygon points={[wp(u - DIE / 2 + 6, v - DIE / 2 + 6), wp(u + DIE / 2 - 6, v - DIE / 2 + 6), wp(u + DIE / 2 - 6, v + DIE / 2 - 6), wp(u - DIE / 2 + 6, v + DIE / 2 - 6)].map((p) => `${p.x},${p.y}`).join(" ")} fill={u === 0 && v === 0 ? "#4E5CA0" : "#46549A"} stroke="#8A9EDC" strokeWidth={2} />
                     {/* the layer underneath (cyan) */}
                     <g transform={dieMatrix(u, v)} opacity={u === 0 && v === 0 ? 0.75 + 0.25 * padsHi : 0.45}>
-                      {PADS.map((r, k) => <rect key={k} x={r.x} y={r.y} width={r.w} height={r.h} rx={8} fill="#1FA8C8" />)}
+                      {PADS.map((r, k) => <rect key={k} x={r.x} y={r.y} width={r.w} height={r.h} rx={8} fill="#3FE0FF" />)}
                     </g>
                   </g>
                 ))}
@@ -185,7 +185,7 @@ export const S34TheStencilIsAMirror: React.FC = () => {
                 ) : null}
                 {/* the print: half a pitch off */}
                 {landed ? (
-                  <g transform={dieMatrix(0, 0, OFF.x, OFF.y)} opacity={Math.min(1, landK)} style={{ mixBlendMode: "screen" }}>
+                  <g transform={dieMatrix(0, 0, OFF.x, OFF.y)} opacity={Math.min(1, landK) * 0.92}>
                     {PATTERN.slice(3, 10).map((r, k) => <rect key={k} x={r.x} y={r.y} width={r.w} height={r.h} rx={6} fill={VIOLET} />)}
                     {PATTERN.slice(3, 10).map((r, k) => <rect key={`c${k}`} x={r.x + 8} y={r.y} width={r.w - 16} height={r.h} rx={4} fill="#E9C4FF" opacity={0.6} />)}
                   </g>
@@ -209,7 +209,7 @@ export const S34TheStencilIsAMirror: React.FC = () => {
             {/* the big ✕ on the die */}
             {xP > 0.01 ? (
               <svg width={1920} height={1080} style={SVG}>
-                <g transform={`translate(${W.x} ${W.y}) scale(${Math.min(1.08, xP) / 3})`}>
+                <g transform={`translate(${W.x} ${W.y}) scale(${Math.min(1.08, xP) / 4.2})`}>
                   <circle r={150} fill={rgba("#E8303A", 0.18)} />
                   <path d="M -90 -90 L 90 90 M 90 -90 L -90 90" stroke="#E8303A" strokeWidth={34} strokeLinecap="round" />
                 </g>
