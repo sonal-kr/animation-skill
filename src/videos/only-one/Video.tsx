@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, P4, P5, W5, P6, W6, P7, P8 } from "./cues";
+import { P1, P2, P3, P4, P5, W5, P6, W6, P7, P8, P9 } from "./cues";
 import { S01InsideYourPhone } from "./scenes/S01-InsideYourPhone";
 import { S02TwentyBillionSwitches, S02_RBC_PATH } from "./scenes/S02-TwentyBillionSwitches";
 import { S03OneKindOfMachine, S03_PORT_PATH } from "./scenes/S03-OneKindOfMachine";
@@ -48,6 +48,10 @@ import { S29AHundredLayers, S29_DISC_PATH } from "./scenes/S29-AHundredLayers";
 import { S30TheSizeOfGermany, S30_GERMANY_PATH } from "./scenes/S30-TheSizeOfGermany";
 import { S31OneMillimeter } from "./scenes/S31-OneMillimeter";
 import { Part8Sound } from "./sound/Part8Sound";
+import { S32AThirdLost } from "./scenes/S32-AThirdLost";
+import { S33ElevenMirrors } from "./scenes/S33-ElevenMirrors";
+import { S34TheStencilIsAMirror } from "./scenes/S34-TheStencilIsAMirror";
+import { Part9Sound } from "./sound/Part9Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -385,6 +389,44 @@ export const OnlyOnePart8: React.FC<{ timeline: Timeline | null }> = ({ timeline
         </Sequence>
         <Audio src={staticFile("only-one/voiceover.mp3")} />
         <Part8Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 9 (the light's long road): S32 (S31 continues: a beam bounces off the endless mirror and leaves a third
+ *  behind) → whip(left: chase the beam) → S33 (the light path unrolled: 11 reflections, 100 % → 2 %, the star must be
+ *  bright, ≈ 98 % lost; mirror 6 is the mask) → zDive(the mask) → S34 (the stencil is a mirror: the pattern rides the
+ *  reflected beam down to the wafer; it lands off target ✕). */
+export const OnlyOnePart9Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S32-a-third-lost",
+        durationInFrames: P9.S32.duration,
+        node: <S32AThirdLost />,
+        out: { kind: "whip", frames: P9.S32.out, props: { direction: "left", slabColors: ["#B46BFF", "#8CC0F0", "#120E2C"] } },
+      },
+      {
+        id: "S33-eleven-mirrors",
+        durationInFrames: P9.S33.duration,
+        node: <S33ElevenMirrors />,
+        out: { kind: "zDive", frames: P9.S33.out, props: { focusX: 0.5, focusY: 0.5, openX: 0.5, openY: 0.6, depth: 10, rim: "#FFE36A" } },
+      },
+      { id: "S34-the-stencil-is-a-mirror", durationInFrames: P9.S34.duration, node: <S34TheStencilIsAMirror /> },
+    ]}
+  />
+);
+
+export const OnlyOnePart9: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: "#05040F" }}>
+    <Sequence from={-P9.start} durationInFrames={P9.start + P9.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("only-one/voiceover-amp.wav")}>
+        <Sequence from={P9.start} durationInFrames={P9.total} name="part-9">
+          <OnlyOnePart9Scenes />
+        </Sequence>
+        <Audio src={staticFile("only-one/voiceover.mp3")} />
+        <Part9Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
