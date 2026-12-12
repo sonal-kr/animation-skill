@@ -416,3 +416,4 @@ the history (Japan, mid-1980s) in warm archival tones.
 - S39: ceiling tiles spilled outside the cut building and the sub-fab floor poked out under the street → the room is
   clipped to the building, the outside is masked; the floor outline lingered into her line → fades after "print";
   the "if it shook" bubble covered her → moved over the sub-fab, the SHAKE card gives way to it.
+Draft 1 run 48942493073 (out/cloud/OnlyOne-P10-draft1.mp4); the P9 → P10 seam frame matches exactly.
