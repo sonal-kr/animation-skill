@@ -450,3 +450,14 @@ Part 12 (429.48 s, "And the bill was so big that in 2012, ASML's own customers c
 frame: the apartment at 1.12 on (1070, 545), her behind the desk at left, the phone standing in its open box, the
 flip calendar on 2019 with the "1997 → 2019 · 22 years" pill above it, the globe's pin glowing. A natural move: the
 calendar riffles back to 2012; music ends on a held A sus2/E.
+
+### Stills pass 1 → fixes
+- S40: the WHY glow washed the engraving grey → a much fainter glow.
+- S41: the camps were specks on a huge mountain → camps scaled up (Japan 1.6, US 1.5, ASML 1.35, the giants 1.12, so
+  the small camp is still clearly smaller); the sepia film turned the violet lanterns white → the lanterns and the
+  small team's route are drawn on a colour layer outside the film (the idea is the only colour in the archive);
+  crags read as paper triangles → soft low streaks; the summit machine had ceiling pipes → EuvMachine `pipes` prop.
+- S42: the lifted lid hung in mid-air over the calendar → it flies off frame; the x-ray close-up cropped half her
+  face → framed past her; pills moved clear of the calendar.
+- Pass 2: the coin heap grew bigger than the camp → smaller heap; the US sign sat under its lantern → moved left;
+  summit machine 0.14 → 0.16. P10 → P11 seam frame matches exactly.
