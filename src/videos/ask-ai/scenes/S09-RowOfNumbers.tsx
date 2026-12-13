@@ -10,7 +10,7 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { TactileStage, ImpactBurst, springAt, springTrack, threePhaseEntry, breathe, rgba, mix, shade } from "../../../components/hybrid-kit";
+import { TactileStage, ImpactBurst, springAt, threePhaseEntry, breathe, rgba, mix, shade } from "../../../components/hybrid-kit";
 import { Bokeh, Grade, Motes, SVG, FONT } from "../../only-one/props/cine";
 import { AskDefs, WordBlock } from "../props/blocks";
 import { PAL, cyc } from "../props/palette";
@@ -58,12 +58,14 @@ export const S09RowOfNumbers: React.FC = () => {
   const rowOf = (id: number) => id % ROWS;
 
   // wall scroll position S (in columns): start somewhere, spring to each target, then riffle on to 100k+
-  const scroll = springTrack(frame, fps, [
-    { frame: 0, value: { s: colOf(2000) - 4 } },
-    ...S09_TOKENS.map((k, i) => ({ frame: SW[i], value: { s: colOf(k.id) - 4 }, preset: "SNAPPY_POP" as const })),
-    { frame: L(W2.big) - 6, value: { s: colOf(100_000) }, preset: "TACTILE_WEIGHT" as const },
-  ]);
-  const S = scroll.s + (frame > L(W2.big) ? (frame - L(W2.big)) * 0.6 : 0);
+  // exact eased landings (a spring over thousands of columns would still be columns off when the drawer opens)
+  const KEYS = [...S09_TOKENS.map((k, i) => ({ at: SW[i], s: colOf(k.id) - 4, len: 16 })), { at: L(W2.big) - 6, s: colOf(100_000), len: 110 }];
+  let S = colOf(2000) - 4;
+  for (const k of KEYS) {
+    const p = Math.max(0, Math.min(1, (frame - k.at) / k.len));
+    S = S + (k.s - S) * (1 - Math.pow(1 - p, 3));
+  }
+  S += frame > L(W2.big) ? (frame - L(W2.big)) * 0.6 : 0;
   const active = SW.reduce((a, s, i) => (frame >= s - 2 ? i : a), -1);
 
   const pull = springAt(frame, fps, "TACTILE_WEIGHT", L(W2.big) - 8);

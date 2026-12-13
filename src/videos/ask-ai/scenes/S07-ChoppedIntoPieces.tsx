@@ -134,8 +134,8 @@ export const S07ChoppedIntoPieces: React.FC = () => {
   const rareGo = Math.max(0, frame - (L(W2.up) - 4));
   const pieceX = (k: number) => {
     const w = blockW(RARE[k], RH);
-    const spread = rareX + (k - 1) * (w * Math.min(1, cutSep) * 0.8 + (rareW / 3) * (1 - Math.min(1, cutSep)) + 26 * cutSep);
-    return spread + Math.max(0, rareGo - k * 7) * 18;
+    const spread = rareX + (k - 1) * (w * Math.min(1, cutSep) + (rareW / 3) * (1 - Math.min(1, cutSep)) + 26 * cutSep);
+    return spread + Math.max(0, rareGo - (2 - k) * 7) * 18;
   };
   const okCommon = COMMON.map((_, k) => passed(k));
   const okRare = RARE.map((_, k) => pieceX(k) > CX + 40);
