@@ -33,6 +33,7 @@ Grounds are deep shades of the blue/violet (night #020536, ink #01031F, deep #06
 | P4 | 130.10–174.52 | 7806–10471 | ATTENTION + 100 LAYERS: the bank problem (same token, same address), words look at each other (attention weights), river pulls bank to water / loan to money, every word nudges every other; the tower of ~100 layers, grammar low, big ideas high (Part 5 opens on "This design came from a 2017 paper") |
 | P5 | 174.52–214.67 | 10471–12880 | the 2017 paper, the T in GPT = transformer; her line (who taught it?); nobody: parameters as dials, hundreds of billions, random start, gibberish; TRAINING; a sentence with the last word hidden (Part 6 opens on "The cat sat on the…") |
 | P6 | 214.67–262.83 | 12880–15770 | guess/check/nudge/repeat; 15 trillion tokens, 80,000 years; dials carve grammar, facts, the map; chips, switches, printed with light (Part 7 opens on "Last comes finishing school") |
+| P7 | 262.83–466.67 | 15770–28000 | finishing school; next-word leaderboard, temperature, the loop (650 trips); invented answers; recap; the microscope (rabbit/habit, Dallas→Texas→Austin, two paths, carry the one); neither do you; something like understanding; the machine + end screen |
 
 ## 4. Focus (user)
 

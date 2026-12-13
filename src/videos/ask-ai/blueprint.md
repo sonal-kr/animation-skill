@@ -97,3 +97,26 @@
 - S20: no reader character (she appears only on her lines); the book + sun/moon carries "non-stop, no sleep", the era timeline makes 80,000 years tangible.
 - S21: "carved" shown literally: the prediction beam leaves borders between zones that formed on their own.
 - S22 reuses the EUV machine prop from video 3 as the callback ("a machine you might remember").
+
+## Part 7 (global 15770–28000, the rest of the video; voice ends ≈ 27560, end screen to 28000)
+
+| Scene | Frames | Metaphor / environment | Exit |
+|---|---|---|---|
+| S22H | 15770–15800 | S22 settled on the machine | whip |
+| S23 Finishing School | 15776–16360 | judging stage: RAW internet ramble vs tidy answer on easels, score paddles 2·3·1 vs 9·8·9, NUDGED AGAIN slider RAMBLING → HELPFUL · POLITE with a dial strip, the ramble crumples, the tidy answer steps to centre | whip |
+| S24 Her (fancy autocomplete?) | 16336–16616 | her room (props/herRoom.tsx), laptop shows keyboard suggestions | zDive into laptop |
+| S25 Leaderboard | 16580–17950 | mini tower + scoreboard: STEP 6 · NEXT WORD, 100,000 TOKENS SCORED, The 41 · Sunlight 22 · Because 13 …, race down to #100,000 banana | whip |
+| S26 Dice | 17920–18520 | top-3 list, TEMPERATURE thermometer, a die lands, Sunlight picked; two chat runs: SAME QUESTION · TWO ANSWERS | whip |
+| S27 The Loop | 18490–20040 | tower + rail: chosen word appended, row runs through the tower, new word pops out, looks back (arcs), YOUR QUESTION / WRITTEN SO FAR, STAYS ON TOPIC, racing loop, TRIPS 650 | whip |
+| S28 Her (make things up?) | 20016–20230 | her room, laptop shows a confident invented answer + "?" | zDive |
+| S29 Invented | 20200–20990 | LIKELY vs TRUE gauges, MATCH → NO MATCH, the invented book builds (smooth, confident) and is stamped NEVER EXISTED | whip |
+| S30 Recap | 20960–21470 | metro map: stations 1–6 ticked, ONE WORD AT A TIME, NO PLAN, …OR SO MOST PEOPLE ASSUMED, station 7 flickers on | zDive into station 7 |
+| S31 The Rabbit | 21434–23290 | microscope (S05 prop) over the glass block, lens view of idea nodes, poem card; rabbit planned before line 2, ghost ending, switch OFF → habit | whip |
+| S32 Dallas | 23260–23900 | lens over water: Dallas → Texas → Austin stepping stones, STEP 1 / STEP 2, TWO STEPS · INSIDE | whip |
+| S33 Two Paths | 23870–24905 | 36+59 splits into ROUGH ≈90 and EXACT …5 tubes, merge 95; chalkboard carry-the-1, NOT WHAT HAPPENED INSIDE | whip |
+| S34 Her (doesn't know) | 24881–25100 | her room, laptop shows the board beside the two paths | zDive |
+| S35 Neither Do You | 25070–25910 | a generic glass head, neurons firing, ANSWER and STORY bubbles; three blank rule books stamped NO RULES WRITTEN | whip |
+| S36 Understanding | 25880–27010 | GUESS THE NEXT WORD box, books pour in, structure blooms, pull back through a lens rim into a sky of lights | whip |
+| S37 End | 26980–28000 | a chip, the light machine from video 3 (ONLY ONE ON EARTH), then a WATCH NEXT card with the machine; right side left clear for end-screen elements | (end) |
+
+Also: `AskAi-Full` composition (every part's scenes + sounds on one voiceover), for the 4K final.
