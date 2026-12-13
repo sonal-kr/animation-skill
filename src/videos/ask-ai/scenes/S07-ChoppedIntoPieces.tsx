@@ -127,15 +127,14 @@ export const S07ChoppedIntoPieces: React.FC = () => {
   const RARE = ["hipp", "opot", "amus"];
   const RH = 80;
   const rareW = blockW("hippopotamus", RH);
-  const rareXF = CX - ARCH_W / 2 - 60 - rareW / 2 - 8;
+  const rareXF = CX - ARCH_W / 2 - 60 - 300;
   const rareX = CX - 1000 + (rareXF - (CX - 1000)) * Math.min(1, rareIn);
   const cut = frame >= laserAt + 2;
   const cutSep = springAt(frame, fps, "HEAVY_SLAM", laserAt + 2);
   const rareGo = Math.max(0, frame - (L(W2.up) - 4));
   const pieceX = (k: number) => {
     const w = blockW(RARE[k], RH);
-    const packed = rareX - rareW / 2 + [0, 4, 8][k] * (rareW / 12) + w / 2 - 4;
-    const spread = packed + (k - 1) * 40 * cutSep;
+    const spread = rareX + (k - 1) * (w * Math.min(1, cutSep) * 0.8 + (rareW / 3) * (1 - Math.min(1, cutSep)) + 26 * cutSep);
     return spread + Math.max(0, rareGo - k * 7) * 18;
   };
   const okCommon = COMMON.map((_, k) => passed(k));

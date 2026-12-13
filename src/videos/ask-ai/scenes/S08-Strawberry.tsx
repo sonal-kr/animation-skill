@@ -277,7 +277,7 @@ export const S08Strawberry: React.FC = () => {
             </div>
           ) : null}
           {stamp.opacity > 0.01 ? (
-            <div style={{ position: "absolute", left: 150, top: 380, padding: "8px 30px", border: `8px solid ${PAL.magenta}`, borderRadius: 18, color: PAL.magenta, fontSize: 72, letterSpacing: 6, background: rgba(PAL.ink, 0.6), opacity: stamp.opacity, transform: `rotate(-10deg) scale(${stamp.scale})` }}>
+            <div style={{ position: "absolute", left: 140, top: 330, padding: "4px 26px", border: `7px solid ${PAL.magenta}`, borderRadius: 18, color: PAL.magenta, fontSize: 58, letterSpacing: 6, background: rgba(PAL.ink, 0.6), opacity: stamp.opacity, transform: `rotate(-10deg) scale(${stamp.scale})` }}>
               <svg width={62} height={62} style={{ verticalAlign: "-6px", marginRight: 14 }}><path d="M 10 10 L 52 52 M 52 10 L 10 52" stroke={PAL.magenta} strokeWidth={11} strokeLinecap="round" /></svg>WRONG
             </div>
           ) : null}
