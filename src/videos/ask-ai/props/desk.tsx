@@ -42,7 +42,7 @@ export const KEYS: KeyGeom[] = (() => {
     });
     if (ri === 2) {
       const uc = r.off + r.keys.length + 0.1 + 1.0;
-      out.push({ id: "ENTER", x: KB.cx + (uc - ROW_W / 2) * u, y: KB.y0 + ROW_Y[ri], w: 2.0 * u, h: u * 0.72, s, color: kbColor(uc), row: ri });
+      out.push({ id: "ENTER", x: KB.cx + (uc - ROW_W / 2) * u, y: KB.y0 + ROW_Y[ri], w: 2.0 * u, h: u * 0.72, s, color: PAL.yellow, row: ri });
     }
     if (ri === 3) {
       out.push({ id: "SHIFT", x: KB.cx + (0.55 - ROW_W / 2) * u, y: KB.y0 + ROW_Y[ri], w: 1.2 * u, h: u * 0.72, s, color: kbColor(0.5), row: ri });
@@ -58,7 +58,7 @@ const Keycap: React.FC<{ k: KeyGeom; press: number; bump: number; glow: number }
   const depth = 18 * k.s;
   const down = press * depth * 0.7 - bump;
   const lit = Math.min(1, press * 1.3);
-  const capTop = mix(mix(k.color, PAL.night, 0.62), k.color, lit * 0.85);
+  const capTop = mix(mix(k.color, PAL.night, 0.48), k.color, lit * 0.85);
   const side = shade(mix(k.color, PAL.night, 0.5), 0.35);
   const label = k.id === " " || k.id === "SHIFT" ? "" : k.id === "ENTER" ? "enter ⏎" : k.id;
   const r = k.h * 0.2;
@@ -125,7 +125,7 @@ export const Monitor: React.FC<{ glow: number }> = ({ glow }) => (
     {/* stand */}
     <path d={`M ${960 - 60} ${MON.y + MON.h - 10} L ${960 + 60} ${MON.y + MON.h - 10} L ${960 + 90} ${MON.y + MON.h + 70} L ${960 - 90} ${MON.y + MON.h + 70} Z`} fill={shade(PAL.deep, 0.5)} />
     <rect x={960 - 200} y={MON.y + MON.h + 62} width={400} height={22} rx={11} fill={shade(PAL.deep, 0.35)} />
-    <rect x={MON.x} y={MON.y} width={MON.w} height={MON.h} rx={34} fill={shade(PAL.deep, 0.62)} />
+    <rect x={MON.x} y={MON.y} width={MON.w} height={MON.h} rx={34} fill={shade(PAL.violet, 0.55)} />
     <rect x={MON.x + 3} y={MON.y + 3} width={MON.w - 6} height={MON.h - 6} rx={32} fill="none" stroke={rgba(PAL.sky, 0.55)} strokeWidth={3} />
     <circle cx={960} cy={MON.y + MON.h - 22} r={5} fill={PAL.lime} opacity={0.9} />
   </g>

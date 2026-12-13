@@ -21,7 +21,7 @@ const FLOOR = 960;
 const MS = { x: 739, y: FLOOR, s: 0.9 };
 const CUBE = { x: 820, y: 644, s: 110 };
 const LENS = { x: MS.x + 90 * MS.s, y: MS.y - 470 * MS.s };
-const CELL = 44;
+const CELL = 32;
 
 export const S05TheMicroscope: React.FC = () => {
   const frame = useCurrentFrame();
@@ -58,7 +58,7 @@ export const S05TheMicroscope: React.FC = () => {
     <TactileStage mode="labViolet" baseColor={PAL.ink} palette={{ shadow: PAL.ink, accents: [PAL.cyan, PAL.lime, PAL.pink] }} vignette={0.55} grain={0.05}>
       <DepthLayer depth="farSky">
         <FocusLayer zoom={Math.pow(zoom, 0.5)} focus={focus} carry={1} p={0.3}>
-          <AbsoluteFill style={{ left: -800, right: -800, top: -600, bottom: -400, background: `radial-gradient(ellipse at 50% 40%, ${PAL.violet} 0%, ${PAL.plum} 35%, ${PAL.night} 70%)` }} />
+          <div style={{ position: "absolute", left: -2000, top: -900, width: 5920, height: 2900, background: `radial-gradient(ellipse at 50% 40%, ${PAL.violet} 0%, ${PAL.plum} 35%, ${PAL.night} 70%)` }} />
           <svg width={1920} height={1080} style={SVG}>
             <AskDefs />
             {/* tall light columns at the back of the lab */}
@@ -116,26 +116,26 @@ export const S05TheMicroscope: React.FC = () => {
             </defs>
             <g clipPath="url(#s05lens)">
               <circle cx={960} cy={520} r={lensR} fill="url(#s05lg)" />
-              {Array.from({ length: 25 * 25 }, (_, k) => {
-                const i = k % 25, j = Math.floor(k / 25);
-                const x = 960 + (i - 12) * CELL, y = 520 + (j - 12) * CELL;
+              {Array.from({ length: 33 * 33 }, (_, k) => {
+                const i = k % 33, j = Math.floor(k / 33);
+                const x = 960 + (i - 16) * CELL, y = 520 + (j - 16) * CELL;
                 if (Math.hypot(x - 960, y - 520) > lensR + CELL) return null;
-                const hit = inRabbit((x - 940) / 1.45, (y - 540) / 1.45);
-                const d = Math.hypot(x - 940, y - 540);
+                const hit = inRabbit((x - 960) / 1.05, (y - 560) / 1.05);
+                const d = Math.hypot(x - 960, y - 560);
                 const on = hit ? Math.min(1, springAt(frame, fps, "SNAPPY_POP", hideAt + d / 22)) : 0;
                 const v = rand(`lv${k}-${Math.floor(tick + rand(`lp${k}`) * 6)}`);
                 const base = mix(PAL.blue, [PAL.azure, PAL.violet, PAL.sky][k % 3], v * 0.8);
                 const glint = hit && glintT > 0 ? Math.max(0, 1 - Math.abs((x - 600) + (y - 300) - glintT * 26) / 90) : 0;
                 return (
                   <g key={k}>
-                    <rect x={x - CELL / 2 + 3} y={y - CELL / 2 + 3} width={CELL - 6} height={CELL - 6} rx={9} fill={mix(base, PAL.lime, on * 0.9)} opacity={0.55 + 0.45 * Math.max(v, on)} />
-                    <text x={x} y={y + 7} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={19} fill={on > 0.5 ? PAL.night : mix(PAL.sky, "#FFFFFF", v)} opacity={0.6 + 0.4 * v}>{Math.floor(v * 10)}</text>
-                    {glint > 0.01 ? <rect x={x - CELL / 2} y={y - CELL / 2} width={CELL} height={CELL} rx={9} fill="#FFFFFF" opacity={glint * 0.85} /> : null}
+                    <rect x={x - CELL / 2 + 3} y={y - CELL / 2 + 3} width={CELL - 6} height={CELL - 6} rx={7} fill={mix(base, PAL.lime, on * 0.9)} opacity={0.55 + 0.45 * Math.max(v, on)} />
+                    <text x={x} y={y + 6} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={15} fill={on > 0.5 ? PAL.night : mix(PAL.sky, "#FFFFFF", v)} opacity={0.6 + 0.4 * v}>{Math.floor(v * 10)}</text>
+                    {glint > 0.01 ? <rect x={x - CELL / 2} y={y - CELL / 2} width={CELL} height={CELL} rx={7} fill="#FFFFFF" opacity={glint * 0.85} /> : null}
                   </g>
                 );
               })}
               {/* the shape's glow */}
-              <circle cx={940} cy={540} r={380} fill={PAL.lime} opacity={0.16 * Math.min(1, springAt(frame, fps, "TACTILE_WEIGHT", hideAt + 10))} filter="url(#ab-blur30)" />
+              <circle cx={960} cy={540} r={360} fill={PAL.lime} opacity={0.16 * Math.min(1, springAt(frame, fps, "TACTILE_WEIGHT", hideAt + 10))} filter="url(#ab-blur30)" />
               {/* reticle */}
               <circle cx={960} cy={520} r={lensR * 0.62} fill="none" stroke={PAL.cyan} strokeWidth={2} opacity={0.5} strokeDasharray="6 10" />
               <path d={`M 960 ${520 - lensR} L 960 ${520 - lensR + 60} M 960 ${520 + lensR} L 960 ${520 + lensR - 60} M ${960 - lensR} 520 L ${960 - lensR + 60} 520 M ${960 + lensR} 520 L ${960 + lensR - 60} 520`} stroke={PAL.cyan} strokeWidth={4} />

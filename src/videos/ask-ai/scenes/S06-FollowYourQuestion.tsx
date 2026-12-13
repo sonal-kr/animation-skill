@@ -101,7 +101,7 @@ export const S06FollowYourQuestion: React.FC = () => {
     <TactileStage mode="voidNight" baseColor={PAL.night} palette={{ shadow: PAL.ink, accents: [PAL.cyan, PAL.pink, PAL.yellow] }} vignette={0.5} grain={0.05}>
       <DepthLayer depth="farSky">
         <FocusLayer zoom={Math.pow(zoom, 0.4)} focus={focus} carry={1} p={0.25}>
-          <AbsoluteFill style={{ left: -600, right: -600, top: -400, bottom: -400, background: `radial-gradient(ellipse at 50% 70%, ${PAL.violet} 0%, ${PAL.blue} 40%, ${PAL.night} 85%)` }} />
+          <div style={{ position: "absolute", left: -2000, top: -900, width: 5920, height: 2900, background: `radial-gradient(ellipse at 50% 70%, ${PAL.violet} 0%, ${PAL.blue} 40%, ${PAL.night} 85%)` }} />
           <svg width={1920} height={1080} style={SVG}>
             {Array.from({ length: 40 }, (_, i) => <path key={i} d={`M ${-600 + i * 80} -400 L ${-600 + i * 80} 1500`} stroke={PAL.sky} strokeWidth={1.5} opacity={0.08} />)}
             {Array.from({ length: 24 }, (_, i) => <path key={`h${i}`} d={`M -600 ${-400 + i * 80} L 2600 ${-400 + i * 80}`} stroke={PAL.sky} strokeWidth={1.5} opacity={0.08} />)}
@@ -153,15 +153,20 @@ export const S06FollowYourQuestion: React.FC = () => {
               <g transform={`translate(${parcel.x + bubbleIn.x * (1 - pFold)} ${parcel.y + bubbleIn.y * (1 - pFold)}) scale(${bubbleIn.scale * (frame >= dropLand ? sq.scaleX : 1)} ${bubbleIn.scale * (frame >= dropLand ? sq.scaleY : 1)})`} opacity={bubbleIn.opacity}>
                 {/* trail when shooting */}
                 {frame >= enterAt + 4 && shoot < 0.98 ? <rect x={-200} y={-20} width={200} height={40} rx={20} fill={PAL.yellow} opacity={0.5 * (1 - shoot)} filter="url(#ab-blur12)" /> : null}
-                <rect x={-(230 - 196 * pFold)} y={-(40 + 2 * pFold)} width={2 * (230 - 196 * pFold)} height={2 * (40 + 2 * pFold)} rx={40 - 26 * pFold} fill={mix(PAL.pink, PAL.yellow, pFold)} />
+                {pFold < 0.6 ? <rect x={-(230 - 196 * pFold)} y={-(40 + 2 * pFold)} width={2 * (230 - 196 * pFold)} height={2 * (40 + 2 * pFold)} rx={40 - 26 * pFold} fill={mix(PAL.pink, PAL.yellow, pFold)} opacity={Math.min(1, (0.6 - pFold) * 5)} /> : null}
                 {pFold < 0.5 ? (
                   <text x={0} y={13} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={38} fill="#FFFFFF" opacity={1 - pFold * 2}>{QUESTION}</text>
                 ) : (
                   <g opacity={(pFold - 0.5) * 2}>
-                    <rect x={-34} y={-6} width={68} height={12} fill={PAL.pink} />
-                    <rect x={-6} y={-42} width={12} height={84} fill={PAL.pink} />
-                    <circle r={60} fill={PAL.yellow} opacity={0.35} filter="url(#ab-blur12)" />
-                    <text x={0} y={-56} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={22} fill={PAL.yellow}>?</text>
+                    <circle r={80} fill={PAL.yellow} opacity={0.4} filter="url(#ab-blur12)" />
+                    {/* an isometric parcel: top, left and right faces, pink ribbon, a "?" tag */}
+                    <polygon points="0,-44 40,-24 0,-4 -40,-24" fill={mix(PAL.yellow, "#FFFFFF", 0.35)} />
+                    <polygon points="-40,-24 0,-4 0,42 -40,22" fill={PAL.yellow} />
+                    <polygon points="0,-4 40,-24 40,22 0,42" fill={shade(PAL.yellow, 0.28)} />
+                    <polyline points="-20,-34 20,-14 20,32" fill="none" stroke={PAL.pink} strokeWidth={8} strokeLinejoin="round" />
+                    <polyline points="20,-34 -20,-14 -20,32" fill="none" stroke={PAL.magenta} strokeWidth={8} strokeLinejoin="round" />
+                    <circle cx={0} cy={-26} r={9} fill={PAL.pink} />
+                    <text x={0} y={-56} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={30} fill={PAL.yellow}>?</text>
                   </g>
                 )}
               </g>
@@ -179,7 +184,7 @@ export const S06FollowYourQuestion: React.FC = () => {
           <div key={li} style={{ position: "absolute", left: 0, right: 0, top: li === 0 ? 120 : 230, display: "flex", justifyContent: "center", gap: 26, fontFamily: FONT, fontWeight: 900, fontSize: li === 0 ? 96 : 76, letterSpacing: 2 }}>
             {line.map((w, wi) => {
               const k = (li === 0 ? 0 : 3) + wi;
-              const e = threePhaseEntry({ frame, fps, delay: L(W1.toSee) - 6 + k * 4, preset: "HEAVY_SLAM", from: { x: 0, y: -70 } });
+              const e = threePhaseEntry({ frame, fps, delay: L(W1.toSee) - 6 + k * 4, preset: "HEAVY_SLAM", from: { x: 0, y: li === 0 ? -40 : 40 } });
               const c = TITLE_C[k];
               return (
                 <span key={wi} style={{ display: "inline-block", color: c, opacity: e.opacity, transform: `translate(${e.x}px, ${e.y}px) scale(${e.scale})`, textShadow: `0 5px 0 ${shade(c === PAL.white ? PAL.violet : c, 0.45)}, 0 10px 0 ${shade(PAL.violet, 0.5)}, 0 0 40px ${rgba(c === PAL.white ? PAL.cyan : c, 0.6)}` }}>

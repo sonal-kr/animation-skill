@@ -36,7 +36,7 @@ export const S04JustGuessing: React.FC = () => {
 
   const drive = useCharacterDrive("viewer", [
     { frame: 0, pose: { lean: 7, headTilt: 8, headTurn: 0.45, brow: 0.4, browAngle: 0.1, eyeOpen: 0.95, smile: 0.2, armL: 30, foreL: 70, armR: 34, foreR: 76 } },
-    { frame: L(W1.herWait) - 6, pose: { lean: -9, headTilt: -6, headTurn: 0.3, brow: 1, browAngle: 0.25, eyeOpen: 1.35, smile: 0, jaw: 0.15, armL: 22, foreL: 110, armR: 40, foreR: 120, shrug: 0.45 } },
+    { frame: L(W1.herWait) - 6, pose: { lean: -12, headTilt: -8, headTurn: 0.25, brow: 1, browAngle: 0.3, eyeOpen: 1.42, smile: -0.05, jaw: 0.2, armL: 62, foreL: 128, armR: 62, foreR: 128, shrug: 0.6 } },
     { frame: L(W1.herIts) - 4, pose: { lean: -4, headTilt: 10, headTurn: 0.35, brow: 0.85, browAngle: 0.55, eyeOpen: 1.15, smile: -0.05, armL: 18, foreL: 60, armR: 64, foreR: 40, shrug: 0.25 } },
     { frame: L(W1.herEnd) + 6, pose: { lean: -2, headTilt: 12, headTurn: 0.45, brow: 0.9, browAngle: 0.6, eyeOpen: 1.1, smile: 0.05, armL: 20, foreL: 70, armR: 50, foreR: 60, shrug: 0.15 } },
   ], o);
@@ -151,7 +151,7 @@ export const S04JustGuessing: React.FC = () => {
                 return ln.map((w, wi) => {
                   const idx = LINES.slice(0, li).flat().length + wi;
                   const wx0 = x;
-                  x += w.length * 22 * 0.56 + 8;
+                  x += w.length * 22 * 0.6 + 9;
                   if (idx >= shown) return null;
                   const age = frame - (streamAt + (idx - 6) * 3);
                   const pop = idx < 6 ? 1 : Math.min(1, Math.max(0, age / 5));
@@ -160,21 +160,21 @@ export const S04JustGuessing: React.FC = () => {
               })}
               {/* the ✓ verdict */}
               {checkE.opacity > 0.01 ? (
-                <g transform={`translate(${LAP.x + LAP.w / 2} ${LAP.y + 270}) scale(${checkE.scale})`} opacity={checkE.opacity}>
+                <g transform={`translate(${LAP.x + LAP.w / 2} ${LAP.y + 236}) scale(${checkE.scale})`} opacity={checkE.opacity}>
                   <rect x={-150} y={-30} width={300} height={60} rx={30} fill={PAL.green} />
                   <text x={0} y={12} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={30} fill={PAL.night}>✓ SPOT ON</text>
                 </g>
               ) : null}
               {[0, 1, 2, 3, 4].map((i) => {
-                const e = threePhaseEntry({ frame, fps, delay: starsAt + i * 4, preset: "SNAPPY_POP", from: { x: 0, y: 20 } });
+                const e = threePhaseEntry({ frame, fps, delay: starsAt + i * 4, preset: "SNAPPY_POP", from: { x: 0, y: 0 } });
                 if (e.opacity < 0.01) return null;
-                const sx = LAP.x + LAP.w / 2 + (i - 2) * 46, sy = LAP.y + 318;
+                const sx = LAP.x + LAP.w / 2 + (i - 2) * 44, sy = LAP.y + 318;
                 return <text key={i} x={sx + e.x} y={sy + e.y} textAnchor="middle" fontSize={34 * e.scale} fill={PAL.yellow} opacity={e.opacity} fontFamily={FONT} fontWeight={900}>★</text>;
               })}
             </g>
             <rect x={LAP.x - 40} y={LAP.y - 40} width={LAP.w + 80} height={LAP.h + 80} rx={30} fill={rgba(PAL.cyan, 0.12)} filter="url(#ab-blur30)" />
           </svg>
-          <ImpactBurst at={L(W1.incredibly) + 6} x={LAP.x + LAP.w / 2} y={LAP.y + 270} color={PAL.green} radius={200} flatten={0.6} particles={12} seed="s04ok" />
+          <ImpactBurst at={L(W1.incredibly) + 6} x={LAP.x + LAP.w / 2} y={LAP.y + 236} color={PAL.green} radius={200} flatten={0.6} particles={12} seed="s04ok" />
           <ImpactBurst at={starsAt + 16} x={LAP.x + LAP.w / 2} y={LAP.y + 318} color={PAL.yellow} radius={160} flatten={0.6} particles={14} seed="s04st" />
           <Motes seed="s04m" n={36} color={PAL.sky} t={t} size={2.2} opacity={0.35} />
         </FocusLayer>

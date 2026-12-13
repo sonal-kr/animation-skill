@@ -50,9 +50,10 @@ export const S02BillionsInABlink: React.FC = () => {
   const rollDeg = Math.sin(frame / 50) * 1.2 + cam.sway * 1.5;
 
   // counter
-  const cnt = springAt(frame, fps, "TACTILE_WEIGHT", L(W1.hundreds) - 4);
+  let cnt = 0;
+  for (let f = Math.max(0, L(W1.hundreds) - 4); f <= frame; f++) cnt = Math.max(cnt, springAt(f, fps, "TACTILE_WEIGHT", L(W1.hundreds) - 4));
   const roll = Math.min(1, cnt) ** 1.6;
-  const value = Math.floor(300_000_000_000 * roll + (roll < 0.999 ? rand(`c${frame}`) * 1e9 : 0));
+  const value = roll >= 0.995 ? 300_000_000_000 : Math.floor(300_000_000_000 * roll + rand(`c${frame}`) * 1e8);
   const done = frame >= L(W1.calculations) + 30;
   const cntE = threePhaseEntry({ frame, fps, delay: L(W1.machine) - 6, preset: "HEAVY_SLAM", from: { x: 0, y: -60 } });
   const cntPop = threePhaseEntry({ frame, fps, delay: L(W1.calculations) + 30, preset: "SNAPPY_POP", mode: "emphasis" });

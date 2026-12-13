@@ -8,7 +8,7 @@
  * four times: sky · looks · blue · because. Exit: matchMorph (the last block → her laptop screen).
  */
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { useCurrentFrame, useVideoConfig } from "remotion";
 import { TactileStage, DepthLayer, ImpactBurst, springAt, springTrack, threePhaseEntry, elasticSquash, breathe, rand, rgba, mix } from "../../../components/hybrid-kit";
 import { FocusLayer } from "../../only-one/props/camera";
 import { Grade, Motes, SVG, FONT } from "../../only-one/props/cine";
@@ -91,7 +91,7 @@ export const S03NoIdeaHowItEnds: React.FC = () => {
     <TactileStage mode="dayBloom" baseColor={PAL.night} palette={{ shadow: PAL.plum, accents: [PAL.yellow, PAL.pink, PAL.cyan] }} vignette={0.42} grain={0.05}>
       <DepthLayer depth="farSky">
         <FocusLayer zoom={Math.pow(zoom, 0.3)} focus={focus} carry={1} p={0.15}>
-          <AbsoluteFill style={{ left: -1200, right: -1600, top: -400, bottom: -400, background: `linear-gradient(180deg, ${PAL.night} 0%, ${PAL.blue} 28%, ${PAL.violet} 48%, ${PAL.magenta} 66%, ${PAL.pink} 76%, ${PAL.yellow} 92%)` }} />
+          <div style={{ position: "absolute", left: -3000, top: -700, width: 9000, height: 2500, background: `linear-gradient(180deg, ${PAL.night} 0%, ${PAL.night} 26%, ${PAL.blue} 36%, ${PAL.violet} 46%, ${PAL.magenta} 56%, ${PAL.pink} 63%, ${PAL.yellow} 72%, ${PAL.yellow} 100%)` }} />
           <svg width={1920} height={1080} style={SVG}>
             <AskDefs />
             {Array.from({ length: 90 }, (_, i) => <circle key={i} cx={rand(`st${i}`, -800, 3000)} cy={rand(`sy${i}`, -300, 300)} r={rand(`sr${i}`, 1, 3)} fill="#FFFFFF" opacity={0.4 + 0.5 * Math.abs(Math.sin(t / 30 + i))} />)}
@@ -111,7 +111,7 @@ export const S03NoIdeaHowItEnds: React.FC = () => {
           <svg width={1920} height={1080} style={SVG}>
             <AskDefs />
             {/* far floating islands */}
-            {[{ x: -300, y: 520, s: 1.2 }, { x: 900, y: 470, s: 0.7 }, { x: 2300, y: 540, s: 1 }].map((is, i) => (
+            {[{ x: -300, y: 300, s: 0.85 }, { x: 900, y: 220, s: 0.5 }, { x: 2300, y: 320, s: 0.75 }].map((is, i) => (
               <g key={i} transform={`translate(${is.x} ${is.y + Math.sin(t / 60 + i) * 8}) scale(${is.s})`}>
                 <path d="M -200 0 L 200 0 L 120 70 L 40 160 L -10 230 L -60 150 L -140 70 Z" fill={PAL.plum} />
                 <path d="M -200 0 L 200 0 L 180 14 L -180 14 Z" fill={PAL.violet} />
@@ -125,6 +125,27 @@ export const S03NoIdeaHowItEnds: React.FC = () => {
       </DepthLayer>
       <DepthLayer depth="subject">
         <FocusLayer zoom={zoom} focus={focus} carry={1} p={1}>
+          {/* the fog wall: no far side; where the bridge will go, only a "?" */}
+          <svg width={1920} height={1080} style={SVG}>
+            <AskDefs />
+            <defs>
+              <linearGradient id="s03fog" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor={PAL.white} stopOpacity={0} />
+                <stop offset="0.25" stopColor={mix(PAL.pink, PAL.white, 0.2)} stopOpacity={0.82} />
+                <stop offset="1" stopColor={mix(PAL.violet, PAL.magenta, 0.45)} stopOpacity={0.96} />
+              </linearGradient>
+            </defs>
+            <rect x={deckEnd + 60} y={-600} width={4000} height={2400} fill="url(#s03fog)" filter="url(#ab-blur30)" />
+            {Array.from({ length: 6 }, (_, i) => (
+              <Cloud key={i} x={deckEnd + 260 + i * 320 + Math.sin(t / 50 + i) * 30} y={DECK - 280 + (i % 3) * 230} s={1.1} c={i % 2 ? mix(PAL.pink, PAL.white, 0.3) : PAL.magenta} o={0.5} seed={`fg${i}`} />
+            ))}
+            <g transform={`translate(${deckEnd + 760} ${DECK - 200})`} opacity={0.7 + 0.3 * qGlow}>
+              <circle r={230} fill={PAL.yellow} opacity={0.5} filter="url(#ab-blur30)" />
+              <text x={0} y={112} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={320} fill={PAL.yellow} stroke={PAL.white} strokeWidth={6}>?</text>
+            </g>
+            {/* fog in the chasm under the bridge */}
+            {Array.from({ length: 8 }, (_, i) => <Cloud key={`u${i}`} x={-200 + i * 420 + Math.sin(t / 70 + i) * 40} y={DECK + 330} s={1.3} c={i % 2 ? PAL.pink : PAL.purple} o={0.55} seed={`uc${i}`} />)}
+          </svg>
           <svg width={1920} height={1080} style={SVG}>
             <AskDefs />
             <defs>
@@ -136,7 +157,7 @@ export const S03NoIdeaHowItEnds: React.FC = () => {
             {/* the cliff the question stands on */}
             <path d={`M -1400 ${DECK + 50} L ${EDGE - 20} ${DECK + 50} L ${EDGE - 60} ${DECK + 260} L ${EDGE - 140} ${DECK + 520} L ${EDGE - 260} ${DECK + 900} L -1400 ${DECK + 900} Z`} fill="url(#s03cliff)" />
             <path d={`M -1400 ${DECK + 50} L ${EDGE - 20} ${DECK + 50} L ${EDGE - 20} ${DECK + 72} L -1400 ${DECK + 72} Z`} fill={PAL.pink} />
-            {Array.from({ length: 7 }, (_, i) => <rect key={i} x={-1300 + i * 230} y={DECK - 10 - (i % 3) * 30} width={160} height={60 + (i % 3) * 30} rx={14} fill={i % 2 ? PAL.deep : PAL.plum} stroke={rgba(PAL.cyan, 0.4)} strokeWidth={3} />)}
+            {Array.from({ length: 9 }, (_, i) => { const cx = -1250 + i * 170, hh = 70 + (i % 3) * 55, c = [PAL.cyan, PAL.purple, PAL.sky][i % 3]; return (<g key={i}><polygon points={`${cx - 34},${DECK + 52} ${cx - 10},${DECK + 52 - hh} ${cx + 8},${DECK + 52 - hh - 22} ${cx + 30},${DECK + 52}`} fill={mix(c, PAL.night, 0.35)} /><polygon points={`${cx - 10},${DECK + 52 - hh} ${cx + 8},${DECK + 52 - hh - 22} ${cx + 30},${DECK + 52} ${cx + 4},${DECK + 52}`} fill={c} opacity={0.85} /><circle cx={cx} cy={DECK + 52 - hh * 0.5} r={hh * 0.6} fill={c} opacity={0.18} filter="url(#ab-blur12)" /></g>); })}
             {/* glow beams under each landed plank */}
             {WORDS.map((_w, i) => frame >= landAt(i) ? (
               <rect key={`b${i}`} x={wx[i] - 14} y={DECK + 50} width={28} height={420} fill={COLORS[i]} opacity={0.22} filter="url(#ab-blur12)" />
@@ -192,7 +213,7 @@ export const S03NoIdeaHowItEnds: React.FC = () => {
                   const fallY = bt > 0 ? 0.5 * 0.9 * bt * bt * rand(`sf${i}`, 0.6, 1.2) : 0;
                   const spin = bt > 0 ? bt * rand(`sp${i}`, -3, 3) : 0;
                   const y = DECK - 330 - (1 - Math.min(1.05, slabIn)) * 600 + fallY;
-                  return <WordBlock key={i} x={xx + blockW(w, 70) * 0.31} y={y} text={w} color={PAL.white} h={70} rot={spin} opacity={bt > 0 ? Math.max(0, 1 - bt / 60) : 1} />;
+                  return <WordBlock key={i} x={xx + blockW(w, 70) * 0.31} y={y} text={w} color={PAL.purple} h={70} rot={spin} opacity={bt > 0 ? Math.max(0, 1 - bt / 60) : 1} />;
                 })}
                 {stampE.opacity > 0.01 && frame < breakAt + 6 ? (
                   <g transform={`translate(${1500 + stampE.x} ${DECK - 330 + stampE.y}) scale(${stampE.scale}) rotate(-8)`} opacity={stampE.opacity}>
@@ -204,27 +225,6 @@ export const S03NoIdeaHowItEnds: React.FC = () => {
             ) : null}
           </svg>
           {WORDS.map((_, i) => (i > 0 ? <ImpactBurst key={i} at={landAt(i)} x={wx[i]} y={DECK + 50} color={COLORS[i]} radius={170} flatten={0.35} particles={10} seed={`s03l${i}`} /> : null))}
-          {/* the fog wall: no far side; where the bridge will go, only a "?" */}
-          <svg width={1920} height={1080} style={SVG}>
-            <AskDefs />
-            <defs>
-              <linearGradient id="s03fog" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor={PAL.white} stopOpacity={0} />
-                <stop offset="0.25" stopColor={mix(PAL.pink, PAL.white, 0.55)} stopOpacity={0.85} />
-                <stop offset="1" stopColor={mix(PAL.violet, PAL.pink, 0.5)} stopOpacity={0.98} />
-              </linearGradient>
-            </defs>
-            <rect x={deckEnd + 60} y={-600} width={4000} height={2400} fill="url(#s03fog)" filter="url(#ab-blur30)" />
-            {Array.from({ length: 6 }, (_, i) => (
-              <Cloud key={i} x={deckEnd + 260 + i * 320 + Math.sin(t / 50 + i) * 30} y={DECK - 280 + (i % 3) * 230} s={1.1} c={i % 2 ? PAL.white : mix(PAL.pink, PAL.white, 0.5)} o={0.55} seed={`fg${i}`} />
-            ))}
-            <g transform={`translate(${deckEnd + 900} ${DECK - 160})`} opacity={0.55 + 0.35 * qGlow}>
-              <circle r={150} fill={PAL.yellow} opacity={0.45} filter="url(#ab-blur30)" />
-              <text x={0} y={70} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={200} fill={PAL.yellow}>?</text>
-            </g>
-            {/* fog in the chasm under the bridge */}
-            {Array.from({ length: 8 }, (_, i) => <Cloud key={`u${i}`} x={-200 + i * 420 + Math.sin(t / 70 + i) * 40} y={DECK + 330} s={1.3} c={i % 2 ? PAL.pink : PAL.purple} o={0.55} seed={`uc${i}`} />)}
-          </svg>
           <Motes seed="s03m" n={50} color={PAL.yellow} t={t} area={{ x: -500, y: 0, w: 3500, h: 1080 }} size={2.6} opacity={0.5} />
         </FocusLayer>
       </DepthLayer>

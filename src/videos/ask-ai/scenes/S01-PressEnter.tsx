@@ -29,12 +29,12 @@ const ansX = (() => {
   let x = ANS.x;
   for (const w of ANSWER) {
     out.push(x);
-    x += w.length * ANS.fs * 0.56 + ANS.fs * 0.34;
+    x += w.length * ANS.fs * 0.62 + ANS.fs * 0.42;
   }
   return out;
 })();
 /** the lit first word, world coords (the zDive target) */
-export const S01_THE = { x: ANS.x + 3 * ANS.fs * 0.28, y: ANS.y - ANS.fs * 0.32 };
+export const S01_THE = { x: ANS.x + 3 * ANS.fs * 0.31, y: ANS.y - ANS.fs * 0.32 };
 
 const INPUT = { x: SCREEN.x + 40, y: SCREEN.y + SCREEN.h - 80, w: SCREEN.w - 80, h: 64 };
 
@@ -64,7 +64,7 @@ export const S01PressEnter: React.FC = () => {
   const swDone = springAt(frame, fps, "SNAPPY_POP", stopAt);
 
   // answer words
-  const freezeAt = L(W1.inThat) - 14;
+  const freezeAt = L(W1.inThat) - 22;
   const shownF = Math.min(frame, freezeAt);
   const typingDots = frame >= enterAt + 20 && frame < L(W1.words);
 
@@ -74,7 +74,7 @@ export const S01PressEnter: React.FC = () => {
     { frame: TYPE0 - 26, value: { z: 1.38, fx: 960, fy: 690, c: 0 }, preset: "TACTILE_WEIGHT" },
     { frame: enterAt + 6, value: { z: 1.0, fx: 960, fy: 520, c: 0 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W1.words) - 20, value: { z: 1.22, fx: 900, fy: 320, c: 0.2 }, preset: "TACTILE_WEIGHT" },
-    { frame: freezeAt - 4, value: { z: 2.6, fx: S01_THE.x, fy: S01_THE.y, c: 1 }, preset: "TACTILE_WEIGHT" },
+    { frame: freezeAt - 16, value: { z: 2.6, fx: S01_THE.x, fy: S01_THE.y, c: 1 }, preset: "TACTILE_WEIGHT" },
   ]);
   const zoom = cam.z * (1 + 0.005 * breathe(frame, fps, 4, "s01z"));
   const focus = { x: cam.fx, y: cam.fy };
@@ -165,7 +165,7 @@ export const S01PressEnter: React.FC = () => {
                       const isThe = i === 0;
                       return (
                         <g key={i} transform={`translate(${ansX[i]} ${ANS.y + e.y}) scale(${e.scale})`} opacity={e.opacity}>
-                          {isThe ? <rect x={-10} y={-ANS.fs * 0.95} width={w.length * ANS.fs * 0.6 + 16} height={ANS.fs * 1.3} rx={14} fill={PAL.yellow} /> : null}
+                          {isThe ? <rect x={-10} y={-ANS.fs * 0.95} width={w.length * ANS.fs * 0.62 + 20} height={ANS.fs * 1.3} rx={14} fill={PAL.yellow} /> : null}
                           <text x={0} y={0} fontFamily={FONT} fontWeight={900} fontSize={ANS.fs} fill={isThe ? PAL.night : PAL.white}>{w}</text>
                         </g>
                       );
@@ -193,7 +193,7 @@ export const S01PressEnter: React.FC = () => {
                     <text x={INPUT.x + 34} y={INPUT.y + 43} fontFamily={FONT} fontWeight={900} fontSize={32} fill="#FFFFFF">{QUESTION.slice(0, typed)}</text>
                   )
                 ) : null}
-                {!sent ? <Caret x={INPUT.x + 36 + (typed === 0 ? 0 : typed * 32 * 0.55)} y={INPUT.y + 32} h={36} frame={frame} color={PAL.cyan} on={frame >= TYPE0 && frame < charAt(QUESTION.length) + 6 ? true : undefined} /> : null}
+                {!sent ? <Caret x={INPUT.x + 38 + typed * 18.3} y={INPUT.y + 32} h={36} frame={frame} color={PAL.cyan} on={frame >= TYPE0 && frame < charAt(QUESTION.length) + 6 ? true : undefined} /> : null}
                 {/* send button */}
                 <circle cx={INPUT.x + INPUT.w - 36} cy={INPUT.y + 32} r={22 * (1 + 0.25 * (springAt(frame, fps, "SNAPPY_POP", enterAt) - springAt(frame, fps, "SNAPPY_POP", enterAt + 8)))} fill={typed > 0 && !sent ? PAL.pink : rgba(PAL.pink, 0.35)} />
                 <path d={`M ${INPUT.x + INPUT.w - 46} ${INPUT.y + 32} L ${INPUT.x + INPUT.w - 26} ${INPUT.y + 32} M ${INPUT.x + INPUT.w - 34} ${INPUT.y + 23} L ${INPUT.x + INPUT.w - 25} ${INPUT.y + 32} L ${INPUT.x + INPUT.w - 34} ${INPUT.y + 41}`} stroke="#FFFFFF" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" fill="none" />
