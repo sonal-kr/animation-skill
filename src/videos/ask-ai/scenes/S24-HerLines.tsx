@@ -76,8 +76,8 @@ export const S28MakeThingsUp: React.FC = () => {
       lookAt={(f) => (f < L(W7.herThen) - 4 ? { x: 0.9, y: 0.35 } : { x: 0.45, y: 0.05 })}
       screen={
         <g>
-          <rect x={LAP.x + 250} y={LAP.y + 26} width={280} height={50} rx={25} fill={PAL.pink} />
-          <text x={LAP.x + 390} y={LAP.y + 59} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={22} fill={PAL.white}>Who wrote The Glass Tides?</text>
+          <rect x={LAP.x + 140} y={LAP.y + 26} width={390} height={50} rx={25} fill={PAL.pink} />
+          <text x={LAP.x + 335} y={LAP.y + 59} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={22} fill={PAL.white}>Who wrote The Glass Tides?</text>
           {["Prof. Lena Marsh wrote", "The Glass Tides in 1987.", "It won three awards."].map((l, i) => (
             <text key={i} x={LAP.x + 40} y={LAP.y + 130 + i * 44} fontFamily={FONT} fontWeight={900} fontSize={30} fill={PAL.white}>{l}</text>
           ))}
@@ -108,7 +108,7 @@ export const S34DoesntKnow: React.FC = () => {
       lookAt={(f) => (f < L(W7.herIt) - 4 ? { x: 0.9, y: 0.35 } : { x: 0.45, y: 0.05 })}
       screen={
         <g>
-          <rect x={LAP.x + 24} y={LAP.y + 24} width={250} height={300} rx={14} fill={shade(PAL.lime, 0.75)} stroke={shade(PAL.yellow, 0.4)} strokeWidth={8} />
+          <rect x={LAP.x + 24} y={LAP.y + 24} width={250} height={300} rx={14} fill={PAL.deep} stroke={shade(PAL.yellow, 0.4)} strokeWidth={8} />
           {["  1", "  36", "+ 59", "——", "  95"].map((l, i) => (
             <text key={i} x={LAP.x + 70} y={LAP.y + 80 + i * 52} fontFamily={FONT} fontWeight={800} fontSize={40} fill={rgba(PAL.white, 0.9)}>{l}</text>
           ))}

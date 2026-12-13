@@ -100,7 +100,7 @@ export const S33TwoPaths: React.FC = () => {
         {/* chalkboard */}
         {board.opacity > 0.01 ? (
           <g transform={`translate(${1360 + board.x} 590) scale(${board.scale})`} opacity={board.opacity}>
-            <rect x={-330} y={-300} width={660} height={600} rx={20} fill={shade(PAL.lime, 0.78)} stroke={shade(PAL.yellow, 0.45)} strokeWidth={18} />
+            <rect x={-330} y={-300} width={660} height={600} rx={20} fill={PAL.deep} stroke={shade(PAL.yellow, 0.45)} strokeWidth={18} />
             <text x={-280} y={-240} fontFamily={FONT} fontWeight={800} fontSize={32} fill={rgba(PAL.white, 0.7)}>the school way:</text>
             {[
               { s: "1", x: 40, y: -160, k: 0.55, c: PAL.yellow, size: 54 },

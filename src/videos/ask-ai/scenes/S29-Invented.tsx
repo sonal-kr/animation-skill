@@ -64,9 +64,9 @@ export const S29Invented: React.FC = () => {
         <Gauge x={790} y={480} v={trueV} label="TRUE" c={PAL.sky} o={trueIn} />
         {verdict > 0.01 ? (
           <g transform={`translate(560 700) scale(${verdict})`}>
-            <rect x={-170} y={-50} width={340} height={100} rx={50} fill={broken ? PAL.magenta : PAL.lime} />
-            {broken ? <Cross x={-100} y={0} s={1.2} c={PAL.white} /> : <Tick x={-100} y={4} s={1.2} c={PAL.ink} />}
-            <text x={30} y={16} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={42} letterSpacing={3} fill={broken ? PAL.white : PAL.ink}>{broken ? "NO MATCH" : "MATCH"}</text>
+            <rect x={-210} y={-50} width={420} height={100} rx={50} fill={broken ? PAL.magenta : PAL.lime} />
+            {broken ? <Cross x={-150} y={0} s={1.1} c={PAL.white} /> : <Tick x={-150} y={4} s={1.1} c={PAL.ink} />}
+            <text x={35} y={16} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={42} letterSpacing={3} fill={broken ? PAL.white : PAL.ink}>{broken ? "NO MATCH" : "MATCH"}</text>
           </g>
         ) : null}
 

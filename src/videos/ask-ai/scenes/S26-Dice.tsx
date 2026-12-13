@@ -79,7 +79,8 @@ export const S26Dice: React.FC = () => {
       <svg width={1920} height={1080} style={SVG}>
         <AskDefs />
         {/* table */}
-        <path d="M -40 620 L 1960 620 L 1960 1120 L -40 1120 Z" fill={shade(PAL.violet, 0.45)} />
+        <path d="M -40 620 L 1960 620 L 1960 1120 L -40 1120 Z" fill={PAL.plum} />
+        <path d="M -40 620 L 1960 620 L 1960 1120 L -40 1120 Z" fill={rgba(PAL.deep, 0.5)} />
         <path d="M -40 620 L 1960 620" stroke={PAL.magenta} strokeWidth={6} opacity={0.7} />
         {Array.from({ length: 10 }, (_, i) => <path key={i} d={`M ${960 + (i - 4.5) * 140} 620 L ${960 + (i - 4.5) * 420} 1100`} stroke={rgba(PAL.purple, 0.35)} strokeWidth={2} />)}
 

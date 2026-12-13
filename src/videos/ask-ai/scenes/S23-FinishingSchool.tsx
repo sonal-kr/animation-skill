@@ -39,7 +39,7 @@ export const S23FinishingSchool: React.FC = () => {
     const w = 560;
     const h = 380;
     return (
-      <g transform={`translate(${x} ${y}) rotate(${messy ? -4 + crumple * 30 : 0}) scale(${messy ? 1 - 0.6 * crumple : 1 + 0.18 * forward})`} opacity={messy ? 1 - crumple * 0.9 : 1}>
+      <g transform={`translate(${x} ${y}) rotate(${messy ? -4 + crumple * 30 : 0}) scale(${messy ? 1 - 0.6 * crumple : 1})`} opacity={messy ? 1 - crumple * 0.9 : 1}>
         <rect x={-w / 2 + 14} y={-h / 2 + 18} width={w} height={h} rx={26} fill={rgba(PAL.ink, 0.6)} />
         <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={26} fill={messy ? mix(PAL.white, PAL.pink, 0.12) : PAL.white} stroke={messy ? PAL.magenta : PAL.lime} strokeWidth={6} />
         <rect x={-w / 2} y={-h / 2} width={w} height={56} rx={26} fill={messy ? PAL.magenta : PAL.lime} />
@@ -78,7 +78,7 @@ export const S23FinishingSchool: React.FC = () => {
 
         <g opacity={cards.opacity} transform={`translate(0 ${cards.y})`}>
           {card(L1.x, L1.y, MESSY, true, cards.opacity)}
-          {card(R1.x - 200 * forward * 0, R1.y, TIDY, false, cards.opacity)}
+          {card(R1.x - 400 * forward, R1.y + 40 * forward, TIDY, false, cards.opacity)}
         </g>
 
         {/* score paddles */}
@@ -103,15 +103,15 @@ export const S23FinishingSchool: React.FC = () => {
         {/* nudged: a strip of dials + the slider */}
         {nudge > 0.01 ? (
           <g opacity={nudge} transform={`translate(0 ${(1 - nudge) * 60})`}>
-            <rect x={460} y={60} width={1000} height={130} rx={30} fill={rgba(PAL.ink, 0.88)} stroke={PAL.yellow} strokeWidth={4} />
-            <text x={960} y={102} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={26} letterSpacing={4} fill={PAL.yellow}>NUDGED AGAIN</text>
-            <rect x={540} y={138} width={840} height={16} rx={8} fill={rgba(PAL.white, 0.15)} />
-            <rect x={540} y={138} width={840 * (0.15 + 0.75 * Math.max(0, slide))} height={16} rx={8} fill={mix(PAL.magenta, PAL.lime, Math.max(0, Math.min(1, slide)))} />
-            <circle cx={540 + 840 * (0.15 + 0.75 * Math.max(0, slide))} cy={146} r={22} fill={PAL.white} stroke={mix(PAL.magenta, PAL.lime, Math.max(0, Math.min(1, slide)))} strokeWidth={6} />
-            <text x={530} y={180} textAnchor="start" fontFamily={FONT} fontWeight={900} fontSize={22} fill={PAL.magenta}>RAMBLING</text>
-            <text x={1390} y={180} textAnchor="end" fontFamily={FONT} fontWeight={900} fontSize={22} fill={PAL.lime}>HELPFUL · POLITE</text>
+            <rect x={460} y={20} width={1000} height={200} rx={30} fill={rgba(PAL.ink, 0.88)} stroke={PAL.yellow} strokeWidth={4} />
+            <text x={960} y={62} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={26} letterSpacing={4} fill={PAL.yellow}>NUDGED AGAIN</text>
+            <rect x={540} y={98} width={840} height={16} rx={8} fill={rgba(PAL.white, 0.15)} />
+            <rect x={540} y={98} width={840 * (0.15 + 0.75 * Math.max(0, slide))} height={16} rx={8} fill={mix(PAL.magenta, PAL.lime, Math.max(0, Math.min(1, slide)))} />
+            <circle cx={540 + 840 * (0.15 + 0.75 * Math.max(0, slide))} cy={106} r={22} fill={PAL.white} stroke={mix(PAL.magenta, PAL.lime, Math.max(0, Math.min(1, slide)))} strokeWidth={6} />
+            <text x={530} y={140} textAnchor="start" fontFamily={FONT} fontWeight={900} fontSize={22} fill={PAL.magenta}>RAMBLING</text>
+            <text x={1390} y={140} textAnchor="end" fontFamily={FONT} fontWeight={900} fontSize={22} fill={PAL.lime}>HELPFUL · POLITE</text>
             {Array.from({ length: 8 }, (_, i) => (
-              <g key={i} transform={`translate(${520 + i * 125} 235) scale(0.5)`}>
+              <g key={i} transform={`translate(${600 + i * 103} 182) scale(0.38)`}>
                 <Dial v={0.2 + i * 0.05} ang={-30 + i * 8 + 25 * Math.min(1, slide) + Math.sin(t / 4 + i) * 3 * (1 - Math.min(1, slide))} lod={1} />
               </g>
             ))}

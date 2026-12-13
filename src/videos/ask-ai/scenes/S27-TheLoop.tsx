@@ -25,7 +25,7 @@ const Q = ["Why", "is", "the", "sky", "blue", "?"];
 const A = "The sky looks blue because sunlight scatters off tiny air molecules , and blue light scatters the most . Shorter waves bounce around more , so when you look up , blue reaches your eyes from every direction . At sunset the light crosses more air , so the blues scatter away and the reds remain".split(" ");
 const H = 56;
 const GAP = 12;
-const ROW_Y = 975;
+const ROW_Y = 930;
 const TW = { x: 960, y: 760 };
 const TOP_Y = TW.y - 20 - 13 * 30 - 30;
 
@@ -150,8 +150,8 @@ export const S27TheLoop: React.FC = () => {
         <Pill inAt={L(W7.looks) - 4} outAt={L(W7.yourQ) - 8} y={90} c={PAL.yellow} size={40}>EACH NEW WORD LOOKS BACK</Pill>
         {brackets > 0.01 ? (
           <>
-            <div style={{ position: "absolute", left: (tokX(0) + tokX(Q.length - 1)) / 2, top: ROW_Y + 98, transform: "translate(-50%, 0)", opacity: brackets, color: PAL.cyan, fontFamily: FONT, fontWeight: 900, fontSize: 24, letterSpacing: 3 }}>YOUR QUESTION</div>
-            <div style={{ position: "absolute", left: (tokX(Q.length) + tokX(newest)) / 2, top: ROW_Y + 98, transform: "translate(-50%, 0)", opacity: brackets, color: PAL.yellow, fontFamily: FONT, fontWeight: 900, fontSize: 24, letterSpacing: 3, whiteSpace: "nowrap" }}>WRITTEN SO FAR</div>
+            <div style={{ position: "absolute", left: (tokX(0) + tokX(Q.length - 1)) / 2, top: ROW_Y + 84, transform: "translate(-50%, 0)", opacity: brackets, color: PAL.cyan, fontFamily: FONT, fontWeight: 900, fontSize: 24, letterSpacing: 3 }}>YOUR QUESTION</div>
+            <div style={{ position: "absolute", left: (tokX(Q.length) + tokX(newest)) / 2, top: ROW_Y + 84, transform: "translate(-50%, 0)", opacity: brackets, color: PAL.yellow, fontFamily: FONT, fontWeight: 900, fontSize: 24, letterSpacing: 3, whiteSpace: "nowrap" }}>WRITTEN SO FAR</div>
           </>
         ) : null}
         <Pill inAt={L(W7.how) - 6} outAt={L(W7.n500) - 8} y={90} c={PAL.cyan} size={44}>STAYS ON TOPIC</Pill>

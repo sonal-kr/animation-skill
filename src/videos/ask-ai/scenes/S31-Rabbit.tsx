@@ -116,7 +116,7 @@ export const S31Rabbit: React.FC = () => {
               </g>
               {/* the switch */}
               {swIn > 0.01 ? (
-                <g transform={`translate(${NODES[0].x + 120} ${NODES[0].y + 50}) scale(${swIn})`}>
+                <g transform={`translate(${NODES[0].x} ${NODES[0].y + 80}) scale(${swIn * 0.85})`}>
                   <rect x={-56} y={-28} width={112} height={56} rx={28} fill={sw > 0.5 ? shade(PAL.magenta, 0.3) : PAL.lime} stroke={PAL.white} strokeWidth={4} />
                   <circle cx={sw > 0.5 ? -28 : 28} cy={0} r={22} fill={PAL.white} />
                   <text y={60} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={24} fill={sw > 0.5 ? PAL.magenta : PAL.lime}>{sw > 0.5 ? "OFF" : "ON"}</text>

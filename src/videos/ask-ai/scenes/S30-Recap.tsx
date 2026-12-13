@@ -66,7 +66,7 @@ export const S30Recap: React.FC = () => {
           );
         })}
         {/* the parcel */}
-        <g transform={`translate(${parcel.x} ${parcel.y - 70})`}>
+        <g transform={`translate(${parcel.x} ${parcel.y - 140})`}>
           <rect x={-30} y={-22} width={60} height={44} rx={10} fill={PAL.pink} stroke={PAL.white} strokeWidth={4} />
           <path d="M -30 -6 L 30 -6 M 0 -22 L 0 22" stroke={PAL.yellow} strokeWidth={5} />
         </g>

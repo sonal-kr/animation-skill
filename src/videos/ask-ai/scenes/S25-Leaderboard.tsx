@@ -123,7 +123,7 @@ export const S25Leaderboard: React.FC = () => {
                 ? Array.from({ length: 9 }, (_, i) => {
                     const n = Math.floor(flood * 400) + i;
                     const y = BOARD.y + 140 + i * BOARD.row - ((flood * 400 * BOARD.row) % BOARD.row);
-                    return <Row key={n} y={y} rank={`#${(n * 250 + 1).toLocaleString("en-US")}`} w={FILL[n % FILL.length]} p={Math.max(1, Math.round(rand(`fl${n}`) * 30))} c={cyc(n)} k={1} />;
+                    return <Row key={n} y={y} rank={`#${(n * 250 + 1).toLocaleString("en-US")}`} w={FILL[n % FILL.length]} p={Math.round(rand(`fl${n}`) * 90) / 1000 + 0.001} c={cyc(n)} k={1} />;
                   })
                 : null}
               {firstOn ? (
