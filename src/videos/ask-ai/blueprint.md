@@ -68,3 +68,17 @@
 - S13: arcs on a flat row were the shot list's idea; eyes were added to every block so "look at" is literal (eyes are a property, not a character), and the question bubble is bank's own voice. Weight bars put numbers on "which of you changes what I mean" (attention = weights) and the thickest bank → river arc is the answer.
 - S14: one bank pin moving twice was rejected (the second sentence would erase the first); two banks, two places, keep both meanings on screen and give SAME WORD · TWO PLACES. Tethers are the same yellow as the swelled arc in S13, so attention reads as a pull.
 - S15: a flat stack of labels was rejected; the tower with the row physically climbing makes "again and again" and "a hundred" countable. Grammar is shown on a low floor where the row left its mark, ideas on the top floor, so "early" and "later" are heights. "Who did what to whom" uses the classic dog/man example (roles need an object; our sentence has none).
+
+## Part 5 (global 10471–12880, cut in the 0.53 s pause after "…the last word hidden.")
+
+| Scene | Frames | Metaphor / environment | Camera | Exit |
+|---|---|---|---|---|
+| S15H | 10471–10541 | S15's settled top floor (roles, joke gauge) | as S15 ended | whip down |
+| S16 The Paper | 10511–11170 | night reading desk under a lamp, shelves of glowing papers; a glass model of the tower lights floor by floor; the paper flutters down, 2017 stamp, 8 author dots, title "Attention Is All You Need" word by word, a stacked-box "× N layers" figure (the tower as a diagram); the paper slides away, C·h·a·t·G·P·T rise as letter blocks, the T bounces, TRANSFORMER unrolls and a dashed line ties it to the tower model | slow push to the title, back out | whip left |
+| S17 Who Taught It? | 11140–11460 | her room (S04 set, closer framing); laptop shows the paper + TRANSFORMER; on "bank" the bank pin pops up on screen; her line only | two-shot → push into the laptop on "Nobody" | zDive |
+| S18 Dials | 11424–12880 | an empty spotlight: NOBODY.; learned word chips fly in and dissolve into a 12 × 6 block of numbers (PARAMETERS); cells become dials (= DIALS); long pull-back as a hand-projected wall of dials swings into perspective, 400,000,000,000 DIALS; every pointer whirls and lands at random; chat → gibberish tokens + GIBBERISH stamp; STEP 5 · TRAINING; The cat sat on the [?] slides in on a rail, a hazard shutter slams over the last slot | close → far oblique → mid | (Part 6 opens on the hidden word: "The cat sat on the…") |
+
+### Critique rounds
+- S16: a bare title card for the paper was rejected; the paper carries its own figure (stacked boxes) so the viewer links it to the tower without a word, and the T unrolling into TRANSFORMER answers "the T in ChatGPT" literally. No logos: plain letters only.
+- S17: reuses S04's room (continuity) with a closer frame; the bank pin on her screen ties her question to Part 4. Talking gestures come from the character drive while she speaks.
+- S18: "Nobody" as an empty spotlight (absence made visible) instead of a crossed-out teacher. Numbers become dials in place so "think of them as dials" is a transformation, not a cut; the hand-projected wall makes hundreds of billions a horizon. Gibberish is shown as mismatched token chips, consistent with tokens from Part 2.

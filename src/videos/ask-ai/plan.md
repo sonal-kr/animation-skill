@@ -31,6 +31,7 @@ Grounds are deep shades of the blue/violet (night #020536, ink #01031F, deep #06
 | P2 | 49.20–91.83 | 2952–5510 | CHOPPED INTO PIECES: tokens, whole/part/letters, common vs rare, strawberry + the R's, the fixed list → a row of numbers |
 | P3 | 91.83–130.10 | 5510–7806 | WORDS BECOME PLACES: tag → 4,096-number tape → coordinates → pin; the meaning map (pairs, king/queen analogy), nobody drew it, the AI built it itself → "We'll see how" (Part 4 opens on "There's a problem though") |
 | P4 | 130.10–174.52 | 7806–10471 | ATTENTION + 100 LAYERS: the bank problem (same token, same address), words look at each other (attention weights), river pulls bank to water / loan to money, every word nudges every other; the tower of ~100 layers, grammar low, big ideas high (Part 5 opens on "This design came from a 2017 paper") |
+| P5 | 174.52–214.67 | 10471–12880 | the 2017 paper, the T in GPT = transformer; her line (who taught it?); nobody: parameters as dials, hundreds of billions, random start, gibberish; TRAINING; a sentence with the last word hidden (Part 6 opens on "The cat sat on the…") |
 
 ## 4. Focus (user)
 
