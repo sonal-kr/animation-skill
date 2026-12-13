@@ -128,7 +128,7 @@ export const Microscope: React.FC<{ x: number; y: number; s: number; parts: numb
 };
 
 /** the rabbit's ellipses (cx, cy, rx, ry, rot), unit ~ 100 px; the eye is cut out separately */
-export const RABBIT: [number, number, number, number, number][] = [[-40, 80, 170, 120, 0], [-110, 120, 110, 95, 0], [140, -40, 88, 74, 0], [92, -205, 32, 108, -18], [170, -212, 32, 108, 12], [-218, 58, 40, 40, 0], [96, 182, 62, 28, 0]];
+export const RABBIT: [number, number, number, number, number][] = [[-50, 95, 165, 108, 0], [-120, 125, 105, 90, 0], [150, -30, 86, 70, 0], [62, -205, 30, 118, -24], [212, -208, 30, 118, 22], [-226, 64, 40, 40, 0], [100, 186, 62, 26, 0]];
 
 /** rabbit silhouette test (unit ~ 100 px), used to light the hidden shape in the lens view */
 export const inRabbit = (x: number, y: number) => {
@@ -138,6 +138,6 @@ export const inRabbit = (x: number, y: number) => {
     const X = dx * c - dy * s, Y = dx * s + dy * c;
     return (X * X) / (rx * rx) + (Y * Y) / (ry * ry) <= 1;
   };
-  if (e(172, -52, 14, 14)) return false; // the eye
-  return e(-40, 80, 170, 120) || e(-110, 120, 110, 95) || e(140, -40, 88, 74) || e(92, -205, 32, 108, -18) || e(170, -212, 32, 108, 12) || e(-218, 58, 40, 40) || e(96, 182, 62, 28);
+  if (e(186, -46, 15, 15)) return false; // the eye
+  return RABBIT.some(([cx, cy, rx, ry, rot]) => e(cx, cy, rx, ry, rot));
 };
