@@ -8,6 +8,8 @@ import { OnlyOneLookSheet, LOOK_SHEET_FRAMES } from "./videos/only-one/sheet/Loo
 import { OnlyOnePart1, OnlyOnePart2, OnlyOnePart3, OnlyOnePart4, OnlyOnePart5, OnlyOnePart6, OnlyOnePart7, OnlyOnePart8, OnlyOnePart9, OnlyOnePart10, OnlyOnePart11, OnlyOnePart12, OnlyOnePart13, OnlyOnePart14, OnlyOnePart15, OnlyOnePart16, OnlyOneFull, ONLY_ONE_TOTAL } from "./videos/only-one/Video";
 import { P1 as OO_P1, P2 as OO_P2, P3 as OO_P3, P4 as OO_P4, P5 as OO_P5, P6 as OO_P6, P7 as OO_P7, P8 as OO_P8, P9 as OO_P9, P10 as OO_P10, P11 as OO_P11, P12 as OO_P12, P13 as OO_P13, P14 as OO_P14, P15 as OO_P15, P16 as OO_P16 } from "./videos/only-one/cues";
 import { loadTimeline, type Timeline } from "./components/hybrid-kit";
+import { AskAiPart1 } from "./videos/ask-ai/Video";
+import { P1 as AA_P1 } from "./videos/ask-ai/cues";
 import { WarmStarsPart1, WarmStarsPart2, WarmStarsPart3, WarmStarsPart4, WarmStarsPart5, WarmStarsPart6, WarmStarsPart7, WarmStarsPart8, WarmStarsPart9, WarmStarsPart10, WarmStarsPart11, WarmStarsPart12, WarmStarsPart13, WarmStarsPart14, WarmStarsPart15, WarmStarsPart16, WarmStarsPart17, WarmStarsFull, WARM_STARS_TOTAL } from "./videos/warm-stars/Video";
 import { P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13, P14, P15, P16, P17 } from "./videos/warm-stars/cues";
 
@@ -27,6 +29,19 @@ export const RemotionRoot: React.FC = () => (
       }}
     />
     
+    <Composition
+      id="AskAi-P1"
+      component={AskAiPart1}
+      fps={60}
+      width={1920}
+      height={1080}
+      durationInFrames={AA_P1.total}
+      defaultProps={{ timeline: null as Timeline | null }}
+      calculateMetadata={async () => {
+        const timeline = await loadTimeline("ask-ai/timestamps.json", { fps: 60 });
+        return { durationInFrames: AA_P1.total, props: { timeline } };
+      }}
+    />
     <Composition id="WarmStars-Thumbnail" component={WarmStarsThumbnail} fps={60} width={1920} height={1080} durationInFrames={3} />
     <Composition id="WarmStars-Thumbnail-V2" component={WarmStarsThumbnailV2} fps={60} width={1920} height={1080} durationInFrames={1} />
     <Composition
