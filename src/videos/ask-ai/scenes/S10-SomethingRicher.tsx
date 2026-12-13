@@ -55,7 +55,7 @@ const rampAt = (v: number) => {
 const fmt = (v: number) => `${v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)}`;
 
 /** the coordinate gizmo (screen space) */
-const O = { x: 1335, y: 770 };
+const O = { x: 1335, y: 690 };
 const AX = [
   { d: { x: 330, y: 95 }, c: PAL.cyan, name: "1" },
   { d: { x: 0, y: -360 }, c: PAL.pink, name: "2" },
@@ -76,8 +76,8 @@ export const S10SomethingRicher: React.FC = () => {
   const cam = springTrack(frame, fps, [
     { frame: 0, value: { fx: 0, fy: 0, lz: Math.log(1.25) } },
     { frame: L(W3.becomes) - 12, value: { fx: 470, fy: 0, lz: Math.log(1.0) }, preset: "TACTILE_WEIGHT" },
-    { frame: L(W3.list) - 22, value: { fx: GRID_CX, fy: GRID_CY, lz: Math.log(0.16) }, preset: "TACTILE_WEIGHT" },
-    { frame: L(W3.think) - 16, value: { fx: GRID_CX + 2250, fy: GRID_CY + 150, lz: Math.log(0.135) }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W3.list) - 22, value: { fx: GRID_CX, fy: GRID_CY - 420, lz: Math.log(0.145) }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W3.think) - 16, value: { fx: GRID_CX + 2450, fy: GRID_CY - 330, lz: Math.log(0.13) }, preset: "TACTILE_WEIGHT" },
   ]);
   const z = Math.exp(cam.lz) * (1 + 0.004 * breathe(frame, fps, 4, "s10z"));
   const toScreen = (x: number, y: number) => ({ x: 960 + (x - cam.fx) * z, y: 540 + (y - cam.fy) * z });
@@ -157,8 +157,7 @@ export const S10SomethingRicher: React.FC = () => {
             <rect x={GX0 - 40} y={-PITCH / 2 - 40} width={COLS * PITCH + 80} height={ROWS * PITCH + 80} rx={60} fill={rgba(PAL.night, 0.75 * Math.min(1, pB * 4))} stroke={rgba(PAL.azure, 0.6 * Math.min(1, pB * 4))} strokeWidth={14} />
           ) : null}
           {/* cells */}
-          {Array.from({ length: Math.min(N, n + 1) }, (_, k) => {
-            if (k > n) return null;
+          {Array.from({ length: frame < aA ? 0 : Math.min(N, Math.ceil(nF)) }, (_, k) => {
             const p = cellPos(k);
             const v = val(k);
             const age = nF - k;
@@ -255,9 +254,9 @@ export const S10SomethingRicher: React.FC = () => {
             })}
             <circle cx={O.x} cy={O.y} r={12} fill={PAL.white} />
             {fan > 0.3 ? (
-              <text x={O.x - 40} y={O.y - 420} fontFamily={FONT} fontWeight={900} fontSize={30} fill={rgba(PAL.white, 0.75 * Math.min(1, (fan - 0.3) * 2))} letterSpacing={3}>+ 4,093 MORE DIRECTIONS</text>
+              <text x={O.x + 70} y={O.y - 300} fontFamily={FONT} fontWeight={900} fontSize={30} fill={rgba(PAL.white, 0.75 * Math.min(1, (fan - 0.3) * 2))} letterSpacing={3}>+ 4,093 MORE DIRECTIONS</text>
             ) : null}
-            <text x={O.x + 40} y={O.y + 230} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={30} fill={rgba(PAL.cyan, 0.85)} letterSpacing={5} opacity={Math.min(1, gz)}>DIRECTIONS</text>
+            <text x={O.x + 40} y={O.y + 230} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={30} fill={rgba(PAL.cyan, 0.85)} letterSpacing={5} opacity={Math.min(1, gz) * (1 - card.opacity)}>DIRECTIONS</text>
           </g>
         ) : null}
         {/* dashed guides from the point to each axis */}
@@ -320,7 +319,7 @@ export const S10SomethingRicher: React.FC = () => {
           </div>
         ) : null}
         {card.opacity > 0.01 ? (
-          <div style={{ position: "absolute", left: 1390, top: 935, transform: `translate(-50%, -50%) translate(${card.x}px, ${card.y}px) scale(${card.scale})`, opacity: card.opacity, padding: "12px 34px 14px", borderRadius: 24, background: rgba(PAL.ink, 0.9), border: `4px solid ${meant ? PAL.lime : PAL.cyan}`, boxShadow: `0 0 ${40 + 40 * mean}px ${rgba(meant ? PAL.lime : PAL.cyan, 0.45)}`, fontFamily: FONT, fontWeight: 900, whiteSpace: "nowrap", textAlign: "center" }}>
+          <div style={{ position: "absolute", left: 1390, top: 990, transform: `translate(-50%, -50%) translate(${card.x}px, ${card.y}px) scale(${card.scale})`, opacity: card.opacity, padding: "12px 34px 14px", borderRadius: 24, background: rgba(PAL.ink, 0.9), border: `4px solid ${meant ? PAL.lime : PAL.cyan}`, boxShadow: `0 0 ${40 + 40 * mean}px ${rgba(meant ? PAL.lime : PAL.cyan, 0.45)}`, fontFamily: FONT, fontWeight: 900, whiteSpace: "nowrap", textAlign: "center" }}>
             <div style={{ fontSize: 24, color: PAL.cyan, letterSpacing: 5 }}>ADDRESS OF “sky”</div>
             <div style={{ fontSize: 36, color: PAL.white, fontVariantNumeric: "tabular-nums" }}>0.62 · 0.48 · 0.71 · −0.13 · 0.05 · …</div>
           </div>

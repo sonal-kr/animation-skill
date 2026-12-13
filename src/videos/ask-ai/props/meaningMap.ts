@@ -97,10 +97,10 @@ export const SMALL: Word[] = [
   { w: "Berlin", u: 1220, v: -850, c: PAL.yellow },
   { w: "Madrid", u: 1240, v: -560, c: PAL.yellow },
   { w: "Tokyo", u: 1380, v: -760, c: PAL.yellow },
-  { w: "boy", u: -900, v: 900, c: PAL.pink },
-  { w: "girl", u: -900 + STEP.du, v: 900 + STEP.dv, c: PAL.pink },
-  { w: "prince", u: 340, v: 930, c: PAL.purple },
-  { w: "princess", u: 340 + STEP.du, v: 930 + STEP.dv, c: PAL.purple },
+  { w: "person", u: -470, v: 820, c: PAL.pink },
+  { w: "child", u: -930, v: 520, c: PAL.pink },
+  { w: "throne", u: 760, v: 860, c: PAL.purple },
+  { w: "castle", u: 300, v: 560, c: PAL.purple },
 ];
 
 /** the rest of the vocabulary as dots: clustered around every region, plus a thin scatter */

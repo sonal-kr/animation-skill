@@ -23,7 +23,7 @@ import { DOTS, HALF, KING, MAN, PER, PINS, REGIONS, SMALL, STEP, project, type M
 import { PAL, cyc } from "../props/palette";
 import { P3, W3 } from "../cues";
 
-const PIN_R = 34;
+const PIN_R = 42;
 export const S11_PIN_PATH = pinPath(960, 600, (PIN_R * PER) / (PER - 300));
 
 type UV = { u: number; v: number };
@@ -95,11 +95,11 @@ export const S11MeaningMap: React.FC = () => {
   const ck = springTrack(frame, fps, [
     { frame: 0, value: { cu: 0, cv: 0, tilt: 58, dz: 300, spin: 0 } },
     { frame: L(W3.map) - 2, value: { cu: 0, cv: 60, tilt: 54, dz: -1000, spin: 0 }, preset: "TACTILE_WEIGHT" },
-    { frame: L(W3.onThisMap) - 8, value: { cu: -1070, cv: -600, tilt: 50, dz: -350, spin: 4 }, preset: "TACTILE_WEIGHT" },
-    { frame: L(W3.paris) - 32, value: { cu: 1060, cv: -700, tilt: 50, dz: -350, spin: -3 }, preset: "TACTILE_WEIGHT" },
-    { frame: L(W3.sky) - 34, value: { cu: 60, cv: -40, tilt: 50, dz: -300, spin: 0 }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W3.onThisMap) - 8, value: { cu: -1070, cv: -600, tilt: 50, dz: -180, spin: 4 }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W3.paris) - 32, value: { cu: 1060, cv: -700, tilt: 50, dz: -180, spin: -3 }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W3.sky) - 34, value: { cu: 80, cv: -50, tilt: 50, dz: -160, spin: 0 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W3.even) - 4, value: { cu: 0, cv: 100, tilt: 16, dz: -2350, spin: 0 }, preset: "TACTILE_WEIGHT" },
-    { frame: L(W3.start) - 24, value: { cu: -60, cv: 650, tilt: 12, dz: -750, spin: 0 }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W3.start) - 24, value: { cu: -60, cv: 650, tilt: 12, dz: -480, spin: 0 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W3.nobody) - 8, value: { cu: 0, cv: 250, tilt: 46, dz: -6200, spin: -16 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W3.wellSee) - 6, value: { cu: 0, cv: 150, tilt: 50, dz: -5600, spin: -22 }, preset: "TACTILE_WEIGHT" },
   ]);
@@ -251,7 +251,7 @@ export const S11MeaningMap: React.FC = () => {
           if (o < 0.01) return null;
           const q = project(cam, u, v);
           if (!q.ok) return null;
-          const r = Math.max(2.4, d.r * q.s);
+          const r = Math.max(3.4, d.r * q.s * (1 + 0.8 * far));
           return <circle key={i} cx={q.x} cy={q.y} r={r} fill={mix(d.c, PAL.white, 0.15 * m)} opacity={(0.55 + 0.35 * Math.sin(t / 20 + i)) * o} />;
         })}
         {/* small neighbour words */}
@@ -362,7 +362,7 @@ export const S11MeaningMap: React.FC = () => {
           const sq = elasticSquash(frame, fps, land, 0.14);
           const r = Math.max(14, PIN_R * q.s) * (p.at ? e.scale : 1);
           const pulse = p.w === "sky" ? Math.max(0, 1 - Math.abs(frame - L(W3.sky)) / 16) : p.w === "king" ? Math.max(0, 1 - Math.abs(frame - (L(W3.king) + 6)) / 16) : 0;
-          const o = (p.at ? e.opacity : 1) * (1 - mess) * (p.w === "sky" ? 1 : lit(p.u, p.v) > 0 ? 1 : 0);
+          const o = (p.at ? e.opacity : 1) * (1 - mess) * (p.w === "sky" ? (frame >= 34 ? 1 : 0) : lit(p.u, p.v) > 0 ? 1 : 0);
           return (
             <MapPin key={p.w} x={q.x} tipY={q.y} r={r * (1 + 0.15 * pulse)} color={p.c} icon={p.icon ?? "sky"} word={p.w} chip={(1 - far) * (p.at ? Math.min(1, e.opacity) : 1)} glow={0.3 + pulse} lift={p.at ? -e.y * Math.max(0.4, q.s) : 0} opacity={o} scaleX={frame >= land ? sq.scaleX : 1} scaleY={frame >= land ? sq.scaleY : 1} />
           );

@@ -29,7 +29,7 @@ Grounds are deep shades of the blue/violet (night #020536, ink #01031F, deep #06
 |---|---|---|---|
 | P1 | 0.00–49.20 | 0–2952 | cold open: press enter → billions of calculations → guesses one piece at a time → "Wait, it's just guessing?" → microscope, hidden shape → title + route map |
 | P2 | 49.20–91.83 | 2952–5510 | CHOPPED INTO PIECES: tokens, whole/part/letters, common vs rare, strawberry + the R's, the fixed list → a row of numbers |
-| P3 | 91.83– | 5510– | WORDS BECOME PLACES (opens on the row of number tags, "But a number like that means nothing…") |
+| P3 | 91.83–130.10 | 5510–7806 | WORDS BECOME PLACES: tag → 4,096-number tape → coordinates → pin; the meaning map (pairs, king/queen analogy), nobody drew it, the AI built it itself → "We'll see how" (Part 4 opens on "There's a problem though") |
 
 ## 4. Focus (user)
 
