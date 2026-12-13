@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, springAt, threePhaseEntry, rgba, shade, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, W3, P4, W4 } from "./cues";
+import { P1, P2, P3, W3, P4, W4, P5 } from "./cues";
 import { PAL } from "./props/palette";
 import { S01PressEnter } from "./scenes/S01-PressEnter";
 import { S02BillionsInABlink } from "./scenes/S02-BillionsInABlink";
@@ -28,6 +28,10 @@ import { S12Bank } from "./scenes/S12-Bank";
 import { S13Attention, S13_BANK_PATH } from "./scenes/S13-Attention";
 import { S14ThePull, S14_PIN_PATH } from "./scenes/S14-ThePull";
 import { S15Layers } from "./scenes/S15-Layers";
+import { S16ThePaper } from "./scenes/S16-ThePaper";
+import { S17WhoTaughtIt } from "./scenes/S17-WhoTaughtIt";
+import { S18Dials } from "./scenes/S18-Dials";
+import { Part5Sound } from "./sound/Part5Sound";
 import { FONT } from "../only-one/props/cine";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
@@ -265,6 +269,54 @@ export const AskAiPart4: React.FC<{ timeline: Timeline | null }> = ({ timeline }
         </Sequence>
         <Audio src={staticFile("ask-ai/voiceover.mp3")} />
         <Part4Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** S15 continued: its settled last frames (top floor, roles, joke gauge), so Part 4 → Part 5 has no seam. */
+const S15Hold: React.FC = () => (
+  <Sequence from={-P4.S15.duration} name="s15-continued">
+    <S15Layers />
+  </Sequence>
+);
+
+/** Part 5: S15 hold → whip down → S16 (the paper, the T) → whip left → S17 (her line) → zDive (into her laptop) → S18. */
+export const AskAiPart5Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S15-hold",
+        durationInFrames: P5.S15H.duration,
+        node: <S15Hold />,
+        out: { kind: "whip", frames: P5.S15H.out, props: { direction: "down", slabColors: [PAL.yellow, PAL.violet, PAL.pink] } },
+      },
+      {
+        id: "S16-the-paper",
+        durationInFrames: P5.S16.duration,
+        node: <S16ThePaper />,
+        out: { kind: "whip", frames: P5.S16.out, props: { direction: "left", slabColors: [PAL.pink, PAL.cyan, PAL.violet] } },
+      },
+      {
+        id: "S17-who-taught-it",
+        durationInFrames: P5.S17.duration,
+        node: <S17WhoTaughtIt />,
+        out: { kind: "zDive", frames: P5.S17.out, props: { focusX: 0.5, focusY: 0.5, openX: 0.5, openY: 0.5, depth: 12, rim: PAL.sky } },
+      },
+      { id: "S18-dials", durationInFrames: P5.S18.duration, node: <S18Dials /> },
+    ]}
+  />
+);
+
+export const AskAiPart5: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: PAL.ink }}>
+    <Sequence from={-P5.start} durationInFrames={P5.start + P5.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("ask-ai/voiceover-amp.wav")}>
+        <Sequence from={P5.start} durationInFrames={P5.total} name="part-5">
+          <AskAiPart5Scenes />
+        </Sequence>
+        <Audio src={staticFile("ask-ai/voiceover.mp3")} />
+        <Part5Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
