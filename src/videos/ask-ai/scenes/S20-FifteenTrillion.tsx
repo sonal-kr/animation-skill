@@ -52,7 +52,7 @@ export const S20FifteenTrillion: React.FC = () => {
   const cntE = threePhaseEntry({ frame, fps, delay: L(W6.trained) - 6, preset: "SNAPPY_POP", from: { x: 0, y: -40 } });
   const cubeE = threePhaseEntry({ frame, fps, delay: 0, preset: "HEAVY_SLAM", from: { x: 0, y: 60 } });
   const book = threePhaseEntry({ frame, fps, delay: L(W6.person) - 6, preset: "HEAVY_SLAM", from: { x: 0, y: 60 } });
-  const line = Math.min(1, springAt(frame, fps, "TACTILE_WEIGHT", L(W6.would) - 10));
+  const line = Math.min(1, springAt(frame, fps, "TACTILE_WEIGHT", L(W6.reading) - 6));
   const marker = interpolate(frame, [L(W6.would), L(W6.yearsEnd)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
   const yrsE = threePhaseEntry({ frame, fps, delay: L(W6.n80000) - 6, preset: "HEAVY_SLAM", from: { x: 0, y: -50 } });
   const sun = (t / 40) * Math.PI * 2;
@@ -98,7 +98,7 @@ export const S20FifteenTrillion: React.FC = () => {
 
           {/* ── stop 2: the reader's book + the 80,000-year line */}
           {book.opacity > 0.01 ? (
-            <g transform={`translate(${1920 + 960} ${380 + book.y}) scale(${book.scale})`} opacity={book.opacity}>
+            <g transform={`translate(${1920 + 960} ${400 + book.y}) scale(${book.scale * 1.3})`} opacity={book.opacity}>
               <circle r={210} fill="none" stroke={rgba(PAL.white, 0.15)} strokeWidth={3} strokeDasharray="8 10" />
               <g transform={`translate(${Math.cos(sun) * 210} ${Math.sin(sun) * 210})`}>
                 <circle r={34} fill={PAL.yellow} />

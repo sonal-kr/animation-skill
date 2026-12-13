@@ -82,8 +82,8 @@ export const S19GuessCheckNudge: React.FC = () => {
         })}
 
         {/* REAL ANSWER card under the slot */}
-        {check.opacity > 0.01 ? (
-          <g opacity={check.opacity} transform={`translate(${SLOT.x} ${Y + 190 + check.y}) scale(${check.scale})`}>
+        {check.opacity > 0.01 && matIn < 0.99 ? (
+          <g opacity={check.opacity * (1 - matIn)} transform={`translate(${SLOT.x} ${Y + 190 + check.y}) scale(${check.scale})`}>
             <rect x={-150} y={-58} width={300} height={130} rx={24} fill={rgba(PAL.ink, 0.92)} stroke={PAL.lime} strokeWidth={5} />
             <text y={-20} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={24} letterSpacing={4} fill={PAL.lime}>REAL ANSWER</text>
             {matIn < 0.05 ? <WordBlock x={0} y={30} text="mat" color={PAL.lime} h={64} /> : null}
@@ -116,7 +116,10 @@ export const S19GuessCheckNudge: React.FC = () => {
           </g>
         ) : null}
 
-        {/* repeat: flash cards whip through */}
+        {/* repeat: a dark band hides the old row, flash cards whip through on it */}
+        {loopOn ? <rect x={0} y={Y - 90} width={1920} height={180} fill={rgba(PAL.ink, 0.94 * Math.min(1, loop * 6))} /> : null}
+        {loopOn ? <rect x={0} y={Y - 92} width={1920} height={4} fill={PAL.sky} opacity={Math.min(1, loop * 6)} /> : null}
+        {loopOn ? <rect x={0} y={Y + 88} width={1920} height={4} fill={PAL.sky} opacity={Math.min(1, loop * 6)} /> : null}
         {loopOn
           ? CARDS.map((c, i) => {
               const span = 7 - 4 * loop;
@@ -176,7 +179,7 @@ export const S19GuessCheckNudge: React.FC = () => {
               );
             })}
             {likely > 0.3 && !loopOn ? (
-              <g transform={`translate(${200} ${-70 + 3 * 62 - 44}) scale(${Math.min(1.1, likely)})`}>
+              <g transform={`translate(${310} ${-70 + 3 * 62}) scale(${Math.min(1.1, likely)})`}>
                 <rect x={-42} y={-20} width={84} height={40} rx={20} fill={PAL.lime} />
                 <text y={10} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={24} fill={PAL.ink}>+3%</text>
               </g>
