@@ -60,8 +60,8 @@ const WORDS = [
   { w: "river", c: PAL.cyan, tag: "NOUN" },
   { w: "bank", c: PAL.pink, tag: "NOUN" },
 ];
-const TX = WORDS.map((_, i) => -540 + i * 216);
-const TH = 100; // token height (world)
+const TX = WORDS.map((_, i) => -560 + i * 224);
+const TH = 150; // token height (world)
 const PAIRS: [number, number][] = [];
 for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) PAIRS.push([i, j]);
 
@@ -80,10 +80,10 @@ export const S15Layers: React.FC = () => {
 
   // ── camera
   const ck = springTrack(frame, fps, [
-    { frame: 0, value: { ty: 60, dist: 2300, pitch: 20, yaw: -16 } },
+    { frame: 0, value: { ty: 110, dist: 1850, pitch: 20, yaw: -16 } },
     { frame: L(W4.in) - 6, value: { ty: 4300, dist: 16500, pitch: 12, yaw: -30 }, preset: "TACTILE_WEIGHT" },
-    { frame: L(W4.early) - 10, value: { ty: 340, dist: 2900, pitch: 16, yaw: -12 }, preset: "TACTILE_WEIGHT" },
-    { frame: L(W4.later) - 8, value: { ty: (N - 1) * G + 160, dist: 2900, pitch: 24, yaw: 12 }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W4.early) - 10, value: { ty: 3 * G + 160, dist: 2050, pitch: 17, yaw: -12 }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W4.later) - 8, value: { ty: (N - 1) * G + 200, dist: 2350, pitch: 26, yaw: 12 }, preset: "TACTILE_WEIGHT" },
   ]);
   // in the close opening shot the camera rides up with the row
   const ride = frame < L(W4.in) - 6 ? rowY : 0;
@@ -134,11 +134,33 @@ export const S15Layers: React.FC = () => {
     const front = pts(cam, [[-PW, y, PD], [PW, y, PD], [PW, y - 14, PD], [-PW, y - 14, PD]]);
     const side = pts(cam, [[-PW, y, -PD], [-PW, y, PD], [-PW, y - 14, PD], [-PW, y - 14, -PD]]);
     const sw = Math.max(1, 3 * proj(cam, 0, y, 0).s);
+    const passed = rowF - i > 0.6 && !(i === 3 && gram > 0.01);
+    const ghost = passed
+      ? PAIRS.map(([a, b], n) => {
+          const w = Math.pow(rand(`l${i}-${n}`), 3);
+          if (w < 0.08 && far > 0.3) return null;
+          const p = proj(cam, TX[a], y + 14, 0);
+          const q = proj(cam, TX[b], y + 14, 0);
+          const c2 = proj(cam, (TX[a] + TX[b]) / 2, y + 14 + (30 + 16 * (b - a)) * 3.2, 0);
+          return <path key={n} d={`M ${p.x} ${p.y} Q ${c2.x} ${c2.y} ${q.x} ${q.y}`} stroke={mix(c, PAL.yellow, w)} strokeWidth={Math.max(0.8, (1.5 + 8 * w) * p.s)} fill="none" opacity={0.18 + 0.4 * w} />;
+        })
+      : null;
+    // floor grid lines (detail) on close floors
+    const grid =
+      far < 0.4
+        ? [-0.5, 0, 0.5].map((k) => {
+            const a = proj(cam, k * PW, y, -PD);
+            const b = proj(cam, k * PW, y, PD);
+            return <path key={`gx${k}`} d={`M ${a.x} ${a.y} L ${b.x} ${b.y}`} stroke={c} strokeWidth={1.5} opacity={0.35 * (1 - far * 2)} />;
+          })
+        : null;
     return (
       <g key={`f${i}`}>
         <polygon points={side} fill={shade(c, 0.45)} opacity={0.5 + 0.4 * fl} />
         <polygon points={front} fill={shade(c, 0.25)} opacity={0.55 + 0.45 * fl} />
         <polygon points={top} fill={rgba(c, 0.1 + 0.28 * fl)} stroke={mix(c, PAL.white, 0.25 * fl)} strokeWidth={sw * (1 + fl)} />
+        {grid}
+        {ghost}
       </g>
     );
   };
@@ -185,6 +207,18 @@ export const S15Layers: React.FC = () => {
           return <path key={i} d={`M ${a.x} ${a.y} L ${b.x} ${b.y}`} stroke={rgba(PAL.cyan, 0.6)} strokeWidth={Math.max(2, 10 * a.s)} />;
         })}
         {layers}
+        {/* floor numbers (far view) */}
+        {far > 0.2
+          ? [0, 24, 49, 74, 99].map((i) => {
+              const q = proj(cam, PW + 60, i * G, PD);
+              return (
+                <g key={i} opacity={Math.min(1, (far - 0.2) * 2)}>
+                  <path d={`M ${q.x - 14} ${q.y} L ${q.x + 4} ${q.y}`} stroke={floorColor(i)} strokeWidth={3} />
+                  <text x={q.x + 12} y={q.y + 10} fontFamily={FONT} fontWeight={900} fontSize={30} fill={floorColor(i)}>{i + 1}</text>
+                </g>
+              );
+            })
+          : null}
         {/* climbing light (far view) */}
         {far > 0.05
           ? (() => {
@@ -323,8 +357,8 @@ export const S15Layers: React.FC = () => {
           const settled = frame > L(W4.joke) + 4;
           return (
             <div style={{ position: "absolute", left: 1640, top: 560, transform: `translate(-50%, -50%) translate(${e.x}px, ${e.y}px) scale(${e.scale})`, opacity: e.opacity }}>
-              <svg width={300} height={250} viewBox="-150 -170 300 250" style={{ overflow: "visible" }}>
-                <rect x={-145} y={-165} width={290} height={240} rx={34} fill={rgba(PAL.ink, 0.9)} stroke={PAL.purple} strokeWidth={5} />
+              <svg width={300} height={300} viewBox="-150 -170 300 300" style={{ overflow: "visible" }}>
+                <rect x={-145} y={-165} width={290} height={290} rx={34} fill={rgba(PAL.ink, 0.9)} stroke={PAL.purple} strokeWidth={5} />
                 <path d="M -100 20 A 100 100 0 0 1 100 20" fill="none" stroke={rgba(PAL.white, 0.15)} strokeWidth={22} strokeLinecap="round" />
                 <path d="M -100 20 A 100 100 0 0 1 0 -80" fill="none" stroke={PAL.sky} strokeWidth={22} strokeLinecap="round" />
                 <path d="M 0 -80 A 100 100 0 0 1 100 20" fill="none" stroke={PAL.magenta} strokeWidth={22} strokeLinecap="round" />
@@ -335,7 +369,7 @@ export const S15Layers: React.FC = () => {
                   <circle r={14} fill={PAL.yellow} stroke={shade(PAL.yellow, 0.4)} strokeWidth={4} />
                 </g>
                 <text x={0} y={-122} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={34} letterSpacing={4} fill={PAL.white}>JOKE?</text>
-                {settled ? <text x={0} y={66} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={26} fill={PAL.sky}>NOT THIS TIME</text> : null}
+                {settled ? <text x={0} y={106} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={28} letterSpacing={2} fill={PAL.sky}>NOT THIS TIME</text> : null}
               </svg>
             </div>
           );

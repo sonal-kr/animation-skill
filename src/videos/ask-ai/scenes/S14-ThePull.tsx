@@ -35,8 +35,9 @@ export const S14ThePull: React.FC = () => {
 
   const cam: MapCam = springTrack(frame, fps, [
     { frame: 0, value: { cu: 0, cv: 0, tilt: 58, dz: 300, spin: 0 } },
-    { frame: 6, value: { cu: -160, cv: -60, tilt: 55, dz: -640, spin: 2 }, preset: "TACTILE_WEIGHT" },
-    { frame: L(W4.if2) - 10, value: { cu: 160, cv: -60, tilt: 55, dz: -640, spin: -2 }, preset: "TACTILE_WEIGHT" },
+    { frame: 34, value: { cu: 0, cv: 0, tilt: 58, dz: 300, spin: 0 } },
+    { frame: 36, value: { cu: -160, cv: -20, tilt: 55, dz: -640, spin: 2 }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W4.if2) - 10, value: { cu: 160, cv: -20, tilt: 55, dz: -640, spin: -2 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W4.every3) - 8, value: { cu: 0, cv: -60, tilt: 46, dz: -1250, spin: 0 }, preset: "TACTILE_WEIGHT" },
   ]);
   cam.dz += Math.sin(t / 60) * 10;

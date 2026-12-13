@@ -72,11 +72,11 @@ export const START: UV = { u: 0, v: 0 };
 export const WATER = { u: -760, v: -60, r: 430 };
 export const MONEY = { u: 760, v: -60, r: 430 };
 /** where "bank" lands once its neighbours have pulled it */
-export const BANK_W: UV = { u: -420, v: -10 };
-export const BANK_M: UV = { u: 420, v: -10 };
+export const BANK_W: UV = { u: -430, v: 40 };
+export const BANK_M: UV = { u: 430, v: 40 };
 /** the context words that do the pulling in S14 */
-export const RIVER: UV = { u: -660, v: -170 };
-export const LOAN: UV = { u: 660, v: -170 };
+export const RIVER: UV = { u: -690, v: 40 };
+export const LOAN: UV = { u: 690, v: 40 };
 
 type Region = { u: number; v: number; r: number; c: string; name?: string };
 export const BREGIONS: Region[] = [
@@ -93,12 +93,12 @@ export const BREGIONS: Region[] = [
 export type SmallWord = { w: string; u: number; v: number; c: string };
 export const BSMALL: SmallWord[] = [
   { w: "river", u: RIVER.u, v: RIVER.v, c: PAL.cyan },
-  { w: "shore", u: -560, v: 150, c: PAL.cyan },
+  { w: "shore", u: -560, v: 280, c: PAL.cyan },
   { w: "fish", u: -980, v: -260, c: PAL.cyan },
   { w: "boat", u: -880, v: 200, c: PAL.cyan },
   { w: "lake", u: -1040, v: 40, c: PAL.cyan },
   { w: "loan", u: LOAN.u, v: LOAN.v, c: PAL.yellow },
-  { w: "cash", u: 560, v: 150, c: PAL.yellow },
+  { w: "cash", u: 560, v: 280, c: PAL.yellow },
   { w: "coin", u: 980, v: -250, c: PAL.yellow },
   { w: "vault", u: 900, v: 200, c: PAL.yellow },
   { w: "credit", u: 1060, v: 30, c: PAL.yellow },

@@ -83,8 +83,8 @@ export const S13Attention: React.FC = () => {
   const titleIn = springAt(frame, fps, "TACTILE_WEIGHT", L(W4.this) - 6);
   // camera: settle wide, lean in toward bank while it asks, back out for the title
   const push = Math.min(1, asking) * (1 - Math.min(1, titleIn));
-  const camS = 1 + 0.1 * push;
-  const camX = (XS[BANK] - 960) * 0.35 * push;
+  const camS = 1 + 0.05 * push;
+  const camX = (XS[BANK] - 960) * 0.12 * push;
   const camY = -40 * push;
 
   const eyesOpen = (i: number) => springAt(frame, fps, "SNAPPY_POP", L(W4.look) - 6 + i * 3);
@@ -173,7 +173,7 @@ export const S13Attention: React.FC = () => {
           })}
 
           {/* reflections */}
-          <g opacity={0.22} transform={`translate(0 ${2 * 760}) scale(1 -1)`}>
+          <g opacity={0.2 - 0.1 * Math.min(1, asking)} transform={`translate(0 ${2 * 760}) scale(1 -1)`}>
             {WORDS.map((d, i) => (frame >= L(W4.so) - 12 + i * 5 ? <WordBlock key={i} x={XS[i]} y={Y} text={d.w} color={d.c} h={H} /> : null))}
           </g>
 
