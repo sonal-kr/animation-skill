@@ -35,10 +35,10 @@ const proj = (c: Cam, X: number, Y: number) => {
   return { x: 960 + xr * s, y: 540 + (Y - c.ty) * s, s, sx: s * Math.cos(ar) };
 };
 
-const valColor = (v: number) => (v < 0 ? mix(PAL.sky, PAL.azure, -v) : mix(PAL.purple, PAL.pink, v));
+export const valColor = (v: number) => (v < 0 ? mix(PAL.sky, PAL.azure, -v) : mix(PAL.purple, PAL.pink, v));
 
 /** one dial at the origin, radius 46; angle in degrees (−135 … 135) */
-const Dial: React.FC<{ v: number; ang: number; lod: number }> = ({ v, ang, lod }) => {
+export const Dial: React.FC<{ v: number; ang: number; lod: number }> = ({ v, ang, lod }) => {
   const c = valColor(v);
   const rad = (a: number) => ((a - 90) * Math.PI) / 180;
   const arc = (a0: number, a1: number, r: number) => {
@@ -80,6 +80,15 @@ const LEARNED = [
 ];
 const GIB = ["vlorp", "##sk", "7q", "blu", "ðrn", "the the", "zzk", "Ωmat", "…", "pf", "qq3", "yel"];
 const SENT = ["The", "cat", "sat", "on", "the"];
+/** the hidden-word sentence's layout (Part 6 continues on it) */
+export const SENT_LAYOUT = (() => {
+  const H = 100;
+  const ws = [...SENT.map((w) => blockW(w, H)), 190];
+  const total = ws.reduce((a, b) => a + b, 0) + 30 * (ws.length - 1);
+  let x = 960 - total / 2;
+  const xs = ws.map((w) => { const cx = x + w / 2; x += w + 30; return cx; });
+  return { H, ws, xs, Y: 720, words: SENT };
+})();
 
 export const S18Dials: React.FC = () => {
   const frame = useCurrentFrame();

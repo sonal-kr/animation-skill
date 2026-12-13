@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, springAt, threePhaseEntry, rgba, shade, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, W3, P4, W4, P5 } from "./cues";
+import { P1, P2, P3, W3, P4, W4, P5, P6 } from "./cues";
 import { PAL } from "./props/palette";
 import { S01PressEnter } from "./scenes/S01-PressEnter";
 import { S02BillionsInABlink } from "./scenes/S02-BillionsInABlink";
@@ -32,6 +32,11 @@ import { S16ThePaper } from "./scenes/S16-ThePaper";
 import { S17WhoTaughtIt } from "./scenes/S17-WhoTaughtIt";
 import { S18Dials } from "./scenes/S18-Dials";
 import { Part5Sound } from "./sound/Part5Sound";
+import { Part6Sound } from "./sound/Part6Sound";
+import { S19GuessCheckNudge } from "./scenes/S19-GuessCheckNudge";
+import { S20FifteenTrillion } from "./scenes/S20-FifteenTrillion";
+import { S21Carved } from "./scenes/S21-Carved";
+import { S22Chips } from "./scenes/S22-Chips";
 import { FONT } from "../only-one/props/cine";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
@@ -317,6 +322,47 @@ export const AskAiPart5: React.FC<{ timeline: Timeline | null }> = ({ timeline }
         </Sequence>
         <Audio src={staticFile("ask-ai/voiceover.mp3")} />
         <Part5Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** Part 6: S19 (S18 continued: guess, check, nudge, repeat) → whip → S20 → whip → S21 → zDive → S22. */
+export const AskAiPart6Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S19-guess-check-nudge",
+        durationInFrames: P6.S19.duration,
+        node: <S19GuessCheckNudge />,
+        out: { kind: "whip", frames: P6.S19.out, props: { direction: "left", slabColors: [PAL.cyan, PAL.pink, PAL.yellow] } },
+      },
+      {
+        id: "S20-fifteen-trillion",
+        durationInFrames: P6.S20.duration,
+        node: <S20FifteenTrillion />,
+        out: { kind: "whip", frames: P6.S20.out, props: { direction: "left", slabColors: [PAL.lime, PAL.yellow, PAL.pink] } },
+      },
+      {
+        id: "S21-carved",
+        durationInFrames: P6.S21.duration,
+        node: <S21Carved />,
+        out: { kind: "zDive", frames: P6.S21.out, props: { focusX: 0.5, focusY: 0.52, openX: 0.5, openY: 0.43, depth: 12, rim: PAL.purple } },
+      },
+      { id: "S22-chips", durationInFrames: P6.S22.duration, node: <S22Chips /> },
+    ]}
+  />
+);
+
+export const AskAiPart6: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: PAL.ink }}>
+    <Sequence from={-P6.start} durationInFrames={P6.start + P6.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("ask-ai/voiceover-amp.wav")}>
+        <Sequence from={P6.start} durationInFrames={P6.total} name="part-6">
+          <AskAiPart6Scenes />
+        </Sequence>
+        <Audio src={staticFile("ask-ai/voiceover.mp3")} />
+        <Part6Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
