@@ -28,7 +28,8 @@ Grounds are deep shades of the blue/violet (night #020536, ink #01031F, deep #06
 | Part | Time (s) | Frames | Covers |
 |---|---|---|---|
 | P1 | 0.00–49.20 | 0–2952 | cold open: press enter → billions of calculations → guesses one piece at a time → "Wait, it's just guessing?" → microscope, hidden shape → title + route map |
-| P2 | 49.20– | 2952– | CHOPPED INTO PIECES … (opens on the parcel arriving at station 1, "First surprise") |
+| P2 | 49.20–91.83 | 2952–5510 | CHOPPED INTO PIECES: tokens, whole/part/letters, common vs rare, strawberry + the R's, the fixed list → a row of numbers |
+| P3 | 91.83– | 5510– | WORDS BECOME PLACES (opens on the row of number tags, "But a number like that means nothing…") |
 
 ## 4. Focus (user)
 

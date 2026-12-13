@@ -56,7 +56,7 @@ const CUES: Cue[] = [
   { at: W2.it - 8, src: WS("sfx-whoosh.wav"), vol: 0.16 },
   ...[0, 1, 2].map((k) => ({ at: W2.letters2 - 10 + k * 5, src: WS("sfx-tink.wav"), vol: 0.1 })),
   { at: W2.only - 4, src: OO("sfx-lid.wav"), vol: 0.24 },
-  { at: W2.chunks3 - 6, src: WS("sfx-scan.wav"), vol: 0.16 },
+  { at: W2.only + 2, src: WS("sfx-scan.wav"), vol: 0.16 },
   { at: P2.S09.offset - 4, src: WS("sfx-whoosh.wav"), vol: 0.3 },
   // S09 drawer wall
   { at: P2.S09.offset + 4, src: S("impact-soft-1.wav"), vol: 0.18 },

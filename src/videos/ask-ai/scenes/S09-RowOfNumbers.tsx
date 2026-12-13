@@ -1,5 +1,5 @@
 /**
- * S09 · A Row of Numbers (global 4827–5510)
+ * S09 · A Row of Numbers (global 4857–5510)
  * The vocabulary as a place: a huge wall of numbered drawers (one drawer = one token, its number on a plate),
  * receding into the dark in real CSS perspective. The question's six tokens wait in a row at the bottom.
  * "Each chunk is then swapped for a number from a fixed list" → one by one: the wall riffles to the right drawer,
@@ -98,7 +98,7 @@ export const S09RowOfNumbers: React.FC = () => {
       {/* the wall of drawers */}
       <AbsoluteFill style={{ transform: `scale(${camZ})`, transformOrigin: `${SLOT_X}px 420px`, opacity: 1 - 0.65 * Math.min(1, finale), filter: finale > 0.02 ? `blur(${4 * Math.min(1, finale)}px)` : undefined }}>
         <AbsoluteFill style={{ perspective: PERSP, perspectiveOrigin: `${SLOT_X}px 440px` }}>
-          <div style={{ position: "absolute", left: WL, top: WT, width: nCols * COLW, height: ROWS * ROWH, transformStyle: "preserve-3d", transformOrigin: `${4 * COLW + DW / 2}px 50%`, transform: `rotateY(${-rotY}deg)` }}>
+          <div style={{ position: "absolute", left: WL, top: WT, width: nCols * COLW, height: ROWS * ROWH, transformStyle: "preserve-3d", transformOrigin: `${4 * COLW + DW / 2}px 50%`, transform: `rotateY(${rotY}deg)` }}>
             {/* cabinet back + rails */}
             <div style={{ position: "absolute", left: -4 * COLW - 20, top: -24, width: nCols * COLW + 40, height: ROWS * ROWH + 40, borderRadius: 18, background: `linear-gradient(180deg, ${PAL.plum}, ${PAL.night})`, border: `4px solid ${rgba(PAL.azure, 0.4)}` }} />
             {Array.from({ length: nCols }, (_, ci) => {
@@ -133,7 +133,7 @@ export const S09RowOfNumbers: React.FC = () => {
           </div>
         ) : null}
         {cntE.opacity > 0.01 ? (
-          <div style={{ position: "absolute", left: 1380, top: 250, transform: `translate(-50%, -50%) translate(${cntE.x}px, ${cntE.y}px) scale(${cntE.scale * (landed ? cntPop.scale : 1)})`, opacity: cntE.opacity, textAlign: "center", padding: "12px 44px 16px", borderRadius: 30, background: rgba(PAL.ink, 0.85), border: `4px solid ${landed ? PAL.lime : PAL.cyan}`, boxShadow: `0 0 60px ${rgba(landed ? PAL.lime : PAL.cyan, 0.45)}`, fontFamily: FONT, fontWeight: 900 }}>
+          <div style={{ position: "absolute", left: 1380, top: 300, transform: `translate(-50%, -50%) translate(${cntE.x}px, ${cntE.y}px) scale(${cntE.scale * (landed ? cntPop.scale : 1)})`, opacity: cntE.opacity, textAlign: "center", padding: "12px 44px 16px", borderRadius: 30, background: rgba(PAL.ink, 0.85), border: `4px solid ${landed ? PAL.lime : PAL.cyan}`, boxShadow: `0 0 60px ${rgba(landed ? PAL.lime : PAL.cyan, 0.45)}`, fontFamily: FONT, fontWeight: 900 }}>
             <div style={{ fontSize: 78, color: landed ? PAL.lime : "#FFFFFF", fontVariantNumeric: "tabular-nums" }}>{cnt.toLocaleString("en-US")}{landed ? "+" : ""}</div>
             <div style={{ fontSize: 28, color: PAL.cyan, letterSpacing: 5 }}>PIECES IN THE LIST</div>
           </div>

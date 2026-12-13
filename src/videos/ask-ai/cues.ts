@@ -124,8 +124,8 @@ export const P2 = {
   start: 2952,
   S06H: { offset: 2952, duration: 60, out: 40 },
   S07: { offset: 2972, duration: 975, out: 36 },
-  S08: { offset: 3911, duration: 960, out: 44 },
-  S09: { offset: 4827, duration: 683 },
+  S08: { offset: 3911, duration: 990, out: 44 },
+  S09: { offset: 4857, duration: 653 },
   total: 2558,
 } as const;
 

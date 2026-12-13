@@ -1,5 +1,5 @@
 /**
- * S08 · Strawberry (global 3911–4871)
+ * S08 · Strawberry (global 3911–4901)
  * A specimen stage: a glossy turntable under two spotlight shafts, one giant strawberry (palette magenta body,
  * yellow seeds, lime leaves) and its name in ten letter tiles. "might arrive as three chunks" → two cut lines.
  * "S-T-R" → s, t, r light up one per spoken letter and the left slice of the fruit flips into a cyan "str" block;
@@ -28,7 +28,7 @@ const CHUNKS = [
   { t: "berry", c: PAL.pink, letters: [5, 6, 7, 8, 9] },
 ];
 const BH = 130;
-const BGAP = 44;
+const BGAP = 74;
 const BW = CHUNKS.map((c) => blockW(c.t, BH));
 const BTOT = BW.reduce((a, b) => a + b, 0) + BGAP * 2;
 const blockX = (k: number) => FX - BTOT / 2 + BW.slice(0, k).reduce((a, b) => a + b, 0) + BGAP * k + BW[k] / 2;
@@ -66,7 +66,7 @@ export const S08Strawberry: React.FC = () => {
   const group = springAt(frame, fps, "HEAVY_SLAM", L(W2.berryEnd) + 6);
   const rLit = springAt(frame, fps, "SNAPPY_POP", L(W2.letters2) - 10);
   const swallow = springAt(frame, fps, "HEAVY_SLAM", L(W2.only) - 4);
-  const aiView = threePhaseEntry({ frame, fps, delay: L(W2.chunks3) - 6, preset: "HEAVY_SLAM", from: { x: 0, y: 0 } });
+  const aiView = threePhaseEntry({ frame, fps, delay: L(W2.only) + 2, preset: "HEAVY_SLAM", from: { x: 0, y: 0 } });
 
   // tile position: row → grouped over each block → dropped into the block
   const tilePos = (i: number) => {
@@ -83,7 +83,7 @@ export const S08Strawberry: React.FC = () => {
   // chat window
   const chatIn = springAt(frame, fps, "HEAVY_SLAM", L(W2.thats) + 8);
   const chatOut = springAt(frame, fps, "TACTILE_WEIGHT", L(W2.it) - 8);
-  const chatX = 1950 - 600 * Math.min(1.04, chatIn) + 800 * chatOut;
+  const chatX = 1950 - 690 * Math.min(1.04, chatIn) + 800 * chatOut;
   const qE = threePhaseEntry({ frame, fps, delay: L(W2.famously) - 14, preset: "SNAPPY_POP", from: { x: 40, y: 20 } });
   const aE = threePhaseEntry({ frame, fps, delay: L(W2.struggled) + 4, preset: "SNAPPY_POP", from: { x: -40, y: 20 } });
   const ANSWER = "There are 2 R's in strawberry.";
@@ -278,7 +278,7 @@ export const S08Strawberry: React.FC = () => {
           ) : null}
           {stamp.opacity > 0.01 ? (
             <div style={{ position: "absolute", left: 150, top: 380, padding: "8px 30px", border: `8px solid ${PAL.magenta}`, borderRadius: 18, color: PAL.magenta, fontSize: 72, letterSpacing: 6, background: rgba(PAL.ink, 0.6), opacity: stamp.opacity, transform: `rotate(-10deg) scale(${stamp.scale})` }}>
-              ✕ WRONG
+              <svg width={62} height={62} style={{ verticalAlign: "-6px", marginRight: 14 }}><path d="M 10 10 L 52 52 M 52 10 L 10 52" stroke={PAL.magenta} strokeWidth={11} strokeLinecap="round" /></svg>WRONG
             </div>
           ) : null}
         </div>

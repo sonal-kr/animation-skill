@@ -69,7 +69,7 @@ export const S07ChoppedIntoPieces: React.FC = () => {
     { frame: L(W2.theAi) - 22, value: { x: 1110, y: 540, z: 1.0 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W2.sentence) - 4, value: { x: 960, y: 580, z: 1.1 }, preset: "TACTILE_WEIGHT" },
     { frame: L(W2.aToken) - 18, value: { x: BX, y: 560, z: 1.0 }, preset: "TACTILE_WEIGHT" },
-    { frame: L(W2.common) - 26, value: { x: CX, y: 560, z: 1.02 }, preset: "TACTILE_WEIGHT" },
+    { frame: L(W2.common) - 26, value: { x: CX - 80, y: 640, z: 1.15 }, preset: "TACTILE_WEIGHT" },
   ]);
   const zoom = cam.z * (1 + 0.004 * breathe(frame, fps, 4, "s07z"));
   const focus = { x: cam.x, y: cam.y };
@@ -127,7 +127,7 @@ export const S07ChoppedIntoPieces: React.FC = () => {
   const RARE = ["hipp", "opot", "amus"];
   const RH = 80;
   const rareW = blockW("hippopotamus", RH);
-  const rareXF = CX - ARCH_W / 2 - rareW / 2 - 10;
+  const rareXF = CX - ARCH_W / 2 - 60 - rareW / 2 - 8;
   const rareX = CX - 1000 + (rareXF - (CX - 1000)) * Math.min(1, rareIn);
   const cut = frame >= laserAt + 2;
   const cutSep = springAt(frame, fps, "HEAVY_SLAM", laserAt + 2);
@@ -163,9 +163,9 @@ export const S07ChoppedIntoPieces: React.FC = () => {
               );
             })}
             {/* pipes */}
-            <rect x={-1400} y={420} width={10000} height={34} rx={17} fill={shade(PAL.azure, 0.45)} />
-            <rect x={-1400} y={424} width={10000} height={8} rx={4} fill={rgba(PAL.sky, 0.5)} />
-            <rect x={-1400} y={474} width={10000} height={18} rx={9} fill={shade(PAL.violet, 0.3)} />
+            <rect x={-1400} y={-60} width={10000} height={34} rx={17} fill={shade(PAL.azure, 0.45)} />
+            <rect x={-1400} y={-56} width={10000} height={8} rx={4} fill={rgba(PAL.sky, 0.5)} />
+            <rect x={-1400} y={-6} width={10000} height={18} rx={9} fill={shade(PAL.violet, 0.3)} />
             <text x={300} y={300} fontFamily={FONT} fontWeight={900} fontSize={150} fill={rgba(PAL.cyan, 0.08)} letterSpacing={20}>TOKENIZER · STATION 1</text>
             <text x={3500} y={300} fontFamily={FONT} fontWeight={900} fontSize={150} fill={rgba(PAL.pink, 0.08)} letterSpacing={20}>CHUNK LINE</text>
             <AskDefs />
@@ -219,15 +219,6 @@ export const S07ChoppedIntoPieces: React.FC = () => {
             <g transform={`translate(0 ${-260 * (1 - Math.min(1.04, shutter))})`}>
               <rect x={GATE_X - 24} y={BELT_Y - 220} width={48} height={220} fill="url(#s07haz)" stroke={PAL.ink} strokeWidth={4} />
             </g>
-            <circle cx={GATE_X} cy={370} r={40} fill={rgba(PAL.magenta, 0.5 * lampOn)} filter="url(#ab-blur12)" />
-            <circle cx={GATE_X} cy={370} r={24} fill={lampOn > 0 ? mix(shade(PAL.magenta, 0.5), PAL.magenta, lampOn) : shade(PAL.magenta, 0.6)} stroke={PAL.ink} strokeWidth={4} />
-            {noWords.opacity > 0.01 ? (
-              <g transform={`translate(${GATE_X + noWords.x} ${290 + noWords.y}) scale(${noWords.scale})`} opacity={noWords.opacity}>
-                <rect x={-150} y={-34} width={300} height={68} rx={34} fill={PAL.ink} stroke={PAL.magenta} strokeWidth={5} />
-                <text x={0} y={13} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={36} fill={PAL.magenta} letterSpacing={2}>✕ NO WORDS</text>
-              </g>
-            ) : null}
-
             {/* the press */}
             <g transform={`translate(${PRESS_X} 0)`}>
               <rect x={-430} y={130} width={70} height={BELT_Y + 60 - 130} rx={14} fill="url(#s07steel)" stroke={PAL.azure} strokeWidth={4} />
@@ -256,6 +247,16 @@ export const S07ChoppedIntoPieces: React.FC = () => {
                 );
               })()}
             </g>
+
+            <circle cx={GATE_X} cy={370} r={40} fill={rgba(PAL.magenta, 0.5 * lampOn)} filter="url(#ab-blur12)" />
+            <circle cx={GATE_X} cy={370} r={24} fill={lampOn > 0 ? mix(shade(PAL.magenta, 0.5), PAL.magenta, lampOn) : shade(PAL.magenta, 0.6)} stroke={PAL.ink} strokeWidth={4} />
+            {noWords.opacity > 0.01 ? (
+              <g transform={`translate(${GATE_X + noWords.x} ${290 + noWords.y}) scale(${noWords.scale})`} opacity={noWords.opacity}>
+                <rect x={-165} y={-38} width={330} height={76} rx={38} fill={PAL.ink} stroke={PAL.magenta} strokeWidth={5} />
+                <path d="M -128 -13 L -102 13 M -102 -13 L -128 13" stroke={PAL.magenta} strokeWidth={8} strokeLinecap="round" />
+                <text x={18} y={14} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={38} fill={PAL.magenta} letterSpacing={2}>NO WORDS</text>
+              </g>
+            ) : null}
 
             {/* the ribbon (before the chop) */}
             {!chopped ? (
@@ -359,7 +360,7 @@ export const S07ChoppedIntoPieces: React.FC = () => {
                     const lx = rareXF - rareW / 2 + [4, 8][k] * (rareW / 12) - 4;
                     return (
                       <g key={k}>
-                        <rect x={lx - 22} y={BELT_Y - 440} width={44} height={40} rx={10} fill={PAL.violet} stroke={PAL.cyan} strokeWidth={3} opacity={frame > L(W2.rarer) - 10 ? 1 : 0} />
+                        <rect x={lx - 40} y={BELT_Y - 470} width={80} height={70} rx={16} fill={PAL.violet} stroke={PAL.cyan} strokeWidth={3} opacity={frame > L(W2.rarer) - 10 ? 1 : 0} />
                         {laser > 0 ? (
                           <g>
                             <rect x={lx - 14} y={BELT_Y - 400} width={28} height={400} fill={rgba(PAL.cyan, 0.5 * laser)} filter="url(#ab-blur12)" />
