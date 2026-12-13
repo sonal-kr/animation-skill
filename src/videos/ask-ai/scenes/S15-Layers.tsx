@@ -165,17 +165,12 @@ export const S15Layers: React.FC = () => {
     );
   };
 
-  // draw floors bottom → top; the travelling row (and the echo rows) slot in right above their floor
-  const layers: React.ReactNode[] = [];
-  floors.forEach((i) => {
-    layers.push(plate(i));
-    if (i === 3 && gram > 0.01) layers.push(<g key="echo3">{rowAt(3, 3 * G, gram, "e3", 1, 0.3)}</g>);
-    if (i === Math.min(N - 1, Math.floor(rowF + 0.0001))) {
-      // the web dissolves while the row lifts and re-draws (with this floor's weights) as it lands
-      const webK = 1 - Math.min(1, Math.abs(rowF - Math.round(rowF)) * 3);
-      layers.push(<g key="row">{rowAt(floorNow, rowY, 1, "r", webK * (1 - far * 0.6), 0.3 + 0.9 * ideas + 0.6 * far)}</g>);
-    }
-  });
+  // floors bottom → top, then the rows on top of all the glass (a glass floor above would wash the words out)
+  const layers: React.ReactNode[] = floors.map((i) => plate(i));
+  if (gram > 0.01) layers.push(<g key="echo3">{rowAt(3, 3 * G, gram, "e3", 1, 0.3)}</g>);
+  // the web dissolves while the row lifts and re-draws (with this floor's weights) as it lands
+  const webK = 1 - Math.min(1, Math.abs(rowF - Math.round(rowF)) * 3);
+  layers.push(<g key="row">{rowAt(floorNow, rowY, 1, "r", webK * (1 - far * 0.6), 0.3 + 0.9 * ideas + 0.6 * far)}</g>);
 
   // corner pillars
   const top = (N - 1) * G + 40;
