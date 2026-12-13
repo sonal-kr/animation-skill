@@ -42,7 +42,7 @@ const along = (d: number): P => {
   return ROUTE[ROUTE.length - 1];
 };
 
-const Icon: React.FC<{ i: number }> = ({ i }) => {
+export const Icon: React.FC<{ i: number }> = ({ i }) => {
   const w = "#FFFFFF";
   switch (i) {
     case 0:

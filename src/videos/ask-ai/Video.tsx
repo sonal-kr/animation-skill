@@ -7,7 +7,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import { SeamlessSeries, VoiceoverProvider, springAt, threePhaseEntry, rgba, shade, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, W3, P4, W4, P5, P6 } from "./cues";
+import { P1, P2, P3, W3, P4, W4, P5, P6, P7 } from "./cues";
 import { PAL } from "./props/palette";
 import { S01PressEnter } from "./scenes/S01-PressEnter";
 import { S02BillionsInABlink } from "./scenes/S02-BillionsInABlink";
@@ -33,6 +33,20 @@ import { S17WhoTaughtIt } from "./scenes/S17-WhoTaughtIt";
 import { S18Dials } from "./scenes/S18-Dials";
 import { Part5Sound } from "./sound/Part5Sound";
 import { Part6Sound } from "./sound/Part6Sound";
+import { Part7Sound } from "./sound/Part7Sound";
+import { S23FinishingSchool } from "./scenes/S23-FinishingSchool";
+import { S24FancyAutocomplete, S28MakeThingsUp, S34DoesntKnow } from "./scenes/S24-HerLines";
+import { S25Leaderboard } from "./scenes/S25-Leaderboard";
+import { S26Dice } from "./scenes/S26-Dice";
+import { S27TheLoop } from "./scenes/S27-TheLoop";
+import { S29Invented } from "./scenes/S29-Invented";
+import { S30Recap, S30_FOCUS } from "./scenes/S30-Recap";
+import { S31Rabbit } from "./scenes/S31-Rabbit";
+import { S32Dallas } from "./scenes/S32-Dallas";
+import { S33TwoPaths } from "./scenes/S33-TwoPaths";
+import { S35NeitherDoYou } from "./scenes/S35-NeitherDoYou";
+import { S36Understanding } from "./scenes/S36-Understanding";
+import { S37EndScreen } from "./scenes/S37-EndScreen";
 import { S19GuessCheckNudge } from "./scenes/S19-GuessCheckNudge";
 import { S20FifteenTrillion } from "./scenes/S20-FifteenTrillion";
 import { S21Carved } from "./scenes/S21-Carved";
@@ -365,5 +379,77 @@ export const AskAiPart6: React.FC<{ timeline: Timeline | null }> = ({ timeline }
         <Part6Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
+  </AbsoluteFill>
+);
+
+/** S22 continued (settled on the machine), so Part 6 → Part 7 has no seam. */
+const S22Hold: React.FC = () => (
+  <Sequence from={-P6.S22.duration} name="s22-continued">
+    <S22Chips />
+  </Sequence>
+);
+
+const W = (colors: string[]) => ({ kind: "whip" as const, props: { direction: "left" as const, slabColors: colors } });
+const LAPTOP_DIVE = { focusX: 0.5, focusY: 0.5, openX: 0.5, openY: 0.5, depth: 12 };
+
+/** Part 7: the rest of the video, finishing school → the loop → the microscope → the end screen. */
+export const AskAiPart7Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      { id: "S22-hold", durationInFrames: P7.S22H.duration, node: <S22Hold />, out: { ...W([PAL.lime, PAL.pink, PAL.yellow]), frames: P7.S22H.out } },
+      { id: "S23-finishing-school", durationInFrames: P7.S23.duration, node: <S23FinishingSchool />, out: { ...W([PAL.pink, PAL.cyan, PAL.violet]), frames: P7.S23.out } },
+      { id: "S24-fancy-autocomplete", durationInFrames: P7.S24.duration, node: <S24FancyAutocomplete />, out: { kind: "zDive", frames: P7.S24.out, props: { ...LAPTOP_DIVE, rim: PAL.magenta } } },
+      { id: "S25-leaderboard", durationInFrames: P7.S25.duration, node: <S25Leaderboard />, out: { ...W([PAL.sky, PAL.yellow, PAL.magenta]), frames: P7.S25.out } },
+      { id: "S26-dice", durationInFrames: P7.S26.duration, node: <S26Dice />, out: { ...W([PAL.yellow, PAL.cyan, PAL.lime]), frames: P7.S26.out } },
+      { id: "S27-the-loop", durationInFrames: P7.S27.duration, node: <S27TheLoop />, out: { ...W([PAL.pink, PAL.violet, PAL.cyan]), frames: P7.S27.out } },
+      { id: "S28-make-things-up", durationInFrames: P7.S28.duration, node: <S28MakeThingsUp />, out: { kind: "zDive", frames: P7.S28.out, props: { ...LAPTOP_DIVE, rim: PAL.magenta } } },
+      { id: "S29-invented", durationInFrames: P7.S29.duration, node: <S29Invented />, out: { ...W([PAL.cyan, PAL.pink, PAL.yellow]), frames: P7.S29.out } },
+      { id: "S30-recap", durationInFrames: P7.S30.duration, node: <S30Recap />, out: { kind: "zDive", frames: P7.S30.out, props: { focusX: S30_FOCUS.x / 1920, focusY: S30_FOCUS.y / 1080, openX: 0.5, openY: 0.5, depth: 12, rim: PAL.purple } } },
+      { id: "S31-rabbit", durationInFrames: P7.S31.duration, node: <S31Rabbit />, out: { ...W([PAL.cyan, PAL.yellow, PAL.pink]), frames: P7.S31.out } },
+      { id: "S32-dallas", durationInFrames: P7.S32.duration, node: <S32Dallas />, out: { ...W([PAL.sky, PAL.pink, PAL.yellow]), frames: P7.S32.out } },
+      { id: "S33-two-paths", durationInFrames: P7.S33.duration, node: <S33TwoPaths />, out: { ...W([PAL.pink, PAL.violet, PAL.cyan]), frames: P7.S33.out } },
+      { id: "S34-doesnt-know", durationInFrames: P7.S34.duration, node: <S34DoesntKnow />, out: { kind: "zDive", frames: P7.S34.out, props: { ...LAPTOP_DIVE, rim: PAL.cyan } } },
+      { id: "S35-neither-do-you", durationInFrames: P7.S35.duration, node: <S35NeitherDoYou />, out: { ...W([PAL.cyan, PAL.yellow, PAL.pink]), frames: P7.S35.out } },
+      { id: "S36-understanding", durationInFrames: P7.S36.duration, node: <S36Understanding />, out: { ...W([PAL.purple, PAL.cyan, PAL.violet]), frames: P7.S36.out } },
+      { id: "S37-end-screen", durationInFrames: P7.S37.duration, node: <S37EndScreen /> },
+    ]}
+  />
+);
+
+export const AskAiPart7: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: PAL.ink }}>
+    <Sequence from={-P7.start} durationInFrames={P7.start + P7.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("ask-ai/voiceover-amp.wav")}>
+        <Sequence from={P7.start} durationInFrames={P7.total} name="part-7">
+          <AskAiPart7Scenes />
+        </Sequence>
+        <Audio src={staticFile("ask-ai/voiceover.mp3")} />
+        <Part7Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** The whole video: every part's scenes at its global start, one voiceover, every part's sound. */
+export const ASK_AI_TOTAL = P7.start + P7.total;
+export const AskAiFull: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: PAL.ink }}>
+    <VoiceoverProvider timeline={timeline} audioSrc={staticFile("ask-ai/voiceover-amp.wav")}>
+      <Sequence from={P1.start} durationInFrames={P1.total} name="part-1"><AskAiPart1Scenes /></Sequence>
+      <Sequence from={P2.start} durationInFrames={P2.total} name="part-2"><AskAiPart2Scenes /></Sequence>
+      <Sequence from={P3.start} durationInFrames={P3.total} name="part-3"><AskAiPart3Scenes /></Sequence>
+      <Sequence from={P4.start} durationInFrames={P4.total} name="part-4"><AskAiPart4Scenes /></Sequence>
+      <Sequence from={P5.start} durationInFrames={P5.total} name="part-5"><AskAiPart5Scenes /></Sequence>
+      <Sequence from={P6.start} durationInFrames={P6.total} name="part-6"><AskAiPart6Scenes /></Sequence>
+      <Sequence from={P7.start} durationInFrames={P7.total} name="part-7"><AskAiPart7Scenes /></Sequence>
+      <Audio src={staticFile("ask-ai/voiceover.mp3")} />
+      <Part1Sound timeline={timeline} />
+      <Part2Sound timeline={timeline} />
+      <Part3Sound timeline={timeline} />
+      <Part4Sound timeline={timeline} />
+      <Part5Sound timeline={timeline} />
+      <Part6Sound timeline={timeline} />
+      <Part7Sound timeline={timeline} />
+    </VoiceoverProvider>
   </AbsoluteFill>
 );

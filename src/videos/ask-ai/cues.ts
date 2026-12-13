@@ -636,3 +636,86 @@ export const W6 = {
   remember: 15718,
   rememberEnd: 15751,
 } as const;
+
+/**
+ * Part 7 layout (global 15770–28000 = 262.83–466.67 s): the rest of the video, voice ends ≈ 27560, then the end
+ * screen holds to 28000. Scene chain: S23 finishing school → S24 her (fancy autocomplete?) → S25 leaderboard →
+ * S26 dice → S27 the loop → S28 her (make things up?) → S29 invented → S30 the route, recap → S31 the microscope
+ * (rabbit / habit) → S32 Dallas → Texas → Austin → S33 two paths → S34 her (doesn't know how it thinks) →
+ * S35 neither do you → S36 something like understanding → S37 the chips, the machine, end screen.
+ */
+export const P7 = {
+  start: 15770,
+  S22H: { offset: 15770, duration: 30, out: 24 },
+  S23: { offset: 15776, duration: 584, out: 24 },
+  S24: { offset: 16336, duration: 280, out: 36 },
+  S25: { offset: 16580, duration: 1370, out: 30 },
+  S26: { offset: 17920, duration: 600, out: 30 },
+  S27: { offset: 18490, duration: 1550, out: 24 },
+  S28: { offset: 20016, duration: 214, out: 30 },
+  S29: { offset: 20200, duration: 790, out: 30 },
+  S30: { offset: 20960, duration: 510, out: 36 },
+  S31: { offset: 21434, duration: 1856, out: 30 },
+  S32: { offset: 23260, duration: 640, out: 30 },
+  S33: { offset: 23870, duration: 1035, out: 24 },
+  S34: { offset: 24881, duration: 219, out: 30 },
+  S35: { offset: 25070, duration: 840, out: 30 },
+  S36: { offset: 25880, duration: 1130, out: 30 },
+  S37: { offset: 26980, duration: 1020 },
+  total: 12230,
+} as const;
+
+/** Part 7 word onsets (global frames). */
+export const W7 = {
+  // finishing school
+  last: 15788, finishing: 15824, school: 15851, people: 15907, rate: 15922, answers: 15953, nudged: 16015, again: 16039,
+  toward: 16085, helpful: 16121, polite: 16171, instead: 16215, rambling: 16247, internet: 16301, internetEnd: 16322,
+  // her: fancy autocomplete
+  herSo: 16363, herIts: 16411, herFancy: 16462, herAuto: 16496, herEnd: 16544,
+  // leaderboard
+  inAWay: 16606, yes: 16692, watch: 16762, question: 16830, after: 16858, lastLayer: 16927, layer: 16945, gives: 17014,
+  score: 17046, every: 17078, token: 17104, list: 17152, all: 17200, hundred: 17216, thousand: 17249, them: 17302,
+  first: 17364, answer: 17413, maybe: 17461, the: 17477, highest: 17555, then: 17605, sunlight: 17623, then2: 17699,
+  because: 17718, way: 17797, bottom: 17848, banana: 17908, bananaEnd: 17940,
+  // dice
+  doesnt: 17974, top: 18050, pick: 18062, setting: 18121, temperature: 18157, adds: 18193, roll: 18254, dice: 18292,
+  thats: 18344, same: 18380, two: 18456, different: 18478, answers2: 18498, answers2End: 18520,
+  // loop
+  chosen: 18565, added: 18624, end: 18665, whole: 18718, runs: 18752, again2: 18774, everyLayer: 18850, attention: 18912,
+  pickOne: 18990, more: 19027, word: 19049, each: 19104, newWord: 19115, looks: 19154, back: 19169, everything: 19199,
+  yourQ: 19292, every2: 19354, written: 19427, how: 19506, topic: 19553, n500: 19612, means: 19690, n650: 19739,
+  trips: 19782, entire: 19865, machine: 19896, one: 19947, another: 19996, anotherEnd: 20030,
+  // her: make things up
+  herThen: 20053, herWhy: 20062, herMake: 20147, herUp: 20200,
+  // invented
+  because2: 20225, learned: 20272, likely: 20350, next: 20381, not: 20449, true: 20470, usually: 20531, match: 20574,
+  when: 20634, dont: 20652, smooth: 20723, confident: 20768, completely: 20851, invented: 20862, inventedEnd: 20930,
+  // recap
+  so: 20996, theMachine: 21048, oneWord: 21110, time: 21169, no: 21215, plan: 21227, atLeast: 21284, most: 21350,
+  assumed: 21383, assumedEnd: 21410,
+  // microscope
+  then3: 21457, y2025: 21500, researchers: 21594, built: 21673, microscope: 21731, theirAi: 21779, claude: 21847,
+  shows: 21894, ideas: 21934, lightUp: 21965, works: 22056, asked: 22124, rhyme: 22194, firstLine: 22247, ended: 22282,
+  grab: 22325, before: 22396, wrote: 22424, single: 22447, nextLine: 22508, rabbit: 22589, already: 22616, lit: 22648,
+  inside: 22682, picked: 22753, ending: 22781, firstEnd: 22806, wroteLine: 22878, land: 22930, there: 22943,
+  switched: 23028, rabbitOff: 23056, off: 23082, newLine: 23160, habit: 23234, habitEnd: 23260,
+  // Dallas
+  found: 23300, ask: 23346, capital: 23405, state: 23443, dallas: 23496, watchIt: 23568, texas: 23611, hop: 23694,
+  austin: 23726, twoSteps: 23780, inside2: 23843,
+  // two paths
+  adds2: 23922, numbers: 23939, paths: 24024, once: 24058, rough: 24146, estimate: 24158, exact: 24275, digit: 24322,
+  meet: 24406, but: 24454, howDid: 24508, sum: 24563, describes: 24612, school2: 24706, carry: 24763, theOne: 24779,
+  notWhat: 24845, happened: 24871, inside3: 24888,
+  // her: doesn't know
+  herIt: 24920, herKnow: 25000, herThinks: 25047,
+  // neither do you
+  honestly: 25127, neither: 25170, you: 25194, feel: 25267, neurons: 25296, firing: 25316, justGet: 25403, answer2: 25445,
+  story: 25520, cameFrom: 25602, nobody: 25657, rules: 25697, grammar: 25742, rhyme2: 25792, planning: 25841, ahead: 25865,
+  // understanding
+  engineers: 25927, guesses: 26027, nextWord: 26071, fed: 26152, text: 26191, thousand2: 26284, lifetimes: 26316,
+  toGetGood: 26401, guessing: 26452, builtSomething: 26521, looksLike: 26574, understanding: 26635, still: 26724,
+  dontKnow: 26741, inThere: 26820, learning: 26904, look: 26950, lookEnd: 26990,
+  // end
+  chips: 27040, behind: 27054, powerful: 27121, ai: 27151, printed: 27216, oneMachine: 27248, onlyOne: 27305,
+  company: 27343, earth: 27378, build: 27416, thatStory: 27464, rightHere: 27518, voiceEnd: 27560,
+} as const;
