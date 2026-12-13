@@ -81,7 +81,7 @@ export const S16ThePaper: React.FC = () => {
   const landAt = L(W5.paper) - 4;
   const sway = (1 - fall) * Math.sin(frame / 6) * 14;
   const paperOut = Math.min(1, springAt(frame, fps, "TACTILE_WEIGHT", L(W5.its) - 12));
-  const py = PAPER.y - (1 - fall) * 900 + paperOut * 760;
+  const py = PAPER.y - (1 - fall) * 900 + paperOut * 1150;
   const rot = -4 + sway;
   const sq = elasticSquash(frame, fps, landAt, 0.06);
   const stamp = threePhaseEntry({ frame, fps, delay: L(W5.y2017) - 4, preset: "HEAVY_SLAM", from: { x: 0, y: -40 } });
@@ -139,14 +139,12 @@ export const S16ThePaper: React.FC = () => {
               <rect x={-PAPER.w / 2} y={pt} width={PAPER.w} height={PAPER.h} rx={10} fill={PAL.white} />
               <path d={`M ${PAPER.w / 2 - 70} ${pt} L ${PAPER.w / 2} ${pt + 70} L ${PAPER.w / 2 - 70} ${pt + 70} Z`} fill={mix(PAL.white, PAL.azure, 0.2)} />
               {/* title */}
-              {TITLE.map((w, i) => {
-                const s = springAt(frame, fps, "SNAPPY_POP", L(TITLE_AT[i]) - 4);
-                if (s < 0.01) return null;
-                const xs = [-262, -68, -18, 64, 158];
-                return (
-                  <text key={w} x={xs[i]} y={pt + 120 - (1 - Math.min(1, s)) * 12} fontFamily={FONT} fontWeight={900} fontSize={48} fill={i === 0 ? PAL.violet : PAL.night} opacity={Math.min(1, s * 1.5)}>{w}</text>
-                );
-              })}
+              <text x={-268} y={pt + 120} fontFamily={FONT} fontWeight={900} fontSize={44}>
+                {TITLE.map((w, i) => {
+                  const s = Math.min(1, springAt(frame, fps, "SNAPPY_POP", L(TITLE_AT[i]) - 4) * 1.5);
+                  return <tspan key={w} fill={i === 0 ? PAL.violet : PAL.night} opacity={s}>{w + (i < TITLE.length - 1 ? " " : "")}</tspan>;
+                })}
+              </text>
               {/* authors */}
               {Array.from({ length: 8 }, (_, i) => {
                 const s = Math.min(1.1, authors(i));

@@ -59,7 +59,7 @@ const Dial: React.FC<{ v: number; ang: number; lod: number }> = ({ v, ang, lod }
       <circle r={52} fill={shade(PAL.violet, 0.55)} />
       <circle r={46} fill={PAL.night} stroke={rgba(PAL.white, 0.15)} strokeWidth={3} />
       <path d={arc(-135, 135, 36)} stroke={rgba(PAL.white, 0.12)} strokeWidth={8} fill="none" strokeLinecap="round" />
-      {Math.abs(ang) > 1 ? <path d={arc(0, ang, 36)} stroke={c} strokeWidth={8} fill="none" strokeLinecap="round" /> : null}
+      {Math.abs(ang) > 1 ? <path d={arc(0, Math.max(-135, Math.min(135, ang)), 36)} stroke={c} strokeWidth={8} fill="none" strokeLinecap="round" /> : null}
       {[-135, -90, -45, 0, 45, 90, 135].map((a) => (
         <path key={a} d={`M ${Math.cos(rad(a)) * 42} ${Math.sin(rad(a)) * 42} L ${Math.cos(rad(a)) * 46} ${Math.sin(rad(a)) * 46}`} stroke={rgba(PAL.white, 0.4)} strokeWidth={2} />
       ))}
@@ -355,7 +355,7 @@ export const S18Dials: React.FC = () => {
           if (e1.opacity < 0.01) return null;
           const up = cardUp;
           return (
-            <AbsoluteFill style={{ transform: `translateY(${-210 * up}px) scale(${1 - 0.35 * up})`, transformOrigin: "50% 0%" }}>
+            <AbsoluteFill style={{ transform: `translateY(${-170 * up}px) scale(${1 - 0.35 * up})`, transformOrigin: "50% 0%" }}>
               <div style={{ position: "absolute", left: 960, top: 300, transform: `translate(-50%, 0) translate(${e1.x}px, ${e1.y}px) scale(${e1.scale})`, opacity: e1.opacity, padding: "8px 30px", borderRadius: 999, background: PAL.sky, color: PAL.ink, fontFamily: FONT, fontWeight: 900, fontSize: 34, letterSpacing: 5, whiteSpace: "nowrap" }}>STEP 5 · STATION 5 OF 7</div>
               <div style={{ position: "absolute", left: 0, right: 0, top: 360, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 170, letterSpacing: 10, color: PAL.white, opacity: e2.opacity, transform: `translate(${e2.x}px, ${e2.y}px) scale(${e2.scale})`, textShadow: `0 7px 0 ${shade(PAL.sky, 0.4)}, 0 14px 0 ${shade(PAL.violet, 0.5)}, 0 0 70px ${rgba(PAL.sky, 0.6)}` }}>TRAINING</div>
             </AbsoluteFill>

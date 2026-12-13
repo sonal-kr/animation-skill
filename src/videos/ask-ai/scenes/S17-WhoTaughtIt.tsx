@@ -31,8 +31,8 @@ export const S17WhoTaughtIt: React.FC = () => {
     { frame: 0, pose: { lean: 6, headTilt: 6, headTurn: 0.45, brow: 0.45, browAngle: 0.2, eyeOpen: 1.0, smile: 0.1, armL: 30, foreL: 70, armR: 34, foreR: 76 } },
     { frame: L(W5.herOkay) - 6, pose: { lean: -10, headTilt: -6, headTurn: 0.2, brow: 0.9, browAngle: 0.45, eyeOpen: 1.2, smile: 0, armL: 58, foreL: 120, armR: 58, foreR: 120, shrug: 0.7 } },
     { frame: L(W5.herThis) - 4, pose: { lean: -6, headTilt: 9, headTurn: 0.3, brow: 0.8, browAngle: 0.65, eyeOpen: 1.1, smile: -0.1, armL: 50, foreL: 110, armR: 50, foreR: 110, shrug: 0.4 } },
-    { frame: L(W5.herWho2) - 6, pose: { lean: 6, headTilt: 2, headTurn: 0.45, brow: 0.7, browAngle: 0.5, eyeOpen: 1.15, smile: 0, armL: 14, foreL: 60, armR: 92, foreR: 4, stance: 6 } },
-    { frame: L(W5.herEnd) + 4, pose: { lean: 4, headTilt: 10, headTurn: 0.4, brow: 0.85, browAngle: 0.6, eyeOpen: 1.1, smile: 0, armL: 18, foreL: 70, armR: 70, foreR: 30 } },
+    { frame: L(W5.herWho2) - 6, pose: { lean: 6, headTilt: 2, headTurn: 0.45, brow: 0.7, browAngle: 0.5, eyeOpen: 1.15, smile: 0, armL: 92, foreL: 4, armR: 14, foreR: 60, stance: 6 } },
+    { frame: L(W5.herEnd) + 4, pose: { lean: 4, headTilt: 10, headTurn: 0.4, brow: 0.85, browAngle: 0.6, eyeOpen: 1.1, smile: 0, armL: 70, foreL: 30, armR: 18, foreR: 70 } },
   ], o);
 
   const cam = springTrack(frame, fps, [
