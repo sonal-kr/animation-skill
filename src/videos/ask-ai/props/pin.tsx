@@ -14,12 +14,37 @@ export const pinPath = (x: number, tipY: number, r: number) => {
   return `M ${x} ${tipY} C ${x - r * 0.5} ${tipY - r * 0.8} ${x - r} ${cy + r * 0.85} ${x - r} ${cy} A ${r} ${r} 0 1 1 ${x + r} ${cy} C ${x + r} ${cy + r * 0.85} ${x + r * 0.5} ${tipY - r * 0.8} ${x} ${tipY} Z`;
 };
 
-export type IconName = "sky" | "cloud" | "cat" | "dog" | "tower" | "clock" | "crown" | "tiara" | "man" | "woman";
+export type IconName = "sky" | "cloud" | "cat" | "dog" | "tower" | "clock" | "crown" | "tiara" | "man" | "woman" | "query" | "wave" | "coin" | "doc";
 
 /** icons drawn in a unit box (≈ −1..1), stroke/fill in colour c */
 export const PinIcon: React.FC<{ name: IconName; c: string }> = ({ name, c }) => {
   const sw = 0.16;
   switch (name) {
+    case "query":
+      return <text x={0} y={0.62} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={1.9} fill={c}>?</text>;
+    case "wave":
+      return (
+        <g fill="none" stroke={PAL.azure} strokeWidth={sw} strokeLinecap="round">
+          {[-0.45, 0.05, 0.55].map((y) => <path key={y} d={`M -0.85 ${y} Q -0.42 ${y - 0.28} 0 ${y} T 0.85 ${y}`} />)}
+        </g>
+      );
+    case "coin":
+      return (
+        <g>
+          <ellipse cx={0.08} cy={0.1} rx={0.72} ry={0.72} fill={shade(PAL.yellow, 0.35)} />
+          <circle cx={0} cy={0} r={0.72} fill={PAL.yellow} />
+          <circle cx={0} cy={0} r={0.52} fill="none" stroke={shade(PAL.yellow, 0.35)} strokeWidth={0.08} />
+          <text x={0} y={0.3} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={0.85} fill={shade(PAL.yellow, 0.45)}>$</text>
+        </g>
+      );
+    case "doc":
+      return (
+        <g>
+          <path d="M -0.55 -0.85 L 0.3 -0.85 L 0.6 -0.55 L 0.6 0.85 L -0.55 0.85 Z" fill={PAL.white} stroke={c} strokeWidth={0.08} strokeLinejoin="round" />
+          {[-0.45, -0.2, 0.05].map((y) => <path key={y} d={`M -0.35 ${y} L 0.38 ${y}`} stroke={c} strokeWidth={0.08} strokeLinecap="round" />)}
+          <circle cx={0.28} cy={0.5} r={0.3} fill={PAL.yellow} stroke={shade(PAL.yellow, 0.4)} strokeWidth={0.06} />
+        </g>
+      );
     case "sky":
       return (
         <g>

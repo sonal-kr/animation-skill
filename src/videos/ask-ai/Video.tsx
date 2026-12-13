@@ -6,8 +6,8 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
-import { SeamlessSeries, VoiceoverProvider, springAt, rgba, type Timeline } from "../../components/hybrid-kit";
-import { P1, P2, P3, W3 } from "./cues";
+import { SeamlessSeries, VoiceoverProvider, springAt, threePhaseEntry, rgba, shade, type Timeline } from "../../components/hybrid-kit";
+import { P1, P2, P3, W3, P4, W4 } from "./cues";
 import { PAL } from "./props/palette";
 import { S01PressEnter } from "./scenes/S01-PressEnter";
 import { S02BillionsInABlink } from "./scenes/S02-BillionsInABlink";
@@ -23,6 +23,12 @@ import { S11MeaningMap, S11_PIN_PATH } from "./scenes/S11-MeaningMap";
 import { Part1Sound } from "./sound/Part1Sound";
 import { Part2Sound } from "./sound/Part2Sound";
 import { Part3Sound } from "./sound/Part3Sound";
+import { Part4Sound } from "./sound/Part4Sound";
+import { S12Bank } from "./scenes/S12-Bank";
+import { S13Attention, S13_BANK_PATH } from "./scenes/S13-Attention";
+import { S14ThePull, S14_PIN_PATH } from "./scenes/S14-ThePull";
+import { S15Layers } from "./scenes/S15-Layers";
+import { FONT } from "../only-one/props/cine";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -181,6 +187,84 @@ export const AskAiPart3: React.FC<{ timeline: Timeline | null }> = ({ timeline }
         </Sequence>
         <Audio src={staticFile("ask-ai/voiceover.mp3")} />
         <Part3Sound timeline={timeline} />
+      </VoiceoverProvider>
+    </Sequence>
+  </AbsoluteFill>
+);
+
+/** the centre of S11's floating map in its settled last frames (where the "problem" ping lands) */
+const MAP_PING = { x: 952, y: 580 };
+
+/** S11 continued (settled floating map); on "There's a problem though" the "?" and caption clear and a ping lands. */
+const S11Hold: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const L = (g: number) => g - P4.S11H.offset;
+  const clear = Math.min(1, springAt(frame, fps, "TACTILE_WEIGHT", L(W4.there) - 4));
+  const ping = threePhaseEntry({ frame, fps, delay: L(W4.problem) - 6, preset: "HEAVY_SLAM", from: { x: 0, y: -120 } });
+  const ring = (k: number) => {
+    const p = ((frame - (L(W4.problem) + 4) - k * 14) / 40);
+    if (p < 0 || p > 1) return null;
+    return <div key={k} style={{ position: "absolute", left: MAP_PING.x, top: MAP_PING.y, width: 60 + 360 * p, height: (60 + 360 * p) * 0.45, transform: "translate(-50%, -50%)", borderRadius: "50%", border: `${8 * (1 - p) + 2}px solid ${PAL.magenta}`, opacity: 1 - p }} />;
+  };
+  return (
+    <AbsoluteFill>
+      <Sequence from={-P3.S11.duration} name="s11-continued">
+        <S11MeaningMap />
+      </Sequence>
+      {/* cover the old "?" + HOW? caption as they clear (they are part of S11's settled frame) */}
+      <AbsoluteFill style={{ background: `radial-gradient(circle at ${MAP_PING.x}px ${MAP_PING.y}px, transparent 0px, transparent 260px, ${rgba(PAL.ink, 0.55 * clear)} 760px)` }} />
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, transparent 0%, transparent 78%, ${rgba(PAL.ink, 0.92 * clear)} 88%)` }} />
+      {[0, 1, 2].map(ring)}
+      {ping.opacity > 0.01 ? (
+        <div style={{ position: "absolute", left: MAP_PING.x, top: MAP_PING.y - 70, transform: `translate(-50%, -50%) translate(${ping.x}px, ${ping.y}px) scale(${ping.scale})`, opacity: ping.opacity, width: 110, height: 110, borderRadius: "50%", background: PAL.magenta, border: `6px solid ${PAL.white}`, boxShadow: `0 10px 0 ${shade(PAL.magenta, 0.45)}, 0 0 70px ${rgba(PAL.magenta, 0.8)}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: 80, color: PAL.white }}>!</div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+/** Part 4: S11 hold → zDive (into the ping) → S12 → whip → S13 → matchMorph (bank block → bank pin) → S14 → whip up → S15. */
+export const AskAiPart4Scenes: React.FC = () => (
+  <SeamlessSeries
+    scenes={[
+      {
+        id: "S11-hold",
+        durationInFrames: P4.S11H.duration,
+        node: <S11Hold />,
+        out: { kind: "zDive", frames: P4.S11H.out, props: { focusX: MAP_PING.x / 1920, focusY: (MAP_PING.y - 70) / 1080, openX: 0.5, openY: 0.56, depth: 12, rim: PAL.magenta } },
+      },
+      {
+        id: "S12-bank",
+        durationInFrames: P4.S12.duration,
+        node: <S12Bank />,
+        out: { kind: "whip", frames: P4.S12.out, props: { direction: "left", slabColors: [PAL.pink, PAL.purple, PAL.yellow] } },
+      },
+      {
+        id: "S13-attention",
+        durationInFrames: P4.S13.duration,
+        node: <S13Attention />,
+        out: { kind: "matchMorph", frames: P4.S13.out, props: { fromPath: S13_BANK_PATH, toPath: S14_PIN_PATH, fromColor: PAL.pink, toColor: PAL.pink, rim: PAL.yellow } },
+      },
+      {
+        id: "S14-the-pull",
+        durationInFrames: P4.S14.duration,
+        node: <S14ThePull />,
+        out: { kind: "whip", frames: P4.S14.out, props: { direction: "up", slabColors: [PAL.lime, PAL.cyan, PAL.blue] } },
+      },
+      { id: "S15-layers", durationInFrames: P4.S15.duration, node: <S15Layers /> },
+    ]}
+  />
+);
+
+export const AskAiPart4: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (
+  <AbsoluteFill style={{ backgroundColor: PAL.ink }}>
+    <Sequence from={-P4.start} durationInFrames={P4.start + P4.total} name="global-time">
+      <VoiceoverProvider timeline={timeline} audioSrc={staticFile("ask-ai/voiceover-amp.wav")}>
+        <Sequence from={P4.start} durationInFrames={P4.total} name="part-4">
+          <AskAiPart4Scenes />
+        </Sequence>
+        <Audio src={staticFile("ask-ai/voiceover.mp3")} />
+        <Part4Sound timeline={timeline} />
       </VoiceoverProvider>
     </Sequence>
   </AbsoluteFill>
