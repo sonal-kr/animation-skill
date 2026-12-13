@@ -1,0 +1,101 @@
+[NARRATOR] [calm] You type a question. Why is the sky blue? You press enter... and less than a second later, words start appearing.
+
+[NARRATOR] In that blink, a machine did hundreds of billions of calculations. Just to produce the first word.
+
+[NARRATOR] [curious] And here's the strange part. When it wrote that first word, it had no idea how its answer would end. It doesn't write sentences. It guesses... one small piece at a time.
+
+[VIEWER] [surprised] Wait. It's just guessing?
+
+[NARRATOR] Guessing. Incredibly well. But when scientists finally built a microscope to look inside one of these AIs, they found something hiding in the guesses. Something nobody programmed.
+
+[NARRATOR] [calm] To see it, let's follow your question. Every step. From the moment you press enter.
+
+[NARRATOR] First surprise. The AI never sees your words. Your sentence gets chopped into chunks called tokens. A token can be a whole word, part of a word, or just a few letters.
+
+[NARRATOR] Common words stay whole. Rarer ones get broken up. The word strawberry might arrive as three chunks. S T R... A W... berry.
+
+[NARRATOR] [laughs softly] That's partly why AI famously struggled to count the R's in strawberry. It never saw the letters. Only the chunks.
+
+[NARRATOR] Each chunk is then swapped for a number from a fixed list. A big model's list holds over a hundred thousand pieces. Your question is now just a row of numbers.
+
+[NARRATOR] But a number like that means nothing on its own. So each token becomes something richer. A list of thousands of numbers. Think of them as coordinates. An address... for meaning.
+
+[NARRATOR] [curious] Picture a map. Not with two directions, like north and east. With thousands of them. On this map, cat sits near dog. Paris sits near London. Sky sits near cloud.
+
+[NARRATOR] Even the directions mean something. Start at king. Move the way you'd go from man to woman... and you land near queen.
+
+[NARRATOR] Nobody drew this map. The AI built it by itself. We'll see how in a moment.
+
+[NARRATOR] There's a problem, though. Take the word bank. A river bank... or the bank that holds your money? Same token. Same starting address.
+
+[NARRATOR] So the AI lets every word look at every other word and ask, which of you changes what I mean? This trick is called attention.
+
+[NARRATOR] If river is nearby, bank gets pulled toward water. If loan is nearby, it drifts toward money. Every word nudges every other word's address.
+
+[NARRATOR] Then it happens again. And again. In the biggest models, your words pass through around a hundred layers of this, one after another.
+
+[NARRATOR] Early layers sort out grammar. Later layers hold bigger ideas. Who did what to whom... or whether something is a joke.
+
+[NARRATOR] This design came from a twenty seventeen paper by researchers at Google, called "Attention Is All You Need". It's the T in Chat G P T. Transformer.
+
+[VIEWER] [confused] Okay, but who taught it all this? Who told it what bank means?
+
+[NARRATOR] [calm] Nobody. And that's the most surprising part. Everything it knows lives in a huge set of numbers called parameters. Think of them as dials. A big model has hundreds of billions.
+
+[NARRATOR] At the start, every dial is set at random. Ask it anything, and it spits out gibberish.
+
+[NARRATOR] Then training begins. Show it a sentence with the last word hidden. "The cat sat on the..." Let it guess. Check the real answer. Then nudge every dial, just a tiny bit, so the right word becomes a little more likely.
+
+[NARRATOR] Now repeat that. Trillions of times.
+
+[NARRATOR] One open model from Meta was trained on fifteen trillion tokens of text. For a person reading nonstop, with no sleep, that would take more than eighty thousand years.
+
+[NARRATOR] To predict the next word in all of that, the dials slowly organized themselves. Into grammar. Facts. That map of meaning. Nobody placed them there. Prediction carved them out.
+
+[NARRATOR] This takes months, on tens of thousands of chips running at once. And each of those chips holds billions of switches... printed with light by a machine you might remember.
+
+[NARRATOR] Last comes finishing school. People rate its answers, and it gets nudged again. Toward being helpful and polite... instead of rambling like the internet.
+
+[VIEWER] [skeptical] So... it's just really fancy autocomplete?
+
+[NARRATOR] [laughs softly] In a way, yes. Watch what happens to your question. After the last layer, the AI gives a score to every token on its list. All hundred thousand of them.
+
+[NARRATOR] For the first word of the answer, maybe "The" scores highest. Then "Sunlight". Then "Because". Way down at the bottom... "banana".
+
+[NARRATOR] It doesn't always take the top pick. A setting called temperature adds a small roll of the dice. That's why the same question can get two different answers.
+
+[NARRATOR] The chosen word is added to the end... and the whole thing runs again. Every layer. Every attention check. To pick one more word.
+
+[NARRATOR] Each new word looks back at everything before it. Your question, and every word already written. That's how it stays on topic.
+
+[NARRATOR] A five hundred word answer means roughly six hundred and fifty trips through the entire machine. One after another.
+
+[VIEWER] [frowning] Then why does it sometimes just... make things up?
+
+[NARRATOR] Because it learned to produce the most likely next word. Not the true one. Usually those match. When they don't, you get a smooth, confident... completely invented answer.
+
+[NARRATOR] [serious] So that's the machine. One word at a time. No plan. At least, that's what most people assumed.
+
+[NARRATOR] Then, in twenty twenty-five, researchers at Anthropic built a kind of microscope for their AI, Claude. It shows which ideas light up inside while it works.
+
+[NARRATOR] They asked it to finish a rhyme. The first line ended with "grab it". And before it wrote a single word of the next line... "rabbit" was already lit up inside.
+
+[NARRATOR] It picked the ending first, then wrote a line to land there. When the researchers switched "rabbit" off, it wrote a new line ending in "habit".
+
+[NARRATOR] They found more. Ask for the capital of the state that contains Dallas, and you can watch it think "Texas"... then hop to "Austin". Two steps. Inside.
+
+[NARRATOR] When it adds numbers, it runs two paths at once. One makes a rough estimate. The other works out the exact last digit. Then they meet.
+
+[NARRATOR] [pause] But ask the AI how it did the sum... and it describes the method you learned in school. Carry the one. That's not what happened inside.
+
+[VIEWER] [whispers] It doesn't even know how it thinks.
+
+[NARRATOR] [calm] Honestly? Neither do you. You can't feel your neurons firing either. You just get the answer... and a story about where it came from.
+
+[NARRATOR] Nobody wrote rules for grammar, or rhyme, or planning ahead. Engineers built a machine that guesses the next word. Then fed it more text than you could read in a thousand lifetimes.
+
+[NARRATOR] [awed] And to get good at guessing... it built something that looks a lot like understanding. We still don't fully know what's in there. We're only just learning how to look.
+
+
+
+[NARRATOR] And the chips behind today's most powerful AI? They're printed by one machine that only one company on Earth can build. That story is right here.

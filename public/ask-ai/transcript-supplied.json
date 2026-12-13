@@ -1,0 +1,800 @@
+{
+  "language": "en",
+  "language_probability": 0.999,
+  "duration": 459.624,
+  "text": "You type a question. Why is the sky blue? You press Enter, and less than a second later, words start appearing. In that blink, a machine did hundreds of billions of calculations just to produce the first word. And here's the strange part. When it wrote that first word, it had no idea how its answer would end. It doesn't write sentences. It guesses, one small piece at a time. Guessing. Incredibly well. But when scientists finally built a microscope to look inside one of these AIs, they found something hiding in the guesses. Something nobody programmed. To see it, let's follow your question. Every step, from the moment you press enter. First surprise. The AI never sees your words. Your sentence gets chopped into chunks called tokens. A token can be a whole word, part of a word, or just a few letters. Common words stay whole. Rarer ones get broken up. The word strawberry might arrive as three chunks. S-T-R-A-W, berry. That's partly why AI famously struggled to count the Rs in strawberry. It never saw the letters, only the chunks. Each chunk is then swapped for a number from a fixed list. A big model's list holds over a hundred thousand pieces. Your question is now just a row of numbers. But a number like that means nothing on its own. So each token becomes something richer, a list of thousands of numbers. Think of them as coordinates, an address for meaning. Picture a map, not with two directions like North and East, with thousands of them. On this map, Cat sits near Dog, Paris sits near London, Sky sits near Cloud. Even the directions mean something. Start at King. Move the way you'd go from man to woman, and you land near Queen. Nobody drew this map. The AI built it by itself. We'll see how in a moment. There's a problem, though. Take the word bank. A river bank? Or the bank that holds your money? Same token, same starting address. So the AI lets every word look at every other word and ask, Which of you changes what I mean? This trick is called attention. If river is nearby, bank gets pulled toward water. If loan is nearby, it drifts toward money. Every word nudges every other word's address. Then it happens again. And again. In the biggest models, your words pass through around a hundred layers of this, one after another. Early layers sort out grammar. Later layers hold bigger ideas. Who did what to whom, or whether something is a joke. This design came from a 2017 paper by researchers at Google called Attention is All You Need. It's the T in ChatGPT. Transformer. Okay, but who taught it all this? Who told it what bank means? Nobody. And that's the most surprising part. Everything it knows lives in a huge set of numbers called parameters. Think of them as dials. A big model has hundreds of billions. Every dial is set at random. Ask it anything and it spits out gibberish. Then training begins. Show it a sentence with the last word hidden. The cat sat on the... Let it guess. Check the real answer. Then nudge every dial just a tiny bit so the right word becomes a little more likely. Now repeat that trillions of times. One open model from Meta was trained on 15 trillion tokens of text. For a person reading non-stop with no sleep, that would take more than 80,000 years. To predict the next word in all of that, the dials slowly organize themselves into grammar, facts, that map of meaning. Nobody placed them there, prediction carved them out. This takes months, on tens of thousands of chips running at once. And each of those chips holds billions of switches, printed with light by a machine you might remember. Last comes finishing school. People rate its answers and it gets nudged again, toward being helpful and polite, instead of rambling like the internet. So, it's just really fancy autocomplete? In a way, yes. Watch what happens to your question. After the last layer, the AI gives a score to every token on its list, all hundred thousand of them. For the first word of the answer... Maybe the scores highest, then sunlight, then because, way down at the bottom, banana. It doesn't always take the top pick. A setting called temperature adds a small roll of the dice. That's why the same question can get two different answers. The chosen word is added to the end, and the whole thing runs again. Every layer, every attention check to pick one more word. Each new word looks back at everything before it. Your question, and every word already written. That's how it stays on topic. A 500-word answer means roughly 650 trips through the entire machine, one after another. Then why does it sometimes just make things up? Because it learned to produce the most likely next word, not the true one. Usually those match. When they don't, you get a smooth, confident... completely invented answer. So that's the machine. One word at a time. No plan. At least, that's what most people assumed. Then, in 2025, researchers at Anthropic built a kind of microscope for their AI, CLAWD. It shows which ideas light up inside while it works. They asked it to finish a rhyme. The first line ended with, grab it. And before it wrote a single word of the next line, Rabbit was already lit up inside. It picked the ending first, then wrote a line to land there. When the researchers switched Rabbit off, it wrote a new line ending in habit. They found more. Ask for the capital of the state that contains Dallas, and you can watch it think Texas, then hop to Austin. Two steps. Inside. When it adds numbers, it runs two paths at once. One makes a rough estimate. The other works out the exact last digit. Then they meet. But ask the AI how it did the sum, and it describes the method you learned in school. Carry the one. That's not what happened inside. Honestly, neither do you. You can't feel your neurons firing either. You just get the answer. And a story about where it came from. Nobody wrote rules for grammar or rhyme or planning ahead. Engineers built a machine that guesses the next word, then fed it more text than you could read in a thousand lifetimes. And to get good at guessing, it built something that looks a lot like understanding. We still don't fully know what's in there. We're only just learning how to look. And the chips behind today's most powerful AI? They're printed by one machine that only one company on Earth can build. That story is right here.",
+  "segments": [
+    {
+      "id": 0,
+      "start": 0.0,
+      "end": 1.72,
+      "text": "You type a question."
+    },
+    {
+      "id": 1,
+      "start": 1.72,
+      "end": 3.78,
+      "text": "Why is the sky blue?"
+    },
+    {
+      "id": 2,
+      "start": 3.78,
+      "end": 8.88,
+      "text": "You press Enter, and less than a second later, words start appearing."
+    },
+    {
+      "id": 3,
+      "start": 8.88,
+      "end": 15.96,
+      "text": "In that blink, a machine did hundreds of billions of calculations just to produce the first word."
+    },
+    {
+      "id": 4,
+      "start": 15.96,
+      "end": 17.82,
+      "text": "And here's the strange part."
+    },
+    {
+      "id": 5,
+      "start": 17.82,
+      "end": 22.46,
+      "text": "When it wrote that first word, it had no idea how its answer would end."
+    },
+    {
+      "id": 6,
+      "start": 22.46,
+      "end": 24.28,
+      "text": "It doesn't write sentences."
+    },
+    {
+      "id": 7,
+      "start": 24.28,
+      "end": 27.56,
+      "text": "It guesses, one small piece at a time."
+    },
+    {
+      "id": 8,
+      "start": 29.87,
+      "end": 32.39,
+      "text": "Guessing. Incredibly well."
+    },
+    {
+      "id": 9,
+      "start": 32.97,
+      "end": 37.53,
+      "text": "But when scientists finally built a microscope to look inside one of these AIs,"
+    },
+    {
+      "id": 10,
+      "start": 37.99,
+      "end": 40.13,
+      "text": "they found something hiding in the guesses."
+    },
+    {
+      "id": 11,
+      "start": 40.81,
+      "end": 42.47,
+      "text": "Something nobody programmed."
+    },
+    {
+      "id": 12,
+      "start": 43.13,
+      "end": 45.41,
+      "text": "To see it, let's follow your question."
+    },
+    {
+      "id": 13,
+      "start": 45.93,
+      "end": 48.83,
+      "text": "Every step, from the moment you press enter."
+    },
+    {
+      "id": 14,
+      "start": 49.53,
+      "end": 50.33,
+      "text": "First surprise."
+    },
+    {
+      "id": 15,
+      "start": 51.01,
+      "end": 53.19,
+      "text": "The AI never sees your words."
+    },
+    {
+      "id": 16,
+      "start": 53.63,
+      "end": 56.45,
+      "text": "Your sentence gets chopped into chunks called tokens."
+    },
+    {
+      "id": 17,
+      "start": 56.45,
+      "end": 58.73,
+      "text": "A token can be a whole word,"
+    },
+    {
+      "id": 18,
+      "start": 58.93,
+      "end": 61.73,
+      "text": "part of a word, or just a few letters."
+    },
+    {
+      "id": 19,
+      "start": 61.73,
+      "end": 63.65,
+      "text": "Common words stay whole."
+    },
+    {
+      "id": 20,
+      "start": 63.65,
+      "end": 65.65,
+      "text": "Rarer ones get broken up."
+    },
+    {
+      "id": 21,
+      "start": 65.65,
+      "end": 69.09,
+      "text": "The word strawberry might arrive as three chunks."
+    },
+    {
+      "id": 22,
+      "start": 69.09,
+      "end": 72.13,
+      "text": "S-T-R-A-W, berry."
+    },
+    {
+      "id": 23,
+      "start": 73.49,
+      "end": 78.37,
+      "text": "That's partly why AI famously struggled to count the Rs in strawberry."
+    },
+    {
+      "id": 24,
+      "start": 78.37,
+      "end": 81.41,
+      "text": "It never saw the letters, only the chunks."
+    },
+    {
+      "id": 25,
+      "start": 81.41,
+      "end": 85.09,
+      "text": "Each chunk is then swapped for a number from a fixed list."
+    },
+    {
+      "id": 26,
+      "start": 85.09,
+      "end": 88.85,
+      "text": "A big model's list holds over a hundred thousand pieces."
+    },
+    {
+      "id": 27,
+      "start": 88.93,
+      "end": 91.93,
+      "text": "Your question is now just a row of numbers."
+    },
+    {
+      "id": 28,
+      "start": 91.93,
+      "end": 94.93,
+      "text": "But a number like that means nothing on its own."
+    },
+    {
+      "id": 29,
+      "start": 94.93,
+      "end": 99.93,
+      "text": "So each token becomes something richer, a list of thousands of numbers."
+    },
+    {
+      "id": 30,
+      "start": 99.93,
+      "end": 103.93,
+      "text": "Think of them as coordinates, an address for meaning."
+    },
+    {
+      "id": 31,
+      "start": 103.93,
+      "end": 109.93,
+      "text": "Picture a map, not with two directions like North and East, with thousands of them."
+    },
+    {
+      "id": 32,
+      "start": 109.93,
+      "end": 115.93,
+      "text": "On this map, Cat sits near Dog, Paris sits near London, Sky sits near Cloud."
+    },
+    {
+      "id": 33,
+      "start": 115.93,
+      "end": 117.93,
+      "text": "Even the directions mean something."
+    },
+    {
+      "id": 34,
+      "start": 118.46,
+      "end": 123.82,
+      "text": "Start at King. Move the way you'd go from man to woman, and you land near Queen."
+    },
+    {
+      "id": 35,
+      "start": 124.36,
+      "end": 129.88,
+      "text": "Nobody drew this map. The AI built it by itself. We'll see how in a moment."
+    },
+    {
+      "id": 36,
+      "start": 130.36,
+      "end": 135.92,
+      "text": "There's a problem, though. Take the word bank. A river bank? Or the bank that holds your money?"
+    },
+    {
+      "id": 37,
+      "start": 136.38,
+      "end": 138.68,
+      "text": "Same token, same starting address."
+    },
+    {
+      "id": 38,
+      "start": 139.14,
+      "end": 142.86,
+      "text": "So the AI lets every word look at every other word and ask,"
+    },
+    {
+      "id": 39,
+      "start": 142.86,
+      "end": 147.52,
+      "text": "Which of you changes what I mean? This trick is called attention."
+    },
+    {
+      "id": 40,
+      "start": 147.87,
+      "end": 151.87,
+      "text": "If river is nearby, bank gets pulled toward water."
+    },
+    {
+      "id": 41,
+      "start": 151.87,
+      "end": 154.87,
+      "text": "If loan is nearby, it drifts toward money."
+    },
+    {
+      "id": 42,
+      "start": 154.87,
+      "end": 157.87,
+      "text": "Every word nudges every other word's address."
+    },
+    {
+      "id": 43,
+      "start": 157.87,
+      "end": 160.87,
+      "text": "Then it happens again. And again."
+    },
+    {
+      "id": 44,
+      "start": 160.87,
+      "end": 166.87,
+      "text": "In the biggest models, your words pass through around a hundred layers of this, one after another."
+    },
+    {
+      "id": 45,
+      "start": 166.87,
+      "end": 170.87,
+      "text": "Early layers sort out grammar. Later layers hold bigger ideas."
+    },
+    {
+      "id": 46,
+      "start": 170.87,
+      "end": 174.87,
+      "text": "Who did what to whom, or whether something is a joke."
+    },
+    {
+      "id": 47,
+      "start": 174.61,
+      "end": 179.41,
+      "text": "This design came from a 2017 paper by researchers at Google called"
+    },
+    {
+      "id": 48,
+      "start": 179.41,
+      "end": 181.61,
+      "text": "Attention is All You Need."
+    },
+    {
+      "id": 49,
+      "start": 181.61,
+      "end": 184.01,
+      "text": "It's the T in ChatGPT."
+    },
+    {
+      "id": 50,
+      "start": 184.01,
+      "end": 185.41,
+      "text": "Transformer."
+    },
+    {
+      "id": 51,
+      "start": 185.41,
+      "end": 188.21,
+      "text": "Okay, but who taught it all this?"
+    },
+    {
+      "id": 52,
+      "start": 188.21,
+      "end": 190.21,
+      "text": "Who told it what bank means?"
+    },
+    {
+      "id": 53,
+      "start": 190.21,
+      "end": 191.41,
+      "text": "Nobody."
+    },
+    {
+      "id": 54,
+      "start": 191.41,
+      "end": 194.01,
+      "text": "And that's the most surprising part."
+    },
+    {
+      "id": 55,
+      "start": 194.01,
+      "end": 198.61,
+      "text": "Everything it knows lives in a huge set of numbers called parameters."
+    },
+    {
+      "id": 56,
+      "start": 198.61,
+      "end": 200.41,
+      "text": "Think of them as dials."
+    },
+    {
+      "id": 57,
+      "start": 200.41,
+      "end": 203.41,
+      "text": "A big model has hundreds of billions."
+    },
+    {
+      "id": 58,
+      "start": 204.58,
+      "end": 206.74,
+      "text": "Every dial is set at random."
+    },
+    {
+      "id": 59,
+      "start": 206.74,
+      "end": 209.9,
+      "text": "Ask it anything and it spits out gibberish."
+    },
+    {
+      "id": 60,
+      "start": 209.9,
+      "end": 211.98,
+      "text": "Then training begins."
+    },
+    {
+      "id": 61,
+      "start": 211.98,
+      "end": 214.86,
+      "text": "Show it a sentence with the last word hidden."
+    },
+    {
+      "id": 62,
+      "start": 214.86,
+      "end": 216.78,
+      "text": "The cat sat on the..."
+    },
+    {
+      "id": 63,
+      "start": 216.78,
+      "end": 217.98,
+      "text": "Let it guess."
+    },
+    {
+      "id": 64,
+      "start": 217.98,
+      "end": 219.58,
+      "text": "Check the real answer."
+    },
+    {
+      "id": 65,
+      "start": 219.58,
+      "end": 222.7,
+      "text": "Then nudge every dial just a tiny bit"
+    },
+    {
+      "id": 66,
+      "start": 222.7,
+      "end": 225.66,
+      "text": "so the right word becomes a little more likely."
+    },
+    {
+      "id": 67,
+      "start": 225.66,
+      "end": 228.82,
+      "text": "Now repeat that trillions of times."
+    },
+    {
+      "id": 68,
+      "start": 228.82,
+      "end": 233.82,
+      "text": "One open model from Meta was trained on 15 trillion tokens of text."
+    },
+    {
+      "id": 69,
+      "start": 233.87,
+      "end": 239.87,
+      "text": "For a person reading non-stop with no sleep, that would take more than 80,000 years."
+    },
+    {
+      "id": 70,
+      "start": 239.87,
+      "end": 244.99,
+      "text": "To predict the next word in all of that, the dials slowly organize themselves"
+    },
+    {
+      "id": 71,
+      "start": 244.99,
+      "end": 252.27,
+      "text": "into grammar, facts, that map of meaning. Nobody placed them there, prediction carved them out."
+    },
+    {
+      "id": 72,
+      "start": 252.27,
+      "end": 257.63,
+      "text": "This takes months, on tens of thousands of chips running at once. And each of those"
+    },
+    {
+      "id": 73,
+      "start": 257.63,
+      "end": 262.43,
+      "text": "chips holds billions of switches, printed with light by a machine you might remember."
+    },
+    {
+      "id": 74,
+      "start": 262.8,
+      "end": 264.68,
+      "text": "Last comes finishing school."
+    },
+    {
+      "id": 75,
+      "start": 265.12,
+      "end": 267.72,
+      "text": "People rate its answers and it gets nudged again,"
+    },
+    {
+      "id": 76,
+      "start": 268.08,
+      "end": 272.02,
+      "text": "toward being helpful and polite, instead of rambling like the internet."
+    },
+    {
+      "id": 77,
+      "start": 272.48,
+      "end": 275.76,
+      "text": "So, it's just really fancy autocomplete?"
+    },
+    {
+      "id": 78,
+      "start": 276.78,
+      "end": 278.6,
+      "text": "In a way, yes."
+    },
+    {
+      "id": 79,
+      "start": 279.26,
+      "end": 280.96,
+      "text": "Watch what happens to your question."
+    },
+    {
+      "id": 80,
+      "start": 281.64,
+      "end": 286.26,
+      "text": "After the last layer, the AI gives a score to every token on its list,"
+    },
+    {
+      "id": 81,
+      "start": 286.62,
+      "end": 288.6,
+      "text": "all hundred thousand of them."
+    },
+    {
+      "id": 82,
+      "start": 289.04,
+      "end": 290.8,
+      "text": "For the first word of the answer..."
+    },
+    {
+      "id": 83,
+      "start": 290.85,
+      "end": 299.33,
+      "text": "Maybe the scores highest, then sunlight, then because, way down at the bottom, banana."
+    },
+    {
+      "id": 84,
+      "start": 299.33,
+      "end": 305.57,
+      "text": "It doesn't always take the top pick. A setting called temperature adds a small roll of the dice."
+    },
+    {
+      "id": 85,
+      "start": 305.57,
+      "end": 311.57,
+      "text": "That's why the same question can get two different answers. The chosen word is added to the end,"
+    },
+    {
+      "id": 86,
+      "start": 311.57,
+      "end": 317.81,
+      "text": "and the whole thing runs again. Every layer, every attention check to pick one more word."
+    },
+    {
+      "id": 87,
+      "start": 318.14,
+      "end": 321.2,
+      "text": "Each new word looks back at everything before it."
+    },
+    {
+      "id": 88,
+      "start": 321.5,
+      "end": 324.2,
+      "text": "Your question, and every word already written."
+    },
+    {
+      "id": 89,
+      "start": 324.64,
+      "end": 326.24,
+      "text": "That's how it stays on topic."
+    },
+    {
+      "id": 90,
+      "start": 326.72,
+      "end": 332.06,
+      "text": "A 500-word answer means roughly 650 trips through the entire machine,"
+    },
+    {
+      "id": 91,
+      "start": 332.46,
+      "end": 333.76,
+      "text": "one after another."
+    },
+    {
+      "id": 92,
+      "start": 334.16,
+      "end": 337.14,
+      "text": "Then why does it sometimes just make things up?"
+    },
+    {
+      "id": 93,
+      "start": 337.38,
+      "end": 340.42,
+      "text": "Because it learned to produce the most likely next word,"
+    },
+    {
+      "id": 94,
+      "start": 340.76,
+      "end": 341.74,
+      "text": "not the true one."
+    },
+    {
+      "id": 95,
+      "start": 342.16,
+      "end": 343.4,
+      "text": "Usually those match."
+    },
+    {
+      "id": 96,
+      "start": 343.4,
+      "end": 346.4,
+      "text": "When they don't, you get a smooth, confident..."
+    },
+    {
+      "id": 97,
+      "start": 347.07,
+      "end": 355.15,
+      "text": "completely invented answer. So that's the machine. One word at a time. No plan. At least,"
+    },
+    {
+      "id": 98,
+      "start": 355.37,
+      "end": 362.09,
+      "text": "that's what most people assumed. Then, in 2025, researchers at Anthropic built a kind of"
+    },
+    {
+      "id": 99,
+      "start": 362.09,
+      "end": 368.03,
+      "text": "microscope for their AI, CLAWD. It shows which ideas light up inside while it works."
+    },
+    {
+      "id": 100,
+      "start": 368.53,
+      "end": 372.09,
+      "text": "They asked it to finish a rhyme. The first line ended with,"
+    },
+    {
+      "id": 101,
+      "start": 372.09,
+      "end": 375.75,
+      "text": "grab it. And before it wrote a single word of the next line,"
+    },
+    {
+      "id": 102,
+      "start": 375.97,
+      "end": 378.57,
+      "text": "Rabbit was already lit up inside."
+    },
+    {
+      "id": 103,
+      "start": 379.09,
+      "end": 382.73,
+      "text": "It picked the ending first, then wrote a line to land there."
+    },
+    {
+      "id": 104,
+      "start": 383.13,
+      "end": 387.61,
+      "text": "When the researchers switched Rabbit off, it wrote a new line ending in habit."
+    },
+    {
+      "id": 105,
+      "start": 388.21,
+      "end": 389.11,
+      "text": "They found more."
+    },
+    {
+      "id": 106,
+      "start": 389.55,
+      "end": 394.09,
+      "text": "Ask for the capital of the state that contains Dallas, and you can watch it think Texas,"
+    },
+    {
+      "id": 107,
+      "start": 394.55,
+      "end": 395.89,
+      "text": "then hop to Austin."
+    },
+    {
+      "id": 108,
+      "start": 396.31,
+      "end": 396.99,
+      "text": "Two steps."
+    },
+    {
+      "id": 109,
+      "start": 397.39,
+      "end": 397.71,
+      "text": "Inside."
+    },
+    {
+      "id": 110,
+      "start": 398.43,
+      "end": 401.37,
+      "text": "When it adds numbers, it runs two paths at once."
+    },
+    {
+      "id": 111,
+      "start": 401.75,
+      "end": 403.11,
+      "text": "One makes a rough estimate."
+    },
+    {
+      "id": 112,
+      "start": 403.36,
+      "end": 406.12,
+      "text": "The other works out the exact last digit."
+    },
+    {
+      "id": 113,
+      "start": 406.12,
+      "end": 407.48,
+      "text": "Then they meet."
+    },
+    {
+      "id": 114,
+      "start": 407.48,
+      "end": 409.92,
+      "text": "But ask the AI how it did the sum,"
+    },
+    {
+      "id": 115,
+      "start": 409.92,
+      "end": 412.48,
+      "text": "and it describes the method you learned in school."
+    },
+    {
+      "id": 116,
+      "start": 412.48,
+      "end": 413.72,
+      "text": "Carry the one."
+    },
+    {
+      "id": 117,
+      "start": 413.72,
+      "end": 418.29,
+      "text": "That's not what happened inside."
+    },
+    {
+      "id": 118,
+      "start": 418.29,
+      "end": 420.65,
+      "text": "Honestly, neither do you."
+    },
+    {
+      "id": 119,
+      "start": 420.65,
+      "end": 423.21,
+      "text": "You can't feel your neurons firing either."
+    },
+    {
+      "id": 120,
+      "start": 423.21,
+      "end": 424.85,
+      "text": "You just get the answer."
+    },
+    {
+      "id": 121,
+      "start": 424.85,
+      "end": 427.53,
+      "text": "And a story about where it came from."
+    },
+    {
+      "id": 122,
+      "start": 427.53,
+      "end": 431.85,
+      "text": "Nobody wrote rules for grammar or rhyme or planning ahead."
+    },
+    {
+      "id": 123,
+      "start": 431.9,
+      "end": 435.4,
+      "text": "Engineers built a machine that guesses the next word,"
+    },
+    {
+      "id": 124,
+      "start": 435.4,
+      "end": 439.7,
+      "text": "then fed it more text than you could read in a thousand lifetimes."
+    },
+    {
+      "id": 125,
+      "start": 439.7,
+      "end": 441.7,
+      "text": "And to get good at guessing,"
+    },
+    {
+      "id": 126,
+      "start": 441.7,
+      "end": 445.1,
+      "text": "it built something that looks a lot like understanding."
+    },
+    {
+      "id": 127,
+      "start": 445.1,
+      "end": 447.5,
+      "text": "We still don't fully know what's in there."
+    },
+    {
+      "id": 128,
+      "start": 447.5,
+      "end": 450.2,
+      "text": "We're only just learning how to look."
+    },
+    {
+      "id": 129,
+      "start": 450.2,
+      "end": 453.2,
+      "text": "And the chips behind today's most powerful AI?"
+    },
+    {
+      "id": 130,
+      "start": 453.2,
+      "end": 457.5,
+      "text": "They're printed by one machine that only one company on Earth can build."
+    },
+    {
+      "id": 131,
+      "start": 457.5,
+      "end": 459.5,
+      "text": "That story is right here."
+    }
+  ]
+}
