@@ -66,7 +66,6 @@ export const S09RowOfNumbers: React.FC = () => {
     S = S + (k.s - S) * (1 - Math.pow(1 - p, 3));
   }
   S += frame > L(W2.big) ? (frame - L(W2.big)) * 0.6 : 0;
-  const active = SW.reduce((a, s, i) => (frame >= s - 2 ? i : a), -1);
 
   const pull = springAt(frame, fps, "TACTILE_WEIGHT", L(W2.big) - 8);
   const finale = springAt(frame, fps, "HEAVY_SLAM", L(W2.yourQ) - 6);
@@ -111,7 +110,7 @@ export const S09RowOfNumbers: React.FC = () => {
                 const id = c * ROWS + r;
                 if (id < 0) return null;
                 const tokIdx = S09_TOKENS.findIndex((k) => k.id === id);
-                const op = tokIdx >= 0 && tokIdx === active ? Math.max(0, openAmt(tokIdx)) : 0;
+                const op = tokIdx >= 0 ? Math.max(0, openAmt(tokIdx)) : 0;
                 const col = tokIdx >= 0 ? cyc(tokIdx) : PAL.azure;
                 const lit = op > 0.02 ? 1 : 0;
                 return (
