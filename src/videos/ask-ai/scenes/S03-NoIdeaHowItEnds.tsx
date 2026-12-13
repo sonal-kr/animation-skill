@@ -17,6 +17,7 @@ import { PAL, cyc } from "../props/palette";
 import { P1, W1 } from "../cues";
 
 const DECK = 600;
+const SLAB_CX = 1060;
 const BH = 96;
 const EDGE = 380; // cliff edge x
 const WORDS = ["The", "sky", "looks", "blue", "because"];
@@ -111,7 +112,7 @@ export const S03NoIdeaHowItEnds: React.FC = () => {
           <svg width={1920} height={1080} style={SVG}>
             <AskDefs />
             {/* far floating islands */}
-            {[{ x: -300, y: 300, s: 0.85 }, { x: 900, y: 220, s: 0.5 }, { x: 2300, y: 320, s: 0.75 }].map((is, i) => (
+            {[{ x: -500, y: 300, s: 0.85 }, { x: 2600, y: 320, s: 0.75 }].map((is, i) => (
               <g key={i} transform={`translate(${is.x} ${is.y + Math.sin(t / 60 + i) * 8}) scale(${is.s})`}>
                 <path d="M -200 0 L 200 0 L 120 70 L 40 160 L -10 230 L -60 150 L -140 70 Z" fill={PAL.plum} />
                 <path d="M -200 0 L 200 0 L 180 14 L -180 14 Z" fill={PAL.violet} />
@@ -206,17 +207,17 @@ export const S03NoIdeaHowItEnds: React.FC = () => {
             {slabIn > 0.001 && frame < breakAt + 70 ? (
               <g>
                 {slabParts.map((w, i) => {
-                  const startX = 640;
-                  let xx = startX;
-                  for (let j = 0; j < i; j++) xx += blockW(slabParts[j], 70) * 0.62 + 6;
+                  const total = slabParts.reduce((a, p) => a + blockW(p, 70) + 8, -8);
+                  let xx = SLAB_CX - total / 2;
+                  for (let j = 0; j < i; j++) xx += blockW(slabParts[j], 70) + 8;
                   const bt = frame - breakAt;
                   const fallY = bt > 0 ? 0.5 * 0.9 * bt * bt * rand(`sf${i}`, 0.6, 1.2) : 0;
                   const spin = bt > 0 ? bt * rand(`sp${i}`, -3, 3) : 0;
                   const y = DECK - 330 - (1 - Math.min(1.05, slabIn)) * 600 + fallY;
-                  return <WordBlock key={i} x={xx + blockW(w, 70) * 0.31} y={y} text={w} color={PAL.purple} h={70} rot={spin} opacity={bt > 0 ? Math.max(0, 1 - bt / 60) : 1} />;
+                  return <WordBlock key={i} x={xx + blockW(w, 70) / 2} y={y} text={w} color={PAL.purple} h={70} rot={spin} opacity={bt > 0 ? Math.max(0, 1 - bt / 60) : 1} />;
                 })}
                 {stampE.opacity > 0.01 && frame < breakAt + 6 ? (
-                  <g transform={`translate(${1500 + stampE.x} ${DECK - 330 + stampE.y}) scale(${stampE.scale}) rotate(-8)`} opacity={stampE.opacity}>
+                  <g transform={`translate(${SLAB_CX + stampE.x} ${DECK - 330 + stampE.y}) scale(${stampE.scale * 1.3}) rotate(-8)`} opacity={stampE.opacity}>
                     <rect x={-330} y={-70} width={660} height={140} rx={30} fill="none" stroke={PAL.magenta} strokeWidth={14} />
                     <text x={0} y={30} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={84} fill={PAL.magenta} letterSpacing={4}>✕ NO SENTENCES</text>
                   </g>

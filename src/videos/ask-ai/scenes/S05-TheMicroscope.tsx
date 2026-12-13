@@ -13,7 +13,7 @@ import { TactileStage, DepthLayer, ImpactBurst, springAt, springTrack, breathe, 
 import { FocusLayer, Pill } from "../../only-one/props/camera";
 import { Bokeh, Grade, Motes, SVG, FONT, Shaft } from "../../only-one/props/cine";
 import { AskDefs } from "../props/blocks";
-import { AIBlock, Microscope, inRabbit } from "../props/microscope";
+import { AIBlock, Microscope, inRabbit, RABBIT } from "../props/microscope";
 import { PAL } from "../props/palette";
 import { P1, W1 } from "../cues";
 
@@ -134,6 +134,10 @@ export const S05TheMicroscope: React.FC = () => {
                   </g>
                 );
               })}
+              {/* a soft silhouette under the lit cells so the shape reads at a glance */}
+              <g transform="translate(960 560) scale(1.05)" opacity={0.5 * Math.min(1, springAt(frame, fps, "TACTILE_WEIGHT", hideAt + 16))} filter="url(#ab-blur6)">
+                {RABBIT.map(([cx, cy, rx, ry, rot], i) => <ellipse key={i} cx={cx} cy={cy} rx={rx + 8} ry={ry + 8} transform={`rotate(${rot} ${cx} ${cy})`} fill={PAL.green} opacity={0.55} />)}
+              </g>
               {/* the shape's glow */}
               <circle cx={960} cy={540} r={360} fill={PAL.lime} opacity={0.16 * Math.min(1, springAt(frame, fps, "TACTILE_WEIGHT", hideAt + 10))} filter="url(#ab-blur30)" />
               {/* reticle */}

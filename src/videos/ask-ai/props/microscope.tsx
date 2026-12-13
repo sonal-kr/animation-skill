@@ -127,6 +127,9 @@ export const Microscope: React.FC<{ x: number; y: number; s: number; parts: numb
   );
 };
 
+/** the rabbit's ellipses (cx, cy, rx, ry, rot), unit ~ 100 px; the eye is cut out separately */
+export const RABBIT: [number, number, number, number, number][] = [[-40, 80, 170, 120, 0], [-110, 120, 110, 95, 0], [140, -40, 88, 74, 0], [92, -205, 32, 108, -18], [170, -212, 32, 108, 12], [-218, 58, 40, 40, 0], [96, 182, 62, 28, 0]];
+
 /** rabbit silhouette test (unit ~ 100 px), used to light the hidden shape in the lens view */
 export const inRabbit = (x: number, y: number) => {
   const e = (cx: number, cy: number, rx: number, ry: number, rot = 0) => {
