@@ -58,6 +58,7 @@ export const S19GuessCheckNudge: React.FC = () => {
   const likely = Math.min(1, springAt(frame, fps, "TACTILE_WEIGHT", L(W6.right) - 4));
   const loop = interpolate(frame, [L(W6.repeat) - 4, L(W6.timesEnd) + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.quad) });
   const loopOn = frame >= L(W6.repeat) - 4;
+  const bandK = Math.max(0, Math.min(1, (frame - (L(W6.repeat) - 4)) / 10));
   const pOf = (c: (typeof CANDS)[number]) => (loopOn ? c.p1 + (c.p2 - c.p1) * loop : c.p0 + (c.p1 - c.p0) * likely);
   const rounds = Math.round(Math.pow(10, 12.3 * interpolate(frame, [L(W6.repeat), L(W6.timesEnd)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })));
 
@@ -117,9 +118,9 @@ export const S19GuessCheckNudge: React.FC = () => {
         ) : null}
 
         {/* repeat: a dark band hides the old row, flash cards whip through on it */}
-        {loopOn ? <rect x={0} y={Y - 90} width={1920} height={180} fill={rgba(PAL.ink, 0.94 * Math.min(1, loop * 6))} /> : null}
-        {loopOn ? <rect x={0} y={Y - 92} width={1920} height={4} fill={PAL.sky} opacity={Math.min(1, loop * 6)} /> : null}
-        {loopOn ? <rect x={0} y={Y + 88} width={1920} height={4} fill={PAL.sky} opacity={Math.min(1, loop * 6)} /> : null}
+        {loopOn ? <rect x={0} y={Y - 90} width={1920} height={180} fill={rgba(PAL.ink, 0.94 * bandK)} /> : null}
+        {loopOn ? <rect x={0} y={Y - 92} width={1920} height={4} fill={PAL.sky} opacity={bandK} /> : null}
+        {loopOn ? <rect x={0} y={Y + 88} width={1920} height={4} fill={PAL.sky} opacity={bandK} /> : null}
         {loopOn
           ? CARDS.map((c, i) => {
               const span = 7 - 4 * loop;
@@ -137,7 +138,7 @@ export const S19GuessCheckNudge: React.FC = () => {
             })
           : null}
         {loopOn ? (
-          <g opacity={Math.min(1, loop * 4)}>
+          <g opacity={bandK}>
             <WordBlock x={SLOT.x} y={Y} text="mat" color={PAL.lime} h={H} glow={0.6 + loop} />
           </g>
         ) : null}
