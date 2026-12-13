@@ -82,3 +82,18 @@
 - S16: a bare title card for the paper was rejected; the paper carries its own figure (stacked boxes) so the viewer links it to the tower without a word, and the T unrolling into TRANSFORMER answers "the T in ChatGPT" literally. No logos: plain letters only.
 - S17: reuses S04's room (continuity) with a closer frame; the bank pin on her screen ties her question to Part 4. Talking gestures come from the character drive while she speaks.
 - S18: "Nobody" as an empty spotlight (absence made visible) instead of a crossed-out teacher. Numbers become dials in place so "think of them as dials" is a transformation, not a cut; the hand-projected wall makes hundreds of billions a horizon. Gibberish is shown as mismatched token chips, consistent with tokens from Part 2.
+
+## Part 6 (global 12880–15770, cut in the 0.62 s pause after "…a machine you might remember.")
+
+| Scene | Frames | Metaphor / environment | Exit |
+|---|---|---|---|
+| S19 Guess, Check, Nudge | 12880–13740 | S18's wall + sentence continued: read-along; ITS GUESS panel (banana 31 · roof 22 · moon 18 · mat 4); banana flies into the slot, REAL ANSWER mat, banana crossed and dropped, mat slides in; a wave of light sweeps the wall, a lens shows one dial +0.0003; mat 4 → 7 % (+3 %); repeat: a dark band, flash cards of other sentences whip through, ROUNDS counter → trillions, mat → 94 % | whip left |
+| S20 Fifteen Trillion | 13710–14410 | token-chip waterfall into a small model cube, 15,000,000,000,000 TOKENS OF TEXT; slide right: open book under a chasing sun and moon (24/7 · NO SLEEP), a timeline 80,000 YEARS AGO → TODAY with era icons, reading marker, 80,000+ YEARS OF READING | whip left |
+| S21 Carved | 14380–15136 | front-on 24 × 11 dials jitter (PREDICT THE NEXT WORD), then organize: GRAMMAR stripes, FACTS pointing at one centre (Paris → France), MAP OF MEANING neighbourhoods (cat · dog, sky · cloud, king · queen); NOBODY PLACED THEM; a PREDICTION beam sweeps and leaves carved borders | zDive |
+| S22 Chips | 15100–15770 | one-point data hall of racks, calendar months flip, TENS OF THOUSANDS OF CHIPS · AT ONCE; zoom into a chip, its die of flickering switches (ON/OFF callout), BILLIONS OF SWITCHES; violet scan, pull back onto the EUV machine from video 3 (no logo), PRINTED WITH LIGHT | (Part 7 opens here: "Last comes finishing school") |
+
+### Critique notes
+- S19 stays in S18's world (no cut) because the hidden word was set up there; the lens makes "a tiny bit" visible on one dial while the wave shows "every dial".
+- S20: no reader character (she appears only on her lines); the book + sun/moon carries "non-stop, no sleep", the era timeline makes 80,000 years tangible.
+- S21: "carved" shown literally: the prediction beam leaves borders between zones that formed on their own.
+- S22 reuses the EUV machine prop from video 3 as the callback ("a machine you might remember").
