@@ -129,7 +129,7 @@ function nightView() {
 export class Council {
   root = new THREE.Group(); folk: Colonist[] = []; private vote: THREE.MeshBasicMaterial[] = []; private fill = new THREE.PointLight("#FFD9A8", 0, 22, 1.5); private green = new THREE.PointLight("#C8FFE0", 0, 12, 1.5);
   private big: THREE.MeshBasicMaterial[] = []; private tally: ReturnType<typeof label>[] = [];
-  private strips: THREE.MeshBasicMaterial[] = []; private cap: THREE.Mesh; private capM = paint(PAL.magenta, { emissive: col(PAL.magenta, 0.5) }); private offLab: ReturnType<typeof label>; private cable: THREE.MeshBasicMaterial; private view: THREE.MeshBasicMaterial; private rim = glow(PAL.green, 1.5); private moon = new THREE.DirectionalLight(PAL.purple, 0);
+  private strips: THREE.MeshBasicMaterial[] = []; private cap: THREE.Mesh; private capM = paint(PAL.magenta, { emissive: col(PAL.magenta, 0.5) }); offHide = false; private offLab: ReturnType<typeof label>; private cable: THREE.MeshBasicMaterial; private view: THREE.MeshBasicMaterial; private rim = glow(PAL.green, 1.5); private moon = new THREE.DirectionalLight(PAL.purple, 0);
   holo = new THREE.Group(); private holoM: THREE.MeshBasicMaterial[] = []; private tick = new THREE.Group(); private hemi = new THREE.HemisphereLight("#8A60FF", "#30007A", 0);
   diary = new THREE.Group(); words: ReturnType<typeof label>[] = []; private page: THREE.ShaderMaterial; private diaryBits: { m: THREE.MeshBasicMaterial; k: number; c: string }[] = [];
   /** painted panorama; hide it when the chamber stands in the real valley */
@@ -199,7 +199,7 @@ export class Council {
     this.big.forEach((m, i) => setGlow(m, p.votes[i] > 0.02 ? PAL.lime : PAL.purple, 0.45 + 1.7 * p.votes[i])); const nv = p.votes.filter((v) => v > 0.3).length; this.tally.forEach((l, i) => (l.visible = i === nv && p.room > 0.6 && f < 2120));
     const r = p.room * (1 - 0.82 * p.night); this.fill.intensity = 62 * r * (0.35 + 0.65 * p.power); this.green.intensity = 4 * p.room * p.power; this.hemi.intensity = 0.5 * p.room * (1 - 0.45 * p.night) ; this.moon.intensity = 0.9 * p.night * p.room;
     this.strips.forEach((m, i) => setGlow(m, i % 2 ? PAL.azure : PAL.purple, 0.06 + 1.4 * r * (0.25 + 0.75 * p.power)));
-    setGlow(this.rim, PAL.green, 0.08 + 2 * p.room * p.power); this.cap.position.y = 1.17 - 0.05 * p.press; setGlow(this.cable, PAL.magenta, 0.35 + 4 * p.press); setGlow(this.offLab.material, PAL.magenta, 1.6 + 3 * p.press); this.offLab.visible = p.night < 0.5;
+    setGlow(this.rim, PAL.green, 0.08 + 2 * p.room * p.power); this.cap.position.y = 1.17 - 0.05 * p.press; setGlow(this.cable, PAL.magenta, 0.35 + 4 * p.press); setGlow(this.offLab.material, PAL.magenta, 1.6 + 3 * p.press); this.offLab.visible = p.night < 0.5 && !this.offHide;
     this.view.color.setScalar(p.room * 1.05);
     this.holo.visible = p.holo > 0.01; this.holo.scale.setScalar(Math.max(0.001, p.holo)); this.holo.rotation.y = f * 0.025; this.tick.visible = p.ok > 0.01; this.tick.scale.setScalar(Math.max(0.001, p.ok)); this.tick.rotation.y = -f * 0.025 + (p.tickY ?? 0);
     const hc = mixc(PAL.azure, PAL.lime, p.ok); this.holoM.forEach((m) => m.color.copy(hc).multiplyScalar(1.8)); this.holo.children.forEach((c) => { const l = c as THREE.LineSegments; if (l.isLineSegments) (l.material as THREE.LineBasicMaterial).color.copy(hc).multiplyScalar(2.2); });
