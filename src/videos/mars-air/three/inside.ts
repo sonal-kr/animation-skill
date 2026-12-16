@@ -132,6 +132,8 @@ export class Council {
   private strips: THREE.MeshBasicMaterial[] = []; private cap: THREE.Mesh; private capM = paint(PAL.magenta, { emissive: col(PAL.magenta, 0.5) }); private offLab: ReturnType<typeof label>; private cable: THREE.MeshBasicMaterial; private view: THREE.MeshBasicMaterial; private rim = glow(PAL.green, 1.5); private moon = new THREE.DirectionalLight(PAL.purple, 0);
   holo = new THREE.Group(); private holoM: THREE.MeshBasicMaterial[] = []; private tick = new THREE.Group(); private hemi = new THREE.HemisphereLight("#8A60FF", "#30007A", 0);
   diary = new THREE.Group(); words: ReturnType<typeof label>[] = []; private page: THREE.ShaderMaterial; private diaryBits: { m: THREE.MeshBasicMaterial; k: number; c: string }[] = [];
+  /** painted panorama; hide it when the chamber stands in the real valley */
+  viewMesh: THREE.Mesh;
   static readonly SEAT_R = 5.6;
   constructor(readonly at: V3) {
     const { root } = this, R = 11.5, H = 8.2; root.position.set(...at);
@@ -143,7 +145,7 @@ export class Council {
     const gap = 0.52; root.add(mesh(new THREE.CylinderGeometry(R, R, H, 72, 1, true, Math.PI + gap, Math.PI * 2 - gap * 2), wall, [0, H / 2, 0]));
     root.add(mesh(new THREE.RingGeometry(4.4, 9, 64), new THREE.MeshStandardMaterial({ color: "#1E1478", roughness: 0.5, metalness: 0.4, side: THREE.DoubleSide }), [0, 3.9, -R + 1.42]), mesh(new THREE.TorusGeometry(4.45, 0.26, 16, 80), lav, [0, 3.9, -R + 1.5]), mesh(new THREE.TorusGeometry(4.2, 0.045, 8, 80), glow(PAL.azure, 2), [0, 3.9, -R + 1.7]));
     for (const a of [0, Math.PI / 2]) root.add(mesh(rbox(0.12, 8.7, 0.14, 0.05), lav, [0, 3.9, -R + 1.45], [0, 0, a]));
-    this.view = new THREE.MeshBasicMaterial({ map: nightView(), toneMapped: false, fog: false }); root.add(mesh(new THREE.PlaneGeometry(52, 26), this.view, [2, 9.6, -R - 13]));
+    this.view = new THREE.MeshBasicMaterial({ map: nightView(), toneMapped: false, fog: false }); this.viewMesh = mesh(new THREE.PlaneGeometry(52, 26), this.view, [2, 9.6, -R - 13]); root.add(this.viewMesh);
     // ceiling with Juniper's shaft
     const cs = new THREE.Shape(); cs.absarc(0, 0, R, 0, 6.2832, false); const ho = new THREE.Path(); ho.absarc(0, 0, 1.6, 0, 6.2832, true); cs.holes.push(ho);
     root.add(mesh(new THREE.ShapeGeometry(cs, 64), wall, [0, H, 0], [Math.PI / 2, 0, 0]), mesh(new THREE.TorusGeometry(1.66, 0.09, 10, 64), this.rim, [0, H - 0.04, 0], [Math.PI / 2, 0, 0]), mesh(new THREE.CylinderGeometry(1.6, 1.6, DROP - H, 48, 1, true), new THREE.MeshStandardMaterial({ color: "#2A1078", roughness: 0.45, metalness: 0.5, side: THREE.BackSide }), [0, H + (DROP - H) / 2, 0]));

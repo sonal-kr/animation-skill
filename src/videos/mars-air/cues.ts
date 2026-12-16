@@ -70,3 +70,13 @@ export const W5 = {
   /** They were angry about the rocket. They were breathing while they were angry. */
   w: [13510, 13513, 13523, 13548, 13565, 13577, 13624, 13628, 13638, 13666, 13688, 13698, 13706], angryEnd: 13738,
 } as const;
+
+/** Part 6 = 13758–16640 (229.30–277.33 s): Juniper's turn, the shared breakdown, day 127, the vote for the rocket. */
+export const P6 = { start: 13758, total: 2882 } as const;
+export const W6 = {
+  juniper: 13778, leaves: 13793, rocket: 13829, alone: 13846, aloneEnd: 13870, asks: 13912, council: 13945, cooler: 13981, rooms: 14000, sleep: 14039, shifts: 14056, everyone: 14101, breathes: 14132, less: 14161, lessEnd: 14172,
+  they: 14210, say: 14216, yes: 14230, yesEnd: 14245, tries: 14322, build: 14351, more: 14365, machines: 14384, machinesEnd: 14414, o45: 14490, roll1: 14556, n85: 14588, n85End: 14630,
+  month: 14672, two: 14695, dieW: 14735, turns: 14750, everyone2: 14801, o20: 14872, chance: 14914, breakdown: 14981, roll2: 15052, n10: 15090, n10End: 15110, every: 15145, mars: 15174, once: 15202, whole: 15242, bank: 15265, machines2: 15324, stops: 15354, stopsEnd: 15379,
+  cinder: 15430, robots: 15466, fix: 15505, twenty: 15535, days: 15559, else2: 15629, needs: 15661, six: 15671, weeks: 15704, tanks: 15790, falling: 15835, fast: 15848, day: 15918, n127: 15929, n127End: 15984, empty: 16040, emptyEnd: 16064,
+  asks2: 16124, council2: 16162, rocket2: 16201, after: 16226, o75: 16328, roll3: 16393, n44: 16434, n44End: 16453, vote: 16506, yes2: 16520, just: 16573, time: 16602, timeEnd: 16619,
+} as const;

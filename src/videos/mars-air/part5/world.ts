@@ -36,7 +36,7 @@ const KB: Key[] = [
   k(13146, [5.4, 3.0, -110.6], [-9, 2.5, -114], 50), k(13188, [-4.7, 2.5, -113.8], [-14.5, 2.5, -114], 54), k(13230, [-6.2, 2.45, -113.9], [-14.5, 2.55, -114], 54), k(13352, [-7.0, 2.4, -114], [-14.5, 2.6, -114], 53), k(13392, [-6.0, 2.45, -113.8], [-14, 2.5, -114.1], 52), k(13452, [-0.6, 2.6, -110.6], [-7, 2.35, -114.6], 46), k(13500, [0.6, 2.55, -109.6], [-4.9, 2.2, -113.7], 42), k(13758, [0.35, 2.5, -109.8], [-4.9, 2.2, -113.7], 41),
 ];
 
-export function createPart5(renderer: THREE.WebGLRenderer, env: THREE.Texture): World {
+export function createPart5(renderer: THREE.WebGLRenderer, env: THREE.Texture) {
   let before: World | null = null; const V = new Valley(env), { scene } = V;
   const camera = new THREE.PerspectiveCamera(46, 16 / 9, 0.1, 1600), lens = { focus: 10, aperture: 0.1, bloom: 0.76, exposure: 1.07, fade: 0, vignette: 0.6, saturation: 1.08, lift: new THREE.Color("#5A00C0").multiplyScalar(0.019) }, world: World = { scene, camera, lens, update: () => undefined };
   const bots = { juniper: new Robot("juniper"), cinder: new Robot("cinder"), ledger: new Robot("ledger") }; IDS.forEach((i) => scene.add(bots[i].root));
@@ -104,5 +104,5 @@ export function createPart5(renderer: THREE.WebGLRenderer, env: THREE.Texture): 
 
     const F = track([{ f: 10846, v: [60, 0.02] }, { f: 10940, v: [7.2, 0.12] }, { f: 11024, v: [7, 0.12] }, { f: 11070, v: [56, 0.04] }, { f: 11270, v: [26, 0.07] }, { f: 11392, v: [25, 0.07] }, { f: 11532, v: [24, 0.07] }, { f: 11590, v: [10, 0.14] }, { f: 11760, v: [9, 0.15] }, { f: 11810, v: [7.6, 0.14] }, { f: 11916, v: [7.4, 0.14] }, { f: 11966, v: [4.1, 0.26] }, { f: 12004, v: [4.4, 0.26] }, { f: 12040, v: [8.2, 0.14] }, { f: 12196, v: [17, 0.08] }, { f: 12244, v: [10, 0.12] }, { f: 12440, v: [7, 0.1] }, { f: 12560, v: [11.4, 0.1] }, { f: 12700, v: [11.2, 0.1] }, { f: 12768, v: [8, 0.12] }, { f: 12850, v: [8.6, 0.14] }, { f: 12944, v: [8.2, 0.1] }, { f: 13056, v: [5.9, 0.16] }, { f: 13146, v: [13, 0.08] }, { f: 13230, v: [6, 0.07] }, { f: 13352, v: [5.6, 0.07] }, { f: 13452, v: [6, 0.1] }, { f: 13500, v: [4.1, 0.14] }, { f: 13758, v: [4.0, 0.14] }], f); lens.focus = F[0]; lens.aperture = F[1]; void setGlow; void tmp; void sees;
   };
-  return world;
+  return Object.assign(world, { V, bots, can, diary, spotL, rimL, kit, idle, put, hoses, legal, valleyScene: scene, cam5: camera, lens5: lens, hideAll: () => { can.root.visible = diary.root.visible = kit.root.visible = false; IDS.forEach((i) => (bots[i].root.visible = false)); [proj, cone, off.root, agL, doc, earth, homeL, n20, lox, m12, line, lineL, payL, legal.root].forEach((o) => (o.visible = false)); beads.forEach((b) => (b.visible = false)); eyes.forEach((b) => (b.visible = false)); PL.forEach(({ c, g }) => { c.root.visible = g.visible = false; }); plazaL.intensity = 0; hoses.forEach((h) => (h.root.visible = false)); } });
 }

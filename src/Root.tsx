@@ -14,7 +14,8 @@ import { MarsAirLookDev } from "./videos/mars-air/LookDev";
 import { MarsAirPart1 } from "./videos/mars-air/Part1";
 import { MarsAirPart2 } from "./videos/mars-air/Part2";
 import { MarsAirPart3 } from "./videos/mars-air/Part3";
-import { P1 as MA_P1, P2 as MA_P2, P3 as MA_P3, P4 as MA_P4, P5 as MA_P5 } from "./videos/mars-air/cues";
+import { P1 as MA_P1, P2 as MA_P2, P3 as MA_P3, P4 as MA_P4, P5 as MA_P5, P6 as MA_P6 } from "./videos/mars-air/cues";
+import { MarsAirPart6 } from "./videos/mars-air/Part6";
 import { MarsAirPart5 } from "./videos/mars-air/Part5";
 import { MarsAirPart4 } from "./videos/mars-air/Part4";
 import { WarmStarsPart1, WarmStarsPart2, WarmStarsPart3, WarmStarsPart4, WarmStarsPart5, WarmStarsPart6, WarmStarsPart7, WarmStarsPart8, WarmStarsPart9, WarmStarsPart10, WarmStarsPart11, WarmStarsPart12, WarmStarsPart13, WarmStarsPart14, WarmStarsPart15, WarmStarsPart16, WarmStarsPart17, WarmStarsFull, WARM_STARS_TOTAL } from "./videos/warm-stars/Video";
@@ -99,6 +100,19 @@ export const RemotionRoot: React.FC = () => (
       calculateMetadata={async () => {
         const timeline = await loadTimeline("mars-air/timestamps.json", { scriptPath: "mars-air/script.txt", fps: 60 });
         return { durationInFrames: MA_P5.total, props: { timeline } };
+      }}
+    />
+    <Composition
+      id="MarsAir-P6"
+      component={MarsAirPart6}
+      fps={60}
+      width={1920}
+      height={1080}
+      durationInFrames={MA_P6.total}
+      defaultProps={{ timeline: null as Timeline | null }}
+      calculateMetadata={async () => {
+        const timeline = await loadTimeline("mars-air/timestamps.json", { scriptPath: "mars-air/script.txt", fps: 60 });
+        return { durationInFrames: MA_P6.total, props: { timeline } };
       }}
     />
     <Composition id="MarsAir-LookDev" component={MarsAirLookDev} fps={60} width={1920} height={1080} durationInFrames={6} />
