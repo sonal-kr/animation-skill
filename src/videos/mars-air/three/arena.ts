@@ -15,7 +15,7 @@ const IDS: AiId[] = ["juniper", "cinder", "ledger"];
 export const LIFT: Record<AiId, V3> = { juniper: [-6.2, 0, -2.4], cinder: [0, 0, -4.4], ledger: [6.2, 0, -2.4] };
 
 // ── space ───────────────────────────────────────────────────────────────────
-const NOISE = `float h3(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,37.719)))*43758.5453); }
+export const NOISE = `float h3(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,37.719)))*43758.5453); }
   float n3(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
   float fb(vec3 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*n3(p); p=p*2.03+7.1; a*=.5; } return s; }`;
 /** nebula baked once into a texture, crisp stars on top */

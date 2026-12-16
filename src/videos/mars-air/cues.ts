@@ -100,3 +100,12 @@ export const W8 = {
   juniper: 20669, mine: 20778, fails: 20813, failsEnd: 20844, o40: 20902, roll2: 20963, n45: 21009, n45End: 21041, five: 21083, short: 21114, shortEnd: 21143,
   month9: 21180, nine: 21191, tanks: 21265, kg: 21323, kgEnd: 21402, thousand: 21490, people: 21505, two: 21575, days: 21590, air2: 21623, put: 21677, yourself: 21685, council: 21737, councilEnd: 21758,
 } as const;
+
+/** Part 9 = 21772–24680 (362.87–411.33 s): your vote, every spare hand, eleven times two days, MONTH 12 DUST SEASON, the real storm of 2018. */
+export const P9 = { start: 21772, total: 2908 } as const;
+export const W9 = {
+  two: 21800, days: 21818, air: 21844, leftEnd: 21872, everyone: 21971, stop: 22015, working: 22032, sleep: 22073, n14: 22103, hours: 22124, dayEnd: 22168, doYou: 22200, vote: 22210, yesQ: 22220, yesQEnd: 22237, yes2: 22280,
+  o55: 22312, roll1: 22376, n42: 22418, yes: 22479, yesEnd: 22498, every: 22548, hands: 22618, handsEnd: 22644, juniper: 22667, mine: 22714, once: 22727, time: 22776, o40: 22836, roll2: 22901, n7: 22934, huge: 22996, win: 23024, winEnd: 23048,
+  diary: 23108, w: [23190, 23199, 23250, 23255, 23299, 23315, 23338, 23401, 23406, 23430, 23440, 23462], daysEnd: 23482, polite: 23522, ai: 23543, closest: 23591, losing: 23640, everyone2: 23657, everyoneEnd: 23696, nobody: 23736, died: 23754, yet: 23817, yetEnd: 23833,
+  month: 23855, twelve: 23877, dust: 23952, season: 23968, seasonEnd: 23989, y2018: 24036, real: 24110, storm: 24158, covered: 24184, almost: 24209, mars: 24278, blocked: 24343, sunlight: 24402, opp: 24474, rover: 24511, sleep2: 24558, never: 24604, woke: 24623, upEnd: 24659,
+} as const;

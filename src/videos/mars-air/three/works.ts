@@ -39,14 +39,17 @@ export class SpareMachine {
 }
 
 /** floating proposal card */
-export function card(kind: "cool" | "sleep" | "less" | "rocket") {
-  const C = { cool: PAL.cyan, sleep: PAL.purple, less: PAL.lime, rocket: PAL.white }[kind], t = canvasTex(512, 640, (x) => {
+export function card(kind: "cool" | "sleep" | "less" | "rocket" | "air2" | "stop" | "rest") {
+  const C = { cool: PAL.cyan, sleep: PAL.purple, less: PAL.lime, rocket: PAL.white, air2: PAL.magenta, stop: PAL.orange, rest: PAL.cyan }[kind], t = canvasTex(512, 640, (x) => {
     x.fillStyle = C; x.beginPath(); x.roundRect(0, 0, 512, 640, 60); x.fill(); x.fillStyle = "#100436"; x.beginPath(); x.roundRect(14, 14, 484, 612, 48); x.fill(); x.save(); x.translate(256, 262); x.strokeStyle = x.fillStyle = C; x.lineWidth = 24; x.lineCap = "round";
     if (kind === "cool") for (let i = 0; i < 6; i++) { x.save(); x.rotate(i * 1.0472); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -160); x.moveTo(-42, -132); x.lineTo(0, -92); x.lineTo(42, -132); x.stroke(); x.restore(); }
     if (kind === "sleep") { x.fillStyle = PAL.yellow; x.beginPath(); x.arc(-20, 0, 138, 0.6, 5.2); x.bezierCurveTo(-10, -90, -10, 60, 94, 78); x.fill(); x.fillStyle = PAL.cyan; x.font = `900 120px ${FONT}`; x.fillText("z", 70, -20); x.font = `900 84px ${FONT}`; x.fillText("z", 136, -94); }
     if (kind === "less") { x.fillStyle = PAL.cyan; x.fillRect(-140, -130, 66, 270); x.fillRect(-44, -50, 66, 190); x.fillRect(52, 40, 66, 100); x.strokeStyle = PAL.lime; x.beginPath(); x.moveTo(-60, -160); x.lineTo(130, -30); x.moveTo(132, -110); x.lineTo(132, -28); x.lineTo(50, -24); x.stroke(); }
     if (kind === "rocket") { x.fillStyle = "#EDE6FF"; x.beginPath(); x.moveTo(0, -180); x.bezierCurveTo(60, -110, 60, 20, 50, 110); x.lineTo(-50, 110); x.bezierCurveTo(-60, 20, -60, -110, 0, -180); x.fill(); x.fillStyle = PAL.cyan; x.fillRect(-36, -10, 72, 104); x.fillStyle = PAL.green; x.beginPath(); x.moveTo(50, 40); x.lineTo(100, 130); x.lineTo(50, 112); x.moveTo(-50, 40); x.lineTo(-100, 130); x.lineTo(-50, 112); x.fill(); }
-    x.restore(); x.fillStyle = "#FFFFFF"; x.textAlign = "center"; x.font = `900 ${kind === "sleep" ? 64 : 72}px ${FONT}`; x.fillText({ cool: "COOLER", sleep: "SLEEP SHIFTS", less: "LESS AIR", rocket: "THE ROCKET" }[kind], 256, 562, 440); });
+    if (kind === "air2") { x.lineWidth = 18; x.beginPath(); x.roundRect(-92, -150, 184, 300, 46); x.stroke(); x.fillRect(-40, -186, 80, 30); x.fillStyle = PAL.cyan; x.beginPath(); x.roundRect(-74, 104, 148, 30, 12); x.fill(); x.fillStyle = "#FFFFFF"; x.textAlign = "center"; x.font = `900 190px ${FONT}`; x.fillText("2", 0, 54); }
+    if (kind === "stop") { x.save(); x.rotate(-0.7); x.fillStyle = "#FFFFFF"; x.beginPath(); x.roundRect(-20, -120, 40, 270, 16); x.fill(); x.beginPath(); x.roundRect(-96, -150, 192, 78, 22); x.fill(); x.restore(); x.strokeStyle = PAL.magenta; x.lineWidth = 30; x.beginPath(); x.arc(0, 0, 168, 0, 7); x.moveTo(-118, -118); x.lineTo(118, 118); x.stroke(); }
+    if (kind === "rest") { x.lineWidth = 42; x.strokeStyle = "#3A1A9A"; x.beginPath(); x.arc(0, 0, 150, 0, 7); x.stroke(); x.strokeStyle = PAL.cyan; x.beginPath(); x.arc(0, 0, 150, -1.57, -1.57 + (14 / 24) * 6.283); x.stroke(); x.fillStyle = PAL.yellow; x.textAlign = "center"; x.font = `900 150px ${FONT}`; x.fillText("14", 0, 34); x.font = `900 52px ${FONT}`; x.fillText("HOURS", 0, 84); }
+    x.restore(); x.fillStyle = "#FFFFFF"; x.textAlign = "center"; x.font = `900 ${kind === "sleep" ? 64 : 72}px ${FONT}`; x.fillText({ cool: "COOLER", sleep: "SLEEP SHIFTS", less: "LESS AIR", rocket: "THE ROCKET", air2: "DAYS OF AIR", stop: "STOP WORK", rest: "OF SLEEP" }[kind], 256, 562, 440); });
   return new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.5), new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.4, toneMapped: false, side: THREE.DoubleSide, color: col("#FFFFFF", 0.95) }));
 }
 
