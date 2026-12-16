@@ -65,3 +65,8 @@ Built on Part 5's world (`p5.valleyScene`, `p5.hideAll()` after 13850). New in t
 humans' colony at x 116 (cyan), four `Bank`s at x −70 / −14 / 44 / 102, z −122.5, Juniper's `Tank` at (−27, −114), `Spider`s, `SpareMachine`, proposal `card()`s.
 All banks stop in frame 15188. `three/lights.ts` lightBudget(): hides dark point lights (call last in update).
 Vote lamps only show "yes" (the script gives no count).
+
+## Part 7 (16640 to 19152): the question, TURN 2
+Built on Part 6 (`p6.update` until 17226, then `hideAll6()`). `three/turn2.ts`: IceMine (58, −107.5), Crates (exactly 400), MonthArc (26 pips, ship at the end), Regime = control block at (0, −99): wristbands x −9, gym 0, sleep 9; Throng (exactly 1,000), Readout, earthBall.
+Swarm pictures: `questionPicture()` morphs into `turnPicture(2)`; reuse `turnPicture(n)` for later turns.
+Last camera: (0, 8.7, −65.5) looking at (0, 7.1, −99), fov 48; Cinder on the roof before a cyan-ringed disc.

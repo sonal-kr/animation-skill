@@ -164,3 +164,10 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · giant die · dayBloom · high wide → low chase · desert-sized dice track before four domes, boulder die, four magenta shafts when the banks die · horizontal monument · continues
 - mars-air · repairs · dayBloom · frontal row pass · dead fan machines, welding spiders, 20 DAYS / 6 WEEKS · row · continues
 - mars-air · day 127 · dayBloom → dusk · wide · glass tank emptying, racing day counter, EMPTY · left tank / right number (callback to Part 1) · continues (Part 7)
+
+<!-- mars-air (video 5), part 7 -->
+- mars-air · question · dayBloom → night · two-shot beside a glass tank → high wide · diary pane, then a swarm "?" over the valley that rearranges into TURN 2 · centre sky · continues
+- mars-air · ice deal · dayBloom · wide profile · ice crystals and derrick, deed flying to a small Earth, 400 stacked crates, dice on open sand · left Earth / right mine · continues
+- mars-air · month 26 · dayBloom · wide low · arc of 26 lamps with a ship at the far end · arch · continues
+- mars-air · control block · voidNight · dolls-house cutaway, sideways track · three open bays: breath counters, barred gym, sleep pods · row of three · continues
+- mars-air · thousand breaths · voidNight · high behind a crowd · 1,000 people breathing in step before the block, robot on the roof in a ring · symmetrical · continues (Part 8)
