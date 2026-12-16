@@ -259,7 +259,7 @@ export class Tank {
     this.liqM.uniforms.t.value = f * 0.045; this.liqM.uniforms.k.value = 0.35 + 0.65 * Math.min(1, level * 6);
     this.liquid.visible = this.top.visible = level > 0.004;
     const c = alarm < 0.5 ? mixc(PAL.cyan, PAL.orange, alarm * 2) : mixc(PAL.orange, PAL.magenta, alarm * 2 - 1);
-    this.gauge.color.copy(c).multiplyScalar(2.2 + (alarm > 0.5 ? 1.2 * Math.sin(f * 0.35) : 0));
+    this.gauge.color.copy(c).multiplyScalar(1.7 + (alarm > 0.5 ? 0.6 * Math.sin(f * 0.35) : 0));
     this.gaugeBar.scale.y = Math.max(0.02, level) * 8.9; this.gaugeBar.position.set(-1.5, 2.95 + (Math.max(0.02, level) * 8.9) / 2, TANK_R + 0.28);
     this.light.color.copy(c); this.light.intensity = 60 + 220 * Math.min(1, level * 1.4);
     const m4 = new THREE.Matrix4();

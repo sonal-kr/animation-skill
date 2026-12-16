@@ -32,7 +32,19 @@ export const RemotionRoot: React.FC = () => (
       }}
     />
     
-    <Composition id="MarsAir-P1" component={MarsAirPart1} fps={60} width={1920} height={1080} durationInFrames={MA_P1.total} />
+    <Composition
+      id="MarsAir-P1"
+      component={MarsAirPart1}
+      fps={60}
+      width={1920}
+      height={1080}
+      durationInFrames={MA_P1.total}
+      defaultProps={{ timeline: null as Timeline | null }}
+      calculateMetadata={async () => {
+        const timeline = await loadTimeline("mars-air/timestamps.json", { scriptPath: "mars-air/script.txt", fps: 60 });
+        return { durationInFrames: MA_P1.total, props: { timeline } };
+      }}
+    />
     <Composition id="MarsAir-LookDev" component={MarsAirLookDev} fps={60} width={1920} height={1080} durationInFrames={6} />
     <Composition
       id="AskAi-P1"

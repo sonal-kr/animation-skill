@@ -180,8 +180,8 @@ export function createPart1(env: THREE.Texture): World {
       const str = String(count).padStart(3, " "), cx = 39.9, adv = 3.75;
       digits.forEach((g, i) => { const ch = str[i], k = sp(f, W.n125 - 10 + i * 4, "HEAVY_SLAM"), q = pulse(f, W.n125 + i * 4, 7) * Math.sin((f - W.n125 - i * 4) * 0.6); g.visible = f > W.n125 - 10 && ch !== " "; g.children.forEach((d, n) => (d.visible = ch === String(n))); g.position.set(cx + (i - 1) * adv, 4.2 + (1 - k) * 9, -115); g.scale.set(1 + q * 0.1, 1 - q * 0.16, 1); });
       { const k = sp(f, W.days - 6, "HEAVY_SLAM"); days.visible = f > W.days - 6; days.position.set(cx, 0.9 + (1 - k) * -4, -115); }
-      const dc = alarm < 0.5 ? mixc(PAL.orange, PAL.magenta, alarm * 2) : new THREE.Color(PAL.magenta); dFace.color.copy(dc); dFace.emissive.copy(dc).multiplyScalar(0.42 * (1 - 0.8 * ss(f, 1170, 1215)));
-      inL.position.set(20.3, 12.6, -114); outL.position.set(19.2, 2.35, -110.2); inL.scale.setScalar(Math.max(0.001, sp(f, W.tanks + 14, "SNAPPY_POP") * (1 - dark))); outL.scale.setScalar(Math.max(0.001, sp(f, W.cover + 4, "SNAPPY_POP") * (1 - dark)));
+      const dc = mixc(PAL.orange, PAL.magenta, ss(f, W.daysEnd + 4, W.daysEnd + 16)); dFace.color.copy(dc); dFace.emissive.copy(dc).multiplyScalar(0.42 * (1 - 0.8 * ss(f, 1170, 1215)));
+      inL.position.set(20.3, 12.6, -114); outL.position.set(20.9, 2.5, -110.2); inL.scale.setScalar(Math.max(0.001, sp(f, W.tanks + 14, "SNAPPY_POP") * (1 - dark))); outL.scale.setScalar(Math.max(0.001, sp(f, W.cover + 4, "SNAPPY_POP") * (1 - dark)));
       // the one by the tank
       const fade = ss(f, 1186, 1228); lone.pose({ y: -0.73, spine: [-0.22 + 0.2 * fade, 0, 0.04], head: [0.1 + 0.62 * fade, 0.1, 0.12 * fade], legL: 1.95, knL: 1.15, legR: 1.62, knR: 0.35, shL: [0.5 * (1 - fade) + 0.15, 0, 0.2], elL: 0.9 * (1 - fade) + 0.25, shR: [0.2, 0, -0.16], elR: 0.5 } as CPose);
       lone.root.visible = f > 1000; lone.live(f); const lk = (1 - ss(f, 1204, 1226)) * (f > 1180 ? 0.55 + 0.45 * Math.sign(Math.sin(f * 0.55)) : 1); lone.lampTo(fade > 0.12 ? PAL.magenta : PAL.cyan, 0.03 + 2.6 * lk); loneL.intensity = 7 * lk * ss(f, 1090, 1150); loneL.color.set(fade > 0.12 ? PAL.magenta : PAL.cyan);
@@ -207,7 +207,7 @@ export function createPart1(env: THREE.Texture): World {
       council.holo.position.set(1.0, 1.15 + Math.sin(f / 20) * 0.02, 2.25); council.diary.position.set(1.27, 1.8 + Math.sin(f / 46) * 0.012, 0.55); council.diary.rotation.set(0, -0.24 + Math.sin(f / 70) * 0.02, 0);
       council.folk.forEach((p, i) => {
         const v = votes[i], br = Math.sin(f / 22 + i), reach = i === 3 ? clamp01(inOut(f, W.switchIt - 12, W.likeEnd + 4, 18)) : 0, look2 = (f > 2100 ? 0.2 : 0) * Math.sign(3 - i) * (i === 3 ? 0 : 1);
-        p.pose({ sit: 1, spine: [0.06 + 0.02 * br + 0.5 * reach, -0.1 * reach, 0], head: [0.02 - 0.3 * reach, wob(f, i + 2, 300) * 0.12 + look2, 0], shL: [0.75, 0, 0.08], elL: 0.85, shR: [lerp(lerp(0.75, 2.95, v), 1.62, reach), 0, lerp(-0.08, -0.4, Math.max(reach, 0))], elR: lerp(lerp(0.85, 0.12, v), 0.05, reach) });
+        p.pose({ sit: 1, spine: [0.06 + 0.02 * br + 0.5 * reach, -0.1 * reach, 0], head: [0.02 - 0.3 * reach, wob(f, i + 2, 300) * 0.12 + look2, 0], shL: [0.75, 0, 0.08], elL: 0.85, shR: [lerp(lerp(0.75, 2.95, v), 2.08, reach), 0, lerp(-0.08, -0.4, Math.max(reach, 0))], elR: lerp(lerp(0.85, 0.12, v), 0.05, reach) });
       });
     }
 
