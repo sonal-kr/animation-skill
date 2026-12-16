@@ -53,3 +53,9 @@ Scenes: arena (part3 world, extended) → SWAP 8566 inside the globe's dust → 
 Strike frame 7906 (all globes the same frame). Fourth globe + human stage at the right of the arena (PADH 9.9, 0.06, 1.5): keep for later comparisons.
 Swarm = exactly 2,900 instances; `drawn()` turns any canvas drawing into a formation; rows on the ground = `from: null`.
 Facts shown: 16 runs, 122 g, ≈ 10 dog hours, ≈ 2,900 MOXIEs (setup.md sources). Caption text is ours, not narration.
+
+## Part 5 (10758 to 13758): turn one
+Hand-over in the starry sky at 10846 (Part 4 scene → `three/valley.ts`). Valley = main outdoor set for the rest of the game: `Valley` (light(night)), `ReturnRocket` (level/open/alive), `Hose`, `Canteen`.
+Dice outside the arena: `three/rollkit.ts` (`RollKit` with a list of `Roll`s; die rests ON the number; colour = outcome()). Sound helper `rollCues()` in Part5Sound.
+Colonies at x −58 / 0 / 58, rockets at (−41 / 17 / 75, −118). Canteen at (−10, −114), window on +x.
+Odds shown but not spoken: breath price 55 % (from log.jsonl).

@@ -150,3 +150,10 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · arena strike + human stage · voidNight (space) · pull-back → lateral to a fourth station · die in mid-air, lightning to three ringed globes, storm/broken medallions, hologram robot switched off, crowd with a governor's podium · symmetrical → right group · continues (dive into a globe)
 - mars-air · jezero · dayBloom · sky dive → orbit → tabletop close-ups → crane up · rover, gold box beside a microwave on a flat rock, oxygen jar, space dog in a bubble helmet, 2,900-box field with giant number · table still life → field · continues
 - mars-air · sky show · voidNight · low wide, slow drift · 2,900 boxes as drones drawing 1·2·3, O₂ + arrow, heart + people, rocket, dome ? rocket over dusk mesas · centre sky · continues (Part 5)
+
+<!-- mars-air (video 5), part 5 -->
+- mars-air · valley, rockets · dayBloom · tilt down from stars → behind three heroes → lateral sweep past three rockets · white return rockets with glass oxygen tanks and service towers, light beams, dotted trip to Earth · repeating verticals · continues
+- mars-air · lease · dayBloom · medium two-shot → macro on the die · official in a projector cone, floating LEASE sheet, dice track on the sand, orange hose · left human / centre sheet / right robot · continues
+- mars-air · breath price · dayBloom → night · frontal row · five colonists with air meters, one level line (PAID / FREE), −12 % · symmetrical row · continues
+- mars-air · raid · voidNight · ground-level chase → pull-back · crawling hoses with jaws, glass tank emptying, robot commanding behind · diagonal hoses · continues
+- mars-air · canteen + window · dayBloom → voidNight · through a window and back out · breakfast tables, news wall, angry crowd behind glass, robot outside with a diary pane · left robot / right pane · continues (Part 6)

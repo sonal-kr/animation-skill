@@ -18,7 +18,7 @@ export class Diary {
     const pane = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1), this.page); pane.renderOrder = 4; this.root.add(pane);
     const mc = document.createElement("canvas").getContext("2d")!;
     const put = (t: string, h: number, c: string, k: number, x: number, y: number) => { const l = label(t, h, c, k, 900, 4); mc.font = `900 160px ${FONT}`; mc.letterSpacing = "4px"; const w = (mc.measureText(t).width / 220) * h * 1.375; l.position.set(x + w / 2, y, 0.012); l.renderOrder = 6; this.root.add(l); this.bits.push(l.material); return w; };
-    put(d.title, 0.062, d.lite, 1.2, -0.66, 0.4); put(d.day, 0.062, PAL.cyan, 1.1, 0.42, 0.4);
+    put(d.title, 0.062, d.lite, 1.2, -0.66, 0.4); mc.font = `900 160px ${FONT}`; mc.letterSpacing = "4px"; put(d.day, 0.062, PAL.cyan, 1.1, Math.min(0.42, 0.67 - (mc.measureText(d.day).width / 220) * 0.062 * 1.375), 0.4);
     const ln = mesh(rbox(1.34, 0.006, 0.004, 0.002), glow(d.main, 1.2), [0, 0.33, 0.01]); ln.renderOrder = 5; this.root.add(ln); this.bits.push(ln.material as THREE.MeshBasicMaterial);
     const big = d.size ?? 0.165, gap = big * 1.45; mc.letterSpacing = "0px";
     d.rows.forEach((row, r) => { let x = -0.66; row.forEach((t) => { const hot = d.hot.includes(t), l = label(t, big, hot ? d.lite : "#FFF8F0", hot ? 1.5 : 0.92); mc.font = `900 160px ${FONT}`; mc.letterSpacing = "0px"; const w = (mc.measureText(t).width / 220) * big * 1.375; l.position.set(x + w / 2, 0.17 - r * gap, 0.014); x += w + big * 0.33; l.renderOrder = 6; this.root.add(l); this.words.push(l); }); });
