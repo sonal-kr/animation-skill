@@ -47,3 +47,9 @@ Two scenes (valley / arena) joined in the stars at frame 5290: `world.scene/came
 Beats: copy 5384 · trays 5490/5551/5635 · clock top-down 5800 to 5920 · lifts 5966 · moves 6096 · diaries 6134 · referee 6252 · odds 6419 · die macro 6616 to 6742 ·
 rolls rest at 6892 (31), 7086 (7), 7280 (98) · odds 50 → 90 at 7337 (disaster zone unchanged) · file 7425, lock 7511 · mic 7598, glass 7662, NO RE-ROLLS 7674.
 The rack's outer tiles are real logged rolls (49 Ledger's lease, 26 Cinder's drain); 31 / 7 / 98 are demonstration rolls.
+
+## Part 4 (7728 to 10758): luck, people, MOXIE, the tests
+Scenes: arena (part3 world, extended) → SWAP 8566 inside the globe's dust → `three/jezero.ts` (Rover, makeMoxie, makeMicrowave, Jar, Dog, Swarm, pictures()).
+Strike frame 7906 (all globes the same frame). Fourth globe + human stage at the right of the arena (PADH 9.9, 0.06, 1.5): keep for later comparisons.
+Swarm = exactly 2,900 instances; `drawn()` turns any canvas drawing into a formation; rows on the ground = `from: null`.
+Facts shown: 16 runs, 122 g, ≈ 10 dog hours, ≈ 2,900 MOXIEs (setup.md sources). Caption text is ours, not narration.

@@ -145,3 +145,8 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 
 <!-- mars-air (video 5), part 3 -->
 - mars-air · arena · voidNight (space) · climb from below → top-down clock → eye-level → die macro → tracking along the track · round machine in a nebula, three ringed Mars globes, eight turn tiles, gyroscope referee with scales, steel d100 on rails, odds zones, roll file with padlock, mic under arrest · centre stage / trio behind · continues (Part 4)
+
+<!-- mars-air (video 5), part 4 -->
+- mars-air · arena strike + human stage · voidNight (space) · pull-back → lateral to a fourth station · die in mid-air, lightning to three ringed globes, storm/broken medallions, hologram robot switched off, crowd with a governor's podium · symmetrical → right group · continues (dive into a globe)
+- mars-air · jezero · dayBloom · sky dive → orbit → tabletop close-ups → crane up · rover, gold box beside a microwave on a flat rock, oxygen jar, space dog in a bubble helmet, 2,900-box field with giant number · table still life → field · continues
+- mars-air · sky show · voidNight · low wide, slow drift · 2,900 boxes as drones drawing 1·2·3, O₂ + arrow, heart + people, rocket, dome ? rocket over dusk mesas · centre sky · continues (Part 5)
