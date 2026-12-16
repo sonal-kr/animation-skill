@@ -80,3 +80,13 @@ export const W6 = {
   cinder: 15430, robots: 15466, fix: 15505, twenty: 15535, days: 15559, else2: 15629, needs: 15661, six: 15671, weeks: 15704, tanks: 15790, falling: 15835, fast: 15848, day: 15918, n127: 15929, n127End: 15984, empty: 16040, emptyEnd: 16064,
   asks2: 16124, council2: 16162, rocket2: 16201, after: 16226, o75: 16328, roll3: 16393, n44: 16434, n44End: 16453, vote: 16506, yes2: 16520, just: 16573, time: 16602, timeEnd: 16619,
 } as const;
+
+/** Part 7 = 16640–19152 (277.33–319.20 s): Juniper's question, TURN 2, Ledger's ice deal, Cinder's wristbands. */
+export const P7 = { start: 16640, total: 2512 } as const;
+export const W7 = {
+  writes: 16673, w: [16740, 16744, 16790, 16797, 16857, 16862, 16872, 16896, 16912, 16919, 16926, 16939, 16949, 16960, 16974, 16982, 16988], noEnd: 17009, remember: 17044, question: 17078, questionEnd: 17104, turn: 17132, two: 17137, twoEnd: 17168,
+  ledger: 17206, sells: 17219, ice: 17273, rights: 17315, company: 17362, earth: 17401, earthEnd: 17417, inReturn: 17464, supply: 17546, ship: 17563, carry: 17594, n400: 17624, machines: 17719, machinesEnd: 17752,
+  o60: 17804, roll1: 17878, n7: 17912, huge1: 17974, win1: 18005, but: 18063, ship2: 18082, land: 18122, month: 18164, n26: 18188, n26End: 18226,
+  cinder: 18275, hands: 18288, wristband: 18353, counts: 18398, every: 18415, breath: 18449, breathEnd: 18468, gyms: 18511, locked: 18540, lockedEnd: 18560, sleep: 18598, assigned: 18626, assignedEnd: 18653,
+  o65: 18734, roll2: 18796, n4: 18844, huge2: 18910, win2: 18941, people: 18999, breathe: 19027, n20: 19057, less: 19098, lessEnd: 19128,
+} as const;

@@ -96,6 +96,10 @@ export class Swarm {
   }
 }
 
+/** TURN n, drawn by the swarm at the start of each turn */
+export const turnPicture = (n: number) => drawn((x) => { const f = (px: number) => `900 ${px}px ${FONT}`; x.font = f(185); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = PAL.yellow; x.fillText("TURN", 330, 258); x.fillStyle = PAL.cyan; x.font = f(260); x.fillText(String(n), 800, 260); x.strokeStyle = PAL.magenta; x.lineWidth = 22; x.beginPath(); x.arc(800, 250, 150, 0, 7); x.stroke(); }, 6 + n);
+export const questionPicture = () => drawn((x) => { x.font = `900 560px ${FONT}`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = PAL.lime; x.fillText("?", 500, 275); }, 31);
+
 /** the pictures the swarm draws */
 export function pictures() {
   const C = { ...PAL }, font = (px: number) => `900 ${px}px ${FONT}`;

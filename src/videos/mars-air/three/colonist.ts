@@ -126,6 +126,8 @@ export class Colonist {
     this.breath.position.set(0, 0.07 + u * 0.16, 0.16 + u * 0.32); const s = 0.1 + u * 0.5; this.breath.scale.set(s, s, 1);
     (this.breath.material as THREE.SpriteMaterial).color.set(PAL.cyan).multiplyScalar(k * Math.sin(Math.PI * Math.min(1, u)) );
   }
+  /** joint group: shL/R, elL/R, legL/R, knL/R */
+  joint(n: string) { return this.a[n]; }
   lampTo(c: string, k: number) { this.lampC = c; setGlow(this.lamp, this.lampC, k); }
 }
 

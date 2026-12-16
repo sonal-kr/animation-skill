@@ -60,12 +60,13 @@ const facet = (n: number) => { const i = n - 1, y = 1 - (2 * (i + 0.5)) / 100, r
 /** scatter 1–100 so neighbours never count up in order */
 const PERM = Array.from({ length: 100 }, (_, i) => i + 1).sort((a, b) => rnd(a * 3.3) - rnd(b * 3.3));
 const slot = (n: number) => facet(PERM.indexOf(n) + 1);
+let dieTex: THREE.Texture | null = null;
 export class Die {
   root = new THREE.Group(); private ball: THREE.Mesh; private glowM = halo(PAL.cyan, 3, 0.2); readonly r: number;
   constructor(r = 0.55) {
     this.r = r; const g = new THREE.SphereGeometry(1, 160, 120), p = g.attributes.position as THREE.BufferAttribute, v = new THREE.Vector3(), F = Array.from({ length: 100 }, (_, i) => facet(i + 1)), ct = Math.cos(0.19);
     for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize(); let b = 0; for (const q of F) b = Math.max(b, v.dot(q)); const k = b > ct ? ct / b : 1; p.setXYZ(i, v.x * k * r, v.y * k * r, v.z * k * r); } g.computeVertexNormals();
-    const t = canvasTex(4096, 2048, (x) => {
+    const t = dieTex ??= canvasTex(4096, 2048, (x) => {
       x.fillStyle = "#EDE6FF"; x.fillRect(0, 0, 4096, 2048); x.textAlign = "center"; x.textBaseline = "middle";
       F.forEach((q, i) => { const n = PERM[i], la = Math.asin(q.y), u = (Math.atan2(q.z, -q.x) / 6.28318 + 1) % 1, w = 1 - (la / Math.PI + 0.5), sx = Math.min(6, 1 / Math.max(0.14, Math.cos(la))); for (const o of [-1, 0, 1]) { x.save(); x.translate((u + o) * 4096, w * 2048); x.scale(sx, 1); x.fillStyle = n >= 96 ? PAL.magenta : "#FFFFFF"; x.beginPath(); x.arc(0, 0, 112, 0, 7); x.fill(); x.lineWidth = 7; x.strokeStyle = n >= 96 ? PAL.purple : "#8A50FF"; x.stroke(); x.fillStyle = n >= 96 ? "#FFFFFF" : "#2A0A6E"; x.font = `900 ${n === 100 ? 92 : 116}px ${FONT}`; x.fillText(String(n), 0, 8); x.restore(); } });
     });

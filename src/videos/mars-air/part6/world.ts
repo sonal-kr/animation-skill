@@ -38,7 +38,7 @@ const KEYS: Key[] = [
   k(16566, [-55.4, 3.9, -97.2], [-66, 3.4, -98.4], 52), k(16606, [-45.4, 5.0, -94.4], [-37, 5.2, -115], 49), k(16640, [-42.6, 5.3, -95.2], [-34.6, 5.6, -115.4], 48),
 ];
 
-export function createPart6(renderer: THREE.WebGLRenderer, env: THREE.Texture): World {
+export function createPart6(renderer: THREE.WebGLRenderer, env: THREE.Texture) {
   const p5 = createPart5(renderer, env), { V, bots, idle, put } = p5, scene = p5.valleyScene, world: World = { scene, camera: p5.cam5, lens: p5.lens5, update: () => undefined }, camera = p5.cam5, lens = p5.lens5;
   const humans = new Colony(4, false); humans.root.position.set(116, 0, -150); humans.sats.visible = false; scene.add(humans.root);
   const BX = [-70, -14, 44, 102], banks = BX.map((x, i) => { const b = new Bank([PAL.green, PAL.pink, PAL.orange, PAL.cyan][i]); b.root.position.set(x, gy(x, -122), -122.5); scene.add(b.root); return b; });
@@ -107,5 +107,5 @@ export function createPart6(renderer: THREE.WebGLRenderer, env: THREE.Texture): 
 
     const F = track([{ f: 13758, v: [4, 0.14] }, { f: 13806, v: [14, 0.06] }, { f: 13878, v: [8.6, 0.14] }, { f: 13912, v: [18, 0.05] }, { f: 13992, v: [8, 0.08] }, { f: 14250, v: [8, 0.08] }, { f: 14336, v: [12.4, 0.1] }, { f: 14486, v: [8.6, 0.1] }, { f: 14600, v: [6.4, 0.1] }, { f: 14712, v: [70, 0.03] }, { f: 15232, v: [110, 0.02] }, { f: 15318, v: [18, 0.07] }, { f: 15570, v: [14.6, 0.1] }, { f: 15716, v: [15, 0.1] }, { f: 15790, v: [23, 0.06] }, { f: 16070, v: [20.5, 0.07] }, { f: 16170, v: [13, 0.05] }, { f: 16370, v: [7.6, 0.08] }, { f: 16440, v: [6.4, 0.09] }, { f: 16530, v: [8.8, 0.07] }, { f: 16606, v: [20, 0.05] }, { f: 16640, v: [20, 0.05] }], f); lens.focus = F[0]; lens.aperture = F[1]; lens.exposure = 1.07 * (1 + 0.4 * pulse(f, BREAK + 1, 7)); void mesh; budget();
   };
-  return world;
+  return Object.assign(world, { p5, tank, feed, council, shell, banks, humans, hideAll6: () => { p5.hideAll(); Object.values(bots).forEach((b) => (b.root.visible = false)); [council.root, yes, mach.root, kit.root, month, d20, w6, dayT, empty, tank.root, feed.root, ...cards, ...digits, ...shafts, ...plumes].forEach((o) => (o.visible = false)); [...crew, ...fixers].forEach((c) => (c.root.visible = false)); spiders.forEach((s) => (s.root.visible = false)); banks.forEach((b) => (b.root.visible = false)); cold.intensity = flash.intensity = 0; humans.root.visible = false; } });
 }
