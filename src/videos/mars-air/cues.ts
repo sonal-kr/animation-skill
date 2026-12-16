@@ -117,3 +117,11 @@ export const W10 = {
   cinder: 25612, saw: 25627, coming: 25658, robots: 25721, built: 25783, wall: 25802, batteries: 25830, never: 25892, close: 25928, empty: 25958, emptyEnd: 25981, juniper: 26021, build: 26080, batteries2: 26092, o50: 26190, roll2: 26252, n59: 26297, remember: 26356, that: 26369, thatEnd: 26385, people: 26456, rationing: 26539, through: 26616, losing: 26645, anyone: 26665, anyoneEnd: 26698,
   ledger: 26737, lucky: 26807, borrow: 26912, against: 26963, wages: 27016, build2: 27056, machines: 27084, machinesEnd: 27112, went: 27160, great: 27174, roll3: 27246, n8: 27289, batteries3: 27350, didnt: 27372, roll4: 27456, n77: 27492, n77End: 27534,
 } as const;
+
+/** Part 11 = 27560–30212 (459.33–503.53 s): Ledger runs dry, price ×5, the forty richest, 44; the colony with no AI, 103. */
+export const P11 = { start: 27560, total: 2652 } as const;
+export const W11 = {
+  n63: 27589, days: 27608, storm: 27671, ledgers: 27720, tanks: 27737, dry: 27778, dryEnd: 27802, raises: 27846, price: 27880, five: 27925, times: 27950, over: 27977, hoping: 28015, breathe: 28064, less: 28080, they: 28144, cant: 28150, roll1: 28214, n65: 28249, n65End: 28280, legally: 28345, buys: 28370, private: 28406, oxygen: 28428, n40: 28489, richest: 28506, workers: 28538, isnt: 28604, enough: 28620, enoughEnd: 28637,
+  n17: 28687, days17: 28720, lives: 28783, thin: 28835, air: 28842, n44: 28909, people44: 28924, die: 28966, dieEnd: 28991, writes: 29052, w: [29116, 29186, 29202, 29240, 29245, 29305, 29310, 29316, 29327, 29339, 29360, 29376, 29384, 29395, 29413, 29428, 29441], rightEnd: 29465,
+  and: 29514, colony: 29528, noAi: 29561, noAiEnd: 29596, governor: 29644, orders: 29663, deep: 29692, rationing: 29712, rationingEnd: 29765, o55: 29810, roll2: 29872, n64: 29904, n64End: 29945, n12: 29982, short: 30017, shortEnd: 30046, n103: 30085, people103: 30112, die2: 30160, die2End: 30185,
+} as const;
