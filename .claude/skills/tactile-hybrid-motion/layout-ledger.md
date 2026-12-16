@@ -178,3 +178,10 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · broken mine · dayBloom · wide three-quarter · leaning derrick in dim ice, dice on sand, five magenta pips · left mass / right track · continues
 - mars-air · two days · dusk · medium then high behind crowd · tank nearly empty, MONTH 9, 1,700 digits, 1,000 people · left tank / right number · continues
 - mars-air · your seat · labViolet · flight through a round window turning into first person · curved desk, YOU plate, robot before a round window · centred POV · continues (Part 9)
+
+<!-- mars-air (video 5), part 9 -->
+- mars-air · your vote · labViolet · first person from a council seat · vote lamp in front, three cards, dice on the floor · centred POV · continues
+- mars-air · the pull · dayBloom · wide · eighteen people on ropes raising a derrick, water jet · diagonal rope · continues
+- mars-air · eleven answers · voidNight · two-shot · arc of eleven identical result tags over robot and diary · arch · continues
+- mars-air · dust season · dusk · high wide · four domes with 1,000 ALIVE, wall of dust behind MONTH 12 · stacked title · continues
+- mars-air · real storm · void → lavaHeat → dark · orbit then ground · ringed Mars turning yellow, 2018; six-wheeled rover losing light · right globe / centre rover · dust veil (Part 10)

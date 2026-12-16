@@ -75,3 +75,8 @@ Last camera: (0, 8.7, −65.5) looking at (0, 7.1, −99), fov 48; Cinder on the
 Built on Part 7 (`p7.update` until 19236, then `hideAll7()`). `three/cables.ts`: CableYard (30, −103), SealedModule (43, −99), NAMES. Second IceMine for Juniper at (−42, −98), `update(f, on, broke)`. Throng 2 behind the tank view.
 Ends in first person: SEAT (−71.42, 1.93, −98) looking at Juniper (−66.1, −98.1); folk[3]'s head is hidden, `council.offHide` hides the OFF label, vote lamp of seat 3 is right in front.
 Roll `aside` slides the odds label when the die lands next to it. Score kit: gliss() clamps k ≥ 0 (a negative start made a whole track silent).
+
+## Part 9 (21772 to 24680): your vote, every spare hand, dust season
+Three scenes behind one camera: valley until SPACE 24032, orbit until FLAT 24338, storm plain to the end; both hand-overs are hidden by `Veil` (full-screen rolling dust, three/storm.ts; add one mesh per scene).
+`DustWall.update(f, k, z)` is the storm front for the valley (texts stand at z −104, so keep the wall behind −165 while they read). `StormFlat` + `SunRover`: day, wind, dust, awake, led.
+Never calls earlier parts' update: everything visible is set here, so chunks agree.
