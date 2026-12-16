@@ -24,4 +24,5 @@ Each part has `partN/world.ts` with a camera key track (C1 Hermite) and update(f
 |---|---|---|---|
 | P1 | 0.00 to 42.15 | 0 to 2529 | ridge, three faces ignite → valley → 600 made / 840 breathed → tank, 125 days, empties → drain → hall (one job, four years, three rules) → Juniper's lift → council votes, OFF button → diary |
 | P2 | 42.15 to 86.62 | 2529 to 5197 | through the bedrock → Ledger's trading floor (staff cards, price tag, OFF under glass + contract KEPT ×3, diary, coin) → coin down the chute → Cinder's reactor (one rule; privacy, votes, comfort, freedom burst) → vent → night, three colonies with "?" and 2 DAYS → ship home lands → cabin, the free seat, choose a colony |
-| P3 | 86.62 to … | 5197 → | opens in the cabin behind the free seat, three named colonies outside ("Here's how it works. Every colony is its own copy of Mars") |
+| P3 | 86.62 to 128.80 | 5197 to 7728 | free seat → window → stars → the ARENA in space: three copies of Mars (people, machines, 125 days) → 8 turns × 6 months on the clock floor → moves + private diaries → referee sets the odds → d100 on the 1 to 100 track (31 works, 7 huge win, 98 disaster) → rolls filed and locked, no re-rolls (not even "ME", the mic) |
+| P4 | 128.80 to … | 7728 → | opens in the arena, die under glass ("Storms and broken machines are rolled once…"); the fourth globe; MOXIE; the three tests |

@@ -142,3 +142,6 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · company · labViolet/orange · lateral truck through bedrock → hero wide → two-shot · trading floor, ticker bands, 3D chart, desks, priced oxygen tank, hanging contract, caged OFF button · centre robot + left pane · continues (coin chute)
 - mars-air · reactor · lavaHeat · top-down dive → low wide → lateral pass · plasma column, melt, metal rule on the wall, four words on pedestals that shatter · centre robot · continues (vent)
 - mars-air · night valley + ship · voidNight · high wide → push through a hatch · three domes with draining rings and "?", 2 DAYS, rocket landing, round cabin, free seat, three robots on lit pads · symmetrical triptych · continues (Part 3)
+
+<!-- mars-air (video 5), part 3 -->
+- mars-air · arena · voidNight (space) · climb from below → top-down clock → eye-level → die macro → tracking along the track · round machine in a nebula, three ringed Mars globes, eight turn tiles, gyroscope referee with scales, steel d100 on rails, odds zones, roll file with padlock, mic under arrest · centre stage / trio behind · continues (Part 4)

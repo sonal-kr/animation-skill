@@ -40,3 +40,10 @@ Ends on: Juniper at the window beside the finished diary pane (Part 2 continues 
 | Choose | 4973 to 5197 | from behind the seat: three AIs rise before their coloured colonies | hold, breathing |
 
 Shared for later parts: three/diary.ts (any AI's diary), company.ts (Ledger's floor), reactor.ts (ShatterWord, Reactor, Flue), ship.ts, scripts/mars-kit.mjs (instruments).
+
+## Part 3 (5197 to 7728): how the game works
+Main set: `three/arena.ts` (reuse for every later roll). The die's x position on the track IS the number; `Die.face(n)` turns the true face n to camera.
+Two scenes (valley / arena) joined in the stars at frame 5290: `world.scene/camera/lens` are swapped on the returned World object.
+Beats: copy 5384 · trays 5490/5551/5635 · clock top-down 5800 to 5920 · lifts 5966 · moves 6096 · diaries 6134 · referee 6252 · odds 6419 · die macro 6616 to 6742 ·
+rolls rest at 6892 (31), 7086 (7), 7280 (98) · odds 50 → 90 at 7337 (disaster zone unchanged) · file 7425, lock 7511 · mic 7598, glass 7662, NO RE-ROLLS 7674.
+The rack's outer tiles are real logged rolls (49 Ledger's lease, 26 Cinder's drain); 31 / 7 / 98 are demonstration rolls.
