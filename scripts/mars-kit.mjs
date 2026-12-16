@@ -1,0 +1,28 @@
+// Instruments for the Mars Air score (shared by every part after Part 1). Deterministic, no samples.
+import { SR, mulberry32, midi, biquad, run, sweep, writeWav } from "./audio-lib.mjs";
+export function studio(DUR) {
+  const N = Math.round(DUR * SR), L = new Float32Array(N), R = new Float32Array(N);
+  const add = (i, v, pan = 0) => { if (i >= 0 && i < N) { L[i] += v * 0.5 * (1 - pan); R[i] += v * 0.5 * (1 + pan); } };
+  const each = (t0, t1, fn) => { for (let i = Math.max(0, Math.floor(t0 * SR)); i < Math.min(N, t1 * SR); i++) fn(i, i / SR - t0); };
+  const pad = (t0, t1, notes, amp, { att = 1.2, rel = 1.8, bright = 900 } = {}) => notes.forEach((n, v) => { const f0 = midi(n), pan = ((v % 3) - 1) * 0.55, lp = sweep("lp", 0.8, (t) => bright * (0.75 + 0.25 * Math.sin(t * 0.5 + v))), k0 = Math.max(0, Math.floor(t0 * SR)); each(t0, t1 + rel, (i, t) => { const e = Math.min(1, t / att) * Math.min(1, Math.max(0, (t1 + rel - t0 - t) / rel)); let x = 0; for (const d of [0.9965, 1, 1.0038]) x += 2 * ((f0 * d * t + v * 0.21) % 1) - 1; add(i, lp(x, i - k0) * e * amp, pan); }); });
+  const pluck = (t0, n, amp, pan = 0, dec = 6) => { const f0 = midi(n); each(t0, t0 + 1.4, (i, t) => add(i, (Math.sin(2 * Math.PI * f0 * t) + 0.4 * Math.sin(4 * Math.PI * f0 * t) * Math.exp(-t * 6) + 0.16 * Math.sin(6 * Math.PI * f0 * t) * Math.exp(-t * 12)) * Math.exp(-t * dec) * Math.min(1, t * 500) * amp, pan)); };
+  const box = (t0, n, amp, pan = 0) => { const f0 = midi(n); each(t0, t0 + 2.2, (i, t) => add(i, (Math.sin(2 * Math.PI * f0 * t) * Math.exp(-t * 2.6) + 0.4 * Math.sin(2 * Math.PI * f0 * 4.02 * t) * Math.exp(-t * 9)) * amp * Math.min(1, t * 600), pan)); };
+  const bass = (t0, n, amp, len = 0.28) => { const f0 = midi(n), lp = biquad("lp", 420, 1.1); each(t0, t0 + len + 0.12, (i, t) => add(i, run(lp, 2 * ((f0 * t) % 1) - 1 + Math.sin(2 * Math.PI * f0 * t)) * Math.min(1, t * 300) * Math.min(1, Math.max(0, (len + 0.12 - t) / 0.12)) * amp)); };
+  const taiko = (t0, amp, f = 62) => { const r = mulberry32(Math.round(Math.abs(t0) * 977) + 3), lp = biquad("lp", 900, 0.8); each(t0, t0 + 1.4, (i, t) => add(i, (Math.sin(2 * Math.PI * (f * t + 1.6 * (1 - Math.exp(-t * 26)))) * Math.exp(-t * 4.2) + run(lp, r() * 2 - 1) * Math.exp(-t * 34) * 0.7) * amp)); };
+  const hat = (t0, amp, pan = 0) => { const r = mulberry32(Math.round(t0 * 3331) + 7), hp = biquad("hp", 7000, 0.8); each(t0, t0 + 0.07, (i, t) => add(i, run(hp, r() * 2 - 1) * Math.exp(-t * 70) * amp, pan)); };
+  const snap = (t0, amp) => { const r = mulberry32(Math.round(t0 * 1313) + 5), bp = biquad("bp", 1900, 1.2); each(t0, t0 + 0.2, (i, t) => add(i, run(bp, r() * 2 - 1) * (Math.exp(-t * 60) + 0.6 * Math.exp(-Math.abs(t - 0.018) * 90)) * amp, 0.1)); };
+  const clock = (t0, amp, hi) => each(t0, t0 + 0.12, (i, t) => add(i, (Math.sin(2 * Math.PI * (hi ? 2300 : 1750) * t) + 0.5 * Math.sin(2 * Math.PI * (hi ? 4100 : 3300) * t)) * Math.exp(-t * 60) * amp, hi ? 0.35 : -0.35));
+  const boom = (t0, amp) => { const r = mulberry32(5), lp = biquad("lp", 160, 0.8); each(t0, t0 + 3.2, (i, t) => add(i, (Math.sin(2 * Math.PI * (34 * t + 3.2 * (1 - Math.exp(-t * 7)))) * 0.95 + run(lp, r() * 2 - 1) * 0.5) * Math.exp(-t * 1.4) * Math.min(1, t * 240) * amp)); };
+  const riser = (t0, t1, amp, seed = 9) => { const r = mulberry32(seed), bp = sweep("bp", 2, (t) => 260 + 3600 * (t / (t1 - t0)) ** 2), k0 = Math.floor(t0 * SR); let ph = 0; each(t0, t1, (i, t) => { const k = t / (t1 - t0); ph += (2 * Math.PI * (110 + 440 * k * k)) / SR; add(i, (bp(r() * 2 - 1, i - k0) * 0.7 + Math.sin(ph) * 0.12) * k * k * amp, Math.sin(t * 4) * 0.4); }); };
+  const choir = (t0, t1, notes, amp) => notes.forEach((n, v) => { const f0 = midi(n), pan = ((v % 4) - 1.5) * 0.4; each(t0, t1 + 1.6, (i, t) => { const e = Math.min(1, t / 0.7) * Math.min(1, Math.max(0, (t1 + 1.6 - t0 - t) / 1.6)), vb = 1 + 0.0035 * Math.sin(2 * Math.PI * 5 * t + v); let x = 0; for (let h = 1; h <= 6; h++) x += Math.sin(2 * Math.PI * f0 * h * vb * t + h * v) * [1, 0.7, 0.28, 0.35, 0.12, 0.08][h - 1]; add(i, x * e * amp, pan); }); });
+  const gliss = (t0, t1, a, b, amp, pow = 1) => { let ph = 0; each(t0, t1, (i, t) => { const k = t / (t1 - t0); ph += (2 * Math.PI * midi(a + (b - a) * k ** pow)) / SR; add(i, (Math.sin(ph) + 0.25 * Math.sin(2 * ph)) * Math.min(1, t * 40) * Math.min(1, (1 - k) * 6) * amp, -0.4 + 0.8 * k); }); };
+  // dark brass stab: detuned saws through a closing filter
+  const brass = (t0, notes, amp, len = 0.5) => notes.forEach((n, v) => { const f0 = midi(n), lp = sweep("lp", 1.2, (t) => 260 + 2400 * Math.exp(-t * 5)), k0 = Math.max(0, Math.floor(t0 * SR)); each(t0, t0 + len + 0.5, (i, t) => { let x = 0; for (const d of [0.995, 1.004]) x += 2 * ((f0 * d * t + v * 0.3) % 1) - 1; add(i, lp(x, i - k0) * Math.min(1, t * 90) * Math.min(1, Math.max(0, (len + 0.5 - t) / 0.5)) * amp, ((v % 3) - 1) * 0.4); }); });
+  const finish = (file, wetK = 0.3, tail = 1.6) => {
+    const wet = (x, ds) => { const o = new Float32Array(N); for (const [d, g] of ds) { const D = Math.round(d * SR), b = new Float32Array(D); let j = 0, lp = 0; for (let i = 0; i < N; i++) { const y = b[j]; lp += (y - lp) * 0.35; b[j] = x[i] + lp * g; j = (j + 1) % D; o[i] += y * 0.25; } } return o; };
+    const wl = wet(L, [[0.0297, 0.8], [0.0371, 0.79], [0.0411, 0.78], [0.0437, 0.77]]), wr = wet(R, [[0.0313, 0.8], [0.0359, 0.79], [0.0423, 0.78], [0.0453, 0.77]]);
+    for (let i = 0; i < N; i++) { const m = Math.min(1, (DUR - i / SR) / tail); L[i] = (L[i] + wl[i] * wetK) * m; R[i] = (R[i] + wr[i] * wetK) * m; }
+    writeWav(file, [L, R]);
+  };
+  return { pad, pluck, box, bass, taiko, hat, snap, clock, boom, riser, choir, gliss, brass, finish };
+}

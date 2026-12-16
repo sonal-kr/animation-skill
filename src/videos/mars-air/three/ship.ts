@@ -46,7 +46,7 @@ export class Ship {
     this.seat = this.chair(true); this.seat.position.set(0, FLOOR, -0.9); this.seat.scale.setScalar(0.9); body.add(this.seat);
     // words over the hatch: FREE · SEAT · HOME
     body.add(mesh(rbox(5.0, 1.0, 0.16, 0.1), dark, [0, CEIL + 0.85, R + 0.22]), mesh(rbox(5.1, 0.05, 0.18, 0.02), glow(PAL.orange, 2), [0, CEIL + 0.34, R + 0.22]));
-    [["FREE", -1.62, PAL.yellow], ["SEAT", 0.0, PAL.cyan], ["HOME", 1.64, PAL.magenta]].forEach(([t, x, c]) => { const l = label(t as string, 0.58, c as string, 1.5, 900, 4); l.position.set(x as number, CEIL + 0.88, R + 0.33); this.sign.push(l); body.add(l); });
+    [["FREE", -1.6, PAL.yellow], ["SEAT", 0.0, PAL.cyan], ["HOME", 1.68, PAL.magenta]].forEach(([t, x, c]) => { const l = label(t as string, 0.5, c as string, 1.5, 900, 4); l.position.set(x as number, CEIL + 0.88, R + 0.33); this.sign.push(l); body.add(l); });
     this.cabin.position.set(0, CEIL - 0.8, 0.8); this.seatL.position.set(0, FLOOR + 2.6, -0.2); body.add(this.cabin, this.seatL);
     for (let i = 0; i < 42; i++) { const s = halo(i % 3 ? PAL.orange : PAL.magenta, 4, 0); this.puffs.push(s); root.add(s); }
     shadows(body, true, true); void group; void matte;
