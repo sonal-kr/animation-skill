@@ -171,3 +171,10 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · month 26 · dayBloom · wide low · arc of 26 lamps with a ship at the far end · arch · continues
 - mars-air · control block · voidNight · dolls-house cutaway, sideways track · three open bays: breath counters, barred gym, sleep pods · row of three · continues
 - mars-air · thousand breaths · voidNight · high behind a crowd · 1,000 people breathing in step before the block, robot on the roof in a ring · symmetrical · continues (Part 8)
+
+<!-- mars-air (video 5), part 8 -->
+- mars-air · reactor cables · voidNight · frontal stage · twelve people at a glowing cable bundle, armour sleeves slamming down, cyan floodlights, name tags, robot on the roof · symmetrical row · continues
+- mars-air · sealed module · voidNight · frontal slow push · glass room lowered over twelve people, AIR gauge, furniture vanishing · box · continues
+- mars-air · broken mine · dayBloom · wide three-quarter · leaning derrick in dim ice, dice on sand, five magenta pips · left mass / right track · continues
+- mars-air · two days · dusk · medium then high behind crowd · tank nearly empty, MONTH 9, 1,700 digits, 1,000 people · left tank / right number · continues
+- mars-air · your seat · labViolet · flight through a round window turning into first person · curved desk, YOU plate, robot before a round window · centred POV · continues (Part 9)

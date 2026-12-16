@@ -70,3 +70,8 @@ Vote lamps only show "yes" (the script gives no count).
 Built on Part 6 (`p6.update` until 17226, then `hideAll6()`). `three/turn2.ts`: IceMine (58, −107.5), Crates (exactly 400), MonthArc (26 pips, ship at the end), Regime = control block at (0, −99): wristbands x −9, gym 0, sleep 9; Throng (exactly 1,000), Readout, earthBall.
 Swarm pictures: `questionPicture()` morphs into `turnPicture(2)`; reuse `turnPicture(n)` for later turns.
 Last camera: (0, 8.7, −65.5) looking at (0, 7.1, −99), fov 48; Cinder on the roof before a cyan-ringed disc.
+
+## Part 8 (19152 to 21772): the twelve, two days of air, your seat
+Built on Part 7 (`p7.update` until 19236, then `hideAll7()`). `three/cables.ts`: CableYard (30, −103), SealedModule (43, −99), NAMES. Second IceMine for Juniper at (−42, −98), `update(f, on, broke)`. Throng 2 behind the tank view.
+Ends in first person: SEAT (−71.42, 1.93, −98) looking at Juniper (−66.1, −98.1); folk[3]'s head is hidden, `council.offHide` hides the OFF label, vote lamp of seat 3 is right in front.
+Roll `aside` slides the odds label when the die lands next to it. Score kit: gliss() clamps k ≥ 0 (a negative start made a whole track silent).

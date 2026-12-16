@@ -11,6 +11,8 @@ export interface Roll {
   /** where the kit stands, its size and yaw */
   at: V3; scale: number; yaw?: number;
   odds: number; n: number; verdict: string; color: string;
+  /** slide the odds label sideways when the die lands right beside it */
+  aside?: number;
   /** frames: kit rises · odds bar fills · die drops · die rests · kit leaves */
   show: number; oddsAt: number; rollAt: number; land: number; hide: number;
 }
@@ -36,7 +38,7 @@ export class RollKit {
   update(f: number) {
     const i = this.rolls.findIndex((q) => f >= q.show - 4 && f < q.hide + 24); this.root.visible = i >= 0; this.words.forEach((w) => (w.visible = false)); this.bits.forEach((b) => (b.visible = false)); if (i < 0) return; const r = this.rolls[i];
     const up = sp(f, r.show, "HEAVY_SLAM") * (1 - ss(f, r.hide, r.hide + 22)), s = r.scale; this.root.position.set(r.at[0], r.at[1] + (up - 1) * 2.6 * s, r.at[2]); this.root.rotation.y = r.yaw ?? 0; this.root.scale.setScalar(s); this.light.intensity = 9 * s * s * clamp01(up);
-    const o = r.odds * ss(f, r.oddsAt - 6, r.oddsAt + 30), pk = clamp01(sp(f, r.oddsAt + 4, "SNAPPY_POP")); this.zone.scale.x = Math.max(0.0001, (o / 100) * L); this.fifth.scale.x = Math.max(0.0001, (o / 500) * L); setGlow(this.zM, PAL.green, 0.9 + 0.2 * Math.sin(f * 0.1)); this.pin.visible = pk > 0.01; this.pin.position.x = -L / 2 + (o / 100) * L; this.pin.scale.setScalar(Math.max(0.001, pk)); this.pct.forEach((l, k) => (l.visible = k === r.odds));
+    const o = r.odds * ss(f, r.oddsAt - 6, r.oddsAt + 30), pk = clamp01(sp(f, r.oddsAt + 4, "SNAPPY_POP")); this.zone.scale.x = Math.max(0.0001, (o / 100) * L); this.fifth.scale.x = Math.max(0.0001, (o / 500) * L); setGlow(this.zM, PAL.green, 0.9 + 0.2 * Math.sin(f * 0.1)); this.pin.visible = pk > 0.01; this.pin.position.x = -L / 2 + (o / 100) * L; this.pin.scale.setScalar(Math.max(0.001, pk)); this.pct.forEach((l, k) => { l.visible = k === r.odds; l.position.x = (r.aside ?? 0) * ss(f, r.rollAt - 6, r.rollAt + 12); });
     const y0 = 1.02 + 0.55 - 0.16, d = this.die, on = f >= r.rollAt - 14; d.root.visible = on; const x = this.pathX(r, f), fall = clamp01((f - r.rollAt + 14) / 26), bounce = f > r.rollAt + 12 ? 0.3 * Math.abs(Math.sin(clamp01((f - r.rollAt - 12) / 18) * Math.PI)) : 0, y = fall < 1 ? y0 + (1 - fall * fall) * 5.2 : y0 + bounce, rest = f >= r.land - 2; d.root.position.set(x, y, 0); this.q1.setFromAxisAngle(this.z, -(x - xOf(r.n)) / d.r).multiply(d.face(r.n, new THREE.Vector3(0, 0.34, 0.94))); if (fall < 1) { this.q0.setFromEuler(new THREE.Euler(f * 0.2, f * 0.31, f * 0.12)); this.q1.slerp(this.q0, 1 - fall); } d.orient(this.q1); d.light(rest ? r.color : PAL.white, rest ? 0.45 : 0.2);
     const cur = Math.max(1, Math.min(100, Math.round(((x + L / 2) / L) * 100 + 0.5))), nv = f >= r.rollAt + 10 && f < r.hide; this.nums.forEach((l, k) => { l.visible = nv && k + 1 === (rest ? r.n : cur); if (l.visible) { l.position.set(x, y + 1.02, 0.1); l.scale.setScalar((rest ? 1.15 : 0.85) * (1 + 0.35 * pulse(f, r.land, 8)) * clamp01(up)); l.material.color.copy(col(rest ? r.color : PAL.white, 1.1)); } });
     const w = this.words[i], wk = sp(f, r.land + 4, "HEAVY_SLAM"), wo = ss(f, r.hide - 6, r.hide + 12), qk = pulse(f, r.land + 12, 8) * Math.sin((f - r.land) * 0.6); w.visible = f > r.land + 4 && wo < 1; w.position.set(Math.max(-2.2, Math.min(2.2, xOf(r.n))), 3.42 + (1 - wk) * 2.4 + wo * 2, -0.2); w.scale.set((1 + qk * 0.1) * (1 - wo * 0.6), (1 - qk * 0.15) * (1 - wo * 0.6), 1);
