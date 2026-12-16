@@ -19,13 +19,13 @@ export const SUN = new THREE.Vector3(0.34, 0.085, -1).normalize();
 
 // ── sky ─────────────────────────────────────────────────────────────────────
 export function makeSky() {
-  const u = { night: { value: 0 }, sun: { value: SUN }, time: { value: 0 } };
+  const u = { stars: { value: 1 }, night: { value: 0 }, sun: { value: SUN }, time: { value: 0 } };
   const m = new THREE.Mesh(
     new THREE.SphereGeometry(900, 48, 32),
     new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite: false, uniforms: u,
       vertexShader: `varying vec3 p; void main(){ p = normalize(position); vec4 q = projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position = q; }`,
-      fragmentShader: `varying vec3 p; uniform float night, time; uniform vec3 sun;
+      fragmentShader: `varying vec3 p; uniform float night, time, stars; uniform vec3 sun;
         float h(vec3 q){ return fract(sin(dot(q, vec3(12.9898,78.233,37.719)))*43758.5453); }
         float n2(vec2 q){ vec2 i=floor(q), f=fract(q); f=f*f*(3.-2.*f); float a=h(vec3(i,1.)),b=h(vec3(i+vec2(1,0),1.)),c=h(vec3(i+vec2(0,1),1.)),d=h(vec3(i+vec2(1,1),1.)); return mix(mix(a,b,f.x),mix(c,d,f.x),f.y); }
         void main(){ vec3 d = normalize(p); float y = max(d.y, 0.);
@@ -36,7 +36,7 @@ export function makeSky() {
           c += mag*band*smoothstep(.0,.05,y)*smoothstep(.30,.06,y)*.55;
           c = mix(c, azu*1.1, pow(s, 60.)*.9); c += azu*pow(s, 14.)*.35; c += vec3(.75,.95,1.)*smoothstep(.99955,.99975,s)*9.; c += vec3(.4,.75,1.)*pow(s,900.)*2.5;
           vec3 cell = floor(d*210.); float st = h(cell); vec3 cc = (cell+.5)/210.; float sd = length(d-normalize(cc))*210.;
-          float star = step(.9955, st)*smoothstep(.55,.0,sd)*(.6+.4*sin(time*.05+st*900.));
+          float star = stars*step(.9955, st)*smoothstep(.55,.0,sd)*(.6+.4*sin(time*.05+st*900.));
           c += star*mix(vec3(.6,.95,1.), vec3(1.,.6,1.), h(cell+3.))*2.6*smoothstep(.10,.34,d.y+night*.2);
           vec3 nc = mix(vec3(.075,.0,.22), vec3(.004,.0,.03), smoothstep(.0,.5,y)) + star*vec3(.8,.9,1.)*2.4;
           c = mix(c, nc, night); gl_FragColor = vec4(c, 1.); }`,
@@ -61,11 +61,11 @@ export function makeGround() {
   const p = g.attributes.position as THREE.BufferAttribute, c = new Float32Array(p.count * 3);
   for (let i = 0; i < p.count; i++) p.setY(i, heightAt(p.getX(i), p.getZ(i)));
   g.computeVertexNormals();
-  const n = g.attributes.normal as THREE.BufferAttribute, a = mixc(PAL.orange, PAL.magenta, 0.22), b = mixc(PAL.magenta, PAL.purple, 0.45), d = mixc(PAL.purple, PAL.deepBlue, 0.35), o = new THREE.Color();
+  const n = g.attributes.normal as THREE.BufferAttribute, a = mixc(PAL.orange, PAL.magenta, 0.1), b = mixc(PAL.magenta, PAL.purple, 0.4), d = mixc(PAL.purple, PAL.deepBlue, 0.35), o = new THREE.Color();
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), z = p.getZ(i), s = 1 - n.getY(i), strata = Math.sin(p.getY(i) * 1.15 + noise(x * 0.06, z * 0.06) * 5) * 0.5 + 0.5;
     o.copy(a).lerp(b, Math.min(1, s * 2.1 + 0.25 * fbm(x * 0.05, z * 0.05))).lerp(d, Math.min(0.75, s * strata * 1.5));
-    c[i * 3] = o.r * 0.82; c[i * 3 + 1] = o.g * 0.82; c[i * 3 + 2] = o.b * 0.82;
+    c[i * 3] = o.r * 0.66; c[i * 3 + 1] = o.g * 0.6; c[i * 3 + 2] = o.b * 0.66;
   }
   g.setAttribute("color", new THREE.BufferAttribute(c, 3));
   const bump = canvasTex(256, 256, (x) => {
@@ -91,10 +91,11 @@ export function makeGround() {
   const far = new THREE.Group();
   for (let i = 0; i < 22; i++) {
     const a = -1.25 + (i / 21) * 2.5 + (rnd(i) - 0.5) * 0.08, r = 250 + rnd(i + 40) * 190, h = 18 + rnd(i + 80) * 44, w = 24 + rnd(i + 120) * 46;
-    const mg = new THREE.CylinderGeometry(w * 0.72, w * 1.2, h, 26, 10), mp = mg.attributes.position as THREE.BufferAttribute;
-    for (let k = 0; k < mp.count; k++) { const x = mp.getX(k), y = mp.getY(k), z = mp.getZ(k), an = Math.atan2(z, x), f = 0.78 + 0.5 * fbm(an * 3 + i * 9, 1 + y * 0.02, 3) + (Math.floor((y / h) * 4) % 2 ? 0.05 : 0); mp.setXYZ(k, x * f, y, z * f); }
+    const mg = new THREE.CylinderGeometry(w * 0.74, w * 1.25, h, 90, 22), mp = mg.attributes.position as THREE.BufferAttribute, cc: number[] = [];
+    for (let k = 0; k < mp.count; k++) { const x = mp.getX(k), y = mp.getY(k), z = mp.getZ(k), an = Math.atan2(z, x), f = 0.66 + 0.5 * fbm(Math.cos(an) * 2 + i * 9, Math.sin(an) * 2, 3) + 0.3 * Math.abs(fbm(Math.cos(an) * 9 + i, Math.sin(an) * 9 + y * 0.03, 3) - 0.45) + 0.05 * Math.sin((y / h) * 22); mp.setXYZ(k, x * f, y + (y > h * 0.45 ? fbm(x * 0.07, z * 0.07 + i, 3) * 4 - 2 : 0), z * f); const st = 0.5 + 0.5 * Math.sin((y / h) * 22 + fbm(x * 0.05, i, 2) * 5), t = Math.min(1, Math.max(0, y / h + 0.5)); cc.push(...mixc(PAL.purple, PAL.magenta, 0.25 + 0.5 * t).lerp(new THREE.Color(PAL.orange), 0.55 * t * st).multiplyScalar(0.36 + 0.3 * t).toArray()); }
+    mg.setAttribute("color", new THREE.Float32BufferAttribute(cc, 3));
     mg.computeVertexNormals();
-    far.add(mesh(mg, matte(`#${mixc(PAL.magenta, PAL.purple, 0.25 + 0.6 * ((r - 250) / 190)).multiplyScalar(0.55).getHexString()}`, { flatShading: false, roughness: 1 }), [Math.sin(a) * r, h / 2 - 4, -60 - Math.cos(a) * r]));
+    far.add(mesh(mg, matte("#FFFFFF", { vertexColors: true, roughness: 1 }), [Math.sin(a) * r, h / 2 - 4, -60 - Math.cos(a) * r]));
   }
   return group(m, rk, far);
 }
@@ -112,7 +113,7 @@ export class Colony {
   private base = glow(PAL.orange, 2);
   private glass = fresnel(PAL.cyan, 0.85, 2.6, 0.012);
   private trees: THREE.Object3D[] = [];
-  private inner = new THREE.PointLight(PAL.orange, 900, 60, 1.6);
+  private inner = new THREE.PointLight(PAL.orange, 260, 60, 1.6);
   private bulbs = glow(PAL.yellow, 2.2);
   constructor(readonly seed: number, detailed = false) {
     const { root } = this, R = DOME_R;
@@ -163,7 +164,7 @@ export class Colony {
   life(k: number, frame: number) {
     this.lit.forEach(({ m, i }) => { const at = rnd(i * 3.7 + 1), on = Math.min(1, Math.max(0, (k - at * 0.8) / 0.2)); const flick = on > 0.05 && on < 0.95 ? 0.5 + 0.5 * Math.sign(Math.sin(frame * 1.7 + i)) : 1; m.emissiveIntensity = 1.5 * on * flick + 0.02; });
     setGlow(this.frame, PAL.azure, 0.12 + 0.75 * k); setGlow(this.base, PAL.orange, 0.1 + 1.9 * k); setGlow(this.bulbs, PAL.yellow, 0.05 + 2.2 * k);
-    this.inner.intensity = 900 * k; this.glass.uniforms.k.value = 0.35 + 0.5 * k;
+    this.inner.intensity = 260 * k; this.glass.uniforms.k.value = 0.35 + 0.5 * k;
   }
 }
 

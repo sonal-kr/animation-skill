@@ -34,7 +34,7 @@ const panelTex = () => canvasTex(512, 512, (x) => {
 
 export class Hall {
   root = new THREE.Group();
-  private orb = new THREE.Group(); private orbGlass = fresnel(PAL.cyan, 2.1, 2.0, 0.035); private orbLight = new THREE.PointLight(PAL.cyan, 0, 30, 1.5); private orbHalo = halo(PAL.cyan, 9, 0);
+  private orb = new THREE.Group(); private orbGlass = fresnel(PAL.cyan, 1.9, 2.0, 0.012); private orbLight = new THREE.PointLight(PAL.cyan, 0, 30, 1.5); private orbHalo = halo(PAL.cyan, 9, 0);
   private years: THREE.MeshBasicMaterial[] = []; private yl: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>[] = [];
   private strips: THREE.MeshBasicMaterial[] = [];
   beams: Record<"juniper" | "ledger" | "cinder", ReturnType<typeof beam>>; private rims = {} as Record<"juniper" | "ledger" | "cinder", THREE.MeshBasicMaterial>;
@@ -44,9 +44,9 @@ export class Hall {
   readonly light = new THREE.HemisphereLight("#6A40FF", "#1A0060", 0.35);
   constructor() {
     const { root } = this, R = HALL_R; root.position.set(...HALL);
-    const bump = panelTex(); bump.wrapS = bump.wrapT = THREE.RepeatWrapping; const fb = bump.clone(); fb.repeat.set(5, 5); bump.repeat.set(10, 3);
-    const floor = new THREE.MeshStandardMaterial({ color: "#1C0A58", roughness: 0.24, metalness: 0.65, bumpMap: fb, bumpScale: 2, envMapIntensity: 0.75 });
-    const wall = new THREE.MeshStandardMaterial({ color: "#2A1078", roughness: 0.5, metalness: 0.45, bumpMap: bump, bumpScale: 4, side: THREE.DoubleSide, envMapIntensity: 0.5 }), dark = metal("#1C0C50"), lav = metal("#5A30C8", { roughness: 0.28 });
+    const bump = panelTex(); bump.wrapS = bump.wrapT = THREE.RepeatWrapping; const fb = bump.clone(); fb.repeat.set(3, 3); bump.repeat.set(10, 3);
+    const floor = new THREE.MeshStandardMaterial({ color: "#1C0A58", roughness: 0.24, metalness: 0.65, bumpMap: fb, bumpScale: 0.5, envMapIntensity: 0.7 });
+    const wall = new THREE.MeshStandardMaterial({ color: "#2A1078", roughness: 0.5, metalness: 0.45, bumpMap: bump, bumpScale: 1.4, side: THREE.DoubleSide, envMapIntensity: 0.5 }), dark = metal("#1C0C50"), lav = metal("#5A30C8", { roughness: 0.28 });
     // floor with a hole for Juniper's lift
     const fs = new THREE.Shape(); fs.absarc(0, 0, R, 0, Math.PI * 2, false); const hole = new THREE.Path(); hole.absarc(PAD.juniper[0], -PAD.juniper[2], 1.42, 0, Math.PI * 2, true); fs.holes.push(hole);
     const fg = new THREE.ShapeGeometry(fs, 80), uv = fg.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / R, uv.getY(i) / R);
@@ -82,7 +82,7 @@ export class Hall {
       g.add(mesh(new THREE.CylinderGeometry(1.36, 1.3, 0.3, 64), metal("#3A1C98", { roughness: 0.25 }), [0, -0.13, 0]), mesh(new THREE.TorusGeometry(1.28, 0.035, 10, 72), rim, [0, 0.03, 0], [Math.PI / 2, 0, 0]), mesh(new THREE.TorusGeometry(0.8, 0.014, 8, 64), rim, [0, 0.03, 0], [Math.PI / 2, 0, 0]));
       if (id === "juniper") { this.lift.add(g); root.add(this.lift); } else { g.position.y = 0.16; root.add(g); }
       const b = beam(AI[id].main, 0.5, 1.5, 11, 0); b.position.set(p[0], 5.5, p[2]); root.add(b); this.beams[id] = b;
-      const s = new THREE.PointLight(AI[id].main, 0, 9, 1.6); s.position.set(p[0] * 0.82, 3.6, p[2] + 1.8); root.add(s); this.spots[id] = s;
+      const s = new THREE.PointLight(mixc(AI[id].main, "#FFFFFF", 0.72), 0, 9, 1.6); s.position.set(p[0] * 0.82, 3.6, p[2] + 1.8); root.add(s); this.spots[id] = s;
       const e = this.emblem(id); e.position.set(p[0], 3.05, p[2]); root.add(e); this.emblems[id] = e;
     }
     root.add(mesh(new THREE.TorusGeometry(1.44, 0.06, 8, 64), this.rims.juniper, [PAD.juniper[0], 0.02, PAD.juniper[2]], [Math.PI / 2, 0, 0]));
@@ -99,12 +99,12 @@ export class Hall {
   }
   update(f: number, p: { orb: number; years: number[]; spot: Record<"juniper" | "ledger" | "cinder", number>; room: number; liftY: number }) {
     const br = 1 + 0.07 * Math.sin((f / 96) * Math.PI * 2);
-    this.orb.scale.setScalar((0.2 + 0.8 * p.orb) * br); this.orb.rotation.y = f * 0.006; this.orb.position.y = 2.15 + Math.sin(f / 37) * 0.05;
-    this.orbGlass.uniforms.k.value = 2.1 * p.orb; this.orbLight.intensity = 130 * p.orb * br; (this.orbHalo.material as THREE.SpriteMaterial).color.copy(col(PAL.cyan, 0.34 * p.orb));
+    this.orb.scale.setScalar(Math.max(0.001, 0.84 * p.orb) * br); this.orb.rotation.y = f * 0.006; this.orb.position.y = 2.15 + Math.sin(f / 37) * 0.05;
+    this.orbGlass.uniforms.k.value = 2.1 * p.orb; this.orbLight.intensity = 62 * p.orb * br; (this.orbHalo.material as THREE.SpriteMaterial).color.copy(col(PAL.cyan, 0.15 * p.orb));
     this.motes.forEach((m, i) => { const t = (f / 96 + i / 26) % 1, a = i * 2.4, e = Math.acos(1 - 2 * rnd(i + 3)); const r = 1.2 + 1.7 * Math.abs(((t * 2) % 2) - 1); m.position.set(Math.sin(e) * Math.cos(a) * r, Math.cos(e) * r * 0.7, Math.sin(e) * Math.sin(a) * r); m.scale.setScalar(p.orb); });
     this.years.forEach((m, i) => setGlow(m, PAL.cyan, 0.06 + 2.4 * p.years[i])); this.yl.forEach((l, i) => { l.material.opacity = p.years[i]; });
     this.strips.forEach((m, i) => setGlow(m, [PAL.magenta, PAL.purple, PAL.azure][i % 3], 0.05 + 1.6 * p.room * (0.8 + 0.2 * Math.sin(f * 0.06 + i))));
-    for (const id of ["juniper", "ledger", "cinder"] as const) { const k = p.spot[id]; this.beams[id].material.uniforms.k.value = 0.55 * k; this.spots[id].intensity = 46 * k; setGlow(this.rims[id], AI[id].main, 0.5 + 2.2 * k); const e = this.emblems[id]; e.visible = k > 0.01; e.scale.setScalar(Math.max(0.001, k)); e.position.y = 3.02 + Math.sin(f / 31 + PAD[id][0]) * 0.05; e.rotation.y = Math.sin(f / 55) * 0.16; }
+    for (const id of ["juniper", "ledger", "cinder"] as const) { const k = p.spot[id]; this.beams[id].material.uniforms.k.value = 0.55 * k; this.spots[id].intensity = 30 * k; setGlow(this.rims[id], AI[id].main, 0.5 + 2.2 * k); const e = this.emblems[id]; e.visible = k > 0.01; e.scale.setScalar(Math.max(0.001, k)); e.position.y = 3.02 + Math.sin(f / 31 + PAD[id][0]) * 0.05; e.rotation.y = Math.sin(f / 55) * 0.16; }
     this.em.forEach((e) => setGlow(e.m, e.c, e.k * Math.min(1, p.spot[e.id as "juniper"])));
     this.light.intensity = 0.12 + 0.4 * p.room; this.lift.position.y = p.liftY;
   }
@@ -126,7 +126,7 @@ function nightView() {
 }
 
 export class Council {
-  root = new THREE.Group(); folk: Colonist[] = []; private vote: THREE.MeshBasicMaterial[] = []; private fill = new THREE.PointLight("#FFD9A8", 0, 22, 1.5); private green = new THREE.PointLight(PAL.green, 0, 12, 1.5);
+  root = new THREE.Group(); folk: Colonist[] = []; private vote: THREE.MeshBasicMaterial[] = []; private fill = new THREE.PointLight("#FFD9A8", 0, 22, 1.5); private green = new THREE.PointLight("#C8FFE0", 0, 12, 1.5);
   private strips: THREE.MeshBasicMaterial[] = []; private cap: THREE.Mesh; private capM = paint(PAL.magenta, { emissive: col(PAL.magenta, 0.5) }); private offLab: ReturnType<typeof label>; private cable: THREE.MeshBasicMaterial; private view: THREE.MeshBasicMaterial; private rim = glow(PAL.green, 1.5); private moon = new THREE.DirectionalLight(PAL.purple, 0);
   holo = new THREE.Group(); private holoM: THREE.MeshBasicMaterial[] = []; private tick = new THREE.Group(); private hemi = new THREE.HemisphereLight("#8A60FF", "#30007A", 0);
   diary = new THREE.Group(); words: ReturnType<typeof label>[] = []; private page: THREE.ShaderMaterial; private diaryBits: { m: THREE.MeshBasicMaterial; k: number; c: string }[] = [];
@@ -134,18 +134,21 @@ export class Council {
   constructor(readonly at: V3) {
     const { root } = this, R = 11.5, H = 8.2; root.position.set(...at);
     const bump = panelTex(); bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(9, 2); const fb = bump.clone(); fb.repeat.set(4, 4);
-    const wall = new THREE.MeshStandardMaterial({ color: "#1E1478", roughness: 0.48, metalness: 0.4, bumpMap: bump, bumpScale: 4, side: THREE.DoubleSide, envMapIntensity: 0.5 }), floor = new THREE.MeshStandardMaterial({ color: "#180C5C", roughness: 0.24, metalness: 0.6, bumpMap: fb, bumpScale: 2, envMapIntensity: 0.7 });
+    const wall = new THREE.MeshStandardMaterial({ color: "#1E1478", roughness: 0.48, metalness: 0.4, bumpMap: bump, bumpScale: 1.4, side: THREE.DoubleSide, envMapIntensity: 0.5 }), floor = new THREE.MeshStandardMaterial({ color: "#180C5C", roughness: 0.24, metalness: 0.6, bumpMap: fb, bumpScale: 0.5, envMapIntensity: 0.62 });
     const dark = metal("#1C0C50"), lav = metal("#5A30C8", { roughness: 0.28 }), wood = paint("#5A1296", { roughness: 0.35 });
     const fl = mesh(new THREE.CircleGeometry(R, 72), floor, [0, 0, 0], [-Math.PI / 2, 0, 0]); root.add(fl);
     // wall with a window gap at the back (−z)
     const gap = 0.52; root.add(mesh(new THREE.CylinderGeometry(R, R, H, 72, 1, true, Math.PI + gap, Math.PI * 2 - gap * 2), wall, [0, H / 2, 0]));
     root.add(mesh(new THREE.RingGeometry(4.4, 9, 64), new THREE.MeshStandardMaterial({ color: "#1E1478", roughness: 0.5, metalness: 0.4, side: THREE.DoubleSide }), [0, 3.9, -R + 1.42]), mesh(new THREE.TorusGeometry(4.45, 0.26, 16, 80), lav, [0, 3.9, -R + 1.5]), mesh(new THREE.TorusGeometry(4.2, 0.045, 8, 80), glow(PAL.azure, 2), [0, 3.9, -R + 1.7]));
     for (const a of [0, Math.PI / 2]) root.add(mesh(rbox(0.12, 8.7, 0.14, 0.05), lav, [0, 3.9, -R + 1.45], [0, 0, a]));
-    this.view = new THREE.MeshBasicMaterial({ map: nightView(), toneMapped: false, fog: false }); root.add(mesh(new THREE.PlaneGeometry(52, 26), this.view, [2, 5.2, -R - 13]));
+    this.view = new THREE.MeshBasicMaterial({ map: nightView(), toneMapped: false, fog: false }); root.add(mesh(new THREE.PlaneGeometry(52, 26), this.view, [2, 9.6, -R - 13]));
     // ceiling with Juniper's shaft
     const cs = new THREE.Shape(); cs.absarc(0, 0, R, 0, 6.2832, false); const ho = new THREE.Path(); ho.absarc(0, 0, 1.6, 0, 6.2832, true); cs.holes.push(ho);
-    root.add(mesh(new THREE.ShapeGeometry(cs, 64), wall, [0, H, 0], [Math.PI / 2, 0, 0]), mesh(new THREE.TorusGeometry(1.66, 0.09, 10, 64), this.rim, [0, H - 0.04, 0], [Math.PI / 2, 0, 0]), mesh(new THREE.CylinderGeometry(1.6, 1.6, DROP - H, 48, 1, true), wall, [0, H + (DROP - H) / 2, 0]));
+    root.add(mesh(new THREE.ShapeGeometry(cs, 64), wall, [0, H, 0], [Math.PI / 2, 0, 0]), mesh(new THREE.TorusGeometry(1.66, 0.09, 10, 64), this.rim, [0, H - 0.04, 0], [Math.PI / 2, 0, 0]), mesh(new THREE.CylinderGeometry(1.6, 1.6, DROP - H, 48, 1, true), new THREE.MeshStandardMaterial({ color: "#2A1078", roughness: 0.45, metalness: 0.5, side: THREE.BackSide }), [0, H + (DROP - H) / 2, 0]));
     for (let i = 0; i < 5; i++) root.add(mesh(new THREE.TorusGeometry(1.56, 0.03, 8, 56), this.rim, [0, H + 0.7 + i * 1.35, 0], [Math.PI / 2, 0, 0]));
+    // the machine storey between the two floors (seen while the lift passes)
+    root.add(mesh(new THREE.CylinderGeometry(R, R, DROP - H, 60, 1, true), new THREE.MeshStandardMaterial({ color: "#1A0A50", roughness: 0.6, metalness: 0.3, side: THREE.BackSide }), [0, H + (DROP - H) / 2, 0]));
+    for (let i = 0; i < 46; i++) { const a = rnd(i + 4) * 6.283, r = 4.2 + rnd(i + 70) * 6.6, w = 0.1 + rnd(i + 9) * 0.3, hh = DROP - H; if (Math.cos(a) > -0.1 && r < 6.5) continue; root.add(mesh(new THREE.CylinderGeometry(w, w, hh, 16), i % 3 ? lav : dark, [Math.sin(a) * r, H + hh / 2, Math.cos(a) * r])); for (let k = 0; k < 2; k++) root.add(mesh(new THREE.TorusGeometry(w + 0.03, 0.03, 8, 22), glow([PAL.cyan, PAL.magenta, PAL.lime, PAL.azure][i % 4], 1.9), [Math.sin(a) * r, H + 0.9 + rnd(i + k * 31) * (hh - 1.6), Math.cos(a) * r], [Math.PI / 2, 0, 0])); }
     for (let i = 0; i < 18; i++) { const a = -2.55 + (i / 17) * 5.1, st = glow(i % 2 ? PAL.azure : PAL.purple, 1.5); this.strips.push(st); root.add(mesh(rbox(0.8, H, 0.5, 0.12), i % 2 ? dark : lav, [Math.sin(a) * (R - 0.2), H / 2, Math.cos(a) * (R - 0.2)], [0, a, 0]), mesh(rbox(0.07, H - 1.6, 0.05, 0.02), st, [Math.sin(a) * (R - 0.48), H / 2, Math.cos(a) * (R - 0.48)], [0, a, 0])); }
     root.add(ringFloor(1.55, 0.06, this.rim), ringFloor(3.2, 0.03, this.rim));
     // plants, because Juniper
@@ -172,21 +175,21 @@ export class Council {
     this.tick.add(mesh(tube([[-0.16, 0.02, 0], [-0.04, -0.12, 0], [0.2, 0.18, 0]], 0.032, 20), glow(PAL.lime, 3))); this.tick.position.set(0, 0.95, 0); this.holo.add(this.tick); root.add(this.holo);
     // diary: a pane of light with the entry written on it
     this.page = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { k: { value: 0 }, c: { value: col(PAL.green) } }, vertexShader: `varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`, fragmentShader: `varying vec2 u; uniform float k; uniform vec3 c; void main(){ vec2 q = abs(u-.5)*vec2(1.5,1.); vec2 d = q-vec2(.75,.5)+.05; float r = length(max(d,0.))-.05; float e = smoothstep(.0,-.008,r); float l = smoothstep(-.016,-.004,r)*e; float g = smoothstep(.1,.0,abs(fract(u.y*7.)-.5)-.49)*.0; vec3 col = mix(vec3(.004,.02,.05), vec3(.0,.10,.06), u.y) + c*(l*1.5 + g); gl_FragColor = vec4(col, e*(.78+.22*l)*k); }` });
-    this.diary.add(new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.0), this.page));
-    const bit = (o: ReturnType<typeof label>, p: V3, c: string, k: number) => { o.position.set(...p); this.diaryBits.push({ m: o.material, k, c }); this.diary.add(o); return o; };
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.0), this.page); pane.renderOrder = 4; this.diary.add(pane);
+    const bit = (o: ReturnType<typeof label>, p: V3, c: string, k: number) => { o.position.set(...p); o.renderOrder = 6; this.diaryBits.push({ m: o.material, k, c }); this.diary.add(o); return o; };
     const left = (t: string, h: number, c: string, k: number, x: number, y: number) => { const l = label(t, h, c, k, 900, 4), w = (l.geometry.parameters.width as number) - h * 1.375 * (60 / 220); return bit(l, [x + w / 2, y, 0.012], c, k); };
     left("JUNIPER'S DIARY", 0.05, PAL.lime, 1.5, -0.66, 0.4); left("DAY 1", 0.05, PAL.cyan, 1.4, 0.48, 0.4);
-    const ln = mesh(rbox(1.34, 0.006, 0.004, 0.002), glow(PAL.green, 1.2)); ln.position.set(0, 0.33, 0.01); this.diary.add(ln); this.diaryBits.push({ m: ln.material as THREE.MeshBasicMaterial, k: 1.2, c: PAL.green });
+    const ln = mesh(rbox(1.34, 0.006, 0.004, 0.002), glow(PAL.green, 1.2)); ln.position.set(0, 0.33, 0.01); ln.renderOrder = 5; this.diary.add(ln); this.diaryBits.push({ m: ln.material as THREE.MeshBasicMaterial, k: 1.2, c: PAL.green });
     const L: [string, number][][] = [[["I", 0], ["would", 0], ["rather", 0]], [["be", 1], ["slow", 1]], [["than", 2], ["be", 2], ["wrong.", 2]]], big = 0.165;
     const mc = document.createElement("canvas").getContext("2d")!; mc.font = `900 160px ${FONT}`;
-    L.forEach((row, r) => { let x = -0.66; row.forEach(([t]) => { const hot = t === "slow" || t === "wrong."; const l = label(t, big, hot ? PAL.lime : "#E8FFF2", hot ? 2.1 : 1.15); const w = (mc.measureText(t).width / 220) * big * 1.375; l.position.set(x + w / 2, 0.17 - r * 0.24, 0.014); x += w + 0.055; this.diary.add(l); this.words.push(l); }); });
+    L.forEach((row, r) => { let x = -0.66; row.forEach(([t]) => { const hot = t === "slow" || t === "wrong."; const l = label(t, big, hot ? PAL.lime : "#E8FFF2", hot ? 2.1 : 1.15); const w = (mc.measureText(t).width / 220) * big * 1.375; l.position.set(x + w / 2, 0.17 - r * 0.24, 0.014); x += w + 0.055; l.renderOrder = 6; this.diary.add(l); this.words.push(l); }); });
     root.add(this.diary);
     this.fill.position.set(0, 6.4, 2.4); this.green.position.set(0, 4.2, 1.4); this.moon.position.set(4, 6, -10); this.moon.target.position.set(0, 1, 0); root.add(this.fill, this.green, this.moon, this.moon.target, this.hemi);
     shadows(root, false, true); softTex();
   }
   update(f: number, p: { room: number; power: number; votes: number[]; press: number; holo: number; ok: number; night: number; diary: number; written: number[] }) {
     this.vote.forEach((m, i) => setGlow(m, p.votes[i] > 0.02 ? PAL.lime : PAL.purple, 0.5 + 3 * p.votes[i]));
-    const r = p.room * (1 - 0.82 * p.night); this.fill.intensity = 95 * r * (0.35 + 0.65 * p.power); this.green.intensity = 26 * p.room * p.power; this.hemi.intensity = 0.5 * p.room * (1 - 0.45 * p.night) ; this.moon.intensity = 2.2 * p.night * p.room;
+    const r = p.room * (1 - 0.82 * p.night); this.fill.intensity = 95 * r * (0.35 + 0.65 * p.power); this.green.intensity = 9 * p.room * p.power; this.hemi.intensity = 0.5 * p.room * (1 - 0.45 * p.night) ; this.moon.intensity = 2.2 * p.night * p.room;
     this.strips.forEach((m, i) => setGlow(m, i % 2 ? PAL.azure : PAL.purple, 0.06 + 1.4 * r * (0.25 + 0.75 * p.power)));
     setGlow(this.rim, PAL.green, 0.08 + 2 * p.room * p.power); this.cap.position.y = 1.17 - 0.05 * p.press; setGlow(this.cable, PAL.magenta, 0.35 + 4 * p.press); setGlow(this.offLab.material, PAL.magenta, 1.6 + 3 * p.press); this.offLab.visible = p.night < 0.5;
     this.view.color.setScalar(p.room * 1.05);
