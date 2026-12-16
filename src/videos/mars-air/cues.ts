@@ -45,3 +45,15 @@ export const W3 = {
   roll3: 7159, n96: 7164, higher: 7224, disaster: 7285, disasterEnd: 7312, whatever: 7337, odds3: 7366, were: 7375, everyRoll: 7425, saved: 7470, locked: 7511,
   nobody: 7554, including: 7598, me: 7616, gets: 7651, roll4: 7674, again: 7685, againEnd: 7704,
 } as const;
+
+/** Part 4 = 7728–10758 (128.80–179.30 s): the rest of "how it works", cut in the pause before "Turn one." */
+export const P4 = { start: 7728, total: 3030 } as const;
+export const W4 = {
+  storms: 7751, broken: 7782, machines: 7798, rolled: 7843, once: 7860, hit: 7900, every: 7910, same: 7978, moment: 7996, momentEnd: 8019,
+  fourth: 8078, mars: 8090, noAi: 8138, all: 8192, people: 8238, elected: 8286, governor: 8308, same2: 8368, dice: 8384, diceEnd: 8402,
+  why: 8459, air: 8496, hard: 8531, nasa: 8600, oxygen: 8672, onMars: 8714, machine: 8770, moxie: 8824, size: 8870, microwave: 8904, microEnd: 8933,
+  runs16: 8971, made: 9040, g122: 9053, grams: 9118, gramsEnd: 9152, dog: 9248, breathes: 9269, ten: 9304, hours: 9319, hoursEnd: 9340,
+  colony: 9380, thousand: 9425, n2900: 9511, ofThem: 9586, running: 9635, nonstop: 9650, nonEnd: 9690,
+  toWin: 9714, pass: 9826, three: 9851, tests: 9864, one: 9941, makes: 10090, more: 10114, airW: 10130, breathes2: 10172,
+  two: 10235, many: 10292, alive: 10406, aliveEnd: 10430, three3: 10475, ship: 10552, home: 10562, arrives: 10578, how: 10635, choose: 10676, stay: 10715, stayEnd: 10726,
+} as const;

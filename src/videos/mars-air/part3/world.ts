@@ -83,7 +83,7 @@ const DX: Key[] = [
   { f: 7190, v: [trackX(R2)] }, { f: 7210, v: [-1.8] }, { f: 7238, v: [2.4] }, { f: 7262, v: [4.5] }, { f: 7272, v: [trackX(R3) + 0.06] }, { f: 7280, v: [trackX(R3)] },
 ];
 
-export function createPart3(renderer: THREE.WebGLRenderer, env: THREE.Texture): World {
+export function createPart3(renderer: THREE.WebGLRenderer, env: THREE.Texture) {
   let before: World | null = null;
   const scene = new THREE.Scene(); scene.environment = env; scene.environmentIntensity = 0.75;
   const camera = new THREE.PerspectiveCamera(46, 16 / 9, 0.12, 1400), lens = { focus: 10, aperture: 0.1, bloom: 0.8, exposure: 1.08, fade: 0, vignette: 0.6, saturation: 1.08, lift: new THREE.Color("#2A0090").multiplyScalar(0.02) };
@@ -188,5 +188,5 @@ export function createPart3(renderer: THREE.WebGLRenderer, env: THREE.Texture): 
     const F = track([{ f: 5290, v: [60, 0.03] }, { f: 5344, v: [22, 0.06] }, { f: 5480, v: [16, 0.08] }, { f: 5736, v: [15, 0.08] }, { f: 5836, v: [27, 0.05] }, { f: 5912, v: [27, 0.05] }, { f: 6020, v: [12, 0.1] }, { f: 6206, v: [11, 0.12] }, { f: 6300, v: [10.6, 0.14] }, { f: 6430, v: [8.6, 0.1] }, { f: 6616, v: [4.6, 0.26] }, { f: 6700, v: [2.9, 0.34] }, { f: 6742, v: [3.1, 0.3] }, { f: 6788, v: [6, 0.14] }, { f: 6884, v: [5.4, 0.14] }, { f: 7030, v: [7, 0.12] }, { f: 7084, v: [5, 0.14] }, { f: 7236, v: [6.7, 0.12] }, { f: 7284, v: [5.1, 0.14] }, { f: 7396, v: [8.2, 0.1] }, { f: 7532, v: [6.6, 0.12] }, { f: 7592, v: [6.3, 0.14] }, { f: 7728, v: [6.6, 0.12] }], f);
     lens.focus = F[0]; lens.aperture = F[1]; lens.exposure = 1.08 * (1 + 0.55 * Math.max(0, 1 - (f - SWAP) / 14) + 0.25 * pulse(f, W.huge + 2, 8)); lens.bloom = 0.8;
   };
-  return world;
+  return Object.assign(world, { arenaScene: scene, A, bots, books, mic, micN, cage, noRe, burst, rack, tiles, nums, V, space, idle });
 }
