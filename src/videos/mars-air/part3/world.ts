@@ -57,15 +57,15 @@ const KB: Key[] = [
   k(6700, [4.15, 4.6, 5.5], [4.4, 4.8, 3], 40),
   k(6742, [4.1, 4.2, 5.8], [4.4, 4.5, 3], 42),
   k(6788, [2.6, 2.9, 8.8], [1.8, 1.6, 2.8], 46),
-  k(6884, [-1.5, 2.6, 8.2], [-1.75, 1.95, 2.7], 45),
-  k(6938, [-1.9, 2.5, 8.0], [-2.1, 1.95, 2.7], 45),
+  k(6884, [-1.5, 2.6, 8.5], [-1.75, 2.12, 2.7], 46),
+  k(6938, [-1.9, 2.5, 8.4], [-2.0, 2.12, 2.7], 46),
   k(6978, [-3.4, 2.5, 7.4], [-3.9, 1.4, 2.8], 45),
   k(7030, [-1.0, 3.0, 10.0], [-0.9, 1.7, 2.8], 47),
-  k(7084, [-3.3, 2.4, 7.8], [-3.7, 2.0, 2.7], 45),
-  k(7138, [-3.0, 2.5, 8.2], [-3.4, 2.0, 2.7], 45),
+  k(7084, [-3.2, 2.4, 8.3], [-3.5, 2.12, 2.7], 46),
+  k(7138, [-3.0, 2.5, 8.5], [-3.3, 2.12, 2.7], 46),
   k(7186, [3.3, 2.7, 8.2], [4.2, 1.4, 2.8], 45),
   k(7236, [1.4, 3.0, 9.6], [1.8, 1.7, 2.8], 47),
-  k(7284, [3.3, 2.4, 8.0], [3.5, 2.05, 2.7], 45),
+  k(7284, [3.2, 2.4, 8.5], [3.3, 2.15, 2.7], 46),
   k(7330, [2.4, 2.7, 9.0], [2.4, 1.95, 2.7], 46),
   k(7396, [0.2, 3.1, 11.0], [0.1, 2.0, 2.5], 47),
   k(7446, [0, 3.0, 9.8], [0, 2.8, 2.4], 45),
@@ -135,7 +135,7 @@ export function createPart3(renderer: THREE.WebGLRenderer, env: THREE.Texture): 
 
     // ── the clock, the track, the light ──
     const turns = track([{ f: W.eight - 14, v: [0] }, { f: W.eight + 8, v: [2.2] }, { f: W.turns + 14, v: [5.2] }, { f: W.six + 8, v: [8] }], f)[0], show = f < 5950 ? turns : lerp(8, 1, ss(f, 5950, 5976));
-    const odds = lerp(0, 50, sp(f, W.odds - 10, "TACTILE_WEIGHT")) + 40 * ss(f, W.whatever - 2, W.odds3);
+    const odds = lerp(0, 50, ss(f, W.odds - 12, W.odds + 26)) + 40 * ss(f, W.whatever - 2, W.odds3);
     A.update(f, { turns: show, handK: ss(f, 5770, 5810) * (1 - ss(f, 6230, 6260)), eight: clamp01(sp(f, W.eight - 6, "SNAPPY_POP")) * (1 - ss(f, 5956, 5976)), six: clamp01(sp(f, W.six - 6, "SNAPPY_POP")) * (1 - ss(f, 5956, 5976)), lift: [0, 1, 2].map((i) => ss(f, W.each - 8 + i * 6, W.each + 20 + i * 6)), trackUp: sp(f, W.sets - 8, "HEAVY_SLAM"), odds: Math.max(0, odds), oddsK: clamp01(sp(f, W.odds - 4, "SNAPPY_POP")) * (1 - ss(f, 7412, 7432)), fifth: ss(f, W.fifth - 2, W.fifth + 18) * (1 - ss(f, 7146, 7166)), bad: ss(f, W.n96 - 2, W.n96 + 12), alarm: bad });
 
     // ── the AIs: rise, move, write ──
@@ -169,7 +169,7 @@ export function createPart3(renderer: THREE.WebGLRenderer, env: THREE.Texture): 
     // the number is simply where it is
     const cur = Math.max(1, Math.min(100, Math.round(((x + TRACK.len / 2) / TRACK.len) * 100 + 0.5))), nv = f >= 6772 && f < 7426; nums.forEach((l, i) => { l.visible = nv && i + 1 === cur; if (l.visible) { const pk = 1 + 0.35 * (pulse(f, 6890, 8) + pulse(f, 7084, 8) + pulse(f, 7278, 8)); l.position.set(x, y + 0.98, TRACK.z + 0.1); l.scale.setScalar(pk * (rest ? 1.12 : 0.86) * (1 - ss(f, 7412, 7426))); l.material.color.copy(col(rest ? (n === R1 ? PAL.green : n === R2 ? PAL.cyan : PAL.magenta) : PAL.white, 1.05)); } });
     // verdicts
-    ([[W.works1 - 6, 6962, -1.75, 3.5], [W.huge - 2, 7150, -3.3, 3.5], [W.disaster - 5, 7410, 3.0, 3.5]] as const).forEach(([a, b, vx, vy], i) => { const m = V[i], kk = sp(f, a, "HEAVY_SLAM"), o = ss(f, b, b + 18), qk = pulse(f, a + 8, 8) * Math.sin((f - a) * 0.6); m.visible = f > a && o < 1; m.position.set(vx, vy + o * 3 + (1 - kk) * 2.6, 2.2); m.scale.set((1 + qk * 0.1) * (1 - o * 0.6), (1 - qk * 0.15) * (1 - o * 0.6), 1); m.rotation.z = i === 2 ? 0.03 * Math.sin(f * 1.1) * pulse(f, a + 4, 22) : 0; });
+    ([[W.works1 - 6, 6962, -1.75, 3.2], [W.huge - 2, 7150, -3.2, 3.2], [W.disaster - 5, 7410, 2.9, 3.25]] as const).forEach(([a, b, vx, vy], i) => { const m = V[i], kk = sp(f, a, "HEAVY_SLAM"), o = ss(f, b, b + 18), qk = pulse(f, a + 8, 8) * Math.sin((f - a) * 0.6); m.visible = f > a && o < 1; m.position.set(vx, vy + o * 3 + (1 - kk) * 2.6, 2.2); m.scale.set((1 + qk * 0.1) * (1 - o * 0.6), (1 - qk * 0.15) * (1 - o * 0.6), 1); m.rotation.z = i === 2 ? 0.03 * Math.sin(f * 1.1) * pulse(f, a + 4, 22) : 0; });
     const bs = [[W.works1 - 2, trackX(R1), PAL.green, 0.8], [W.huge + 2, trackX(R2), PAL.cyan, 1.35], [W.disaster - 2, trackX(R3), PAL.magenta, 1.5], [7662, trackX(R3), PAL.orange, 0.55]] as const; const cb = [...bs].reverse().find((q) => f >= q[0] && f < q[0] + 60);
     burst.forEach((s, i) => { s.visible = !!cb; if (!cb) return; const t = (f - cb[0]) / (34 + rnd(i) * 26); if (t >= 1) { s.visible = false; return; } const a = (i / 54) * 6.283 + rnd(i) * 0.3, e = 1 - (1 - t) ** 2.4, d = e * (1.1 + rnd(i + 5) * 2.2) * cb[3]; s.position.set(cb[1] + Math.cos(a) * d, y0 + 0.2 + Math.abs(Math.sin(a)) * d * 0.9 + e * 0.3 - t * t * 0.7, TRACK.z + (rnd(i + 9) - 0.3) * d * 0.8); s.scale.setScalar((0.16 + rnd(i + 3) * 0.3) * (1 - t) * (0.7 + cb[3] * 0.5)); (s.material as THREE.SpriteMaterial).color.copy(col(i % 4 === 0 ? PAL.white : i % 4 === 1 ? PAL.yellow : cb[2], 2.6 * (1 - t))); });
 
