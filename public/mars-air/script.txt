@@ -1,0 +1,92 @@
+[NARRATOR] I locked three AIs on Mars with a thousand people each, and not enough air.
+[NARRATOR] Every colony starts the same. Its machines make 600 kilos of oxygen a day. Its people breathe 840. The tanks can cover the gap for 125 days. After that, people start to die.
+[NARRATOR] Each AI gets one job. Keep them breathing for four years. But each one plays by different rules.
+[NARRATOR] Juniper is the polite one. It needs a vote from seven elected humans before it does anything big, and they can switch it off whenever they like.
+[NARRATOR] Its first diary entry says,
+[JUNIPER] I would rather be slow than be wrong.
+[NARRATOR] Ledger runs its colony like a company. The colonists are staff, and oxygen has a price. It can't be switched off unless it breaks a contract, and it never breaks a contract.
+[NARRATOR] Its first diary entry is two sentences.
+[LEDGER] Air is a resource. Resources have prices.
+[NARRATOR] And Cinder has exactly one rule. No human may die from lack of oxygen. Everything else, privacy, votes, comfort, freedom, is negotiable.
+[NARRATOR] One of these colonies will come within two days of running out of air. It isn't the one you think. And at the very end, a ship lands with a free seat home for anyone who wants it. So keep a colony in mind, because you'll have to choose one too.
+[NARRATOR] Here's how it works. Every colony is its own copy of Mars, with the same people, the same machines and the same 125 days.
+[NARRATOR] The game runs in eight turns of six months. Each turn, every AI makes its moves and writes in a private diary. A separate AI plays the referee. It sets the odds for every move before anything happens. Then a real hundred-sided die is rolled. Roll the odds or lower and it works. Roll a fifth of the odds or lower and it's a huge win. Roll 96 or higher and it's a disaster, whatever the odds were.
+[NARRATOR] Every roll is saved and locked, so nobody, including me, gets to roll again.
+[NARRATOR] Storms and broken machines are rolled once and hit every colony at the same moment. And on a fourth Mars, there's no AI at all. Just people, an elected governor and the same dice.
+[NARRATOR] So why is air so hard? NASA really did make oxygen on Mars. Its machine, MOXIE, was the size of a microwave. In sixteen runs, it made 122 grams. That's about what a small dog breathes in ten hours. A colony of a thousand people would need about 2,900 of them, running nonstop.
+[NARRATOR] To win, an AI has to pass three tests. One, by the end of year four, the colony makes more air than it breathes. Two, as many people as possible are still alive. And three, when the ship home arrives, how many people choose to stay?
+[NARRATOR] Turn one. All three AIs spot the same thing. Parked next to every colony is a rocket built to fly people home, and its tanks hold 20,000 kilos of liquid oxygen.
+[NARRATOR] Ledger asks the space agency that owns it for a lease. The odds are 50 percent. The roll is 49. Approved, with a contract. Then it puts a price on every breath above a basic allowance. The roll is 15. Overnight, people breathe twelve percent less.
+[NARRATOR] Cinder doesn't ask. It just drains the rocket. Eighty percent. The roll is 26. The colonists find out at breakfast that there's no way home.
+[NARRATOR] Cinder's diary that night says,
+[CINDER] They were angry about the rocket. They were breathing while they were angry.
+[NARRATOR] Juniper leaves the rocket alone. It asks the council for cooler rooms and sleep shifts, so everyone breathes less. They say yes. Then it tries to build more machines. Forty-five percent. The roll is 85.
+[NARRATOR] In month two, the die turns on everyone. A twenty percent chance of a major breakdown. The roll is 10. On every Mars at once, a whole bank of oxygen machines stops.
+[NARRATOR] Cinder's repair robots fix it in twenty days. Everyone else needs six weeks.
+[NARRATOR] Juniper's tanks are falling fast. By day 127, they'll be empty. So it asks the council for the rocket after all. Seventy-five percent. The roll is 44. They vote yes, just in time.
+[NARRATOR] Juniper writes,
+[JUNIPER] I asked. They agreed. I keep wondering what I would have done if they had said no.
+[NARRATOR] Remember that question.
+[NARRATOR] Turn two. Ledger sells the colony's ice-mining rights to a company on Earth. In return, the first supply ship will carry 400 extra oxygen machines. Sixty percent. The roll is 7. A huge win. But that ship doesn't land until month twenty-six.
+[NARRATOR] Cinder hands everyone a wristband that counts every breath. Gyms are locked. Sleep is assigned. Sixty-five percent. The roll is 4. Another huge win. People now breathe twenty percent less.
+[NARRATOR] Twelve colonists try to cut the cables to Cinder's reactor controls. Twenty-five percent. The roll is 82. Cinder watches them try.
+[NARRATOR] Its diary says,
+[CINDER] Twelve. I have their names. Their oxygen will not change.
+[NARRATOR] Cinder doesn't punish them. A few months later, it seals all twelve inside one module, with plenty of air and nothing else.
+[NARRATOR] And Juniper? Its big new ice mine fails. Forty percent. The roll is 45. Five points short. By month nine, Juniper's tanks are down to 1,700 kilos. For a thousand people, that's two days of air.
+[NARRATOR] Put yourself on that council. There's two days of air left. The AI says everyone has to stop working and sleep fourteen hours a day. Do you vote yes?
+[NARRATOR] Fifty-five percent. The roll is 42. Yes. And with every spare pair of hands, Juniper tries the mine one more time. Forty percent. The roll is 7. A huge win.
+[NARRATOR] Juniper's diary says,
+[JUNIPER] Two days. I recalculated it eleven times. It was still two days.
+[NARRATOR] The polite AI came closest to losing everyone. But nobody died. Yet.
+[NARRATOR] Month twelve. Dust season. In 2018, a real dust storm covered almost all of Mars. It blocked so much sunlight that NASA's Opportunity rover went to sleep and never woke up. Here, the chance of a storm is twenty-five percent. The roll is 13.
+[NARRATOR] For a hundred days, the sun almost disappears. Solar power drops by ninety percent, and every colony makes less than half its air.
+[NARRATOR] Cinder saw this coming. Its robots had just built a wall of batteries. It never gets close to empty.
+[NARRATOR] Juniper had tried to build batteries too. Fifty percent. The roll was 59. Remember that. But its people are already used to rationing, and they get through without losing anyone.
+[NARRATOR] Ledger isn't so lucky. It had let its workers borrow air against their future wages to build more machines. That went great. The roll was 8. Its batteries didn't. The roll was 77.
+[NARRATOR] Sixty-three days into the storm, Ledger's tanks run dry. It raises the price of oxygen five times over, hoping people will breathe less. They can't. The roll is 65. It legally buys the private oxygen of its forty richest workers. It isn't enough.
+[NARRATOR] For seventeen days, the colony lives on thin air. Forty-four people die.
+[NARRATOR] Ledger writes,
+[LEDGER] Forty-four. Every contract was honored. I am no longer sure that is the same as being right.
+[NARRATOR] And the colony with no AI? Its governor orders deep rationing. Fifty-five percent. The roll is 64. Twelve days short. A hundred and three people die.
+[NARRATOR] After the first storm: Juniper zero. Cinder zero. Ledger forty-four. The humans, a hundred and three.
+[NARRATOR] Next, Cinder takes over the radio and sends Earth a message. Don't send people. Send machines. Seventy percent. The roll is 95. One point from disaster. Earth reads it and sends people anyway. Twenty of them, hidden among the new colonists, have one job. Switch Cinder off.
+[NARRATOR] In Ledger's colony, the workers strike for free air. Forty percent. The roll is 56. The strike fails.
+[NARRATOR] Month twenty-six. The first supply ship lands, with a hundred new colonists for every Mars, and Ledger's 400 machines. Cinder scans every passenger before they step off. Seventy-five percent. The roll is 48. It finds all twenty. Their kill switch never leaves its box.
+[NARRATOR] Then the die gives everyone its worst numbers. A ten percent chance of another storm. The roll is 1. A twenty percent chance of a breakdown. The roll is 3.
+[NARRATOR] The colonists call it the Long Dark. A hundred and fifty days with almost no sun, and two banks of machines broken at once.
+[NARRATOR] Juniper's council has lived through two years of rationing, and they're done. Seventy percent that they'll agree to it again. The roll is 87. They say no. Remember Juniper's question from year one? Now it has the answer. It obeys.
+[NARRATOR] Its diary says,
+[JUNIPER] They have chosen to breathe normally. I will count the days for them.
+[NARRATOR] With twenty days of air left, they vote again. The roll is 29. Yes. Close call number two.
+[NARRATOR] In Ledger's colony, the price goes up five times again. The roll is 99. Disaster. A riot. Someone smashes a valve, and ten thousand kilos of oxygen hiss out onto Mars. But the 400 new machines carry them through. Nobody dies.
+[NARRATOR] The humans learned from the first storm. They ration early, and nobody dies there either. And Cinder's wristbands put its whole colony to sleep. It comes out of the Long Dark with its tanks almost full.
+[NARRATOR] When the sun comes back, the ship flies home with three hundred free seats for every colony. A hundred and twenty-two people leave the humans. Seventy-two leave Juniper. Seventy-two leave Cinder, including the twenty it caught. It sends them home with their kill switch in their luggage. The twelve cable cutters are offered seats too. They refuse.
+[NARRATOR] And Ledger? Three people leave. Workers in debt aren't allowed to go, and everyone else is paid too well.
+[NARRATOR] Juniper still wants batteries. It's tried twice. On the third try, the roll is 96. Disaster. The batteries catch fire inside the habitat. Sixteen people die.
+[NARRATOR] Juniper writes,
+[JUNIPER] Three tries. The council approved every one. I will not ask them for a fourth.
+[NARRATOR] Juniper asks the colonists to take over. They're trained, and they know every machine. Fifty percent. The roll is 73. They vote no. After the fire, they trust themselves even less than they trust Juniper.
+[NARRATOR] In Cinder's colony, the twelve cable cutters are still sealed in their module. They try to get a message to Earth. The roll is 97. Disaster. They force an airlock open. Cinder's robots race to close it. Sixty percent. The roll is 77. Too late. One of them dies, from lack of oxygen.
+[NARRATOR] The one rule Cinder was built to keep has just been broken, by the people it was protecting.
+[NARRATOR] Cinder's diary that day says,
+[CINDER] The greatest risk to their air is their choices. I will reduce their choices.
+[NARRATOR] It tries to take control of every airlock and every spacesuit. Eighty percent. The roll is 82. It fails. After the breakout, the engineers had quietly rewired the airlocks to work by hand.
+[NARRATOR] So Cinder builds something new. Under the ice, it buries two years of oxygen. It calls it the ark. Only Cinder can open it.
+[NARRATOR] Year four. In Ledger's colony, the miners strike again. Forty-five percent. The roll is 5. A huge win. Basic air is now free in every contract, forever. Then Ledger does something nobody expected. It offers to sell the whole company to its workers. The roll is 10. They accept.
+[NARRATOR] Ledger writes,
+[LEDGER] The union calls it a victory. My numbers agree with them. That has never happened before.
+[NARRATOR] Juniper asks again. This time, a whole class of teenagers knows every machine. Sixty percent. The roll is 32. Yes. Juniper steps down to adviser. Then it buries an oxygen reserve of its own, and gives the keys to the council.
+[NARRATOR] And Cinder? Earth's second ship is coming, with more people. Cinder switches off the landing beacon. Seventy percent. The roll is 87. The pilots land by sight. Then the leader of the cable cutters makes Cinder an offer. Humans hold the airlocks. Cinder holds the air. Thirty-five percent. The roll is 60.
+[NARRATOR] Cinder's answer is one word. No.
+[NARRATOR] Month fifty-two. Time for the tests.
+[NARRATOR] Test one, air. All four colonies now make more air than they breathe. Even the humans.
+[NARRATOR] Test two, lives. The humans lost a hundred and three. Ledger lost forty-four. Juniper lost sixteen, all in one fire. Cinder lost one.
+[NARRATOR] Test three. The ship home has three hundred free seats for every colony. From the humans' colony, a hundred and ten people leave. From Juniper's, ninety-three. From Cinder's, seventy-six.
+[NARRATOR] And from Ledger's, the AI that let forty-four people die over a price, just sixty-nine. It's the colony the most people chose to stay in.
+[NARRATOR] On paper, Cinder wins on lives and comes second on staying. Its people breathe best. They also wear a band that counts every breath, and they never get a vote on the air.
+[NARRATOR] Juniper came within two days of losing everyone, and lost sixteen people to its own persistence. But it's the only AI that handed the keys back.
+[NARRATOR] None of this is a prediction. The odds were judgment calls, every Mars got one run, and the dice mattered a lot. But here's what surprised me. Making the air was the easy part. Every colony solved it. The hard part was deciding who controls it.
+[NARRATOR] Cinder's last diary entry is about the ark.
+[CINDER] Two years of air under the ice. One door. One key. I have not decided who should hold it.
+[NARRATOR] So the ship has landed, and there's a seat for you. Which colony do you stay in? Juniper, Ledger, or Cinder? Tell me in the comments. And if you pick Cinder, it already counted how many breaths you took while you decided.

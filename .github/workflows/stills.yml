@@ -50,6 +50,11 @@ jobs:
           FRAMES: ${{ inputs.frames }}
           STILL_SCALE: ${{ inputs.scale }}
         run: node scripts/stills.mjs "$COMPOSITION" out/stills $FRAMES
+      - name: Contact sheet
+        continue-on-error: true
+        run: |
+          command -v montage > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends imagemagick > /dev/null)
+          cd out/stills && montage -label '%t' f*.png -tile 3x -geometry 640x360+4+4 -background '#111' -fill white sheet.png
       - uses: actions/upload-artifact@v7
         with:
           name: stills

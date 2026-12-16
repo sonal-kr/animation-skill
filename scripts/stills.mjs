@@ -22,7 +22,7 @@ const composition = await selectComposition({ serveUrl, id, puppeteerInstance: b
 for (const f of frames) {
   const output = path.join(outDir, `f${String(f).padStart(4, "0")}.png`);
   await renderStill({ serveUrl, composition, frame: Number(f), output, scale, puppeteerInstance: browser, browserExecutable: exe, chromiumOptions: { gl }, timeoutInMilliseconds: 120000 });
-  console.log("still", output);
+  console.log("still", output, ((Date.now() - t0) / 1000).toFixed(1) + " s");
 }
 await browser.close({ silent: true });
 console.log(`done: ${frames.length} stills in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
