@@ -106,7 +106,8 @@ export function pictures() {
   const lives = drawn((x) => { x.fillStyle = C.magenta; x.beginPath(); x.moveTo(500, 330); x.bezierCurveTo(300, 190, 340, 50, 430, 50); x.bezierCurveTo(475, 50, 495, 85, 500, 105); x.bezierCurveTo(505, 85, 525, 50, 570, 50); x.bezierCurveTo(660, 50, 700, 190, 500, 330); x.fill(); for (let i = 0; i < 10; i++) { const s = 1.0; person(x, 50 + i * 100, 400, s * 0.98, [C.cyan, C.orange, C.lime, C.azure, C.white][i % 5]); } }, 3);
   const ship = drawn((x) => { rocket(x, 500, 250, 1.2, C.white); x.fillStyle = C.orange; for (const [a, b, r] of [[200, 130, 16], [300, 330, 11], [760, 110, 13], [830, 300, 18], [690, 400, 10], [130, 290, 10]] as const) { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); } }, 4);
   const choice = drawn((x) => { x.fillStyle = C.cyan; x.beginPath(); x.arc(195, 350, 165, Math.PI, 0); x.fill(); x.globalCompositeOperation = "destination-out"; x.beginPath(); x.arc(195, 350, 128, Math.PI, 0); x.fill(); x.globalCompositeOperation = "source-over"; x.fillStyle = C.orange; x.fillRect(130, 268, 34, 80); x.fillRect(178, 238, 38, 110); x.fillRect(230, 282, 32, 66); x.fillStyle = C.cyan; x.fillRect(10, 350, 370, 30); rocket(x, 820, 240, 1.0, C.white); x.fillStyle = C.yellow; x.font = font(330); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("?", 520, 262); }, 5);
-  return { badges, air, lives, ship, choice };
+  const turn1 = drawn((x) => { x.font = font(210); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = C.yellow; x.fillText("TURN", 360, 255); x.fillStyle = C.cyan; x.font = font(330); x.fillText("1", 800, 262); x.strokeStyle = C.magenta; x.lineWidth = 22; x.beginPath(); x.arc(800, 250, 178, 0, 7); x.stroke(); }, 6);
+  return { badges, air, lives, ship, choice, turn1 };
 }
 
 /** event medallions for the arena: a dust storm, a broken machine */

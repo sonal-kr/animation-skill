@@ -57,3 +57,16 @@ export const W4 = {
   toWin: 9714, pass: 9826, three: 9851, tests: 9864, one: 9941, makes: 10090, more: 10114, airW: 10130, breathes2: 10172,
   two: 10235, many: 10292, alive: 10406, aliveEnd: 10430, three3: 10475, ship: 10552, home: 10562, arrives: 10578, how: 10635, choose: 10676, stay: 10715, stayEnd: 10726,
 } as const;
+
+/** Part 5 = 10758–13758 (179.30–229.30 s): Turn one: the rocket, Ledger's lease + breath price, Cinder's raid + diary. */
+export const P5 = { start: 10758, total: 3000 } as const;
+export const W5 = {
+  turn: 10790, one: 10800, all3: 10864, ais: 10897, spot: 10926, same: 10964, thing: 10986, parked: 11059, next: 11071, every: 11100, colony: 11116, rocket: 11168, fly: 11222, home: 11256, home2: 11281,
+  tanks: 11323, hold: 11347, n20k: 11365, kilos: 11443, liquid: 11478, oxygen: 11496, oxyEnd: 11528,
+  ledger: 11578, asks: 11594, agency: 11647, owns: 11687, lease: 11738, odds1: 11797, fifty: 11842, roll1: 11927, n49: 11971, n49End: 11999, approved: 12038, contract: 12110,
+  puts: 12205, price: 12227, every2: 12260, breath: 12286, above: 12306, basic: 12341, allowance: 12360, roll2: 12433, n15: 12474, n15End: 12497, overnight: 12534, people: 12583, breathe: 12594, twelve: 12628, less: 12673,
+  cinder: 12744, doesnt: 12757, ask: 12781, drains: 12857, rocket2: 12889, eighty: 12943, roll3: 13022, n26: 13054, n26End: 13080,
+  colonists: 13140, findOut: 13165, breakfast: 13219, noWay: 13278, way: 13297, home3: 13314, home3End: 13338, diary: 13406, night: 13436, says: 13463,
+  /** They were angry about the rocket. They were breathing while they were angry. */
+  w: [13510, 13513, 13523, 13548, 13565, 13577, 13624, 13628, 13638, 13666, 13688, 13698, 13706], angryEnd: 13738,
+} as const;
