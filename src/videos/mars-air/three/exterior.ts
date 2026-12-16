@@ -84,7 +84,7 @@ export function makeGround(tunnel = true) {
   for (let i = 0; i < 420; i++) {
     const near = i < 130, x = near ? (rnd(i) - 0.5) * 44 : (rnd(i) - 0.5) * 300, z = near ? 12 - rnd(i + 500) * 22 : -30 - rnd(i + 500) * 180;
     const s = near ? 0.06 + rnd(i + 900) ** 3 * 0.75 : 0.3 + rnd(i + 900) ** 3 * 3.6;
-    const clear = near ? Math.hypot(x, z) < 2.4 || (Math.abs(x) < 4 && z > 0) : (!tunnel && (Math.hypot(Math.abs(x) - 58, z + 148) < 30 || Math.hypot(x - 116, z + 148) < 30 || Math.hypot(x + 66, z + 98) < 15 || Math.hypot(x - 58, z + 104) < 17 || Math.hypot(x, z + 84) < 27 || Math.hypot(x + 49, z + 102) < 9 || Math.hypot(x + 27, z + 114) < 9 || (Math.abs(z + 120) < 8 && Math.abs(x) < 110))) || Math.hypot((x % 78) * 1, z + 150) < 46 || (Math.abs(x) < 60 && z > -130 && z < -86);
+    const clear = near ? Math.hypot(x, z) < 2.4 || (Math.abs(x) < 4 && z > 0) : (!tunnel && (Math.hypot(Math.abs(x) - 58, z + 148) < 30 || Math.hypot(x - 116, z + 148) < 30 || Math.hypot(x + 66, z + 98) < 15 || Math.hypot(x - 58, z + 104) < 17 || Math.hypot(x, z + 84) < 27 || Math.hypot(x + 27, z + 92) < 26 || Math.hypot(x - 36, z + 88) < 20 || Math.hypot(x + 49, z + 102) < 9 || Math.hypot(x + 27, z + 114) < 9 || (Math.abs(z + 120) < 8 && Math.abs(x) < 110))) || Math.hypot((x % 78) * 1, z + 150) < 46 || (Math.abs(x) < 60 && z > -130 && z < -86);
     e.set(rnd(i) * 6, rnd(i + 1) * 6, rnd(i + 2) * 6); q.setFromEuler(e);
     mt.compose(new THREE.Vector3(x, heightAt(x, z) + s * 0.2, z), q, clear ? new THREE.Vector3(1e-4, 1e-4, 1e-4) : new THREE.Vector3(s * 1.2, s * 0.75, s)); rk.setMatrixAt(i, mt);
     rk.setColorAt(i, mixc(PAL.orange, PAL.purple, 0.25 + rnd(i + 77) * 0.5).multiplyScalar(0.62));

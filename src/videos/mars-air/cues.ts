@@ -90,3 +90,13 @@ export const W7 = {
   cinder: 18275, hands: 18288, wristband: 18353, counts: 18398, every: 18415, breath: 18449, breathEnd: 18468, gyms: 18511, locked: 18540, lockedEnd: 18560, sleep: 18598, assigned: 18626, assignedEnd: 18653,
   o65: 18734, roll2: 18796, n4: 18844, huge2: 18910, win2: 18941, people: 18999, breathe: 19027, n20: 19057, less: 19098, lessEnd: 19128,
 } as const;
+
+/** Part 8 = 19152–21772 (319.20–362.87 s): the twelve, names, the sealed module, Juniper's mine, two days of air, your seat. */
+export const P8 = { start: 19152, total: 2620 } as const;
+export const W8 = {
+  twelve: 19177, tryCut: 19217, cut: 19243, cables: 19267, reactor: 19331, controls: 19351, controlsEnd: 19387, o25: 19423, roll1: 19514, n82: 19554, n82End: 19584,
+  cinder: 19633, watches: 19651, try2: 19697, diary: 19756, w: [19858, 19906, 19912, 19924, 19936, 19994, 20000, 20029, 20048, 20077], changeEnd: 20093,
+  doesnt: 20137, punish: 20184, punishEnd: 20218, few: 20254, months: 20269, later: 20280, seals: 20336, all12: 20381, module: 20454, moduleEnd: 20479, plenty: 20507, air: 20545, nothing: 20585, else3: 20603, elseEnd: 20624,
+  juniper: 20669, mine: 20778, fails: 20813, failsEnd: 20844, o40: 20902, roll2: 20963, n45: 21009, n45End: 21041, five: 21083, short: 21114, shortEnd: 21143,
+  month9: 21180, nine: 21191, tanks: 21265, kg: 21323, kgEnd: 21402, thousand: 21490, people: 21505, two: 21575, days: 21590, air2: 21623, put: 21677, yourself: 21685, council: 21737, councilEnd: 21758,
+} as const;
