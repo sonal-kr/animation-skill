@@ -18,3 +18,19 @@ export const W1 = {
   /** diary line */
   w: [2378, 2382, 2392, 2410, 2424, 2448, 2472, 2483], wrongEnd: 2507,
 } as const;
+
+/** Part 2 = 2529–5197 (42.15–86.62 s), cut in the pause after "…choose one too." and before "Here's how it works". Same shot goes on. */
+export const P2 = { start: 2529, total: 2668 } as const;
+export const W2 = {
+  ledger: 2551, company: 2647, colonists: 2711, staff: 2754, oxygen: 2804, price: 2856, cant: 2921, switched: 2948, off: 2964, unless: 2983, breaks: 3013, contract: 3038,
+  never: 3107, breaks2: 3128, a2: 3149, contract2: 3161, contract2End: 3182, its: 3227, first: 3233, diary: 3254, sentences: 3319,
+  /** Air is a resource. Resources have prices. */
+  w: [3365, 3421, 3437, 3446, 3533, 3542, 3571], pricesEnd: 3594,
+  and: 3623, cinder: 3625, exactly: 3666, one: 3698, rule: 3727, ruleEnd: 3751,
+  /** No human may die from lack of oxygen */
+  r: [3790, 3798, 3823, 3839, 3859, 3875, 3888, 3900], oxygenEnd: 3928,
+  everything: 3971, privacy: 4037, votes: 4093, comfort: 4129, freedom: 4172, is: 4223, negotiable: 4229, negotiableEnd: 4265,
+  oneOf: 4309, colonies: 4337, come: 4379, two: 4406, days: 4430, running: 4466, air: 4500, airEnd: 4514, it: 4554, isnt: 4560, think: 4605, thinkEnd: 4618,
+  and2: 4657, end: 4691, ship: 4744, lands: 4754, free: 4807, seat: 4816, home: 4831, anyone: 4874, wants: 4908, wantsEnd: 4938,
+  so: 4973, keep: 4978, colony: 5029, mind: 5044, because: 5081, choose: 5134, one2: 5146, too: 5160, tooEnd: 5178,
+} as const;

@@ -87,7 +87,7 @@ const STANCE = (i: number, f: number, br: number): CPose => {
   ] as CPose[])[i % 5];
 };
 
-export function createPart1(env: THREE.Texture): World {
+export function createPart1(env: THREE.Texture) {
   const scene = new THREE.Scene(); scene.environment = env;
   const fog = new THREE.FogExp2("#000000", 0.0034); scene.fog = fog;
   const camera = new THREE.PerspectiveCamera(36, 16 / 9, 0.12, 1600);
@@ -253,5 +253,6 @@ export function createPart1(env: THREE.Texture): World {
   };
   // keep the tree-shaken helpers honest
   void group; void mesh; void setGlow; void DOME_R; void TANK_R;
-  return { scene, camera, lens, update };
+  const world: World = { scene, camera, lens, update };
+  return { ...world, out, sky, colonies, bank, tank, sun, key, hemi, sunGlow, dust2, rings, RN, drain, hall, council, bots, heroKey, heroRim, fog, crowdC, lone, ridgeDust: dust, numbers: [n600, n840, l600, l840, days, inL, outL, name, ...digits], plaza, loneL };
 }

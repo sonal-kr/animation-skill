@@ -118,6 +118,8 @@ export class Colony {
   private trees: THREE.Object3D[] = [];
   private inner = new THREE.PointLight(PAL.orange, 260, 60, 1.6);
   private bulbs = glow(PAL.yellow, 2.2);
+  /** side domes + tunnels (hidden when colonies stand close together) */
+  sats = new THREE.Group();
   constructor(readonly seed: number, detailed = false) {
     const { root } = this, R = DOME_R;
     const deck = matte("#3A1290", { roughness: 0.9, envMapIntensity: 0.3 }), plum = metal("#3C1C86", { roughness: 0.4 });
@@ -155,18 +157,19 @@ export class Colony {
     root.add(lamps);
     this.inner.position.set(0, 9, 11); if (detailed) root.add(this.inner);
     // satellite domes + tunnels
+    root.add(this.sats);
     for (const s of [-1, 1]) {
       const x = s * 27, z = 13;
-      root.add(mesh(new THREE.SphereGeometry(5.4, 36, 18, 0, 6.3, 0, 1.57), this.glass, [x, 0.4, z]), mesh(new THREE.CylinderGeometry(5.9, 6.3, 0.9, 40), plum, [x, 0.2, z]), mesh(new THREE.TorusGeometry(5.8, 0.07, 8, 60), this.base, [x, 0.68, z], [Math.PI / 2, 0, 0]));
-      for (let i = 0; i < 5; i++) { const t = this.trees[i].clone(); t.position.set(x + Math.cos(i * 1.26) * 2.9, 0.6, z + Math.sin(i * 1.26) * 2.9); t.scale.setScalar(0.95); root.add(t); }
-      root.add(mesh(new THREE.CapsuleGeometry(1.1, 7, 8, 20), plum, [s * 23, 1.1, 8.6], [0, s * 0.8, Math.PI / 2]));
+      this.sats.add(mesh(new THREE.SphereGeometry(5.4, 36, 18, 0, 6.3, 0, 1.57), this.glass, [x, 0.4, z]), mesh(new THREE.CylinderGeometry(5.9, 6.3, 0.9, 40), plum, [x, 0.2, z]), mesh(new THREE.TorusGeometry(5.8, 0.07, 8, 60), this.base, [x, 0.68, z], [Math.PI / 2, 0, 0]));
+      for (let i = 0; i < 5; i++) { const t = this.trees[i].clone(); t.position.set(x + Math.cos(i * 1.26) * 2.9, 0.6, z + Math.sin(i * 1.26) * 2.9); t.scale.setScalar(0.95); this.sats.add(t); }
+      this.sats.add(mesh(new THREE.CapsuleGeometry(1.1, 7, 8, 20), plum, [s * 23, 1.1, 8.6], [0, s * 0.8, Math.PI / 2]));
     }
     shadows(root, detailed, true);
   }
   /** k = colony life: 1 lit, 0 dark. Windows go out one block at a time. */
-  life(k: number, frame: number) {
+  life(k: number, frame: number, tint?: string) {
     this.lit.forEach(({ m, i }) => { const at = rnd(i * 3.7 + 1), on = Math.min(1, Math.max(0, (k - at * 0.8) / 0.2)); const flick = on > 0.05 && on < 0.95 ? 0.5 + 0.5 * Math.sign(Math.sin(frame * 1.7 + i)) : 1; m.emissiveIntensity = 1.5 * on * flick + 0.02; });
-    setGlow(this.frame, PAL.azure, 0.12 + 0.75 * k); setGlow(this.base, PAL.orange, 0.1 + 1.9 * k); setGlow(this.bulbs, PAL.yellow, 0.05 + 2.2 * k);
+    setGlow(this.frame, tint ?? PAL.azure, 0.12 + 0.75 * k); if (tint) this.glass.uniforms.c.value.set(tint); setGlow(this.base, tint ?? PAL.orange, 0.1 + 1.9 * k); setGlow(this.bulbs, PAL.yellow, 0.05 + 2.2 * k);
     this.inner.intensity = 260 * k; this.glass.uniforms.k.value = 0.35 + 0.5 * k;
   }
 }
