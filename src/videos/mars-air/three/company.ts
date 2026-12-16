@@ -99,7 +99,7 @@ export class Company {
     this.badges.forEach((b, i) => { const k = p.badge[i]; b.visible = k > 0.01; b.scale.setScalar(Math.max(0.001, k)); b.position.y = 1.86 + Math.sin(f / 26 + i) * 0.02; });
     const tt = p.tag; this.tag.visible = tt >= 0; const sw = tt < 0 ? 0 : 1.9 * Math.exp(-tt / 34) * Math.cos(tt / 8.6); this.tagPivot.rotation.set(0.06 * Math.sin(f / 30), 0, sw + 0.03 * Math.sin(f / 37));
     this.scroll.uniforms.k.value = p.scroll; this.scroll.uniforms.e.value = 0.82 * (0.25 + 0.75 * r); this.roll.visible = p.scroll > 0.01; this.roll.position.y = ROOM.h - 0.4 - p.scroll * 8.05; this.roll.rotation.x = p.scroll * 40;
-    this.stamps.forEach((l, i) => { const k = p.stamps[i]; l.visible = k > 0.01 && p.scroll > 0.75; l.scale.setScalar(k < 1 ? 2.2 - 1.2 * k : k); });
+    this.stamps.forEach((l, i) => { const k = p.stamps[i]; l.visible = k > 0.01 && ROOM.h - 0.4 - p.scroll * 8.05 < l.position.y - 0.12; l.scale.setScalar(k < 1 ? 2.2 - 1.2 * k : k); });
     this.glassCase.position.y = 1.06 + (1 - p.glass) * 2.6; this.glassCase.visible = p.glass > 0.01; this.lock.visible = p.lock > 0.01; this.lock.position.set(0, 1.12 + (1 - Math.min(1, p.lock)) * 1.2, 0.42); this.lock.scale.setScalar(Math.max(0.01, Math.min(1.15, p.lock))); this.shackle.position.y = 0.05 * (1 - Math.min(1, p.lock));
     for (let i = 0; i < 24; i++) { const t = (f / (70 + rnd(i) * 60) + rnd(i + 2)) % 1, a = rnd(i + 5) * 6.28, q = Math.sqrt(rnd(i + 8)) * 0.7; m4.makeTranslation(Math.cos(a) * q, 0.5 + t * 1.9, Math.sin(a) * q); this.bub.setMatrixAt(i, m4); } this.bub.instanceMatrix.needsUpdate = true;
     setGlow(this.rim, PAL.orange, 0.4 + 1.8 * p.room); this.diary.update(p.diary, p.written);

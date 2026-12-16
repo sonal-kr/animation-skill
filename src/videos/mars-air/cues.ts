@@ -34,3 +34,14 @@ export const W2 = {
   and2: 4657, end: 4691, ship: 4744, lands: 4754, free: 4807, seat: 4816, home: 4831, anyone: 4874, wants: 4908, wantsEnd: 4938,
   so: 4973, keep: 4978, colony: 5029, mind: 5044, because: 5081, choose: 5134, one2: 5146, too: 5160, tooEnd: 5178,
 } as const;
+
+/** Part 3 = 5197–7728 (86.62–128.80 s), cut in the pause after "…gets to roll again." and before "Storms and broken machines". */
+export const P3 = { start: 5197, total: 2531 } as const;
+export const W3 = {
+  heres: 5216, works: 5243, every: 5300, its: 5356, copy: 5384, mars: 5420, people: 5490, machines: 5551, n125: 5635, days: 5690, daysEnd: 5737,
+  game: 5782, eight: 5828, turns: 5844, six: 5886, months: 5905, each: 5966, ai: 6041, moves: 6096, writes: 6134, private: 6173, diary: 6191, diaryEnd: 6212,
+  separate: 6252, referee: 6332, sets: 6389, odds: 6419, every2: 6444, before: 6486, anything: 6515, happens: 6539, then: 6602, real: 6638, hundred: 6659, die: 6703, rolled: 6743,
+  roll1: 6808, odds1: 6822, lower1: 6851, works1: 6895, roll2: 6947, fifth: 6977, odds2: 7006, lower2: 7028, huge: 7086, win: 7099,
+  roll3: 7159, n96: 7164, higher: 7224, disaster: 7285, disasterEnd: 7312, whatever: 7337, odds3: 7366, were: 7375, everyRoll: 7425, saved: 7470, locked: 7511,
+  nobody: 7554, including: 7598, me: 7616, gets: 7651, roll4: 7674, again: 7685, againEnd: 7704,
+} as const;
