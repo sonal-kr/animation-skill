@@ -30,7 +30,7 @@ const DB = new THREE.Vector3(0, 0.55, -0.835).normalize(), EXIT = new THREE.Vect
 const F0 = 4287, F1 = 4352, FS = 4326; // vent: in, out, and the hidden hand-over between its two ends
 const ride = (f: number) => Flue.LEN * Math.pow(Math.max(0, (f - F0) / (F1 - F0)), 1.45);
 const SHIP: V3 = [0, 0, -64];
-const HERO_Z = -88;
+const HERO_Z = -80, HERO_X = [-9.4, 0, 9.4];
 
 function keysFor(): { a: Key[]; b: Key[] } {
   const k = (f: number, p: V3, l: V3, fov: number): Key => ({ f, v: [...p, ...l, fov] });
@@ -82,8 +82,8 @@ function keysFor(): { a: Key[]; b: Key[] } {
     k(4764, [5.2, 7.0, -33.6], [0, 9.2, -64], 48),
     k(4810, [2.5, 6.5, -41], [0, 5.7, -62], 44),
     k(4866, [0.1, 5.5, -53.8], [0, 5.0, -64.9], 45),
-    k(4940, [0, 5.55, -60.3], [0, 4.85, -69], 47),
-    k(5197, [0, 5.45, -60.7], [0, 4.85, -70], 46),
+    k(4940, [0, 5.75, -60.3], [0, 4.95, -69], 47),
+    k(5197, [0, 5.85, -60.8], [0, 5.0, -70], 46),
   );
   return { a, b };
 }
@@ -103,14 +103,14 @@ export function createPart2(env: THREE.Texture): World {
   const nL = big("LEDGER", 0.98, AI.ledger.main, "#5E1A9E"), nC = big("CINDER", 0.95, AI.cinder.main, "#4A0E9E"), two = big("2 DAYS", 6.2, PAL.magenta, "#3A0E9E"); two.castShadow = true;
   const marks = [-58, 0, 58].map((x) => { const q = label("?", 15, PAL.orange, 1.5), a = label("AIR LEFT", 2.9, PAL.white, 1.1, 900, 12); p1.out.add(q, a); return { x, q, a }; });
   const sweep = beam(PAL.white, 2.5, 25, 130, 0); p1.out.add(sweep);
-  const tags = (["juniper", "cinder", "ledger"] as const).map((id) => { const l = label(AI[id].name, 1.5, AI[id].main, 1.35, 900, 10); p1.out.add(l); return l; });
+  const tags = (["juniper", "cinder", "ledger"] as const).map((id) => { const l = label(AI[id].name, 1.15, PAL.white, 1.25, 900, 10); p1.out.add(l); return l; });
   const heroL = (["juniper", "cinder", "ledger"] as const).map((id) => { const b = beam(AI[id].main, 1.2, 4.2, 24, 0); p1.out.add(b); return b; });
+  const pads = (['juniper', 'cinder', 'ledger'] as const).map((id) => { const g = new THREE.Group(); g.add(mesh(new THREE.CylinderGeometry(2.5, 2.5, 0.4, 56), metal('#2A1270', { roughness: 0.3 })), mesh(new THREE.TorusGeometry(2.4, 0.08, 10, 64), glow(AI[id].main, 2.2), [0, 0.22, 0], [Math.PI / 2, 0, 0])); p1.out.add(g); return g; });
   const earth = new THREE.Group(); earth.add(mesh(new THREE.SphereGeometry(7, 36, 24), new THREE.MeshBasicMaterial({ color: col(PAL.azure, 1.7), toneMapped: false, fog: false })), halo(PAL.azure, 70, 0.9), halo("#FFFFFF", 22, 0.7)); earth.position.set(-96, 190, -640); p1.out.add(earth);
-  const earthL = label("EARTH", 11, PAL.cyan, 1.3, 900, 14); earthL.position.set(-96, 170, -640); p1.out.add(earthL);
   // sparks when the coin burns in Cinder's fist
   const sparks = Array.from({ length: 34 }, (_, i) => { const s = halo(i % 2 ? PAL.orange : PAL.yellow, 0.2, 0); scene.add(s); return s; });
   const { a: KA, b: KB } = keysFor(), look = new THREE.Vector3(), palm = new THREE.Vector3(), hand = new THREE.Vector3(), tmp = new THREE.Vector3(), v = new THREE.Vector3();
-  const gy = [-11, 0, 11].map((x) => heightAt(x, HERO_Z));
+  const gy = HERO_X.map((x) => heightAt(x, HERO_Z));
   [...p1.colonies].forEach((c, i) => { c.sats.userData.keep = i === 1; });
 
   const setCam = (f: number) => {
@@ -199,16 +199,15 @@ export function createPart2(env: THREE.Texture): World {
       const sx = track([{ f: 4536, v: [-58] }, { f: 4556, v: [-50] }, { f: 4580, v: [4] }, { f: 4604, v: [54] }, { f: 4622, v: [60] }], f)[0], sk2 = inOut(f, 4534, 4606, 14); sweep.position.set(sx, 65, -150); sweep.material.uniforms.k.value = 0.5 * sk2; sweep.visible = sk2 > 0.01;
       // the ship home
       const fall = clamp01((4764 - f) / 118), y = 95 * Math.pow(fall, 1.75), td = f - 4764;
-      ship.root.visible = f > 4640; ship.update(f, { y, burn: f < 4764 ? 1 : Math.max(0, 1 - td / 10), dust: f > 4738 ? f - 4738 : -1, open: ss(f, 4778, 4812), lit: ss(f, 4770, 4812), turn: lerp(0, Math.PI, ss(f, 4868, 4932)), free: clamp01(sp(f, W.free - 6, "SNAPPY_POP")) * (1 - ss(f, 4866, 4892)), squash: td > 0 ? Math.exp(-td / 12) * Math.sin(td * 0.4) * 2 : 0 });
-      earth.visible = earthL.visible = true; earthL.lookAt(camera.position); earthL.scale.setScalar(Math.max(0.001, clamp01(sp(f, W.home - 4, "SNAPPY_POP"))));
+      ship.root.visible = f > 4640; ship.update(f, { y, burn: f < 4764 ? 1 : Math.max(0, 1 - td / 10), dust: f > 4738 ? f - 4738 : -1, open: ss(f, 4778, 4812), lit: ss(f, 4770, 4812), turn: lerp(0, Math.PI, ss(f, 4868, 4932)), sign: [W.free - 5, W.seat - 4, W.home - 4].map((x) => clamp01(sp(f, x, "SNAPPY_POP"))), squash: td > 0 ? Math.exp(-td / 12) * Math.sin(td * 0.4) * 2 : 0 });
+      earth.visible = true;
       // three colonies, three faces
       (["juniper", "cinder", "ledger"] as const).forEach((id, i) => {
-        const b = bots[id], x = [-11, 0, 11][i], on = f > 4700, g = lit[i], up = clamp01(sp(f, g, "SNAPPY_POP")); if (!on) return;
-        robotAt(b, [x, gy[i] + 0.05, HERO_Z], [0.3, 0, -0.3][i], 2.4); b.power(0.25 + 0.75 * up, 1 + 1.2 * pulse(f, g + 4, 14)); tags[i].visible = up > 0.01; tags[i].position.set(x, gy[i] + [6.35, 7.0, 6.35][i], HERO_Z); tags[i].scale.setScalar(Math.max(0.001, up)); tags[i].lookAt(camera.position); heroL[i].position.set(x, 12, HERO_Z); heroL[i].material.uniforms.k.value = 0.32 * up; heroL[i].visible = up > 0.01;
+        const b = bots[id], x = HERO_X[i], g = lit[i], up = clamp01(sp(f, g + 8, "SNAPPY_POP")), rise = sp(f, g - 22, "TACTILE_WEIGHT"); pads[i].visible = f > g - 30; pads[i].position.set(x, gy[i] - 7.6 * (1 - rise) - 0.1, HERO_Z); tags[i].visible = heroL[i].visible = false; if (f < g - 22) return;
+        robotAt(b, [x, gy[i] + 0.1 - 7.6 * (1 - rise), HERO_Z], [0.32, 0, -0.32][i], 2.7); b.power(0.25 + 0.75 * up, 1 + 1.2 * pulse(f, g + 4, 14)); tags[i].visible = up > 0.01; tags[i].position.set(x, gy[i] + [6.75, 7.65, 6.75][i], HERO_Z); tags[i].scale.setScalar(Math.max(0.001, up)); tags[i].lookAt(camera.position); heroL[i].position.set(x, 12, HERO_Z); heroL[i].material.uniforms.k.value = 0.32 * up; heroL[i].visible = up > 0.01;
         const c0 = inOut(f, W.because + i * 22, W.because + i * 22 + 50, 18);
         b.pose(id === "juniper" ? blendPose({ ...idle(f, 0), shL: [0.75, 0.9, 0.1], elL: 1.75, shR: [0.7, -0.9, -0.1], elR: 1.75 }, { spine: [0.28, 0, 0], chest: [0.12, 0, 0], head: [0.14, 0, 0], shR: [0.75, 0.95, -0.12], elR: 1.75, shL: [-0.2, 0, 0.25], elL: 0.3 }, c0) : id === "ledger" ? blendPose({ ...idle(f, 1), shR: [0.7, 0.85, -0.12], elR: 1.65, shL: [0.6, -0.85, 0.12], elL: 1.7 }, { ...idle(f, 1), shR: [1.05, 0, -0.35], elR: 0.45, wrR: [0, -1.4, 0], curlR: 0.08, shL: [-0.1, 0, 0.3], elL: 1.4 }, c0) : blendPose({ ...idle(f, 2, 0.6), shL: [0.05, 0, 0.22], shR: [0.05, 0, -0.22], curlL: 0.8, curlR: 0.8 }, { ...idle(f, 2, 0.6), shR: [0.95, 0, -0.3], elR: 1.95, pointR: true, curlR: 1, curlL: 0.8 }, c0)); b.live(f, { blink: id !== "cinder" });
       });
-      if (f <= 4700) { tags.forEach((t) => (t.visible = false)); heroL.forEach((b) => (b.visible = false)); }
       lens.exposure *= lerp(1, 1.04, cabin);
     }
 

@@ -40,6 +40,7 @@ export class ShatterWord {
 export class Reactor {
   root = new THREE.Group(); words: ShatterWord[]; posts: THREE.Group[] = []; private lamps: THREE.MeshBasicMaterial[] = []; rule: THREE.Mesh[] = []; private ruleM: THREE.MeshStandardMaterial[] = [];
   private rings: THREE.Mesh[] = []; private plasma: THREE.ShaderMaterial; private core = new THREE.PointLight(PAL.orange, 0, 46, 1.35); private front = new THREE.PointLight("#FFD0B0", 0, 22, 1.5); private hemi = new THREE.HemisphereLight("#8A30FF", "#FF5A00", 0); private strips: THREE.MeshBasicMaterial[] = []; private lava: THREE.ShaderMaterial; private embers: THREE.Points; private underline = glow(PAL.orange, 0); private coreHalo = halo(PAL.orange, 13, 0.4);
+  private bar: THREE.Mesh;
   readonly X = [-5.1, -1.75, 1.75, 5.25];
   constructor(at: V3) {
     const { root } = this, R = 17; root.position.set(...at);
@@ -63,7 +64,7 @@ export class Reactor {
     // the one rule, word by word
     const L: [string[], number, number][] = [[["NO", "HUMAN", "MAY", "DIE"], 1.12, 7.1], [["FROM", "LACK", "OF", "OXYGEN"], 0.98, 5.15]];
     for (const [ws, size, y] of L) { const gs = ws.map((w) => textGeo(w, size, 0.3)), gap = size * 0.42, tot = gs.reduce((s, g) => s + g.w, 0) + gap * (gs.length - 1); let x = -tot / 2; gs.forEach((g, i) => { const hotW = ws[i] === "OXYGEN" || ws[i] === "NO", m = matte(hotW ? PAL.orange : PAL.pink, { emissive: col(hotW ? PAL.orange : PAL.pink, 0.75), roughness: 0.7 }); this.ruleM.push(m); const o = new THREE.Mesh(g.geo, [m, paint("#4A0E9E")]); o.position.set(x + g.w / 2, y, -3.3); o.userData.y = y; x += g.w + gap; this.rule.push(o); root.add(o); }); }
-    root.add(mesh(rbox(13.4, 0.09, 0.12, 0.04), this.underline, [0, 4.62, -3.3]));
+    this.bar = mesh(rbox(13.4, 0.09, 0.12, 0.04), this.underline, [0, 4.62, -3.3]); root.add(this.bar);
     // everything else, on pedestals
     this.words = [["PRIVACY", PAL.cyan], ["VOTES", PAL.lime], ["COMFORT", PAL.azure], ["FREEDOM", PAL.white]].map(([t, c], i) => new ShatterWord(t, 0.56, c, "#3A0E9E", i * 100 + 7));
     this.words.forEach((w, i) => { const g = new THREE.Group(), lm = glow([PAL.cyan, PAL.lime, PAL.azure, PAL.white][i], 2); this.lamps.push(lm); g.add(mesh(rbox(3.1, 0.22, 0.95, 0.08), lav, [0, 0.95, 0]), mesh(rbox(2.5, 0.95, 0.6, 0.1), dark, [0, 0.45, 0]), mesh(rbox(2.9, 0.04, 0.03, 0.01), lm, [0, 0.95, 0.485])); w.mesh.position.set(0, 1.09, 0); g.add(w.mesh); this.posts.push(g); root.add(g); });
@@ -74,7 +75,7 @@ export class Reactor {
     const t = f / 60, k = p.room; this.plasma.uniforms.t.value = t; this.plasma.uniforms.k.value = k * (0.5 + 0.08 * Math.sin(f * 0.23) + p.flare * 0.9); this.lava.uniforms.t.value = t; this.lava.uniforms.k.value = k * (0.72 + 0.4 * p.flare);
     this.core.intensity = k * (80 + 150 * p.flare); this.front.intensity = 16 * k; this.hemi.intensity = 0.26 * k; (this.coreHalo.material as THREE.SpriteMaterial).color.copy(col(PAL.orange, 0.16 * k * (1 + p.flare)));
     this.strips.forEach((m, i) => setGlow(m, i % 2 ? PAL.purple : PAL.orange, k * (1.2 + 0.4 * Math.sin(f * 0.05 + i)))); this.rings.forEach((r, i) => { r.rotation.set(Math.PI / 2 + 0.16 * Math.sin(t * 0.8 + i), 0.16 * Math.cos(t * 0.7 + i * 2), 0); });
-    this.rule.forEach((o, i) => { const q = p.rule[i]; o.visible = q > 0.01; o.scale.setScalar(Math.max(0.001, 0.5 + 0.5 * q)); o.position.z = -3.3 + (1 - Math.min(1, q)) * 3; this.ruleM[i].emissiveIntensity = 1 + p.flare * 0.8; }); setGlow(this.underline, PAL.orange, 2.6 * p.line);
+    this.rule.forEach((o, i) => { const q = p.rule[i]; o.visible = q > 0.01; o.scale.setScalar(Math.max(0.001, 0.5 + 0.5 * q)); o.position.z = -3.3 + (1 - Math.min(1, q)) * 3; this.ruleM[i].emissiveIntensity = 1 + p.flare * 0.8; }); setGlow(this.underline, PAL.orange, 2.6); this.bar.visible = p.line > 0.01; this.bar.scale.x = Math.max(0.01, p.line);
     this.posts.forEach((g, i) => { const r = p.rise[i]; g.visible = r > 0.01; g.position.set(this.X[i], (r - 1) * 2.6, 3.2); this.words[i].set(Math.max(0, (f - p.burst[i]) / 60), p.heat[i]); setGlow(this.lamps[i], [PAL.cyan, PAL.lime, PAL.azure, PAL.white][i], f > p.burst[i] ? 0.05 : 1.8); });
     const ep = this.embers.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < ep.count; i++) ep.setY(i, (((rnd(i + 1041) + f * (0.0012 + 0.002 * rnd(i + 7)) * (1 + p.flare * 0)) % 1) - 0.5) * 14); ep.needsUpdate = true; (this.embers.material as THREE.PointsMaterial).color.copy(col(PAL.orange, 1.3 * k));
   }

@@ -11,7 +11,7 @@ export const SHIP_R = 5; export const FLOOR = 3.1; export const CEIL = 7.4;
 const HATCH = 0.3, WIN = 1.12;
 
 export class Ship {
-  root = new THREE.Group(); body = new THREE.Group(); private ramp = new THREE.Group(); private doors: THREE.Mesh[] = []; seat = new THREE.Group(); private free: ReturnType<typeof label>; private seatM = glow(PAL.cyan, 2); private cabin = new THREE.PointLight("#FFE4C0", 0, 13, 1.3); private seatL = new THREE.PointLight(PAL.cyan, 0, 6, 1.5);
+  root = new THREE.Group(); body = new THREE.Group(); private ramp = new THREE.Group(); private doors: THREE.Mesh[] = []; seat = new THREE.Group(); private sign: ReturnType<typeof label>[] = []; private seatM = glow(PAL.cyan, 2); private cabin = new THREE.PointLight("#FFE4C0", 0, 13, 1.3); private seatL = new THREE.PointLight(PAL.cyan, 0, 6, 1.5);
   private flames: THREE.Mesh[] = []; private flameM: THREE.ShaderMaterial; private eng = new THREE.PointLight(PAL.orange, 0, 70, 1.3); private engHalo = halo(PAL.orange, 30, 0); private puffs: THREE.Sprite[] = []; private padM = glow(PAL.orange, 1.5); private trimM = glow(PAL.cyan, 2); private cabinM: THREE.MeshBasicMaterial[] = [];
   constructor(at: [number, number, number]) {
     const { root, body, ramp } = this, R = SHIP_R; root.position.set(...at);
@@ -43,8 +43,10 @@ export class Ship {
     for (const r of [1.6, 3.4]) body.add(mesh(new THREE.TorusGeometry(r, 0.05, 8, 64), cm("#FFE9C8", 1.5), [0, CEIL - 0.06, 0], [Math.PI / 2, 0, 0])); body.add(mesh(new THREE.TorusGeometry(1.15, 0.035, 8, 64), cm(PAL.cyan, 2), [0, FLOOR + 0.05, -0.9], [Math.PI / 2, 0, 0]), mesh(rbox(0.12, 0.02, 4.4, 0.01), cm(PAL.cyan, 1.4), [-1.1, FLOOR + 0.05, 2.3]), mesh(rbox(0.12, 0.02, 4.4, 0.01), cm(PAL.cyan, 1.4), [1.1, FLOOR + 0.05, 2.3]));
     const plain = (x: number, z: number, ry: number) => { const g = this.chair(false); g.position.set(x, FLOOR, z); g.rotation.y = ry; body.add(g); };
     for (const s of [-1, 1]) { plain(s * 2.75, -1.5, Math.PI - s * 0.35); plain(s * 3.3, 0.3, Math.PI - s * 0.5); plain(s * 3.1, 2.1, Math.PI - s * 0.6); }
-    this.seat = this.chair(true); this.seat.position.set(0, FLOOR, -0.9); body.add(this.seat);
-    this.free = label("FREE SEAT", 0.3, PAL.cyan, 1.9, 900, 8); this.free.position.set(0, FLOOR + 2.15, -0.9); body.add(this.free);
+    this.seat = this.chair(true); this.seat.position.set(0, FLOOR, -0.9); this.seat.scale.setScalar(0.9); body.add(this.seat);
+    // words over the hatch: FREE · SEAT · HOME
+    body.add(mesh(rbox(5.0, 1.0, 0.16, 0.1), dark, [0, CEIL + 0.85, R + 0.22]), mesh(rbox(5.1, 0.05, 0.18, 0.02), glow(PAL.orange, 2), [0, CEIL + 0.34, R + 0.22]));
+    [["FREE", -1.62, PAL.yellow], ["SEAT", 0.0, PAL.cyan], ["HOME", 1.64, PAL.magenta]].forEach(([t, x, c]) => { const l = label(t as string, 0.58, c as string, 1.5, 900, 4); l.position.set(x as number, CEIL + 0.88, R + 0.33); this.sign.push(l); body.add(l); });
     this.cabin.position.set(0, CEIL - 0.8, 0.8); this.seatL.position.set(0, FLOOR + 2.6, -0.2); body.add(this.cabin, this.seatL);
     for (let i = 0; i < 42; i++) { const s = halo(i % 3 ? PAL.orange : PAL.magenta, 4, 0); this.puffs.push(s); root.add(s); }
     shadows(body, true, true); void group; void matte;
@@ -58,13 +60,13 @@ export class Ship {
     return g;
   }
   /** y = height above the pad; burn 0–1; dust = frames since touchdown (<0 none); open 0–1; lit 0–1; turn = seat yaw */
-  update(f: number, p: { y: number; burn: number; dust: number; open: number; lit: number; turn: number; free: number; squash: number }) {
+  update(f: number, p: { y: number; burn: number; dust: number; open: number; lit: number; turn: number; sign: number[]; squash: number }) {
     this.body.position.y = p.y; this.body.scale.set(1 + p.squash * 0.02, 1 - p.squash * 0.035, 1 + p.squash * 0.02);
     this.flameM.uniforms.t.value = f / 60; this.flameM.uniforms.k.value = p.burn; this.flames.forEach((m, i) => { const l = (4.4 + 0.8 * Math.sin(f * 1.3 + i * 2)) * Math.max(0.01, p.burn) * (i ? 0.75 : 1); const len = Math.max(0.05, Math.min(l, p.y + 0.6)); m.scale.set(1, len, 1); m.position.y = 0.75 - len / 2; m.visible = p.burn > 0.02; });
     this.eng.intensity = 1500 * p.burn * (0.9 + 0.1 * Math.sin(f * 1.7)); (this.engHalo.material as THREE.SpriteMaterial).color.copy(col(PAL.orange, 0.75 * p.burn));
-    this.puffs.forEach((s, i) => { const t = (p.dust - rnd(i) * 14) / (60 + rnd(i + 3) * 50), a = (i / 42) * 6.283 + rnd(i + 9) * 0.3; s.visible = t > 0 && t < 1; if (!s.visible) return; const e = 1 - (1 - t) ** 2.4, d = 4 + e * (11 + rnd(i + 20) * 9); s.position.set(Math.cos(a) * d, 0.6 + e * (1.2 + rnd(i + 30) * 2.6), Math.sin(a) * d); s.scale.setScalar(3 + e * 8); (s.material as THREE.SpriteMaterial).color.copy(col(i % 3 ? PAL.orange : PAL.magenta, 0.34 * (1 - t) * Math.min(1, t * 8))); });
+    this.puffs.forEach((s, i) => { const t = (p.dust - rnd(i) * 14) / (60 + rnd(i + 3) * 50), a = (i / 42) * 6.283 + rnd(i + 9) * 0.3; s.visible = t > 0 && t < 1; if (!s.visible) return; const e = 1 - (1 - t) ** 2.4, d = 4 + e * (11 + rnd(i + 20) * 9); s.position.set(Math.cos(a) * d, 0.6 + e * (1.2 + rnd(i + 30) * 2.6), Math.sin(a) * d); s.scale.setScalar(3 + e * 8); (s.material as THREE.SpriteMaterial).color.copy(col(i % 3 ? PAL.orange : PAL.magenta, 0.62 * (1 - t) * Math.min(1, t * 8))); });
     this.doors.forEach((d, i) => (d.rotation.y = (i ? 1 : -1) * 0.33 * p.open)); this.ramp.rotation.x = -1.45 + p.open * (1.45 + 0.56); this.ramp.visible = p.open > 0.02;
     this.cabin.intensity = 34 * p.lit; this.seatL.intensity = 9 * p.lit; this.cabinM.forEach((m) => setGlow(m, m.userData.c as string, (m.userData.k as number) * (0.05 + 0.95 * p.lit))); setGlow(this.seatM, PAL.cyan, 0.1 + 2.4 * p.lit * (0.85 + 0.15 * Math.sin(f * 0.1)));
-    this.seat.rotation.y = p.turn; this.free.visible = p.free > 0.01; this.free.scale.setScalar(Math.max(0.001, p.free)); this.free.position.y = FLOOR + 2.15 + Math.sin(f / 28) * 0.03; setGlow(this.padM, PAL.orange, 1 + 0.8 * Math.sin(f * 0.12));
+    this.seat.rotation.y = p.turn; this.sign.forEach((l, i) => { l.visible = p.sign[i] > 0.01; l.scale.setScalar(Math.max(0.001, p.sign[i])); }); setGlow(this.padM, PAL.orange, 1 + 0.8 * Math.sin(f * 0.12));
   }
 }
