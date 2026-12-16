@@ -130,3 +130,10 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 <!-- ask-ai (video 4), part 3 -->
 - ask-ai · S10 · voidNight · front-on macro on one tag → long log-zoom pull-back → slide left · spotlit number tag, unspooling tape of value cells, 64×64 palette heat panel + counter, 3-axis gizmo with flying values and dashed guides, rising map pin, address card · centre tag → centre panel → left panel + right gizmo/none · matchMorph(pin→map pin)
 - ask-ai · S11 · voidNight · oblique low fly-over → near top-down → orbital far pull-back (one projected camera) · night map plate with grid, contour neighbourhoods, ~1,000 word dots, compass N/E, 3D arrow burst, paired pins with near rings, copied analogy arrow king→queen, floating plate whose dots self-sort, big "?" · moving centre → centre plate/none · continues (Part 4)
+
+<!-- mars-air (video 5), part 1: one unbroken 3D shot -->
+- mars-air · ridge · dayBloom · close trio → pull-back wide · Mars ridge at blue-sun sunset, strata mesas, three geodesic domes, air rings round "1,000 PEOPLE" · centre trio/robots · continues (fly over their heads)
+- mars-air · machines + plaza · dayBloom · low truck right · six fan-faced oxygen machines on one main, dome plaza with a breathing crowd, extruded 600 KG / 840 KG · centre rows/crowd · continues
+- mars-air · tank · dayBloom → dark · wide → push into the outlet · glass oxygen tank, in/out pipes, 125 DAYS counting to 0, colonist leaning on the base · left tank + right number/lone colonist · continues (drain ride)
+- mars-air · hall · labViolet · ride out of a tunnel → rising arc → sweep · round server hall, people in one breathing bubble, four floor rings, three lift pads with spots and rule emblems · triangle of robots · continues (lift)
+- mars-air · council · voidNight · spiral down with the lift → over-shoulder → over the desk → two-shot · seven seats, vote lamps on desk and wall, OFF button, round window on night Mars, diary pane · shoulder right / pane right · continues (Part 2)
