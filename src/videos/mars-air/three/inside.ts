@@ -169,7 +169,7 @@ export class Council {
     for (let i = 0; i < 7; i++) { const a = (i - 3) * 0.15, r = 9.9, m = glow(PAL.purple, 0.5); this.big.push(m); const g = group(mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.14, 40), dark, [0, 0, 0.06], [Math.PI / 2, 0, 0]), mesh(new THREE.TorusGeometry(0.44, 0.045, 10, 44), lav, [0, 0, -0.03]), mesh(new THREE.CircleGeometry(0.34, 36), m, [0, 0, -0.04], [0, Math.PI, 0])); g.position.set(Math.sin(a) * r, 3.55, Math.cos(a) * r); g.rotation.y = a; root.add(g); }
     for (let i = 0; i <= 7; i++) { const l = label(`${i} OF 7`, 0.62, i === 7 ? PAL.lime : PAL.white, i === 7 ? 1.7 : 1.1, 900, 8); l.position.set(0, 4.75, 9.7); l.rotation.y = Math.PI; l.visible = false; this.tally.push(l); root.add(l); }
     // the OFF button, wired to Juniper's pad
-    const bz = S - 0.64, bx = 0.42; root.add(mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.09, 40), metal("#3A1C98"), [bx, 1.07, bz]), mesh(new THREE.TorusGeometry(0.175, 0.018, 8, 44), glow(PAL.orange, 2), [bx, 1.12, bz], [Math.PI / 2, 0, 0]));
+    const bz = S - 0.64, bx = 0.36; root.add(mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.09, 40), metal("#3A1C98"), [bx, 1.07, bz]), mesh(new THREE.TorusGeometry(0.175, 0.018, 8, 44), glow(PAL.orange, 2), [bx, 1.12, bz], [Math.PI / 2, 0, 0]));
     this.cap = mesh(new THREE.CylinderGeometry(0.135, 0.15, 0.1, 40), this.capM, [bx, 1.17, bz]); root.add(this.cap);
     this.offLab = label("OFF", 0.17, PAL.magenta, 2.4, 900, 6); this.offLab.position.set(bx, 1.52, bz); root.add(this.offLab);
     this.cable = glow(PAL.magenta, 1.2); root.add(mesh(tube([[bx, 0.82, bz - 0.5], [bx, 0.45, bz - 0.56], [bx * 0.9, 0.05, bz - 1.0], [0.45, 0.04, 2.9], [0.12, 0.04, 2.0], [0, 0.04, 1.3]], 0.03, 60), this.cable));

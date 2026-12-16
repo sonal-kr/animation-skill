@@ -227,7 +227,7 @@ export class Tank {
   constructor() {
     const { root } = this, R = TANK_R, H = TANK_H, dark = metal("#26108A", { roughness: 0.3 }), trim = paint(PAL.orange), lav = metal("#7A50E0", { roughness: 0.25 });
     root.position.set(...TANK);
-    root.add(mesh(new THREE.CylinderGeometry(R + 0.7, R + 1.1, 0.9, 56, 1, true, 0.27, Math.PI * 2 - 0.54), dark, [0, 0.45, 0]), mesh(new THREE.RingGeometry(R + 0.3, R + 0.72, 56, 1, -Math.PI / 2 + 0.28, Math.PI * 2 - 0.56), dark, [0, 0.9, 0], [-Math.PI / 2, 0, 0]), mesh(new THREE.CylinderGeometry(R + 0.25, R + 0.5, 2.4, 56, 1, true, 0.3, Math.PI * 2 - 0.6), lav, [0, 2.0, 0]));
+    root.add(mesh(new THREE.CylinderGeometry(R + 0.7, R + 1.1, 0.9, 56, 1, true, 0.27, Math.PI * 2 - 0.54), dark, [0, 0.45, 0]), ...[-1, 1].map((q) => mesh(new THREE.RingGeometry(R + 0.3, R + 0.72, 40, 1, (q * Math.PI) / 2 + 0.3, Math.PI - 0.6), dark, [0, 0.9, 0], [-Math.PI / 2, 0, 0])), mesh(new THREE.CylinderGeometry(R + 0.25, R + 0.5, 2.4, 56, 1, true, 0.3, Math.PI * 2 - 0.6), lav, [0, 2.0, 0]));
     root.add(mesh(new THREE.SphereGeometry(R + 0.2, 48, 20, 0, 6.3, 0, 1.2), lav, [0, 2.6 + H - 3.0, 0], [0, 0, 0], [1, 0.62, 1]), mesh(new THREE.CylinderGeometry(R + 0.3, R + 0.3, 0.7, 56), dark, [0, 2.6 + H - 1.35, 0]));
     for (const y of [3.25, 6.2, 9.2, 12.2]) root.add(mesh(new THREE.TorusGeometry(R + 0.12, 0.12, 10, 72), y === 3.25 || y === 12.2 ? trim : dark, [0, y, 0], [Math.PI / 2, 0, 0]));
     for (let i = 0; i < 8; i++) { const a = (i / 8) * 6.283 + 0.39; root.add(mesh(rbox(0.22, H - 2.6, 0.3, 0.08), dark, [Math.sin(a) * (R + 0.1), 7.4, Math.cos(a) * (R + 0.1)], [0, a, 0])); }

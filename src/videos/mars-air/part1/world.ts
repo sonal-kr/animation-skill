@@ -22,7 +22,9 @@ type V3 = [number, number, number];
 const JW: V3 = [HALL[0] + PAD.juniper[0], HALL[1], HALL[2] + PAD.juniper[2]];
 const MOUTH_Y = 1.75;
 const DRAIN: V3[] = [[TANK[0], MOUTH_Y, -110.9], [TANK[0], MOUTH_Y, -119], [26, -5, -130], [18, -40, -165], [6, -80, -205], [0, -97.1, -222], [0, -97.1, -234]];
-const T0 = 1232, T1 = 1316; // in the drain
+/** the camera's own rail: same tunnel, gliding on into the hall so the exit never brakes */
+const RAIL: V3[] = [...DRAIN.slice(0, -1), [0, -97.15, -232], [-0.6, -97.4, -238.2]];
+const T0 = 1230, T1 = 1346; // in the drain
 
 const drop = (f: number) => -DROP * ss(f, 1768, 1868);
 
@@ -46,15 +48,15 @@ function cameraKeys(path: THREE.CatmullRomCurve3): Key[] {
     k(1152, [27.5, 5.4, -94], [31.2, 6.1, -118], 42),
     k(1204, [25.1, 1.4, -107.1], [25.1, 1.15, -113], 40),
   ];
-  const n = 14;
+  const n = 18;
   for (let i = 0; i <= n; i++) {
-    const x = i / n, u = 0.35 * x + 0.65 * (x * x * (3 - 2 * x)), f = T0 + (T1 - T0) * x, p = path.getPointAt(Math.min(1, u)), q = path.getPointAt(Math.min(1, u + 0.07));
-    if (u + 0.07 > 1) q.z -= (u + 0.07 - 1) * 170;
+    const x = i / n, e = Math.pow(x, 0.72), u = e * e * (3 - 2 * e), f = T0 + (T1 - T0) * x, p = path.getPointAt(Math.min(1, u)), q = path.getPointAt(Math.min(1, u + 0.07));
+    if (u + 0.07 > 1) q.z -= (u + 0.07 - 1) * 150;
     keys.push(k(f, [p.x, p.y, p.z], [q.x, q.y, q.z - 1], lerp(44, 58, Math.sin(x * Math.PI))));
   }
   const [hx, hy, hz] = HALL, h = (f: number, p: V3, l: V3, fov: number) => k(f, [hx + p[0], hy + p[1], hz + p[2]], [hx + l[0], hy + l[1], hz + l[2]], fov);
   keys.push(
-    h(1366, [-2.2, 2.3, 10.4], [-0.5, 1.95, 0], 42),
+    h(1384, [-2.2, 2.4, 10.5], [-0.5, 1.95, 0], 42),
     h(1470, [-3.6, 3.0, 9.4], [-0.5, 1.65, 0], 42),
     h(1540, [-2.2, 3.9, 9.6], [-0.2, 1.05, 0], 43),
     h(1612, [1.5, 2.2, 7.3], [0.15, 2.25, -1.5], 45),
@@ -110,7 +112,7 @@ export function createPart1(env: THREE.Texture): World {
   const l600 = label("OXYGEN MADE EVERY DAY", 0.62, PAL.white, 1.3, 900, 10), l840 = label("BREATHED EVERY DAY", 0.25, PAL.white, 1.3, 900, 10); out.add(l600, l840);
   const dFace = matte(PAL.orange, { emissive: col(PAL.orange, 0.42), roughness: 0.4 }), digits = [0, 1, 2].map(() => { const g = new THREE.Group(); for (let d = 0; d < 10; d++) { const t = new THREE.Mesh(textGeo(String(d), 4.9, 0.24).geo, [dFace, sideV]); t.castShadow = true; g.add(t); } out.add(g); return g; });
   const days = text3("DAYS", 2.5, dFace, sideV); days.castShadow = true; out.add(days);
-  const inL = label("+600 KG IN", 0.82, PAL.cyan, 1.9, 900, 6), outL = label("−840 KG OUT", 0.82, PAL.magenta, 2.2, 900, 6); out.add(inL, outL);
+  const inL = label("+600 IN", 0.95, PAL.cyan, 1.9, 900, 6), outL = label("−840 OUT", 0.95, PAL.magenta, 2.2, 900, 6); out.add(inL, outL);
   // people on the plaza, breathing
   const crowdC = EXTRAS.map((l, i) => { const c = new Colonist(l, i + 3), row = i % 2; c.root.position.set(-7.0 + i * 0.94 + (row ? 0.2 : 0), 0.85, -130.5 - row * 1.25 - rnd(i) * 0.5); c.root.rotation.y = [0.5, -0.35, 0.1, 0.75, -0.7, 0.3, -0.25, 0.1, 0.6, -0.5, -0.45][i % 11]; c.root.scale.multiplyScalar(1.12); out.add(c.root); return c; });
   const plaza = new THREE.PointLight("#FFE0B0", 0, 16, 1.4); plaza.position.set(-2.5, 4.6, -126.5); out.add(plaza);
@@ -128,7 +130,7 @@ export function createPart1(env: THREE.Texture): World {
   Object.values(bots).forEach((b) => scene.add(b.root));
   const heroKey = new THREE.SpotLight("#FFF2E0", 0, 16, 0.7, 0.8, 1.2), heroRim = new THREE.PointLight(PAL.magenta, 0, 9, 1.4); scene.add(heroKey, heroKey.target, heroRim);
 
-  const path = drain.path, keys = cameraKeys(path), tmp = new THREE.Vector3(), look = new THREE.Vector3();
+  const path = new THREE.CatmullRomCurve3(RAIL.map((p) => new THREE.Vector3(...p)), false, "centripetal"), keys = cameraKeys(path), tmp = new THREE.Vector3(), look = new THREE.Vector3();
 
   const update = (f: number) => {
     const dr = drop(f), under = f >= 1262, outside = f < 1276;
@@ -141,7 +143,7 @@ export function createPart1(env: THREE.Texture): World {
 
     // visibility
     out.visible = outside; sky.mesh.visible = outside; drain.root.visible = f > 880 && f < 1372; hall.root.visible = under && f < 1862; council.root.visible = f > 1730; name.visible = under && f > 1700 && f < 1850;
-    const deep = under ? 1 : 0; fog.density = deep ? (f < 1330 ? 0.02 : 0.013) : 0.0034;
+    const deep = under ? 1 : 0; fog.density = deep ? (0.013) : 0.0034;
     const dark = ss(f, 1092, 1206);
     fog.color.copy(deep ? col("#1A0060", 0.8) : mixc(PAL.magenta, PAL.purple, 0.42).multiplyScalar(lerp(0.62, 0.05, dark)));
     scene.environmentIntensity = deep ? lerp(0.35, 0.62, ss(f, 1340, 1420)) * (1 - 0.45 * ss(f, 2230, 2300)) : lerp(0.82, 0.22, dark);
@@ -181,12 +183,12 @@ export function createPart1(env: THREE.Texture): World {
       digits.forEach((g, i) => { const ch = str[i], k = sp(f, W.n125 - 10 + i * 4, "HEAVY_SLAM"), q = pulse(f, W.n125 + i * 4, 7) * Math.sin((f - W.n125 - i * 4) * 0.6); g.visible = f > W.n125 - 10 && ch !== " "; g.children.forEach((d, n) => (d.visible = ch === String(n))); g.position.set(cx + (i - 1) * adv, 4.2 + (1 - k) * 9, -115); g.scale.set(1 + q * 0.1, 1 - q * 0.16, 1); });
       { const k = sp(f, W.days - 6, "HEAVY_SLAM"); days.visible = f > W.days - 6; days.position.set(cx, 0.9 + (1 - k) * -4, -115); }
       const dc = mixc(PAL.orange, PAL.magenta, ss(f, W.daysEnd + 4, W.daysEnd + 16)); dFace.color.copy(dc); dFace.emissive.copy(dc).multiplyScalar(0.42 * (1 - 0.8 * ss(f, 1170, 1215)));
-      inL.position.set(20.3, 12.6, -114); outL.position.set(20.9, 2.5, -110.2); inL.scale.setScalar(Math.max(0.001, sp(f, W.tanks + 14, "SNAPPY_POP") * (1 - dark))); outL.scale.setScalar(Math.max(0.001, sp(f, W.cover + 4, "SNAPPY_POP") * (1 - dark)));
+      inL.position.set(19.4, 12.4, -114); outL.position.set(19.7, 0.95, -107.5); inL.scale.setScalar(Math.max(0.001, sp(f, W.tanks + 14, "SNAPPY_POP") * (1 - dark))); outL.scale.setScalar(Math.max(0.001, sp(f, W.cover + 4, "SNAPPY_POP") * (1 - dark)));
       // the one by the tank
       const fade = ss(f, 1186, 1228); lone.pose({ y: -0.73, spine: [-0.22 + 0.2 * fade, 0, 0.04], head: [0.1 + 0.62 * fade, 0.1, 0.12 * fade], legL: 1.95, knL: 1.15, legR: 1.62, knR: 0.35, shL: [0.5 * (1 - fade) + 0.15, 0, 0.2], elL: 0.9 * (1 - fade) + 0.25, shR: [0.2, 0, -0.16], elR: 0.5 } as CPose);
       lone.root.visible = f > 1000; lone.live(f); const lk = (1 - ss(f, 1204, 1226)) * (f > 1180 ? 0.55 + 0.45 * Math.sign(Math.sin(f * 0.55)) : 1); lone.lampTo(fade > 0.12 ? PAL.magenta : PAL.cyan, 0.03 + 2.6 * lk); loneL.intensity = 7 * lk * ss(f, 1090, 1150); loneL.color.set(fade > 0.12 ? PAL.magenta : PAL.cyan);
     }
-    if (drain.root.visible) drain.update(clamp01((f - T0) / (T1 - T0)), f);
+    if (drain.root.visible) drain.update(ss(f, T0 - 20, T1 - 22), f);
 
     // ── hall ──
     const wakeH = ss(f, 1330, 1400), yr = [0, 1, 2, 3].map((i) => clamp01(sp(f, W.four - 12 + i * 11, "SNAPPY_POP")));
@@ -198,7 +200,7 @@ export function createPart1(env: THREE.Texture): World {
     }
 
     // ── council ──
-    const votes = [0, 1, 2, 3, 4, 5, 6].map((i) => clamp01(sp(f, W.seven + i * 11, "SNAPPY_POP")) * (1 - ss(f, 2086, 2110)));
+    const votes = [0, 1, 2, 3, 4, 5, 6].map((i) => clamp01(sp(f, W.seven + (6 - i) * 11, "SNAPPY_POP")) * (1 - ss(f, 2086, 2110)));
     const press = inOut(f, W.off - 8, W.off + 4, 5) + inOut(f, W.like - 7, W.like + 3, 5), off = f < W.off ? 0 : f < W.like ? 1 : 0;
     const pw = off ? Math.max(0, 1 - (f - W.off) / 12) * (0.5 + 0.5 * Math.sign(Math.sin(f * 2.4))) : f >= W.like && f < W.like + 18 ? clamp01((f - W.like) / 14) * (0.6 + 0.4 * Math.sign(Math.sin(f * 1.9 + 1))) : 1;
     const night = ss(f, 2226, 2306), write = ss(f, 2262, 2318), settle = ss(f, 2330, 2372);
@@ -207,7 +209,7 @@ export function createPart1(env: THREE.Texture): World {
       council.holo.position.set(1.0, 1.15 + Math.sin(f / 20) * 0.02, 2.25); council.diary.position.set(1.27, 1.8 + Math.sin(f / 46) * 0.012, 0.55); council.diary.rotation.set(0, -0.24 + Math.sin(f / 70) * 0.02, 0);
       council.folk.forEach((p, i) => {
         const v = votes[i], br = Math.sin(f / 22 + i), reach = i === 3 ? clamp01(inOut(f, W.switchIt - 12, W.likeEnd + 4, 18)) : 0, look2 = (f > 2100 ? 0.2 : 0) * Math.sign(3 - i) * (i === 3 ? 0 : 1);
-        p.pose({ sit: 1, spine: [0.06 + 0.02 * br + 0.5 * reach, -0.1 * reach, 0], head: [0.02 - 0.3 * reach, wob(f, i + 2, 300) * 0.12 + look2, 0], shL: [0.75, 0, 0.08], elL: 0.85, shR: [lerp(lerp(0.75, 2.95, v), 2.08, reach), 0, lerp(-0.08, -0.4, Math.max(reach, 0))], elR: lerp(lerp(0.85, 0.12, v), 0.05, reach) });
+        p.pose({ sit: 1, spine: [0.06 + 0.02 * br + 0.5 * reach, -0.1 * reach, 0], head: [0.02 - 0.3 * reach, wob(f, i + 2, 300) * 0.12 + look2, 0], shL: [0.75, 0, 0.08], elL: 0.85, shR: [lerp(lerp(0.75, 2.95, v), 2.08, reach), 0, lerp(-0.08, -0.62, Math.max(reach, 0))], elR: lerp(lerp(0.85, 0.12, v), 0.05, reach) });
       });
     }
 
