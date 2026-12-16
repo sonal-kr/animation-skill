@@ -40,12 +40,13 @@ export class Hall {
   beams: Record<"juniper" | "ledger" | "cinder", ReturnType<typeof beam>>; private rims = {} as Record<"juniper" | "ledger" | "cinder", THREE.MeshBasicMaterial>;
   spots = {} as Record<"juniper" | "ledger" | "cinder", THREE.PointLight>;
   emblems = {} as Record<"juniper" | "ledger" | "cinder", THREE.Group>; private em: { m: THREE.MeshBasicMaterial; c: string; k: number; id: string }[] = [];
+  private orbBeam = beam(PAL.cyan, 1.1, 0.85, 1.2, 0.5);
   lift = new THREE.Group(); private motes: THREE.Mesh[] = []; private people: THREE.Group;
   readonly light = new THREE.HemisphereLight("#6A40FF", "#1A0060", 0.35);
   constructor() {
     const { root } = this, R = HALL_R; root.position.set(...HALL);
     const bump = panelTex(); bump.wrapS = bump.wrapT = THREE.RepeatWrapping; const fb = bump.clone(); fb.repeat.set(3, 3); bump.repeat.set(10, 3);
-    const floor = new THREE.MeshStandardMaterial({ color: "#1C0A58", roughness: 0.24, metalness: 0.65, bumpMap: fb, bumpScale: 0.5, envMapIntensity: 0.7 });
+    const floor = new THREE.MeshStandardMaterial({ color: "#1C0A58", roughness: 0.24, metalness: 0.65, bumpMap: fb, bumpScale: 0.16, envMapIntensity: 0.7 });
     const wall = new THREE.MeshStandardMaterial({ color: "#2A1078", roughness: 0.5, metalness: 0.45, bumpMap: bump, bumpScale: 0.7, side: THREE.DoubleSide, envMapIntensity: 0.5 }), dark = metal("#1C0C50"), lav = metal("#5A30C8", { roughness: 0.28 });
     // floor with a hole for Juniper's lift
     const fs = new THREE.Shape(); fs.absarc(0, 0, R, 0, Math.PI * 2, false); const hole = new THREE.Path(); hole.absarc(PAD.juniper[0], -PAD.juniper[2], 1.42, 0, Math.PI * 2, true); fs.holes.push(hole);
@@ -72,7 +73,7 @@ export class Hall {
     for (let i = 0; i < 26; i++) { const m = mesh(new THREE.SphereGeometry(0.022, 8, 6), glow(PAL.cyan, 2.4)); this.motes.push(m); this.orb.add(m); }
     root.add(mesh(new THREE.CylinderGeometry(0.9, 1.3, 0.5, 48), dark, [0, 0.25, 1.2]), mesh(new THREE.TorusGeometry(0.92, 0.04, 8, 60), glow(PAL.cyan, 2.4), [0, 0.5, 1.2], [Math.PI / 2, 0, 0]));
     this.orbLight.position.set(0, 2.4, 1.2); root.add(this.orbLight);
-    const bm = beam(PAL.cyan, 1.1, 0.85, 1.2, 0.5); bm.position.set(0, 1.05, 1.2); root.add(bm);
+    this.orbBeam.position.set(0, 1.05, 1.2); root.add(this.orbBeam);
     // four years = four rings
     for (let i = 0; i < 4; i++) { const m = glow(PAL.cyan, 0.05); this.years.push(m); const r = 1.6 + i * 0.42; const g = ringFloor(r, 0.13, m, 0.03); g.position.z = 1.2; root.add(g); const l = label(`YEAR ${i + 1}`, 0.17, PAL.cyan, 1.8); l.rotation.x = -Math.PI / 2; l.position.set(0, 0.05, 1.2 + r + 0.2); this.yl.push(l); root.add(l); }
     // lift pads
@@ -99,7 +100,7 @@ export class Hall {
   }
   update(f: number, p: { orb: number; years: number[]; spot: Record<"juniper" | "ledger" | "cinder", number>; room: number; liftY: number }) {
     const br = 1 + 0.07 * Math.sin((f / 96) * Math.PI * 2);
-    this.orb.scale.setScalar(Math.max(0.001, 0.84 * p.orb) * br); this.orb.rotation.y = f * 0.006; this.orb.position.y = 2.15 + Math.sin(f / 37) * 0.05;
+    this.orb.scale.setScalar(Math.max(0.001, 0.84 * p.orb) * br); this.orb.rotation.y = f * 0.006; this.orb.visible = p.orb > 0.02; this.orbBeam.material.uniforms.k.value = 0.5 * p.orb; this.orb.position.y = 2.15 + Math.sin(f / 37) * 0.05;
     this.orbGlass.uniforms.k.value = 2.1 * p.orb; this.orbLight.intensity = 62 * p.orb * br; (this.orbHalo.material as THREE.SpriteMaterial).color.copy(col(PAL.cyan, 0.15 * p.orb));
     this.motes.forEach((m, i) => { const t = (f / 96 + i / 26) % 1, a = i * 2.4, e = Math.acos(1 - 2 * rnd(i + 3)); const r = 1.2 + 1.7 * Math.abs(((t * 2) % 2) - 1); m.position.set(Math.sin(e) * Math.cos(a) * r, Math.cos(e) * r * 0.7, Math.sin(e) * Math.sin(a) * r); m.scale.setScalar(p.orb); });
     this.years.forEach((m, i) => setGlow(m, PAL.cyan, 0.06 + 2.4 * p.years[i])); this.yl.forEach((l, i) => { l.material.opacity = p.years[i]; });
@@ -135,7 +136,7 @@ export class Council {
   constructor(readonly at: V3) {
     const { root } = this, R = 11.5, H = 8.2; root.position.set(...at);
     const bump = panelTex(); bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(9, 2); const fb = bump.clone(); fb.repeat.set(4, 4);
-    const wall = new THREE.MeshStandardMaterial({ color: "#1E1478", roughness: 0.48, metalness: 0.4, bumpMap: bump, bumpScale: 0.6, side: THREE.DoubleSide, envMapIntensity: 0.5 }), floor = new THREE.MeshStandardMaterial({ color: "#180C5C", roughness: 0.4, metalness: 0.5, bumpMap: fb, bumpScale: 0.5, envMapIntensity: 0.62 });
+    const wall = new THREE.MeshStandardMaterial({ color: "#1E1478", roughness: 0.48, metalness: 0.4, bumpMap: bump, bumpScale: 0.6, side: THREE.DoubleSide, envMapIntensity: 0.5 }), floor = new THREE.MeshStandardMaterial({ color: "#180C5C", roughness: 0.4, metalness: 0.5, bumpMap: fb, bumpScale: 0.16, envMapIntensity: 0.62 });
     const dark = metal("#1C0C50"), lav = metal("#5A30C8", { roughness: 0.28 }), wood = paint("#5A1296", { roughness: 0.35 });
     const fl = mesh(new THREE.CircleGeometry(R, 72), floor, [0, 0, 0], [-Math.PI / 2, 0, 0]); root.add(fl);
     // wall with a window gap at the back (−z)
@@ -171,7 +172,7 @@ export class Council {
     const bz = S - 0.64, bx = 0.42; root.add(mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.09, 40), metal("#3A1C98"), [bx, 1.07, bz]), mesh(new THREE.TorusGeometry(0.175, 0.018, 8, 44), glow(PAL.orange, 2), [bx, 1.12, bz], [Math.PI / 2, 0, 0]));
     this.cap = mesh(new THREE.CylinderGeometry(0.135, 0.15, 0.1, 40), this.capM, [bx, 1.17, bz]); root.add(this.cap);
     this.offLab = label("OFF", 0.17, PAL.magenta, 2.4, 900, 6); this.offLab.position.set(bx, 1.52, bz); root.add(this.offLab);
-    this.cable = glow(PAL.magenta, 1.2); root.add(mesh(tube([[bx, 1.0, bz - 0.2], [bx, 0.5, bz - 0.5], [bx * 0.9, 0.05, bz - 1.0], [0.45, 0.04, 2.9], [0.12, 0.04, 2.0], [0, 0.04, 1.3]], 0.03, 60), this.cable));
+    this.cable = glow(PAL.magenta, 1.2); root.add(mesh(tube([[bx, 0.82, bz - 0.5], [bx, 0.45, bz - 0.56], [bx * 0.9, 0.05, bz - 1.0], [0.45, 0.04, 2.9], [0.12, 0.04, 2.0], [0, 0.04, 1.3]], 0.03, 60), this.cable));
     // proposal hologram: a big thing Juniper wants to build
     const hm = (c: string, k: number) => { const m = glow(c, k, { transparent: true, opacity: 0.9 }); this.holoM.push(m); return m; }, hb = hm(PAL.azure, 1.6);
     const wire = (g: THREE.BufferGeometry, p: V3) => { const l = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: col(PAL.azure, 2), toneMapped: false })); l.position.set(...p); this.holo.add(l); };

@@ -227,9 +227,9 @@ export class Tank {
   constructor() {
     const { root } = this, R = TANK_R, H = TANK_H, dark = metal("#26108A", { roughness: 0.3 }), trim = paint(PAL.orange), lav = metal("#7A50E0", { roughness: 0.25 });
     root.position.set(...TANK);
-    root.add(mesh(new THREE.CylinderGeometry(R + 0.7, R + 1.1, 0.9, 56, 1, false, 0.27, Math.PI * 2 - 0.54), dark, [0, 0.45, 0]), mesh(new THREE.CylinderGeometry(R + 0.25, R + 0.5, 1.9, 56, 1, true, 0.3, Math.PI * 2 - 0.6), lav, [0, 1.75, 0]));
+    root.add(mesh(new THREE.CylinderGeometry(R + 0.7, R + 1.1, 0.9, 56, 1, true, 0.27, Math.PI * 2 - 0.54), dark, [0, 0.45, 0]), mesh(new THREE.RingGeometry(R + 0.3, R + 0.72, 56, 1, -Math.PI / 2 + 0.28, Math.PI * 2 - 0.56), dark, [0, 0.9, 0], [-Math.PI / 2, 0, 0]), mesh(new THREE.CylinderGeometry(R + 0.25, R + 0.5, 2.4, 56, 1, true, 0.3, Math.PI * 2 - 0.6), lav, [0, 2.0, 0]));
     root.add(mesh(new THREE.SphereGeometry(R + 0.2, 48, 20, 0, 6.3, 0, 1.2), lav, [0, 2.6 + H - 3.0, 0], [0, 0, 0], [1, 0.62, 1]), mesh(new THREE.CylinderGeometry(R + 0.3, R + 0.3, 0.7, 56), dark, [0, 2.6 + H - 1.35, 0]));
-    for (const y of [2.8, 6.0, 9.2, 12.2]) root.add(mesh(new THREE.TorusGeometry(R + 0.12, 0.12, 10, 72), y === 2.8 || y === 12.2 ? trim : dark, [0, y, 0], [Math.PI / 2, 0, 0]));
+    for (const y of [3.25, 6.2, 9.2, 12.2]) root.add(mesh(new THREE.TorusGeometry(R + 0.12, 0.12, 10, 72), y === 3.25 || y === 12.2 ? trim : dark, [0, y, 0], [Math.PI / 2, 0, 0]));
     for (let i = 0; i < 8; i++) { const a = (i / 8) * 6.283 + 0.39; root.add(mesh(rbox(0.22, H - 2.6, 0.3, 0.08), dark, [Math.sin(a) * (R + 0.1), 7.4, Math.cos(a) * (R + 0.1)], [0, a, 0])); }
     this.liqM = new THREE.ShaderMaterial({
       transparent: true, depthWrite: true, uniforms: { t: { value: 0 }, c: { value: col(PAL.cyan) }, d: { value: col(PAL.azure) }, k: { value: 1 } },
@@ -240,7 +240,7 @@ export class Tank {
     this.top = mesh(new THREE.CylinderGeometry(R - 0.16, R - 0.16, 0.08, 56), this.topM);
     this.bubbles = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 10, 8), glow("#BFFFFF", 1.3), 46);
     this.fall = mesh(new THREE.CylinderGeometry(0.3, 0.36, 1, 18), glow(PAL.cyan, 1.8, { transparent: true, opacity: 0.85 }));
-    root.add(this.liquid, this.top, this.bubbles, this.fall, mesh(new THREE.CylinderGeometry(R, R, H - 2.2, 64, 1, true), this.glass, [0, 7.6, 0]));
+    root.add(this.liquid, this.top, this.bubbles, this.fall, mesh(new THREE.CylinderGeometry(R, R, 9.7, 64, 1, true), this.glass, [0, 8.1, 0]));
     // level gauge up the front
     root.add(mesh(rbox(0.5, 9.4, 0.16, 0.2), dark, [-1.5, 7.4, R + 0.2])); this.gaugeBar = mesh(rbox(0.26, 1, 0.1, 0.05), this.gauge); root.add(this.gaugeBar);
     // outlet: thick pipe to the dome (left) and the open service mouth (front), where the camera dives in
@@ -254,7 +254,7 @@ export class Tank {
   private gaugeBar: THREE.Mesh;
   /** level 0–1; alarm 0–1 shifts cyan → orange → magenta; wave = slosh */
   update(f: number, level: number, alarm: number, flowing: number) {
-    const H0 = 2.75, full = 9.3, h = Math.max(0.02, level * full), y = H0 + h;
+    const H0 = 3.15, full = 8.9, h = Math.max(0.02, level * full), y = H0 + h;
     this.liquid.scale.y = h; this.liquid.position.y = H0 + h / 2; this.top.position.y = y; this.top.rotation.set(Math.sin(f / 23) * 0.012, 0, Math.cos(f / 19) * 0.012);
     this.liqM.uniforms.t.value = f * 0.045; this.liqM.uniforms.k.value = 0.35 + 0.65 * Math.min(1, level * 6);
     this.liquid.visible = this.top.visible = level > 0.004;
