@@ -92,7 +92,7 @@ export function createPart3(renderer: THREE.WebGLRenderer, env: THREE.Texture): 
   const bots = IDS.map((id) => { const b = new Robot(id); b.root.scale.setScalar(1.25); scene.add(b.root); return b; });
   const books = IDS.map((id) => { const d = new Diary({ title: `${AI[id].name}'S DIARY`, day: "TURN 1", main: AI[id].main, lite: AI[id].lite, paper: [0.05, 0.02, 0.1], size: 0.2, rows: [["Private"]], hot: ["Private"] }); d.root.scale.setScalar(1.15); scene.add(d.root); return d; });
   const refName = label("REFEREE", 0.5, PAL.white, 1.3, 900, 14); scene.add(refName);
-  const big = (t: string, size: number, c: string) => { const m = text3(t, size, matte(c, { emissive: col(c, 0.4), roughness: 0.8 }), paint("#3A0E9E", { roughness: 0.35 })); m.castShadow = true; scene.add(m); return m; };
+  const big = (t: string, size: number, c: string) => { const m = text3(t, size, matte(c, { emissive: col(c, 0.14), roughness: 0.8 }), paint("#3A0E9E", { roughness: 0.35 })); m.castShadow = true; scene.add(m); return m; };
   const V = [big("IT WORKS", 0.6, PAL.green), big("HUGE WIN", 0.66, PAL.cyan), big("DISASTER", 0.68, PAL.magenta)], noRe = big("NO RE-ROLLS", 0.56, PAL.orange);
   const nums = Array.from({ length: 100 }, (_, i) => { const l = label(String(i + 1), 0.62, PAL.white, 1.35); l.visible = false; scene.add(l); return l; });
   const burst = Array.from({ length: 54 }, () => { const s = halo(PAL.white, 0.3, 0); scene.add(s); return s; });
@@ -108,7 +108,7 @@ export function createPart3(renderer: THREE.WebGLRenderer, env: THREE.Texture): 
 
   const drive = (c: THREE.PerspectiveCamera, keys: Key[], f: number, shake: number) => {
     const q = track(keys, f), h = 0.014; c.position.set(q[0] + wob(f, 1, 260) * h, q[1] + wob(f, 2, 310) * h + Math.sin(f * 1.9) * shake, q[2]); look.set(q[3] + wob(f, 3, 280) * h, q[4] + wob(f, 4, 330) * h, q[5]);
-    c.up.set(0, 1, 0); c.lookAt(look); c.rotateZ(0.22 * Math.sin(clamp01((f - 5232) / 96) * Math.PI) + 0.1 * inOut(f, 5790, 5950, 50)); c.fov = q[6];
+    c.up.set(0, 1, 0); c.lookAt(look); c.rotateZ(0.22 * Math.sin(clamp01((f - 5232) / 96) * Math.PI) + 0.03 * inOut(f, 5790, 5950, 50)); c.fov = q[6];
   };
   const idle = (f: number, i: number, amp = 1): Pose => ({ spine: [0.012 * Math.sin(f / 34 + i) * amp, 0.02 * wob(f, i, 340), 0], head: [0.02 * wob(f, i + 5, 260), 0.06 * wob(f, i + 8, 380), 0], hips: [0, -0.004 * (1 + Math.sin(f / 34 + i)), 0] });
 
@@ -122,14 +122,14 @@ export function createPart3(renderer: THREE.WebGLRenderer, env: THREE.Texture): 
     }
     world.scene = scene; world.camera = camera; world.lens = lens;
     const hits = [[W.works1 + 2, 0.05], [W.win - 6, 0.07], [W.disaster - 4, 0.16], [W.locked + 2, 0.05], [7664, 0.06], [6766, 0.06]].reduce((s, [a, m]) => s + pulse(f, a, 8) * m, 0);
-    drive(camera, KB, f, hits); space.rotation.y = f * 0.00008; space.position.copy(camera.position);
+    drive(camera, KB, f, hits); space.rotation.y = f * 0.00008; space.position.copy(camera.position); (space.userData.sky as THREE.MeshBasicMaterial).color.setScalar(lerp(0.16, 1, ss(f, SWAP, 5346)));
 
     // ── three copies of one Mars ──
     const copy = sp(f, W.copy - 6, "HEAVY_SLAM"), gy = lerp(4.9, 6.1, ss(f, 5930, 6000)), low = ss(f, 5738, 5790), away = ss(f, 5920, 5990), bad = inOut(f, W.disaster - 6, 7396, 14);
     A.globes.forEach((g, i) => {
       const s = i - 1, x = s * 7.4 * copy, grow = i === 1 ? ss(f, 5292, 5330) : clamp01(copy); g.root.visible = grow > 0.02; g.root.scale.setScalar(Math.max(0.01, (i === 1 ? lerp(1.35, 1, clamp01(copy)) : 1) * grow) * lerp(1, 0.82, away));
-      g.root.position.set(x * lerp(1, 1.12, away), gy + 0.12 * Math.sin(f / 44 + i * 1.7) + (i === 1 ? 0.5 * away : 0), -7 - 1.6 * away); g.update(f, 1, 0, clamp01(copy));
-      const t = A.trays[i], tr = sp(f, W.mars + 8 + i * 4, "SNAPPY_POP") * (1 - low); t.g.visible = tr > 0.01; t.g.position.set(s * 6.6, 1.35, -3.6); t.g.scale.setScalar(Math.max(0.001, tr)); t.g.rotation.y = -s * 0.3;
+      g.root.position.set(x * lerp(1, 1.12, away), gy + 0.12 * Math.sin(f / 44 + i * 1.7) + (i === 1 ? 0.5 * away : 0), -7 - 1.6 * away - 7 * inOut(f, 5742, 5916, 44)); g.update(f, 1, 0, clamp01(copy));
+      const t = A.trays[i], tr = sp(f, W.mars + 8 + i * 4, "SNAPPY_POP") * (1 - low); t.g.visible = tr > 0.01; t.g.position.set(s * 6.5, 1.75, -2.9); t.g.scale.setScalar(Math.max(0.001, tr * 1.1)); t.g.rotation.y = -s * 0.3;
       [W.people, W.machines, W.n125].forEach((at, j) => { const p = sp(f, at - 8 + i * 5, "SNAPPY_POP"), b = 1 + 0.1 * pulse(f, at + 4 + i * 5, 9); t.items[j].visible = p > 0.01; t.items[j].scale.setScalar(Math.max(0.001, p * b)); t.items[j].rotation.y = j === 1 ? Math.sin(f / 40) * 0.2 : 0; });
     });
 
@@ -167,9 +167,9 @@ export function createPart3(renderer: THREE.WebGLRenderer, env: THREE.Texture): 
     else { D.root.scale.setScalar(1); x = track(DX, f)[0]; n = f < 6985 ? R1 : f < 7188 ? R2 : R3; rollQ(x, n, q1); const hop = f >= 6985 && f < 7008 ? (f - 6985) / 23 : f >= 7188 && f < 7211 ? (f - 7188) / 23 : -1; if (hop >= 0) { rollQ(trackX(n === R2 ? R1 : R2), n === R2 ? R1 : R2, q0); q0.slerp(q1, ss(hop, 0, 1)); D.orient(q0); y += Math.sin(hop * Math.PI) * 0.7; } else D.orient(q1); y += 0.34 * Math.abs(Math.sin(clamp01((f - 6768) / 26) * Math.PI)) * (f < 6794 ? 1 : 0); }
     D.root.position.set(x, y, TRACK.z); const rest = [6892, 7086, 7280].some((a, i) => f >= a && f < [6985, 7188, 1e9][i]); D.light(n === R3 && f > 7272 ? PAL.magenta : n === R2 && f > 7080 ? PAL.cyan : n === R1 && f > 6886 ? PAL.green : PAL.white, rest ? 0.5 : 0.22);
     // the number is simply where it is
-    const cur = Math.max(1, Math.min(100, Math.round(((x + TRACK.len / 2) / TRACK.len) * 100 + 0.5))), nv = f >= 6772 && f < 7426; nums.forEach((l, i) => { l.visible = nv && i + 1 === cur; if (l.visible) { const pk = 1 + 0.35 * (pulse(f, 6890, 8) + pulse(f, 7084, 8) + pulse(f, 7278, 8)); l.position.set(x, y + 0.98, TRACK.z + 0.1); l.scale.setScalar(pk * (rest ? 1.12 : 0.86) * (1 - ss(f, 7412, 7426))); l.material.color.copy(col(rest ? (n === R1 ? PAL.green : n === R2 ? PAL.cyan : PAL.magenta) : PAL.white, 1.45)); } });
+    const cur = Math.max(1, Math.min(100, Math.round(((x + TRACK.len / 2) / TRACK.len) * 100 + 0.5))), nv = f >= 6772 && f < 7426; nums.forEach((l, i) => { l.visible = nv && i + 1 === cur; if (l.visible) { const pk = 1 + 0.35 * (pulse(f, 6890, 8) + pulse(f, 7084, 8) + pulse(f, 7278, 8)); l.position.set(x, y + 0.98, TRACK.z + 0.1); l.scale.setScalar(pk * (rest ? 1.12 : 0.86) * (1 - ss(f, 7412, 7426))); l.material.color.copy(col(rest ? (n === R1 ? PAL.green : n === R2 ? PAL.cyan : PAL.magenta) : PAL.white, 1.05)); } });
     // verdicts
-    ([[W.works1 - 6, 6962, -1.75, 3.05], [W.huge - 2, 7150, -3.3, 3.05], [W.disaster - 5, 7410, 3.0, 3.05]] as const).forEach(([a, b, vx, vy], i) => { const m = V[i], kk = sp(f, a, "HEAVY_SLAM"), o = ss(f, b, b + 18), qk = pulse(f, a + 8, 8) * Math.sin((f - a) * 0.6); m.visible = f > a && o < 1; m.position.set(vx, vy + o * 3 + (1 - kk) * 2.6, 2.2); m.scale.set((1 + qk * 0.1) * (1 - o * 0.6), (1 - qk * 0.15) * (1 - o * 0.6), 1); m.rotation.z = i === 2 ? 0.03 * Math.sin(f * 1.1) * pulse(f, a + 4, 22) : 0; });
+    ([[W.works1 - 6, 6962, -1.75, 3.3], [W.huge - 2, 7150, -3.3, 3.3], [W.disaster - 5, 7410, 3.2, 3.3]] as const).forEach(([a, b, vx, vy], i) => { const m = V[i], kk = sp(f, a, "HEAVY_SLAM"), o = ss(f, b, b + 18), qk = pulse(f, a + 8, 8) * Math.sin((f - a) * 0.6); m.visible = f > a && o < 1; m.position.set(vx, vy + o * 3 + (1 - kk) * 2.6, 2.2); m.scale.set((1 + qk * 0.1) * (1 - o * 0.6), (1 - qk * 0.15) * (1 - o * 0.6), 1); m.rotation.z = i === 2 ? 0.03 * Math.sin(f * 1.1) * pulse(f, a + 4, 22) : 0; });
     const bs = [[W.works1 - 2, trackX(R1), PAL.green, 0.8], [W.huge + 2, trackX(R2), PAL.cyan, 1.35], [W.disaster - 2, trackX(R3), PAL.magenta, 1.5], [7662, trackX(R3), PAL.orange, 0.55]] as const; const cb = [...bs].reverse().find((q) => f >= q[0] && f < q[0] + 60);
     burst.forEach((s, i) => { s.visible = !!cb; if (!cb) return; const t = (f - cb[0]) / (34 + rnd(i) * 26); if (t >= 1) { s.visible = false; return; } const a = (i / 54) * 6.283 + rnd(i) * 0.3, e = 1 - (1 - t) ** 2.4, d = e * (1.1 + rnd(i + 5) * 2.2) * cb[3]; s.position.set(cb[1] + Math.cos(a) * d, y0 + 0.2 + Math.abs(Math.sin(a)) * d * 0.9 + e * 0.3 - t * t * 0.7, TRACK.z + (rnd(i + 9) - 0.3) * d * 0.8); s.scale.setScalar((0.16 + rnd(i + 3) * 0.3) * (1 - t) * (0.7 + cb[3] * 0.5)); (s.material as THREE.SpriteMaterial).color.copy(col(i % 4 === 0 ? PAL.white : i % 4 === 1 ? PAL.yellow : cb[2], 2.6 * (1 - t))); });
 
