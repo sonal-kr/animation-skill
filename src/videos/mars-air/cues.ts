@@ -109,3 +109,11 @@ export const W9 = {
   diary: 23108, w: [23190, 23199, 23250, 23255, 23299, 23315, 23338, 23401, 23406, 23430, 23440, 23462], daysEnd: 23482, polite: 23522, ai: 23543, closest: 23591, losing: 23640, everyone2: 23657, everyoneEnd: 23696, nobody: 23736, died: 23754, yet: 23817, yetEnd: 23833,
   month: 23855, twelve: 23877, dust: 23952, season: 23968, seasonEnd: 23989, y2018: 24036, real: 24110, storm: 24158, covered: 24184, almost: 24209, mars: 24278, blocked: 24343, sunlight: 24402, opp: 24474, rover: 24511, sleep2: 24558, never: 24604, woke: 24623, upEnd: 24659,
 } as const;
+
+/** Part 10 = 24680–27560 (411.33–459.33 s): the storm (25 %, roll 13), 100 days, batteries three ways, Ledger's air loans. */
+export const P10 = { start: 24680, total: 2880 } as const;
+export const W10 = {
+  here: 24703, storm: 24773, o25: 24805, o25End: 24881, roll1: 24923, n13: 24973, n13End: 24997, hundred: 25058, days: 25078, sun: 25123, almost: 25139, gone: 25174, goneEnd: 25213, solar: 25253, drops: 25290, n90: 25326, n90End: 25376, every: 25410, less: 25476, half: 25522, air: 25548, airEnd: 25562,
+  cinder: 25612, saw: 25627, coming: 25658, robots: 25721, built: 25783, wall: 25802, batteries: 25830, never: 25892, close: 25928, empty: 25958, emptyEnd: 25981, juniper: 26021, build: 26080, batteries2: 26092, o50: 26190, roll2: 26252, n59: 26297, remember: 26356, that: 26369, thatEnd: 26385, people: 26456, rationing: 26539, through: 26616, losing: 26645, anyone: 26665, anyoneEnd: 26698,
+  ledger: 26737, lucky: 26807, borrow: 26912, against: 26963, wages: 27016, build2: 27056, machines: 27084, machinesEnd: 27112, went: 27160, great: 27174, roll3: 27246, n8: 27289, batteries3: 27350, didnt: 27372, roll4: 27456, n77: 27492, n77End: 27534,
+} as const;

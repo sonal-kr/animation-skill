@@ -104,5 +104,5 @@ export function createPart9(renderer: THREE.WebGLRenderer, env: THREE.Texture) {
     { const a = sp(f, W.month - 4, "HEAVY_SLAM"), b = sp(f, W.dust - 4, "HEAVY_SLAM"), o = ss(f, 24012, 24030); m12.visible = f > W.month - 6 && o < 1; m12.position.set(29, 38.5 + (1 - a) * 34, -106); dust.visible = f > W.dust - 6 && o < 1; dust.position.set(29, 25.4 + (1 - b) * 40, -104); const q = pulse(f, W.month + 8, 9) * Math.sin((f - W.month) * 0.6); m12.scale.set(1 + q * 0.08, 1 - q * 0.12, 1); }
     void rnd; budget();
   };
-  return Object.assign(world, { p8, p7, p6, p5, mine, wall, veil, flat });
+  return Object.assign(world, { p8, p7, p6, p5, mine, wall, veil, flat, hideAll9: () => { [ask, yes, mine.root, water.mesh, rope, ropeB, kit.root, diary.root, m12, dust, wall.root, ...cards, ...answers, ...count, ...alive].forEach((o) => (o.visible = false)); hands.forEach((c) => (c.root.visible = false)); spot.intensity = 0; } });
 }
