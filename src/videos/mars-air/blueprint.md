@@ -21,3 +21,22 @@
 Rejected: robots as holograms (no weight); intro cards (flat); a cut to black for "start to die" (replaced by the drain, which is the empty tank itself);
 glass struts in front of the plaza (hid the people); orb in front of Cinder (camera moved left).
 Ends on: Juniper at the window beside the finished diary pane (Part 2 continues from here).
+
+## Part 2 (2529 to 5197): the same shot goes on
+| Beat | Frames | Set / metaphor | Camera |
+|---|---|---|---|
+| Through the rock | 2538 to 2592 | cut-away bedrock with buried pipes between two rooms | hard lateral truck |
+| Ledger, a company | 2592 to 2700 | trading floor: tickers, price chart, desks, LEDGER sign | settle to hero |
+| Staff | 2711 to 2800 | numbered STAFF cards pop over every desk | track left |
+| Oxygen has a price | 2804 to 2900 | "$ PER BREATH" tag swings onto the tank | arc right |
+| Can't be switched off | 2914 to 3190 | the OFF button goes under glass, the contract unrolls, padlock, KEPT ×3 | back left, low |
+| Diary | 3227 to 3594 | pane of light, coin flips in the left hand | two-shot (mirror of Juniper's) |
+| Coin | 3572 to 3700 | thrown into the floor chute; Cinder catches it and burns it | dive after it |
+| One rule | 3727 to 3950 | rule set in metal, word by word, beside a plasma column | low wide |
+| Everything else | 3971 to 4200 | four solid words on pedestals burst as they are named | lateral pass |
+| Negotiable → vent | 4223 to 4352 | embers pull us up a vent (two ends of one tunnel, hidden hand-over at 4326) | tilt up, ride |
+| Two days | 4352 to 4625 | three colonies, air rings drain, "?" over each, 2 DAYS, a searchlight that settles on none | slow wide |
+| Ship home | 4640 to 4940 | rocket lands, hatch opens, FREE · SEAT · HOME, one lit seat turns round | push through the hatch |
+| Choose | 4973 to 5197 | from behind the seat: three AIs rise before their coloured colonies | hold, breathing |
+
+Shared for later parts: three/diary.ts (any AI's diary), company.ts (Ledger's floor), reactor.ts (ShatterWord, Reactor, Flue), ship.ts, scripts/mars-kit.mjs (instruments).

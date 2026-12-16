@@ -137,3 +137,8 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · tank · dayBloom → dark · wide → push into the outlet · glass oxygen tank, in/out pipes, 125 DAYS counting to 0, colonist leaning on the base · left tank + right number/lone colonist · continues (drain ride)
 - mars-air · hall · labViolet · ride out of a tunnel → rising arc → sweep · round server hall, people in one breathing bubble, four floor rings, three lift pads with spots and rule emblems · triangle of robots · continues (lift)
 - mars-air · council · voidNight · spiral down with the lift → over-shoulder → over the desk → two-shot · seven seats, vote lamps on desk and wall, OFF button, round window on night Mars, diary pane · shoulder right / pane right · continues (Part 2)
+
+<!-- mars-air (video 5), part 2: same unbroken shot -->
+- mars-air · company · labViolet/orange · lateral truck through bedrock → hero wide → two-shot · trading floor, ticker bands, 3D chart, desks, priced oxygen tank, hanging contract, caged OFF button · centre robot + left pane · continues (coin chute)
+- mars-air · reactor · lavaHeat · top-down dive → low wide → lateral pass · plasma column, melt, metal rule on the wall, four words on pedestals that shatter · centre robot · continues (vent)
+- mars-air · night valley + ship · voidNight · high wide → push through a hatch · three domes with draining rings and "?", 2 DAYS, rocket landing, round cabin, free seat, three robots on lit pads · symmetrical triptych · continues (Part 3)

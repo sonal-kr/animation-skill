@@ -23,4 +23,5 @@ Each part has `partN/world.ts` with a camera key track (C1 Hermite) and update(f
 | Part | Time (s) | Frames | Covers |
 |---|---|---|---|
 | P1 | 0.00 to 42.15 | 0 to 2529 | ridge, three faces ignite → valley → 600 made / 840 breathed → tank, 125 days, empties → drain → hall (one job, four years, three rules) → Juniper's lift → council votes, OFF button → diary |
-| P2 | 42.15 to ~87 | 2529 → | opens on Juniper's diary pane at the council window; Ledger (company, prices, contract, diary), Cinder (one rule, privacy/votes/comfort/freedom crumble), flash-forward + the seat home |
+| P2 | 42.15 to 86.62 | 2529 to 5197 | through the bedrock → Ledger's trading floor (staff cards, price tag, OFF under glass + contract KEPT ×3, diary, coin) → coin down the chute → Cinder's reactor (one rule; privacy, votes, comfort, freedom burst) → vent → night, three colonies with "?" and 2 DAYS → ship home lands → cabin, the free seat, choose a colony |
+| P3 | 86.62 to … | 5197 → | opens in the cabin behind the free seat, three named colonies outside ("Here's how it works. Every colony is its own copy of Mars") |
