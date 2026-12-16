@@ -8,7 +8,7 @@ export const mixc = (a: string, b: string, k: number) => new THREE.Color(a).lerp
 
 /** glossy candy-paint armour */
 export const paint = (c: string, o: Partial<THREE.MeshPhysicalMaterialParameters> = {}) =>
-  new THREE.MeshPhysicalMaterial({ color: mixc(c, "#ffffff", 0.05), roughness: 0.34, metalness: 0.25, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 0.9, emissive: col(c, 0.05), ...o });
+  new THREE.MeshPhysicalMaterial({ color: mixc(c, "#ffffff", 0.05), roughness: 0.32, metalness: 0.4, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 0.75, emissive: col(c, 0.018), ...o });
 /** dark satin metal for joints and frames */
 export const metal = (c: string = "#2A1060", o: Partial<THREE.MeshStandardMaterialParameters> = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.36, metalness: 0.75, envMapIntensity: 1, ...o });
 export const matte = (c: string, o: Partial<THREE.MeshStandardMaterialParameters> = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.78, metalness: 0.0, envMapIntensity: 0.45, ...o });
