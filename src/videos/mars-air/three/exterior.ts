@@ -56,7 +56,7 @@ export function heightAt(x: number, z: number) {
   const top = RIDGE + (fbm(x * 0.13 + 5, z * 0.13, 4) - 0.47) * 2.2 * sstep(2.6, 7, Math.hypot(x, z * 1.1)) + sstep(10, 46, Math.abs(x)) * 5 * fbm(x * 0.05, 2);
   return floor * (1 - ridge) + top * ridge;
 }
-export function makeGround() {
+export function makeGround(tunnel = true) {
   const g = new THREE.PlaneGeometry(460, 330, 250, 190); g.rotateX(-Math.PI / 2); g.translate(0, 0, -128);
   const p = g.attributes.position as THREE.BufferAttribute, c = new Float32Array(p.count * 3);
   for (let i = 0; i < p.count; i++) p.setY(i, heightAt(p.getX(i), p.getZ(i)));
@@ -76,7 +76,7 @@ export function makeGround() {
   bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(46, 33);
   const gm = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, bumpMap: bump, bumpScale: 5, envMapIntensity: 0.35 });
   // the drain passes under the tank: cut the soil where the tunnel runs
-  gm.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vSoil;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvSoil = position;"); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vSoil;").replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\nif (abs(vSoil.x-26.7) < 1.5 && vSoil.z < -113.5 && vSoil.z > -134.) discard;"); };
+  if (tunnel) gm.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vSoil;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvSoil = position;"); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vSoil;").replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\nif (abs(vSoil.x-26.7) < 1.5 && vSoil.z < -113.5 && vSoil.z > -134.) discard;"); };
   const m = new THREE.Mesh(g, gm);
   m.receiveShadow = true;
   // rocks
