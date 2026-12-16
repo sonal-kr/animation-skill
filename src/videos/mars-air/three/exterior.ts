@@ -74,7 +74,10 @@ export function makeGround() {
     x.putImageData(im, 0, 0);
   }, false);
   bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(46, 33);
-  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, bumpMap: bump, bumpScale: 5, envMapIntensity: 0.35 }));
+  const gm = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, bumpMap: bump, bumpScale: 5, envMapIntensity: 0.35 });
+  // the drain passes under the tank: cut the soil where the tunnel runs
+  gm.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vSoil;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvSoil = position;"); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vSoil;").replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\nif (abs(vSoil.x-26.7) < 1.5 && vSoil.z < -113.5 && vSoil.z > -134.) discard;"); };
+  const m = new THREE.Mesh(g, gm);
   m.receiveShadow = true;
   // rocks
   const rk = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), matte("#FFFFFF", { flatShading: true, roughness: 0.9 }), 420), mt = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
@@ -83,7 +86,7 @@ export function makeGround() {
     const s = near ? 0.06 + rnd(i + 900) ** 3 * 0.75 : 0.3 + rnd(i + 900) ** 3 * 3.6;
     const clear = near ? Math.hypot(x, z) < 2.4 || (Math.abs(x) < 4 && z > 0) : Math.hypot((x % 78) * 1, z + 150) < 46 || (Math.abs(x) < 60 && z > -130 && z < -86);
     e.set(rnd(i) * 6, rnd(i + 1) * 6, rnd(i + 2) * 6); q.setFromEuler(e);
-    mt.compose(new THREE.Vector3(x, heightAt(x, z) + s * 0.2, z), q, new THREE.Vector3(s * 1.2, clear ? 0.0001 : s * 0.75, s)); rk.setMatrixAt(i, mt);
+    mt.compose(new THREE.Vector3(x, heightAt(x, z) + s * 0.2, z), q, clear ? new THREE.Vector3(1e-4, 1e-4, 1e-4) : new THREE.Vector3(s * 1.2, s * 0.75, s)); rk.setMatrixAt(i, mt);
     rk.setColorAt(i, mixc(PAL.orange, PAL.purple, 0.25 + rnd(i + 77) * 0.5).multiplyScalar(0.62));
   }
   rk.castShadow = true;
@@ -117,13 +120,13 @@ export class Colony {
   private bulbs = glow(PAL.yellow, 2.2);
   constructor(readonly seed: number, detailed = false) {
     const { root } = this, R = DOME_R;
-    const deck = matte("#3A1290", { roughness: 0.4, metalness: 0.2 }), plum = metal("#3C1C86", { roughness: 0.4 });
+    const deck = matte("#3A1290", { roughness: 0.9, envMapIntensity: 0.3 }), plum = metal("#3C1C86", { roughness: 0.4 });
     root.add(mesh(new THREE.CylinderGeometry(R + 1.6, R + 2.6, 1.5, 72), plum, [0, 0, 0]), mesh(new THREE.CylinderGeometry(R - 0.3, R - 0.3, 0.1, 72), deck, [0, 0.8, 0]));
     root.add(mesh(new THREE.TorusGeometry(R + 1.65, 0.09, 8, 120), this.base, [0, 0.55, 0], [Math.PI / 2, 0, 0]));
     root.add(mesh(new THREE.SphereGeometry(R, 64, 28, 0, Math.PI * 2, 0, Math.PI / 2), this.glass, [0, 0.8, 0]));
     // geodesic frame
     const ico = new THREE.IcosahedronGeometry(R, 3), ed = new THREE.EdgesGeometry(ico, 0.1), ep = ed.attributes.position as THREE.BufferAttribute, segs: [THREE.Vector3, THREE.Vector3][] = [];
-    for (let i = 0; i < ep.count; i += 2) { const a = new THREE.Vector3().fromBufferAttribute(ep, i), b = new THREE.Vector3().fromBufferAttribute(ep, i + 1); if (a.y > -0.5 && b.y > -0.5 && a.y + b.y > 1) segs.push([a, b]); }
+    for (let i = 0; i < ep.count; i += 2) { const a = new THREE.Vector3().fromBufferAttribute(ep, i), b = new THREE.Vector3().fromBufferAttribute(ep, i + 1); const front = detailed && a.z + b.z > 30 && a.y + b.y < 19 && Math.abs(a.x + b.x) < 22; if (a.y > -0.5 && b.y > -0.5 && a.y + b.y > 1 && !front) segs.push([a, b]); }
     const st = new THREE.InstancedMesh(new THREE.CylinderGeometry(detailed ? 0.055 : 0.09, detailed ? 0.055 : 0.09, 1, 6), this.frame, segs.length), m4 = new THREE.Matrix4(), up = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion();
     segs.forEach(([a, b], i) => { const d = b.clone().sub(a), l = d.length(); q.setFromUnitVectors(up, d.normalize()); m4.compose(a.clone().add(b).multiplyScalar(0.5), q, new THREE.Vector3(1, l, 1)); st.setMatrixAt(i, m4); });
     st.position.y = 0.8; root.add(st);

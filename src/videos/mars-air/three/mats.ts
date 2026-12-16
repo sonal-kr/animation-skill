@@ -116,7 +116,7 @@ export function label(text: string, h: number, c: string, k = 1.6, weight = 900,
   const m = document.createElement("canvas").getContext("2d")!; m.font = f; m.letterSpacing = `${spacing}px`;
   const w = Math.ceil(m.measureText(text).width) + 60;
   const t = canvasTex(w, 220, (x) => { x.font = f; x.letterSpacing = `${spacing}px`; x.textBaseline = "middle"; x.textAlign = "center"; x.fillStyle = "#fff"; x.fillText(text, w / 2 + spacing / 2, 116); });
-  const mat = new THREE.MeshBasicMaterial({ map: t, color: col(c, k), transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, fog: false });
+  const mat = new THREE.MeshBasicMaterial({ map: t, color: col(c, k), transparent: true, depthWrite: true, alphaTest: 0.35, toneMapped: false, side: THREE.DoubleSide, fog: false });
   const o = new THREE.Mesh(new THREE.PlaneGeometry((w / 220) * h * 1.375, h * 1.375), mat);
   return o as THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
 }

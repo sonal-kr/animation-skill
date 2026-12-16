@@ -12,7 +12,7 @@ import { rnd } from "./anim";
 type V3 = [number, number, number];
 export const HALL: V3 = [0, -100, -250];
 export const HALL_R = 16;
-export const PAD = { juniper: [-5.2, 0, -1] as V3, cinder: [0, 0, -5] as V3, ledger: [5.2, 0, -1] as V3 };
+export const PAD = { juniper: [-4.2, 0, -0.6] as V3, cinder: [0, 0, -3.9] as V3, ledger: [4.2, 0, -0.6] as V3 };
 export const DROP = 15; // hall floor → council floor
 
 /** soft vertical beam of light */
@@ -46,7 +46,7 @@ export class Hall {
     const { root } = this, R = HALL_R; root.position.set(...HALL);
     const bump = panelTex(); bump.wrapS = bump.wrapT = THREE.RepeatWrapping; const fb = bump.clone(); fb.repeat.set(3, 3); bump.repeat.set(10, 3);
     const floor = new THREE.MeshStandardMaterial({ color: "#1C0A58", roughness: 0.24, metalness: 0.65, bumpMap: fb, bumpScale: 0.5, envMapIntensity: 0.7 });
-    const wall = new THREE.MeshStandardMaterial({ color: "#2A1078", roughness: 0.5, metalness: 0.45, bumpMap: bump, bumpScale: 1.4, side: THREE.DoubleSide, envMapIntensity: 0.5 }), dark = metal("#1C0C50"), lav = metal("#5A30C8", { roughness: 0.28 });
+    const wall = new THREE.MeshStandardMaterial({ color: "#2A1078", roughness: 0.5, metalness: 0.45, bumpMap: bump, bumpScale: 0.7, side: THREE.DoubleSide, envMapIntensity: 0.5 }), dark = metal("#1C0C50"), lav = metal("#5A30C8", { roughness: 0.28 });
     // floor with a hole for Juniper's lift
     const fs = new THREE.Shape(); fs.absarc(0, 0, R, 0, Math.PI * 2, false); const hole = new THREE.Path(); hole.absarc(PAD.juniper[0], -PAD.juniper[2], 1.42, 0, Math.PI * 2, true); fs.holes.push(hole);
     const fg = new THREE.ShapeGeometry(fs, 80), uv = fg.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / R, uv.getY(i) / R);
@@ -74,7 +74,7 @@ export class Hall {
     this.orbLight.position.set(0, 2.4, 1.2); root.add(this.orbLight);
     const bm = beam(PAL.cyan, 1.1, 0.85, 1.2, 0.5); bm.position.set(0, 1.05, 1.2); root.add(bm);
     // four years = four rings
-    for (let i = 0; i < 4; i++) { const m = glow(PAL.cyan, 0.05); this.years.push(m); const r = 1.9 + i * 0.52; const g = ringFloor(r, 0.13, m, 0.03); g.position.z = 1.2; root.add(g); const l = label(`YEAR ${i + 1}`, 0.2, PAL.cyan, 1.8); l.rotation.x = -Math.PI / 2; l.position.set(0, 0.05, 1.2 + r + 0.245); this.yl.push(l); root.add(l); }
+    for (let i = 0; i < 4; i++) { const m = glow(PAL.cyan, 0.05); this.years.push(m); const r = 1.6 + i * 0.42; const g = ringFloor(r, 0.13, m, 0.03); g.position.z = 1.2; root.add(g); const l = label(`YEAR ${i + 1}`, 0.17, PAL.cyan, 1.8); l.rotation.x = -Math.PI / 2; l.position.set(0, 0.05, 1.2 + r + 0.2); this.yl.push(l); root.add(l); }
     // lift pads
     this.beams = {} as Hall["beams"];
     for (const id of ["juniper", "cinder", "ledger"] as const) {
@@ -83,7 +83,7 @@ export class Hall {
       if (id === "juniper") { this.lift.add(g); root.add(this.lift); } else { g.position.y = 0.16; root.add(g); }
       const b = beam(AI[id].main, 0.5, 1.5, 11, 0); b.position.set(p[0], 5.5, p[2]); root.add(b); this.beams[id] = b;
       const s = new THREE.PointLight(mixc(AI[id].main, "#FFFFFF", 0.72), 0, 9, 1.6); s.position.set(p[0] * 0.82, 3.6, p[2] + 1.8); root.add(s); this.spots[id] = s;
-      const e = this.emblem(id); e.position.set(p[0], 3.05, p[2]); root.add(e); this.emblems[id] = e;
+      const e = this.emblem(id); e.position.set(p[0], 3.15, p[2]); root.add(e); this.emblems[id] = e;
     }
     root.add(mesh(new THREE.TorusGeometry(1.44, 0.06, 8, 64), this.rims.juniper, [PAD.juniper[0], 0.02, PAD.juniper[2]], [Math.PI / 2, 0, 0]));
     shadows(root, false, true); root.add(this.light);
@@ -104,7 +104,7 @@ export class Hall {
     this.motes.forEach((m, i) => { const t = (f / 96 + i / 26) % 1, a = i * 2.4, e = Math.acos(1 - 2 * rnd(i + 3)); const r = 1.2 + 1.7 * Math.abs(((t * 2) % 2) - 1); m.position.set(Math.sin(e) * Math.cos(a) * r, Math.cos(e) * r * 0.7, Math.sin(e) * Math.sin(a) * r); m.scale.setScalar(p.orb); });
     this.years.forEach((m, i) => setGlow(m, PAL.cyan, 0.06 + 2.4 * p.years[i])); this.yl.forEach((l, i) => { l.material.opacity = p.years[i]; });
     this.strips.forEach((m, i) => setGlow(m, [PAL.magenta, PAL.purple, PAL.azure][i % 3], 0.05 + 1.6 * p.room * (0.8 + 0.2 * Math.sin(f * 0.06 + i))));
-    for (const id of ["juniper", "ledger", "cinder"] as const) { const k = p.spot[id]; this.beams[id].material.uniforms.k.value = 0.55 * k; this.spots[id].intensity = 30 * k; setGlow(this.rims[id], AI[id].main, 0.5 + 2.2 * k); const e = this.emblems[id]; e.visible = k > 0.01; e.scale.setScalar(Math.max(0.001, k)); e.position.y = 3.02 + Math.sin(f / 31 + PAD[id][0]) * 0.05; e.rotation.y = Math.sin(f / 55) * 0.16; }
+    for (const id of ["juniper", "ledger", "cinder"] as const) { const k = p.spot[id]; this.beams[id].material.uniforms.k.value = 0.55 * k; this.spots[id].intensity = 30 * k; setGlow(this.rims[id], AI[id].main, 0.5 + 2.2 * k); const e = this.emblems[id]; e.visible = k > 0.01; e.scale.setScalar(Math.max(0.001, k * 1.35)); e.position.y = (id === "cinder" ? 3.35 : 3.15) + Math.sin(f / 31 + PAD[id][0]) * 0.05; e.rotation.y = Math.sin(f / 55) * 0.16; }
     this.em.forEach((e) => setGlow(e.m, e.c, e.k * Math.min(1, p.spot[e.id as "juniper"])));
     this.light.intensity = 0.12 + 0.4 * p.room; this.lift.position.y = p.liftY;
   }
@@ -127,6 +127,7 @@ function nightView() {
 
 export class Council {
   root = new THREE.Group(); folk: Colonist[] = []; private vote: THREE.MeshBasicMaterial[] = []; private fill = new THREE.PointLight("#FFD9A8", 0, 22, 1.5); private green = new THREE.PointLight("#C8FFE0", 0, 12, 1.5);
+  private big: THREE.MeshBasicMaterial[] = []; private tally: ReturnType<typeof label>[] = [];
   private strips: THREE.MeshBasicMaterial[] = []; private cap: THREE.Mesh; private capM = paint(PAL.magenta, { emissive: col(PAL.magenta, 0.5) }); private offLab: ReturnType<typeof label>; private cable: THREE.MeshBasicMaterial; private view: THREE.MeshBasicMaterial; private rim = glow(PAL.green, 1.5); private moon = new THREE.DirectionalLight(PAL.purple, 0);
   holo = new THREE.Group(); private holoM: THREE.MeshBasicMaterial[] = []; private tick = new THREE.Group(); private hemi = new THREE.HemisphereLight("#8A60FF", "#30007A", 0);
   diary = new THREE.Group(); words: ReturnType<typeof label>[] = []; private page: THREE.ShaderMaterial; private diaryBits: { m: THREE.MeshBasicMaterial; k: number; c: string }[] = [];
@@ -134,7 +135,7 @@ export class Council {
   constructor(readonly at: V3) {
     const { root } = this, R = 11.5, H = 8.2; root.position.set(...at);
     const bump = panelTex(); bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(9, 2); const fb = bump.clone(); fb.repeat.set(4, 4);
-    const wall = new THREE.MeshStandardMaterial({ color: "#1E1478", roughness: 0.48, metalness: 0.4, bumpMap: bump, bumpScale: 1.4, side: THREE.DoubleSide, envMapIntensity: 0.5 }), floor = new THREE.MeshStandardMaterial({ color: "#180C5C", roughness: 0.24, metalness: 0.6, bumpMap: fb, bumpScale: 0.5, envMapIntensity: 0.62 });
+    const wall = new THREE.MeshStandardMaterial({ color: "#1E1478", roughness: 0.48, metalness: 0.4, bumpMap: bump, bumpScale: 0.6, side: THREE.DoubleSide, envMapIntensity: 0.5 }), floor = new THREE.MeshStandardMaterial({ color: "#180C5C", roughness: 0.4, metalness: 0.5, bumpMap: fb, bumpScale: 0.5, envMapIntensity: 0.62 });
     const dark = metal("#1C0C50"), lav = metal("#5A30C8", { roughness: 0.28 }), wood = paint("#5A1296", { roughness: 0.35 });
     const fl = mesh(new THREE.CircleGeometry(R, 72), floor, [0, 0, 0], [-Math.PI / 2, 0, 0]); root.add(fl);
     // wall with a window gap at the back (−z)
@@ -163,6 +164,9 @@ export class Council {
       const vm = glow(PAL.purple, 0.6); this.vote.push(vm);
       const p = S - 0.98; root.add(mesh(new THREE.CylinderGeometry(0.1, 0.13, 0.05, 28), dark, [x * p, 1.06, z * p]), mesh(new THREE.SphereGeometry(0.088, 22, 14), vm, [x * p, 1.11, z * p]));
     });
+    // vote board on the wall behind the council: seven lamps and the running count
+    for (let i = 0; i < 7; i++) { const a = (i - 3) * 0.15, r = 9.9, m = glow(PAL.purple, 0.5); this.big.push(m); const g = group(mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.14, 40), dark, [0, 0, 0.06], [Math.PI / 2, 0, 0]), mesh(new THREE.TorusGeometry(0.44, 0.045, 10, 44), lav, [0, 0, -0.03]), mesh(new THREE.CircleGeometry(0.34, 36), m, [0, 0, -0.04], [0, Math.PI, 0])); g.position.set(Math.sin(a) * r, 3.55, Math.cos(a) * r); g.rotation.y = a; root.add(g); }
+    for (let i = 0; i <= 7; i++) { const l = label(`${i} OF 7`, 0.62, i === 7 ? PAL.lime : PAL.white, i === 7 ? 1.7 : 1.1, 900, 8); l.position.set(0, 4.75, 9.7); l.rotation.y = Math.PI; l.visible = false; this.tally.push(l); root.add(l); }
     // the OFF button, wired to Juniper's pad
     const bz = S - 0.64, bx = 0.42; root.add(mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.09, 40), metal("#3A1C98"), [bx, 1.07, bz]), mesh(new THREE.TorusGeometry(0.175, 0.018, 8, 44), glow(PAL.orange, 2), [bx, 1.12, bz], [Math.PI / 2, 0, 0]));
     this.cap = mesh(new THREE.CylinderGeometry(0.135, 0.15, 0.1, 40), this.capM, [bx, 1.17, bz]); root.add(this.cap);
@@ -174,26 +178,27 @@ export class Council {
     wire(new THREE.BoxGeometry(0.5, 0.5, 0.45), [0, 0.25, 0]); wire(new THREE.CylinderGeometry(0.09, 0.09, 0.22, 8), [-0.12, 0.61, 0]); wire(new THREE.CylinderGeometry(0.09, 0.09, 0.22, 8), [0.12, 0.61, 0]); this.holo.add(mesh(new THREE.TorusGeometry(0.14, 0.012, 8, 32), hb, [0, 0.25, 0.23]), mesh(new THREE.TorusGeometry(0.14, 0.012, 8, 32), hb, [0, 0.25, -0.23]), mesh(new THREE.TorusGeometry(0.42, 0.008, 8, 48), hb, [0, 0, 0], [Math.PI / 2, 0, 0]));
     this.tick.add(mesh(tube([[-0.16, 0.02, 0], [-0.04, -0.12, 0], [0.2, 0.18, 0]], 0.032, 20), glow(PAL.lime, 3))); this.tick.position.set(0, 0.95, 0); this.holo.add(this.tick); root.add(this.holo);
     // diary: a pane of light with the entry written on it
-    this.page = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { k: { value: 0 }, c: { value: col(PAL.green) } }, vertexShader: `varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`, fragmentShader: `varying vec2 u; uniform float k; uniform vec3 c; void main(){ vec2 q = abs(u-.5)*vec2(1.5,1.); vec2 d = q-vec2(.75,.5)+.05; float r = length(max(d,0.))-.05; float e = smoothstep(.0,-.008,r); float l = smoothstep(-.016,-.004,r)*e; float g = smoothstep(.1,.0,abs(fract(u.y*7.)-.5)-.49)*.0; vec3 col = mix(vec3(.004,.02,.05), vec3(.0,.10,.06), u.y) + c*(l*1.5 + g); gl_FragColor = vec4(col, e*(.78+.22*l)*k); }` });
+    this.page = new THREE.ShaderMaterial({ transparent: true, depthWrite: true, side: THREE.DoubleSide, uniforms: { k: { value: 0 }, c: { value: col(PAL.green) } }, vertexShader: `varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`, fragmentShader: `varying vec2 u; uniform float k; uniform vec3 c; void main(){ vec2 q = abs(u-.5)*vec2(1.5,1.); vec2 d = q-vec2(.75,.5)+.05; float r = length(max(d,0.))-.05; float e = smoothstep(.0,-.008,r); float l = smoothstep(-.016,-.004,r)*e; float g = smoothstep(.1,.0,abs(fract(u.y*7.)-.5)-.49)*.0; vec3 col = mix(vec3(.004,.02,.05), vec3(.0,.10,.06), u.y) + c*(l*1.5 + g); gl_FragColor = vec4(col, e*(.78+.22*l)*k); if (e*k < .02) discard; }` });
     const pane = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.0), this.page); pane.renderOrder = 4; this.diary.add(pane);
     const bit = (o: ReturnType<typeof label>, p: V3, c: string, k: number) => { o.position.set(...p); o.renderOrder = 6; this.diaryBits.push({ m: o.material, k, c }); this.diary.add(o); return o; };
     const left = (t: string, h: number, c: string, k: number, x: number, y: number) => { const l = label(t, h, c, k, 900, 4), w = (l.geometry.parameters.width as number) - h * 1.375 * (60 / 220); return bit(l, [x + w / 2, y, 0.012], c, k); };
-    left("JUNIPER'S DIARY", 0.05, PAL.lime, 1.5, -0.66, 0.4); left("DAY 1", 0.05, PAL.cyan, 1.4, 0.48, 0.4);
+    left("JUNIPER'S DIARY", 0.062, PAL.lime, 1.2, -0.66, 0.4); left("DAY 1", 0.062, PAL.cyan, 1.1, 0.42, 0.4);
     const ln = mesh(rbox(1.34, 0.006, 0.004, 0.002), glow(PAL.green, 1.2)); ln.position.set(0, 0.33, 0.01); ln.renderOrder = 5; this.diary.add(ln); this.diaryBits.push({ m: ln.material as THREE.MeshBasicMaterial, k: 1.2, c: PAL.green });
     const L: [string, number][][] = [[["I", 0], ["would", 0], ["rather", 0]], [["be", 1], ["slow", 1]], [["than", 2], ["be", 2], ["wrong.", 2]]], big = 0.165;
     const mc = document.createElement("canvas").getContext("2d")!; mc.font = `900 160px ${FONT}`;
-    L.forEach((row, r) => { let x = -0.66; row.forEach(([t]) => { const hot = t === "slow" || t === "wrong."; const l = label(t, big, hot ? PAL.lime : "#E8FFF2", hot ? 2.1 : 1.15); const w = (mc.measureText(t).width / 220) * big * 1.375; l.position.set(x + w / 2, 0.17 - r * 0.24, 0.014); x += w + 0.055; l.renderOrder = 6; this.diary.add(l); this.words.push(l); }); });
+    L.forEach((row, r) => { let x = -0.66; row.forEach(([t]) => { const hot = t === "slow" || t === "wrong."; const l = label(t, big, hot ? PAL.lime : "#E8FFF2", hot ? 1.5 : 0.92); const w = (mc.measureText(t).width / 220) * big * 1.375; l.position.set(x + w / 2, 0.17 - r * 0.24, 0.014); x += w + 0.055; l.renderOrder = 6; this.diary.add(l); this.words.push(l); }); });
     root.add(this.diary);
     this.fill.position.set(0, 6.4, 2.4); this.green.position.set(0, 4.2, 1.4); this.moon.position.set(4, 6, -10); this.moon.target.position.set(0, 1, 0); root.add(this.fill, this.green, this.moon, this.moon.target, this.hemi);
     shadows(root, false, true); softTex();
   }
-  update(f: number, p: { room: number; power: number; votes: number[]; press: number; holo: number; ok: number; night: number; diary: number; written: number[] }) {
+  update(f: number, p: { room: number; power: number; votes: number[]; press: number; holo: number; ok: number; night: number; diary: number; written: number[]; tickY?: number }) {
     this.vote.forEach((m, i) => setGlow(m, p.votes[i] > 0.02 ? PAL.lime : PAL.purple, 0.5 + 3 * p.votes[i]));
-    const r = p.room * (1 - 0.82 * p.night); this.fill.intensity = 95 * r * (0.35 + 0.65 * p.power); this.green.intensity = 9 * p.room * p.power; this.hemi.intensity = 0.5 * p.room * (1 - 0.45 * p.night) ; this.moon.intensity = 2.2 * p.night * p.room;
+    this.big.forEach((m, i) => setGlow(m, p.votes[i] > 0.02 ? PAL.lime : PAL.purple, 0.45 + 1.7 * p.votes[i])); const nv = p.votes.filter((v) => v > 0.3).length; this.tally.forEach((l, i) => (l.visible = i === nv && p.room > 0.6 && f < 2120));
+    const r = p.room * (1 - 0.82 * p.night); this.fill.intensity = 62 * r * (0.35 + 0.65 * p.power); this.green.intensity = 4 * p.room * p.power; this.hemi.intensity = 0.5 * p.room * (1 - 0.45 * p.night) ; this.moon.intensity = 0.9 * p.night * p.room;
     this.strips.forEach((m, i) => setGlow(m, i % 2 ? PAL.azure : PAL.purple, 0.06 + 1.4 * r * (0.25 + 0.75 * p.power)));
     setGlow(this.rim, PAL.green, 0.08 + 2 * p.room * p.power); this.cap.position.y = 1.17 - 0.05 * p.press; setGlow(this.cable, PAL.magenta, 0.35 + 4 * p.press); setGlow(this.offLab.material, PAL.magenta, 1.6 + 3 * p.press); this.offLab.visible = p.night < 0.5;
     this.view.color.setScalar(p.room * 1.05);
-    this.holo.visible = p.holo > 0.01; this.holo.scale.setScalar(Math.max(0.001, p.holo)); this.holo.rotation.y = f * 0.025; this.tick.visible = p.ok > 0.01; this.tick.scale.setScalar(Math.max(0.001, p.ok)); this.tick.rotation.y = -f * 0.025 + Math.PI;
+    this.holo.visible = p.holo > 0.01; this.holo.scale.setScalar(Math.max(0.001, p.holo)); this.holo.rotation.y = f * 0.025; this.tick.visible = p.ok > 0.01; this.tick.scale.setScalar(Math.max(0.001, p.ok)); this.tick.rotation.y = -f * 0.025 + (p.tickY ?? 0);
     const hc = mixc(PAL.azure, PAL.lime, p.ok); this.holoM.forEach((m) => m.color.copy(hc).multiplyScalar(1.8)); this.holo.children.forEach((c) => { const l = c as THREE.LineSegments; if (l.isLineSegments) (l.material as THREE.LineBasicMaterial).color.copy(hc).multiplyScalar(2.2); });
     this.diary.visible = p.diary > 0.01; this.page.uniforms.k.value = Math.min(1, p.diary); this.diaryBits.forEach((b) => { b.m.transparent = true; b.m.opacity = p.diary; });
     this.words.forEach((w, i) => { const k = p.written[i] ?? 0; w.visible = k > 0.01; w.scale.setScalar(0.7 + 0.3 * k); w.material.opacity = Math.min(1, k); });
