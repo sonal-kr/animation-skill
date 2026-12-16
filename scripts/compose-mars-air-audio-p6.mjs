@@ -1,0 +1,42 @@
+// Original audio for Mars Air Part 6 (global frames 13758–16640).  node scripts/compose-mars-air-audio-p6.mjs
+import { mulberry32, biquad, run, sweep, sfx, setOut, SR } from "./audio-lib.mjs";
+import { studio } from "./mars-kit.mjs";
+setOut("public/mars-air/audio");
+const g = (f) => (f - 13758) / 60, M = studio(51);
+const { pad, pluck, box, bass, taiko, hat, snap, clock, boom, riser, choir, gliss, brass } = M;
+// ── JUNIPER: the music box returns, F major, 84 bpm ──
+pad(-1, g(13784), [25, 37, 44, 49, 52], 0.013, { att: 0.1, rel: 1, bright: 560 });
+const J = 60 / 84, mel = [77, 81, 84, 82, 81, 77, 79, 76], ch = [[41, 53, 57, 60, 64], [38, 50, 57, 60, 65], [46, 53, 58, 62, 65], [36, 52, 55, 58, 64]];
+const jun = (a, b, amp = 1) => { const t0 = g(a); for (let k = 0; t0 + k * J < g(b); k++) { const t = t0 + k * J, c = ch[Math.floor(k / 2) % 4]; box(t, mel[k % 8], 0.04 * amp, k % 2 ? 0.3 : -0.3); if (k % 2 === 0) { bass(t, c[0], 0.05 * amp, J * 0.8); if (t + 2 * J < g(b) + 0.4) pad(t, t + 2 * J - 0.15, c, 0.011 * amp, { att: 0.3, rel: 0.5, bright: 1200 }); } pluck(t + J / 2, c[2 + (k % 2)] + 12, 0.018 * amp, 0.4, 5); } };
+jun(13786, 14206); [[13981, 88], [14039, 84], [14132, 81]].forEach(([f, n], i) => { box(g(f), n, 0.04, -0.5 + i * 0.5); box(g(f) + 0.09, n + 5, 0.03, -0.4 + i * 0.5); }); [0, 1, 2, 3, 4, 5, 6].forEach((i) => pluck(g(14212 + i * 4), [65, 67, 69, 72, 74, 77, 81][i], 0.04, -0.6 + i * 0.2, 4)); [65, 69, 72, 77].forEach((n, i) => box(g(14232) + i * 0.04, n + 12, 0.04, i * 0.2 - 0.3)); pad(g(14232), g(14300), [41, 53, 57, 60, 65], 0.015, { att: 0.1, rel: 0.6, bright: 1500 });
+// building: hopeful, quicker
+{ const B = 60 / 120, t0 = g(14300), m2 = [65, 69, 72, 77, 76, 72, 69, 72]; for (let k = 0; t0 + (k * B) / 2 < g(14436); k++) { const t = t0 + (k * B) / 2; pluck(t, m2[k % 8] + 12, 0.034, k % 2 ? 0.4 : -0.4, 8); if (k % 4 === 0) bass(t, [41, 46][Math.floor(k / 4) % 2], 0.06, B * 0.5); if (k % 2) hat(t, 0.026, 0.2); if (k % 4 === 2) snap(t, 0.1); } }
+const tense = (a, b, amp = 1) => { pad(g(a), g(b), [26, 38, 39], 0.014 * amp, { att: 0.4, rel: 0.12, bright: 480 }); for (let t = g(a), k = 0; t < g(b) - 0.05; k++) { const u = (t - g(a)) / (g(b) - g(a)); clock(t, 0.034 * amp, k % 2); if (k % 4 === 0) taiko(t, (0.05 + 0.05 * u) * amp, 100); t += 0.085 + u * u * 0.2; } };
+tense(14520, 14590); brass(g(14593), [40, 46, 52], 0.026, 0.4); gliss(g(14604), g(14650), 77, 41, 0.045, 0.7); taiko(g(14608), 0.2, 60); [72, 68, 65, 60].forEach((n, i) => box(g(14616) + i * 0.16, n, 0.03, 0.3 - i * 0.2));
+// ── MONTH 2: shared dread, low and wide ──
+riser(g(14650), g(14700), 0.06, 131); boom(g(14696), 0.2); for (let k = 0, t = g(14676); t < g(14776); k++, t += 0.11) clock(t, 0.03, k % 2); pad(g(14690), g(15190), [26, 33, 38, 41], 0.018, { att: 0.8, rel: 0.1, bright: 420 }); brass(g(14758), [26, 38, 45], 0.032, 0.9); boom(g(14758), 0.22);
+for (let t = g(14800), k = 0; t < g(14996); t += 60 / 80, k++) { taiko(t, 0.14, 44); taiko(t + 0.19, 0.08, 44); } choir(g(14872), g(15060), [50, 53, 57], 0.008);
+for (let t = g(15000), k = 0; t < g(15094); k++) { const u = (t - g(15000)) / 1.57; taiko(t, 0.16 - 0.06 * u, 40); t += 0.1 + 0.18 * u * u; } boom(g(15094), 0.26); brass(g(15096), [26, 32, 38, 44], 0.034, 0.9);
+riser(g(15130), g(15188), 0.12, 133); boom(g(15189), 0.34); taiko(g(15189), 0.34, 40); gliss(g(15192), g(15300), 57, 21, 0.05, 0.6); pad(g(15220), g(15420), [26, 38, 41], 0.011, { att: 1, rel: 0.6, bright: 300 });
+// ── spiders: Cinder's note on tiptoe ──
+pad(g(15410), g(15600), [25, 37, 44], 0.017, { att: 0.5, rel: 0.6, bright: 460 }); for (let t = g(15420), k = 0; t < g(15548); k++, t += 0.093) { pluck(t, [61, 64, 61, 68, 61, 65, 61, 69][k % 8], 0.028, k % 2 ? 0.6 : -0.6, 12); if (k % 4 === 0) taiko(t, 0.07, 70); } brass(g(15556), [37, 44, 49, 56], 0.026, 0.5); [61, 68, 73].forEach((n, i) => box(g(15556) + i * 0.06, n + 12, 0.04, i * 0.3 - 0.3));
+// everyone else: the same figure, at walking pace, out of breath
+for (let t = g(15612), k = 0; t < g(15750); k++, t += 0.42) { pluck(t, [57, 60, 57, 64][k % 4], 0.034, k % 2 ? 0.3 : -0.3, 5); if (k % 2 === 0) bass(t, 33, 0.05, 0.5); }
+// ── day 127: the countdown, climbing semitones ──
+for (let t = g(15766), k = 0; t < g(16040); k++) { const u = (t - g(15766)) / (g(16040) - g(15766)); clock(t, 0.03 + 0.03 * u, k % 2); if (k % 2 === 0) bass(t, 29 + Math.floor(u * 6), 0.06, 0.16); if (k % 4 === 0) taiko(t, 0.06 + 0.08 * u, 60); t += 0.27 - 0.12 * u; } pad(g(15780), g(16040), [41, 48, 53, 56], 0.012, { att: 0.5, rel: 0.1, bright: 700 }); pad(g(15920), g(16040), [42, 49, 54, 57], 0.012, { att: 0.6, rel: 0.1, bright: 900 }); boom(g(15933), 0.22); brass(g(15933), [29, 41, 47], 0.034, 0.7); boom(g(16042), 0.3); brass(g(16042), [28, 34, 40, 46], 0.036, 0.9);
+// ── asking again: the music box, smaller, with a held breath ──
+gliss(g(16078), g(16110), 45, 69, 0.02, 1); jun(16118, 16300, 0.75); tense(16366, 16438, 1.1); [65, 69, 72, 77].forEach((n, i) => box(g(16442) + i * 0.06, n + 12, 0.045, i * 0.2 - 0.3)); taiko(g(16442), 0.16);
+[0, 1, 2, 3, 4, 5, 6].forEach((i) => pluck(g(16498 + i * 4), [65, 67, 69, 72, 74, 77, 81][i], 0.045, -0.6 + i * 0.2, 4)); boom(g(16522), 0.14); pad(g(16520), g(16650), [41, 53, 57, 60, 65, 69], 0.016, { att: 0.15, rel: 2, bright: 1500 }); choir(g(16560), g(16650), [65, 69, 72], 0.01); [[16573, 81], [16585, 84], [16602, 89]].forEach(([f, n], i) => box(g(f), n, 0.044, -0.3 + i * 0.3));
+M.finish("music-p6.wav", 0.28, 2);
+
+// a boulder of a die crossing the desert
+sfx("sfx-giantroll.wav", 2.6, (o, N) => { const r = mulberry32(141), lp = biquad("lp", 130, 1.1), bp = biquad("bp", 420, 0.9); let nx = 0, t0 = -1, a = 0; for (let i = 0; i < N; i++) { const t = i / SR, u = Math.min(1, t / 1.6), v = (1 - u) ** 0.7, n = r() * 2 - 1; if (t >= nx && u < 0.98) { t0 = t; a = 0.5 + 0.5 * v; nx = t + 0.07 + 0.2 * u * u; } const w = t - t0; o[i] = run(lp, n) * 2.6 * v + (Math.sin(2 * Math.PI * 47 * w) * Math.exp(-w * 16) + run(bp, n) * Math.exp(-w * 40) * 0.9) * a + (t > 1.62 ? Math.sin(2 * Math.PI * 36 * (t - 1.62)) * Math.exp(-(t - 1.62) * 5) : 0); } });
+// every bank dying at once: turbines running down
+sfx("sfx-winddown.wav", 3.6, (o, N) => { const r = mulberry32(142), lp = biquad("lp", 900, 0.8), hp = biquad("hp", 2400, 0.8); let ph = 0, p2 = 0; for (let i = 0; i < N; i++) { const t = i / SR, f = 36 + 330 * Math.exp(-t * 1.15); ph += f / SR; p2 += (f * 1.503) / SR; const n = r() * 2 - 1; o[i] = ((2 * (ph % 1) - 1) * 0.35 + (2 * (p2 % 1) - 1) * 0.2) * Math.exp(-t * 0.9) + run(lp, n) * Math.exp(-t * 7) * 1.6 + (r() < 0.02 * Math.exp(-t * 2) ? run(hp, n) * 3 : 0) + Math.sin(2 * Math.PI * (34 * t + 2.2 * (1 - Math.exp(-t * 9)))) * Math.exp(-t * 2.4); } });
+// spiders: a patter of steel feet, then welding
+sfx("sfx-spiders.wav", 1.5, (o, N) => { const r = mulberry32(143), ev = Array.from({ length: 64 }, (_, i) => [i * 0.021 + r() * 0.014, 1500 + r() * 2600, 0.3 + r() * 0.6]); for (let i = 0; i < N; i++) { const t = i / SR; let x = 0; for (const [a, f, k] of ev) if (t > a && t < a + 0.05) x += Math.sin(2 * Math.PI * f * (t - a)) * Math.exp(-(t - a) * 130) * k; o[i] = x * 0.8 * Math.min(1, t * 6); } });
+sfx("sfx-weld.wav", 1.3, (o, N) => { const r = mulberry32(144), bp = biquad("bp", 3400, 0.9); let on = 1; for (let i = 0; i < N; i++) { const t = i / SR; if (i % 1400 === 0) on = r() > 0.28 ? 0.5 + r() * 0.5 : 0.04; o[i] = (run(bp, r() * 2 - 1) * 1.3 + Math.sign(Math.sin(2 * Math.PI * 100 * t)) * 0.14) * on * Math.min(1, t * 20) * Math.min(1, (1.3 - t) * 6); } });
+// spare parts hitting the sand
+sfx("sfx-fallapart.wav", 1.9, (o, N) => { const r = mulberry32(145), lp = biquad("lp", 800, 0.9), ev = Array.from({ length: 12 }, (_, i) => [0.05 + r() * 1.05, 170 + r() * 700, 0.5 + r() * 0.6]); for (let i = 0; i < N; i++) { const t = i / SR; let x = run(lp, r() * 2 - 1) * Math.exp(-t * 9) * 1.5; for (const [a, f, k] of ev) if (t > a && t < a + 0.4) { const w = t - a; x += (Math.sin(2 * Math.PI * f * w) + 0.5 * Math.sin(2 * Math.PI * f * 2.76 * w)) * Math.exp(-w * 17) * k * 0.6; } o[i] = x; } });
+// the room getting cold
+sfx("sfx-frost.wav", 1.8, (o, N) => { const r = mulberry32(146), hp = biquad("hp", 4200, 0.8), ev = Array.from({ length: 26 }, () => [r() * 1.4, 3200 + r() * 4200, r() * 0.4]); for (let i = 0; i < N; i++) { const t = i / SR; let x = run(hp, r() * 2 - 1) * 0.3 * Math.sin(Math.PI * Math.min(1, t / 1.8)); for (const [a, f, k] of ev) if (t > a && t < a + 0.25) x += Math.sin(2 * Math.PI * f * (t - a)) * Math.exp(-(t - a) * 26) * k; o[i] = x; } });
