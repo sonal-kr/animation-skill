@@ -48,7 +48,7 @@ export class Company {
     // ticker bands across the back wall
     [8.4, 7.55, 1.0].forEach((y, i) => { const t = ticker(i * 5 + 1, PAL.orange); t.repeat.x = 1.1; this.tick.push({ t, v: (i % 2 ? -1 : 1) * 0.0011 }); root.add(mesh(new THREE.PlaneGeometry(hw * 2 - 1.2, 0.74), new THREE.MeshBasicMaterial({ map: t, color: col("#FFFFFF", 1.15), toneMapped: false }), [0, y, back + 0.76])); });
     // price chart: solid 3D bars climbing to the right
-    const NB = 26; this.bars = new THREE.InstancedMesh(rbox(0.52, 1, 0.3, 0.06), new THREE.MeshStandardMaterial({ color: "#FFFFFF", roughness: 0.4, emissive: "#FFFFFF", emissiveIntensity: 0 }), NB); for (let i = 0; i < NB; i++) { this.barV.push(0.7 + i * 0.135 + Math.sin(i * 1.3) * 0.42 + rnd(i) * 0.4); this.bars.setColorAt(i, mixc(i % 5 === 3 ? PAL.magenta : PAL.orange, PAL.yellow, i % 5 === 3 ? 0 : (i / NB) * 0.7)); } root.add(this.bars); this.bars.position.set(0, 1.9, back + 1.0);
+    const NB = 26; this.bars = new THREE.InstancedMesh(rbox(0.52, 1, 0.3, 0.06), new THREE.MeshStandardMaterial({ color: "#FFFFFF", roughness: 0.4, emissive: "#FFFFFF", emissiveIntensity: 0 }), NB); for (let i = 0; i < NB; i++) { this.barV.push(0.7 + i * 0.135 + Math.sin(i * 1.3) * 0.42 + rnd(i) * 0.4); this.bars.setColorAt(i, (i % 5 === 3 ? mixc(PAL.magenta, PAL.magenta, 0) : mixc(PAL.purple, PAL.azure, i / NB)).multiplyScalar(0.62)); } root.add(this.bars); this.bars.position.set(0, 1.9, back + 1.0);
     // Ledger's dais
     root.add(mesh(new THREE.CylinderGeometry(1.5, 1.7, 0.26, 8), lav, [0, 0.13, -3.2], [0, Math.PI / 8, 0]), mesh(new THREE.CylinderGeometry(1.22, 1.22, 0.06, 8), gold, [0, 0.29, -3.2], [0, Math.PI / 8, 0]), mesh(new THREE.TorusGeometry(1.5, 0.03, 8, 8), glow(PAL.yellow, 2), [0, 0.27, -3.2], [Math.PI / 2, 0, Math.PI / 8]));
     // staff at their desks, facing the room
@@ -71,7 +71,7 @@ export class Company {
     // price tag on a cord, swings from the valve
     this.tagPivot.position.set(3.35, 3.55, -1.62); root.add(this.tagPivot);
     const tagT = canvasTex(512, 300, (x) => { x.clearRect(0, 0, 512, 300); x.fillStyle = PAL.yellow; x.beginPath(); x.moveTo(70, 0); x.lineTo(442, 0); x.lineTo(512, 70); x.lineTo(512, 270); x.arcTo(512, 300, 482, 300, 30); x.lineTo(30, 300); x.arcTo(0, 300, 0, 270, 30); x.lineTo(0, 70); x.closePath(); x.fill(); x.fillStyle = "#2A0A5E"; x.font = `900 168px ${FONT}`; x.textAlign = "center"; x.fillText("$", 150, 226); x.font = `900 78px ${FONT}`; x.fillText("PER", 334, 138); x.fillText("BREATH", 346, 224); x.beginPath(); x.arc(256, 34, 18, 0, 7); x.fill(); });
-    const tg = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.0), new THREE.MeshStandardMaterial({ map: tagT, transparent: true, alphaTest: 0.4, roughness: 0.5, emissive: "#FFFFFF", emissiveMap: tagT, emissiveIntensity: 0.45, side: THREE.DoubleSide })); tg.position.y = -1.35; this.tag.add(mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.9, 8), glow(PAL.orange, 1.6), [0, -0.45, 0]), tg); this.tagPivot.add(this.tag);
+    const tg = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.0), new THREE.MeshBasicMaterial({ map: tagT, transparent: true, alphaTest: 0.4, toneMapped: false, color: col("#FFFFFF", 0.82), side: THREE.DoubleSide })); tg.position.y = -1.35; this.tag.add(mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.9, 8), glow(PAL.orange, 1.6), [0, -0.45, 0]), tg); this.tagPivot.add(this.tag);
     // the contract: a scroll from the ceiling
     const ct = canvasTex(640, 2240, (x) => {
       x.fillStyle = "#FFF0D8"; x.fillRect(0, 0, 640, 2240); x.fillStyle = PAL.orange; x.fillRect(0, 0, 26, 2240); x.fillRect(614, 0, 26, 2240); x.fillStyle = "#3A0E7A"; x.textAlign = "center"; x.font = `900 104px ${FONT}`; x.fillText("CONTRACT", 320, 1180); x.font = `900 40px ${FONT}`; x.fillText("LEDGER  ×  THE COLONY", 320, 1244);
@@ -91,7 +91,7 @@ export class Company {
     this.fill.position.set(0, 8, 3); this.warm.position.set(-1, 4.5, -7.5); root.add(this.fill, this.warm, this.hemi); shadows(root, false, true);
   }
   update(f: number, p: { room: number; badge: number[]; tag: number; scroll: number; stamps: number[]; glass: number; lock: number; diary: number; written: number[]; dim: number }) {
-    const r = p.room * (1 - 0.6 * p.dim); this.fill.intensity = 70 * r; this.warm.intensity = 46 * r; this.hemi.intensity = 0.55 * p.room * (1 - 0.4 * p.dim); this.tankL.intensity = 9 * r;
+    const r = p.room * (1 - 0.6 * p.dim); this.fill.intensity = 44 * r; this.warm.intensity = 12 * r; this.hemi.intensity = 0.55 * p.room * (1 - 0.4 * p.dim); this.tankL.intensity = 9 * r;
     this.strips.forEach((m) => { m.userData.c ??= m.color.clone(); m.color.copy(m.userData.c as THREE.Color).multiplyScalar(0.08 + 0.92 * r); });
     this.tick.forEach(({ t, v }) => (t.offset.x = f * v));
     const m4 = new THREE.Matrix4(); this.barV.forEach((v, i) => { const h = Math.max(0.02, v * Math.min(1, Math.max(0, p.room * 1.8 - i * 0.03)) * (1 + 0.05 * Math.sin(f / 17 + i))); m4.makeScale(1, h, 1).setPosition((i - 12.5) * 0.78, h / 2, 0); this.bars.setMatrixAt(i, m4); }); this.bars.instanceMatrix.needsUpdate = true;

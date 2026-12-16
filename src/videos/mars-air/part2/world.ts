@@ -40,8 +40,8 @@ function keysFor(): { a: Key[]; b: Key[] } {
     c(2529, [0.72, 2.0, 3.0], [0.7, 1.82, 0], 36),
     c(2538, [0.62, 2.0, 3.02], [0.66, 1.82, 0], 36),
     c(2562, [12.5, 2.25, 3.3], [13.6, 2.05, -0.6], 44),
-    l(2592, [-5.4, 2.9, 6.4], [-1.2, 2.5, -3], 47),
-    l(2684, [-2.9, 2.75, 6.6], [-0.35, 2.45, -3], 46),
+    l(2594, [-4.9, 2.6, 5.0], [-0.9, 2.5, -3], 47),
+    l(2684, [-2.0, 2.2, 3.6], [-0.2, 2.45, -3.2], 43),
     l(2744, [-2.5, 2.15, 4.9], [-4.9, 1.5, 0], 43),
     l(2790, [-1.6, 2.1, 4.9], [-3.6, 1.6, -0.2], 43),
     l(2852, [1.7, 2.25, 2.7], [2.75, 2.15, -2.6], 42),
@@ -56,17 +56,17 @@ function keysFor(): { a: Key[]; b: Key[] } {
     l(3638, [1.7, -0.6, -0.2], [1.7, -8, -1.15], 56),
     l(3654, [1.7, -8, -0.25], [1.7, -16, -1.2], 58),
     r(3672, [0.1, 10.2, 5.7], [-0.1, 3.0, 1.6], 52),
-    r(3692, [0.55, 4.4, 5.6], [-0.12, 2.5, 0.2], 46),
-    r(3716, [0.62, 2.75, 4.5], [0, 2.4, 0], 42),
-    r(3756, [0.5, 2.5, 4.9], [0, 2.75, 0], 43),
-    r(3806, [0.3, 1.75, 9.6], [0, 4.1, -3], 49),
-    r(3940, [-0.5, 1.7, 9.0], [0, 4.15, -3], 49),
+    r(3692, [0.65, 4.8, 6.3], [-0.1, 3.0, 0.2], 46),
+    r(3716, [0.75, 2.9, 5.3], [0, 3.1, 0], 43),
+    r(3756, [0.6, 2.5, 5.7], [0, 3.35, 0], 44),
+    r(3806, [0.3, 1.5, 8.7], [0, 4.35, -3], 51),
+    r(3940, [-0.5, 1.45, 8.3], [0, 4.4, -3], 51),
     r(4004, [-3.9, 2.05, 9.6], [-3.3, 1.75, 1.6], 45),
     r(4056, [-4.1, 2.0, 9.3], [-3.5, 1.7, 1.6], 45),
     r(4186, [3.9, 2.0, 9.3], [3.2, 1.7, 1.6], 45),
     r(4206, [3.3, 2.05, 8.9], [2.2, 1.9, 1.0], 45),
-    r(4246, [0.35, 2.35, 4.7], [0, 2.5, 0], 41),
-    r(4264, [0.1, 3.1, 4.4], [0, 4.4, -0.2], 46),
+    r(4246, [0.35, 2.7, 5.3], [0, 3.15, 0], 42),
+    r(4264, [0.1, 3.9, 4.8], [0, 5.4, -0.2], 46),
     r(4278, [0, 8.2, 2.6], [0, 15.5, -0.3], 54),
   ];
   const P = (base: THREE.Vector3, d: THREE.Vector3, s: number): V3 => base.clone().add(d.clone().multiplyScalar(s)).toArray() as V3;
@@ -152,7 +152,7 @@ export function createPart2(env: THREE.Texture): World {
       p = blendPose(p, { ...idle(f, 1), spine: [0.03, -0.06, 0], head: [0.06, -0.12, -0.03], shR: [1.12 + 0.03 * Math.sin(f / 5), 0.1 + 0.05 * (n % 3), -0.16], elR: 0.95, pointR: true, curlR: 0.85, shL: [0.28 + 0.16 * toss, 0, 0.3], elL: 1.35 + 0.22 * toss, wrL: [0, 1.5, 0], curlL: 0.28 }, wr);
       L.pose(p); L.power(ss(f, 2548, 2572)); L.live(f, { talk: f > W.w[0] && f < W.pricesEnd ? 0.8 : 0 });
       L.root.updateMatrixWorld(true); L.handL.getWorldPosition(hand);
-      p1.heroKey.visible = true; if (f >= SEAM) { p1.heroKey.position.set(...add3(LW, [2.6, 5.6, 1.6])); p1.heroKey.target.position.set(...add3(LW, [0, 1.5, -3.2])); p1.heroKey.intensity = 46; p1.heroRim.position.set(...add3(LW, [-2.2, 3.4, -5.2])); p1.heroRim.color.set(PAL.magenta); p1.heroRim.intensity = 26; }
+      p1.heroKey.visible = true; if (f >= SEAM) { p1.heroKey.position.set(...add3(LW, [2.6, 5.6, 1.6])); p1.heroKey.target.position.set(...add3(LW, [0, 1.5, -3.2])); p1.heroKey.intensity = 24; p1.heroRim.position.set(...add3(LW, [-2.2, 3.4, -5.2])); p1.heroRim.color.set(PAL.magenta); p1.heroRim.intensity = 26; }
       // coin: two idle flips, then the long throw into the chute
       const c = co.coin; c.visible = f > 3440 && f < 3664; const hop = (a: number, b: number, h: number) => (f > a && f < b ? 4 * h * ((f - a) / (b - a)) * (1 - (f - a) / (b - a)) : 0), up = hop(3478, 3508, 0.55) + hop(3524, 3554, 0.62);
       v.copy(hand).sub(tmp.set(...LW)); v.y += 0.05 + up; const T = clamp01((f - 3572) / 50); if (T > 0) { const e = T; v.lerp(tmp.set(CHUTE[0], 0.1, CHUTE[2] - 0.15), e); v.y += 4 * 1.35 * e * (1 - e); }
@@ -164,8 +164,8 @@ export function createPart2(env: THREE.Texture): World {
     if (re.root.visible) {
       const sink = ss(f, 4196, 4226);
       re.update(f, { room: ss(f, 3600, 3660), rule: W.r.map((x) => clamp01(sp(f, x - 5, "HEAVY_SLAM")) * 1), line: ss(f, W.r[7], W.oxygenEnd + 10), rise: [0, 1, 2, 3].map((i) => sp(f, W.everything - 14 + i * 6, "HEAVY_SLAM") * (1 - sink)), burst: BURST, heat: BURST.map((b) => ss(f, b - 16, b) * (f < b ? 0.9 : 0)), flare: ss(f, W.is, W.negotiable + 10) * (1 - ss(f, 4330, 4350)) + 0.5 * pulse(f, 3700, 14) });
-      const kn = sp(f, 3672, "HEAVY_SLAM"), q = pulse(f, 3682, 7) * Math.sin((f - 3672) * 0.6), gone = ss(f, 3752, 3776); nC.visible = f > 3670 && gone < 1; nC.position.set(...add3(KW, [0.1, 3.72 + (1 - kn) * 4 + gone * 9, -1.5])); nC.scale.set(1 + q * 0.08, 1 - q * 0.14, 1);
-      robotAt(C, add3(KW, [0, 0.45, 0]), 0.05);
+      const kn = sp(f, 3672, "HEAVY_SLAM"), q = pulse(f, 3682, 7) * Math.sin((f - 3672) * 0.6), gone = ss(f, 3752, 3776); nC.visible = f > 3670 && gone < 1; nC.position.set(...add3(KW, [0.1, 4.5 + (1 - kn) * 4 + gone * 9, -1.5])); nC.scale.set(1 + q * 0.08, 1 - q * 0.14, 1);
+      robotAt(C, add3(KW, [0, 0.45, 0]), 0.05, 1.3);
       const reach = inOut(f, 3610, 3772, 20), fist = ss(f, 3694, 3703), one = inOut(f, W.one - 16, 3772, 16), power = inOut(f, 3784, 3944, 30), end = ss(f, 4206, 4244);
       let p: Pose = { ...idle(f, 2, 0.6), shL: [0.04, 0, 0.2], shR: [0.04, 0, -0.2], curlL: 0.75, curlR: 0.75, head: [0.06, 0, 0] };
       p = blendPose(p, { ...p, shR: [0.92, 0, -0.16], elR: 0.95, wrR: [0, -1.5, 0], curlR: lerp(0.12, 1, fist), head: [lerp(-0.35, 0.16, ss(f, 3670, 3700)), -0.12, 0] }, reach);
@@ -175,7 +175,7 @@ export function createPart2(env: THREE.Texture): World {
       BURST.forEach((b, i) => { const g = inOut(f, b - 20, b + 12, 12), s = i < 2 ? -1 : 1, far = i === 0 || i === 3; const arm = { forward: 1.35, out: far ? 0.85 : 0.35 }; p = blendPose(p, s < 0 ? { ...p, shR: [arm.forward, 0, -arm.out], elR: 0.12 + 0.5 * (1 - ss(f, b - 6, b)), curlR: 0.1 + 0.9 * ss(f, b, b + 5), head: [0.1, -arm.out * 0.7, 0] } : { ...p, shL: [arm.forward, 0, arm.out], elL: 0.12 + 0.5 * (1 - ss(f, b - 6, b)), curlL: 0.1 + 0.9 * ss(f, b, b + 5), head: [0.1, arm.out * 0.7, 0] }, g); });
       p = blendPose(p, { ...idle(f, 2, 0.6), chest: [-0.06, 0, 0], head: [0.08 - 0.3 * ss(f, 4250, 4274), 0, 0], shL: [0.75, -0.5, 0.2], elL: 1.6, curlL: 1, shR: [0.75, 0.5, -0.2], elR: 1.6, curlR: 1 }, end);
       C.pose(p); C.power(1, 1 + 0.5 * ss(f, W.is, W.negotiable + 10)); C.live(f, { blink: false }); C.root.updateMatrixWorld(true); C.handR.getWorldPosition(palm);
-      p1.heroKey.position.set(...add3(KW, [3, 6.4, 5.4])); p1.heroKey.target.position.set(...add3(KW, [0, 2, 0])); p1.heroKey.intensity = 60; p1.heroRim.position.set(...add3(KW, [-3, 3.6, -2])); p1.heroRim.color.set(PAL.purple); p1.heroRim.intensity = 40;
+      p1.heroKey.position.set(...add3(KW, [3, 6.4, 5.4])); p1.heroKey.target.position.set(...add3(KW, [0, 2, 0])); p1.heroKey.intensity = 26; p1.heroRim.position.set(...add3(KW, [-3, 3.6, -2])); p1.heroRim.color.set(PAL.purple); p1.heroRim.intensity = 40;
       // the coin arrives, and burns
       if (f >= 3650 && f < 3704) { const c = co.coin; if (c.parent !== scene) scene.add(c); const e = ss(f, 3650, 3694); c.visible = true; c.position.set(lerp(LW[0] + CHUTE[0], palm.x, e), Math.max(palm.y + 0.06, LW[1] + coinY(f)), lerp(LW[2] + CHUTE[2] - 0.35, palm.z, e)); c.rotation.set(f < 3694 ? f * 0.46 : 0, f * 0.05, f < 3694 ? f * 0.11 : 0); c.scale.setScalar(f > 3698 ? Math.max(0.01, 1 - (f - 3698) / 6) : 1); } else if (co.coin.parent === scene) { co.root.add(co.coin); co.coin.visible = false; }
       sparks.forEach((s, i) => { const t = (f - 3699 - rnd(i) * 8) / 34; if (t <= 0 || t >= 1) return; s.visible = true; const a = rnd(i + 4) * 6.283, u = 0.5 + rnd(i + 8) * 1.4; s.position.set(palm.x + Math.cos(a) * u * t, palm.y + (1.1 + rnd(i + 2)) * t - 2.2 * t * t, palm.z + Math.sin(a) * u * t); s.scale.setScalar(0.26 * (1 - t)); (s.material as THREE.SpriteMaterial).color.copy(col(i % 2 ? PAL.orange : PAL.yellow, 2.4 * (1 - t))); });

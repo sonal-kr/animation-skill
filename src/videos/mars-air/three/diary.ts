@@ -13,7 +13,7 @@ export class Diary {
     this.page = new THREE.ShaderMaterial({
       transparent: true, depthWrite: true, side: THREE.DoubleSide, uniforms: { k: { value: 0 }, c: { value: col(d.main) }, p: { value: new THREE.Vector3(...d.paper) } },
       vertexShader: `varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-      fragmentShader: `varying vec2 u; uniform float k; uniform vec3 c, p; void main(){ vec2 q = abs(u-.5)*vec2(1.5,1.); vec2 d = q-vec2(.75,.5)+.05; float r = length(max(d,0.))-.05; float e = smoothstep(.0,-.008,r); float l = smoothstep(-.016,-.004,r)*e; vec3 col = mix(vec3(.02,.004,.05), p, u.y) + c*l*1.5; gl_FragColor = vec4(col, e*(.8+.2*l)*k); if (e*k < .02) discard; }`,
+      fragmentShader: `varying vec2 u; uniform float k; uniform vec3 c, p; void main(){ vec2 q = abs(u-.5)*vec2(1.5,1.); vec2 d = q-vec2(.75,.5)+.05; float r = length(max(d,0.))-.05; float e = smoothstep(.0,-.008,r); float l = smoothstep(-.016,-.004,r)*e; vec3 col = mix(vec3(.02,.004,.05), p, u.y) + c*l*1.5; gl_FragColor = vec4(col, e*(.9+.1*l)*k); if (e*k < .02) discard; }`,
     });
     const pane = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1), this.page); pane.renderOrder = 4; this.root.add(pane);
     const mc = document.createElement("canvas").getContext("2d")!;
