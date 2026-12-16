@@ -11,6 +11,8 @@ import { loadTimeline, type Timeline } from "./components/hybrid-kit";
 import { AskAiPart1, AskAiPart2, AskAiPart3, AskAiPart4, AskAiPart5, AskAiPart6, AskAiPart7, AskAiFull, ASK_AI_TOTAL } from "./videos/ask-ai/Video";
 import { P1 as AA_P1, P2 as AA_P2, P3 as AA_P3, P4 as AA_P4, P5 as AA_P5, P6 as AA_P6, P7 as AA_P7 } from "./videos/ask-ai/cues";
 import { MarsAirLookDev } from "./videos/mars-air/LookDev";
+import { MarsAirPart1 } from "./videos/mars-air/Part1";
+import { P1 as MA_P1 } from "./videos/mars-air/cues";
 import { WarmStarsPart1, WarmStarsPart2, WarmStarsPart3, WarmStarsPart4, WarmStarsPart5, WarmStarsPart6, WarmStarsPart7, WarmStarsPart8, WarmStarsPart9, WarmStarsPart10, WarmStarsPart11, WarmStarsPart12, WarmStarsPart13, WarmStarsPart14, WarmStarsPart15, WarmStarsPart16, WarmStarsPart17, WarmStarsFull, WARM_STARS_TOTAL } from "./videos/warm-stars/Video";
 import { P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13, P14, P15, P16, P17 } from "./videos/warm-stars/cues";
 
@@ -30,6 +32,7 @@ export const RemotionRoot: React.FC = () => (
       }}
     />
     
+    <Composition id="MarsAir-P1" component={MarsAirPart1} fps={60} width={1920} height={1080} durationInFrames={MA_P1.total} />
     <Composition id="MarsAir-LookDev" component={MarsAirLookDev} fps={60} width={1920} height={1080} durationInFrames={6} />
     <Composition
       id="AskAi-P1"

@@ -37,8 +37,8 @@ export const blendPose = (a: Pose, b: Pose, k: number): Pose => {
 
 const DIM = {
   juniper: { hipW: 0.07, chestY: 0.3, shX: 0.208, shY: 0.205, up: 0.3, fo: 0.285, th: 0.5, sh: 0.5, neck: 0.31, head: 0.07, limb: 0.92, leg: 0.8 },
-  ledger: { hipW: 0.092, chestY: 0.3, shX: 0.3, shY: 0.21, up: 0.295, fo: 0.28, th: 0.47, sh: 0.48, neck: 0.32, head: 0.06, limb: 1.2, leg: 1.05 },
-  cinder: { hipW: 0.098, chestY: 0.33, shX: 0.325, shY: 0.235, up: 0.345, fo: 0.33, th: 0.56, sh: 0.55, neck: 0.35, head: 0.065, limb: 1.2, leg: 1.08 },
+  ledger: { hipW: 0.092, chestY: 0.3, shX: 0.282, shY: 0.2, up: 0.295, fo: 0.28, th: 0.47, sh: 0.48, neck: 0.32, head: 0.06, limb: 1.2, leg: 1.05 },
+  cinder: { hipW: 0.098, chestY: 0.33, shX: 0.325, shY: 0.235, up: 0.345, fo: 0.33, th: 0.56, sh: 0.55, neck: 0.325, head: 0.055, limb: 1.2, leg: 1.08 },
 } as const;
 
 interface Mats { shell: THREE.Material; lite: THREE.Material; suit: THREE.Material; deep: THREE.Material; joint: THREE.Material; visor: THREE.Material; L: (k: number) => THREE.MeshBasicMaterial; M: (k: number) => THREE.MeshBasicMaterial }
@@ -98,8 +98,8 @@ export class Robot {
     hips.add(mesh(skin(pel), suit));
     hips.add(mesh(plateOn(pel, { v: [0.12, 0.86], l: (t) => -0.28 - t * 0.75, r: (t) => 0.28 + t * 0.75, hi: (u) => -0.22 * (1 - u * u), t: 0.013 }), shell));
     this.both(hips, pel, { v: [0.42, 0.92], l: 1.25, r: 2.5, lo: (u) => 0.12 * u, t: 0.013 }, Ci ? deep : shell);
-    const wst = J ? 0.072 : Lg ? 0.105 : 0.092;
-    for (let i = 0; i < 6; i++) spine.add(mesh(new THREE.TorusGeometry(wst + 0.004 * i * W, 0.019, 10, 32), i % 2 ? joint : suit, [0, -0.005 + i * 0.033, 0], [Math.PI / 2, 0, 0], [1.12, 0.92, 1]));
+    const wst = J ? 0.062 : Lg ? 0.094 : 0.074;
+    for (let i = 0; i < 6; i++) spine.add(mesh(new THREE.TorusGeometry(wst + 0.003 * i * W, 0.017, 10, 32), i % 2 ? joint : suit, [0, -0.005 + i * 0.033, 0], [Math.PI / 2, 0, 0], [1.12, 0.92, 1]));
     for (let i = 0; i < 4; i++) spine.add(mesh(rbox(0.016, 0.018, 0.012, 0.004), M(1.9), [0, 0.01 + i * 0.045, -(wst + 0.02)]));
     if (Lg) for (const s of [-1, 1]) {
       const cb = body([{ y: -0.5, w: 0.1, d: 0.02, z: -0.15, x: 0.02 * s }, { y: -0.3, w: 0.17, d: 0.024, z: -0.11, x: 0.01 * s }, { y: -0.08, w: 0.15, d: 0.026, z: -0.055 }, { y: 0.06, w: 0.11, d: 0.026, z: -0.02 }]);
@@ -252,7 +252,7 @@ export class Robot {
         sh.add(mesh(plateOn(pad, side({ v: [0, 0.99], l: -0.75, r: 3.6, lo: (u) => 0.16 * u * u, t: 0.008, nu: 34 })), shell, [s * 0.012, 0.006, 0]));
         sh.add(mesh(plateOn(pad, side({ v: [0.24, 0.66], l: (t) => 1.55 - 0.5 * Math.sin(Math.PI * t), r: (t) => 1.59 + 0.5 * Math.sin(Math.PI * t), t: 0.014 })), lite, [s * 0.012, 0.006, 0]));
       } else if (Lg) {
-        const pad = body([{ y: -0.09, w: 0.14, d: 0.17, n: 3.2 }, { y: -0.02, w: 0.175, d: 0.215, n: 3.6 }, { y: 0.06, w: 0.185, d: 0.225, n: 3.8 }, { y: 0.095, w: 0.17, d: 0.21, n: 3.6 }, { y: 0.105, w: 0.02, d: 0.02, n: 3 }]);
+        const pad = body([{ y: -0.11, w: 0.15, d: 0.185, n: 3 }, { y: -0.04, w: 0.172, d: 0.21, n: 3.2 }, { y: 0.035, w: 0.166, d: 0.2, n: 3.2 }, { y: 0.075, w: 0.14, d: 0.175, n: 3 }, { y: 0.088, w: 0.02, d: 0.02, n: 2.6 }]);
         const pg = group(mesh(skin(pad, 44, 24), shell), mesh(plateOn(pad, { v: [0.66, 0.8], l: -3.1, r: 3.1, t: 0.008, nu: 70, nv: 12 }), lite));
         for (let i = 0; i < 3; i++) pg.add(mesh(rbox(0.008, 0.016, 0.034, 0.003), M(2.1), [s * 0.092, -0.01, -0.05 + i * 0.05]));
         pg.position.set(s * 0.03, 0.012, 0); pg.rotation.z = -s * 0.1; sh.add(pg);
