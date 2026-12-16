@@ -112,7 +112,7 @@ export function createPart1(env: THREE.Texture): World {
   const l600 = label("OXYGEN MADE EVERY DAY", 0.62, PAL.white, 1.3, 900, 10), l840 = label("BREATHED EVERY DAY", 0.25, PAL.white, 1.3, 900, 10); out.add(l600, l840);
   const dFace = matte(PAL.orange, { emissive: col(PAL.orange, 0.42), roughness: 0.4 }), digits = [0, 1, 2].map(() => { const g = new THREE.Group(); for (let d = 0; d < 10; d++) { const t = new THREE.Mesh(textGeo(String(d), 4.9, 0.24).geo, [dFace, sideV]); t.castShadow = true; g.add(t); } out.add(g); return g; });
   const days = text3("DAYS", 2.5, dFace, sideV); days.castShadow = true; out.add(days);
-  const inL = label("+600 IN", 0.95, PAL.cyan, 1.9, 900, 6), outL = label("−840 OUT", 0.95, PAL.magenta, 2.2, 900, 6); out.add(inL, outL);
+  const inL = label("+600 IN", 0.95, PAL.cyan, 1.9, 900, 6), outL = label("−840 OUT", 0.86, PAL.magenta, 2.2, 900, 6); out.add(inL, outL);
   // people on the plaza, breathing
   const crowdC = EXTRAS.map((l, i) => { const c = new Colonist(l, i + 3), row = i % 2; c.root.position.set(-7.0 + i * 0.94 + (row ? 0.2 : 0), 0.85, -130.5 - row * 1.25 - rnd(i) * 0.5); c.root.rotation.y = [0.5, -0.35, 0.1, 0.75, -0.7, 0.3, -0.25, 0.1, 0.6, -0.5, -0.45][i % 11]; c.root.scale.multiplyScalar(1.12); out.add(c.root); return c; });
   const plaza = new THREE.PointLight("#FFE0B0", 0, 16, 1.4); plaza.position.set(-2.5, 4.6, -126.5); out.add(plaza);
@@ -183,7 +183,7 @@ export function createPart1(env: THREE.Texture): World {
       digits.forEach((g, i) => { const ch = str[i], k = sp(f, W.n125 - 10 + i * 4, "HEAVY_SLAM"), q = pulse(f, W.n125 + i * 4, 7) * Math.sin((f - W.n125 - i * 4) * 0.6); g.visible = f > W.n125 - 10 && ch !== " "; g.children.forEach((d, n) => (d.visible = ch === String(n))); g.position.set(cx + (i - 1) * adv, 4.2 + (1 - k) * 9, -115); g.scale.set(1 + q * 0.1, 1 - q * 0.16, 1); });
       { const k = sp(f, W.days - 6, "HEAVY_SLAM"); days.visible = f > W.days - 6; days.position.set(cx, 0.9 + (1 - k) * -4, -115); }
       const dc = mixc(PAL.orange, PAL.magenta, ss(f, W.daysEnd + 4, W.daysEnd + 16)); dFace.color.copy(dc); dFace.emissive.copy(dc).multiplyScalar(0.42 * (1 - 0.8 * ss(f, 1170, 1215)));
-      inL.position.set(19.4, 12.4, -114); outL.position.set(19.7, 0.75, -111.8); inL.scale.setScalar(Math.max(0.001, sp(f, W.tanks + 14, "SNAPPY_POP") * (1 - dark))); outL.scale.setScalar(Math.max(0.001, sp(f, W.cover + 4, "SNAPPY_POP") * (1 - dark)));
+      inL.position.set(20.2, 12.4, -114); outL.position.set(21.0, 0.75, -111.8); inL.scale.setScalar(Math.max(0.001, sp(f, W.tanks + 14, "SNAPPY_POP") * (1 - dark))); outL.scale.setScalar(Math.max(0.001, sp(f, W.cover + 4, "SNAPPY_POP") * (1 - dark)));
       // the one by the tank
       const fade = ss(f, 1186, 1228); lone.pose({ y: -0.73, spine: [-0.22 + 0.2 * fade, 0, 0.04], head: [0.1 + 0.62 * fade, 0.1, 0.12 * fade], legL: 1.95, knL: 1.15, legR: 1.62, knR: 0.35, shL: [0.5 * (1 - fade) + 0.15, 0, 0.2], elL: 0.9 * (1 - fade) + 0.25, shR: [0.2, 0, -0.16], elR: 0.5 } as CPose);
       lone.root.visible = f > 1000; lone.live(f); const lk = (1 - ss(f, 1204, 1226)) * (f > 1180 ? 0.55 + 0.45 * Math.sign(Math.sin(f * 0.55)) : 1); lone.lampTo(fade > 0.12 ? PAL.magenta : PAL.cyan, 0.03 + 2.6 * lk); loneL.intensity = 7 * lk * ss(f, 1090, 1150); loneL.color.set(fade > 0.12 ? PAL.magenta : PAL.cyan);

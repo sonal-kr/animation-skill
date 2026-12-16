@@ -70,7 +70,7 @@ export const Part1Sound: React.FC<{ timeline: Timeline | null }> = ({ timeline }
   return (
     <>
       <Sequence from={P1.start} layout="none" name="music-p1">
-        <Audio src={A("music-p1.wav")} volume={(f) => 0.62 - 0.3 * (duck[f + P1.start] ?? 0)} />
+        <Audio src={A("music-p1.wav")} volume={(f) => 0.98 - 0.42 * (duck[f + P1.start] ?? 0)} />
       </Sequence>
       {CUES.map((c, i) => (
         <Sequence key={i} from={c.at} durationInFrames={c.len ?? 220} layout="none" name={`sfx1-${i}`}>
