@@ -59,3 +59,9 @@ Hand-over in the starry sky at 10846 (Part 4 scene → `three/valley.ts`). Valle
 Dice outside the arena: `three/rollkit.ts` (`RollKit` with a list of `Roll`s; die rests ON the number; colour = outcome()). Sound helper `rollCues()` in Part5Sound.
 Colonies at x −58 / 0 / 58, rockets at (−41 / 17 / 75, −118). Canteen at (−10, −114), window on +x.
 Odds shown but not spoken: breath price 55 % (from log.jsonl).
+
+## Part 6 (13758 to 16640): Juniper's turn, the first shared disaster
+Built on Part 5's world (`p5.valleyScene`, `p5.hideAll()` after 13850). New in the valley: council HOUSE at (−66, −98), window facing +x (`Council` + `councilShell()`, painted view hidden),
+humans' colony at x 116 (cyan), four `Bank`s at x −70 / −14 / 44 / 102, z −122.5, Juniper's `Tank` at (−27, −114), `Spider`s, `SpareMachine`, proposal `card()`s.
+All banks stop in frame 15188. `three/lights.ts` lightBudget(): hides dark point lights (call last in update).
+Vote lamps only show "yes" (the script gives no count).

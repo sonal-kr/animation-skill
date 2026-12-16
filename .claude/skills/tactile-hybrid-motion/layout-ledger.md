@@ -157,3 +157,10 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · breath price · dayBloom → night · frontal row · five colonists with air meters, one level line (PAID / FREE), −12 % · symmetrical row · continues
 - mars-air · raid · voidNight · ground-level chase → pull-back · crawling hoses with jaws, glass tank emptying, robot commanding behind · diagonal hoses · continues
 - mars-air · canteen + window · dayBloom → voidNight · through a window and back out · breakfast tables, news wall, angry crowd behind glass, robot outside with a diary pane · left robot / right pane · continues (Part 6)
+
+<!-- mars-air (video 5), part 6 -->
+- mars-air · council house · labViolet · through a round window → over-shoulder · drum-shaped chamber, curved desk, three proposal cards (snowflake, moon, bars), seven lamps · right robot / curved row · continues
+- mars-air · spare machine · dayBloom · yard medium · machine assembling from flying parts then collapsing, dice track in front, helmeted crew · centre object · continues
+- mars-air · giant die · dayBloom · high wide → low chase · desert-sized dice track before four domes, boulder die, four magenta shafts when the banks die · horizontal monument · continues
+- mars-air · repairs · dayBloom · frontal row pass · dead fan machines, welding spiders, 20 DAYS / 6 WEEKS · row · continues
+- mars-air · day 127 · dayBloom → dusk · wide · glass tank emptying, racing day counter, EMPTY · left tank / right number (callback to Part 1) · continues (Part 7)
