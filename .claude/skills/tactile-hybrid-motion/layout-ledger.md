@@ -185,3 +185,11 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · eleven answers · voidNight · two-shot · arc of eleven identical result tags over robot and diary · arch · continues
 - mars-air · dust season · dusk · high wide · four domes with 1,000 ALIVE, wall of dust behind MONTH 12 · stacked title · continues
 - mars-air · real storm · void → lavaHeat → dark · orbit then ground · ringed Mars turning yellow, 2018; six-wheeled rover losing light · right globe / centre rover · dust veil (Part 10)
+
+<!-- mars-air (video 5), part 10 -->
+- mars-air · storm odds · lavaHeat · wide · desert-sized dice track before a wall of dust that swallows it · horizontal track · continues
+- mars-air · hundred days · magentaPlasma · low, looking up · sun dimming in rolling dust over domes, racing day count · sun above number · continues
+- mars-air · less than half · dusk storm · field then high wide · solar rows losing colour, −90%, four glass air columns with a half mark · row of four · continues
+- mars-air · battery wall · dark storm · three-quarter push · 72 glowing cells, spiders, robot presenting · grid · continues
+- mars-air · remember this · dark storm · medium · small dead rack with a map pin, then a cut-open round room with bunks and a lamp · left rack / centred circle · continues
+- mars-air · air loans · dark storm, warm pools · frontal · counter with bottles, IOU notes stacking, racks of machines rising; battery grid going dark · stacked shopfront · continues (Part 11)

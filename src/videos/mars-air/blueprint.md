@@ -80,3 +80,8 @@ Roll `aside` slides the odds label when the die lands next to it. Score kit: gli
 Three scenes behind one camera: valley until SPACE 24032, orbit until FLAT 24338, storm plain to the end; both hand-overs are hidden by `Veil` (full-screen rolling dust, three/storm.ts; add one mesh per scene).
 `DustWall.update(f, k, z)` is the storm front for the valley (texts stand at z −104, so keep the wall behind −165 while they read). `StormFlat` + `SunRover`: day, wind, dust, awake, led.
 Never calls earlier parts' update: everything visible is set here, so chunks agree.
+
+## Part 10 (24680 to 27560): the storm
+Rover scene until IN 24704 (Veil), then the valley; HIT 25036 = the storm closes (`StormValley`: dust lid with a dying sun + streaks; V.fog denser, V.sun down, V.sky hidden). The storm lasts until the script says otherwise: reuse the same numbers (lum 0.34, night 0.72, fog 0.0125 near / 0.0062 wide) for P11.
+`three/power.ts`: BatteryWall(cols, rows, tint).update(f, built, charge, dead), SolarField, AirColumn, Shelter (−27, −99), LoanDesk (57.5, −101). Ledger's battery wall (39.6, −100) is dead at the end.
+Roll kits read best with the camera high (y 5+) so verdicts land on sand.
