@@ -6,6 +6,7 @@ import { ThreeFilm } from "./three/engine";
 import { createPart3 } from "./part3/world";
 import type { Timeline } from "../../components/hybrid-kit";
 import { P3 } from "./cues";
+import { Part3Sound } from "./sound/Part3Sound";
 
 loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
@@ -14,7 +15,7 @@ export const MarsAirPart3: React.FC<{ timeline: Timeline | null }> = ({ timeline
     <Sequence from={-P3.start} durationInFrames={P3.start + P3.total} layout="none" name="global-time">
       <ThreeFilm create={(r, env) => createPart3(r, env)} />
       <Audio src={staticFile("mars-air/voiceover.mp3")} />
-      {timeline ? null : null}
+      <Part3Sound timeline={timeline} />
     </Sequence>
   </AbsoluteFill>
 );
