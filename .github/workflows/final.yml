@@ -15,7 +15,7 @@ on:
       audio: { description: Finished soundtrack (AAC), default: "public/mars-air/final-mix.m4a" }
       piece: { description: Frames per piece, default: "240" }
       only: { description: "Piece numbers to test (blank = whole film)", default: "" }
-      extra: { description: Render flags, default: "--scale=2 --crf=14 --x264-preset=medium" }
+      extra: { description: Render flags, default: "--scale=2 --crf=18 --x264-preset=medium" }
       concurrency: { description: Browser tabs per machine, default: "4" }
       output-name: { description: Output file name, default: "MarsAir-Full-4K60" }
 
@@ -88,7 +88,7 @@ jobs:
           want=$((COUNT_END - COUNT_START + 1)); got=$(npx remotion ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of default=nw=1:nk=1 "piece-out/piece-$N.mkv" | tr -dc 0-9)
           t=$(( $(date +%s) - s )); echo "PIECE $N frames $got/$want seconds $t bytes $(stat -c %s piece-out/piece-$N.mkv)"; [ "$got" = "$want" ]
       - uses: actions/upload-artifact@v7
-        with: { name: "piece-${{ matrix.index }}", path: piece-out/*, retention-days: 5, compression-level: 0, overwrite: true }
+        with: { name: "piece-${{ matrix.index }}", path: piece-out/*, retention-days: 14, compression-level: 0, overwrite: true }
 
   join:
     needs: [plan, piece]
