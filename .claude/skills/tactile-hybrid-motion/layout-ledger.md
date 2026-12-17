@@ -213,3 +213,9 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · the scan · dayBloom, magenta light · frontal then macro · ring sliding along the hull, twenty marks, spider closing a case · tube + ring · continues
 - mars-air · worst numbers · dusk · wide → low chase · desert-sized die lands on 1 then 3 while dust rises · horizontal track · continues
 - mars-air · the Long Dark · near-black storm · wide title then frontal row · huge title over dim domes, two machine banks stopping · stacked title / row of two · continues (Part 14)
+
+<!-- mars-air (video 5), part 14 -->
+- mars-air · the no · labViolet, magenta lamps · over-shoulder · slate of 24 tally strokes, curved desk with folded arms, old diary pane returning · left council / right robot · continues
+- mars-air · counting · near-black storm · two-shot · slate of cyan strokes going out beside a tank, 20 · stacked panes · continues
+- mars-air · ninety-nine · near-black storm, orange pool · frontal then running track · price tag falling, crowd running to a valve · lateral chase · continues
+- mars-air · ten thousand kilos · near-black storm, cyan light · low wide · oxygen plume beside a tank, racing number, machine wall with glowing pipe · vertical plume / right number · continues (Part 15)

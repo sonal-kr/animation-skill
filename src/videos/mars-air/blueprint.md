@@ -99,3 +99,8 @@ Storm is over from 30336 (clear air, fog 0.0032). Ledger's three machine racks a
 `three/arrival.ts`: LandingKit (legs, jets, dust) and ScanRing, both children of the Transit ship at (24, 4.6, −98). `Transit.engines(k)` after update. Same twenty seats are marked as in Part 12.
 Long Dark = StormValley with lum 0.17, sun 0.015, night 0.86, fog 0.0108 near / 0.0072 wide, colonies' life 0.13. It is still on when Part 14 opens.
 Last camera: (21.4, 4.3, −75.4) looking (21.6, 3.5, −100), fov 49; the two dead banks stand at x 12.4 and 31, z −100.
+
+## Part 14 (34940 to 37716): no, counting, ninety-nine
+All in the Long Dark. Council votes accept negatives (magenta = no). `three/unrest.ts`: Tally(n, perRow, title, tint), Valve (31.6, −106.4), Mob(from, to, face), MachineWall (43, −106) = the 400 plugged into Ledger's tank.
+`p6.tank` stands at Juniper's (−27, −114) until 36640, then at Ledger's (26, −112). Second vote's odds (85 %) are from the simulation log; the script only gives the roll. Same for Ledger's 50 %.
+Last camera: (42.6, 5.6, −79.4) looking (38.8, 4.8, −108), fov 51.
