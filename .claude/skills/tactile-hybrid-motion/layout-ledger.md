@@ -242,3 +242,9 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · the rule · near-night · low wide · two lines of solid text above a small robot, shattering · stacked text · continues
 - mars-air · reduce their choices · near-night · two-shot · robot and diary · left figure / right pane · continues
 - mars-air · by hand · dusk → dayBloom · frontal then macro · wall of eight round doors turning pink, then hand wheels and green rings · grid · continues (Part 18)
+
+<!-- mars-air (video 5), part 18 -->
+- mars-air · the ark · deep blue ice, pink and cyan light · glide down an aisle · two rows of tanks converging on a giant round door, robot with hand on the plate · one-point perspective · continues
+- mars-air · free forever · dayBloom · frontal · giant contract over strikers, green FREE stamp, IOUs flying · stacked banner · continues
+- mars-air · fifteen slices · dayBloom · frontal · golden disc above a robot, slices flying to fifteen people · radial · continues
+- mars-air · my numbers agree · dayBloom · two-shot · robot thinking before people holding slices, diary pane · left figure / right pane · continues (Part 19)

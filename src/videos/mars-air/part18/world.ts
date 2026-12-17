@@ -11,7 +11,7 @@ import { col, matte, paint } from "../three/mats";
 import { blendPose, Robot, type Pose } from "../three/robot";
 import { heightAt } from "../three/exterior";
 import { Diary } from "../three/diary";
-import { outcome, RollKit, type Roll } from "../three/rollkit";
+import { RollKit, type Roll } from "../three/rollkit";
 import { Strike } from "../three/signal";
 import { Ark, IceVeil } from "../three/ark";
 import { Company15, Contract, LetGo } from "../three/shares";
@@ -28,18 +28,18 @@ const KA: Key[] = [k(44866, [-13.8, 4.4, -83.2], [-14, 4.7, -102], 50), k(44876,
 const KI: Key[] = [k(45020, [1.0, 13.0, 9.5], [0, 4.0, -8], 56), k(45084, [2.2, 6.4, 8.8], [0, 3.8, -12], 54), k(45180, [1.0, 3.6, 5.4], [0, 4.1, -14], 52), k(45262, [0.4, 3.0, -1.8], [0, 4.9, -20], 52), k(45346, [0.7, 3.1, -4.6], [0, 4.5, -20], 51), k(45412, [2.0, 3.0, -9.6], [0.3, 3.6, -20], 50), k(45440, [3.6, 3.2, -9.0], [6.0, 3.0, -17.4], 50), k(45476, [8.2, 3.2, -13.4], [10.8, 3.1, -17.6], 50)];
 const KB: Key[] = [
   k(45472, [58.9, 2.3, -103.2], [58.6, 2.5, -107], 50), k(45488, [58.8, 2.5, -101.8], [58.4, 2.8, -107], 50), k(45538, [57.6, 5.2, -80.6], [57.6, 5.4, -104], 52), k(45604, [57.4, 3.9, -82.2], [57.5, 4.0, -100], 50), k(45700, [57.1, 3.4, -84.2], [57.3, 3.4, -99], 49),
-  k(45748, [57.2, 5.7, -77.4], [57.2, 3.0, -92], 50), k(45968, [57.0, 5.4, -78.4], [57.1, 2.9, -92], 49), k(46004, [57.2, 4.6, -80.4], [57.2, 5.3, -99], 51), k(46200, [57.2, 4.4, -81.8], [57.2, 5.6, -99], 51), k(46248, [57.2, 4.0, -79.8], [57.2, 4.1, -94], 50), k(46440, [57.2, 3.7, -81.2], [57.2, 4.1, -94], 49), k(46566, [57.2, 4.0, -80.2], [57.2, 3.6, -95], 50),
+  k(45748, [57.2, 5.7, -77.4], [57.2, 3.0, -92], 50), k(45968, [57.0, 5.4, -78.4], [57.1, 2.9, -92], 49), k(46004, [57.2, 4.7, -83.0], [57.2, 5.5, -99], 51), k(46200, [57.2, 4.5, -84.2], [57.2, 5.8, -99], 51), k(46248, [57.2, 4.0, -79.8], [57.2, 4.1, -94], 50), k(46440, [57.2, 3.7, -81.2], [57.2, 4.1, -94], 49), k(46566, [57.2, 4.0, -80.2], [57.2, 3.6, -95], 50),
   k(46606, [57.1, 5.7, -77.0], [57.1, 3.0, -91.5], 50), k(46690, [57.0, 5.4, -78.0], [57.1, 2.9, -92], 49), k(46742, [57.2, 3.9, -81.4], [57.2, 3.3, -95], 49), k(46800, [57.1, 2.85, -84.6], [57.7, 2.5, -91.4], 46), k(47156, [57.2, 2.75, -85.2], [57.75, 2.5, -91.4], 45),
 ];
 
 export function createPart18(renderer: THREE.WebGLRenderer, env: THREE.Texture) {
   const p17 = createPart17(renderer, env), { p16, p15, p14, p13, p12, p11, p10, p9, p8, p7, p6, p5, reg, storm } = p17, { mine } = p7, { V, bots, idle, put } = p5, scene = p5.valleyScene, camera = p5.cam5, lens = p5.lens5, world: World = { scene, camera, lens, update: () => undefined };
   const ark = new Ark(env), veil = new IceVeil(), low = new Robot("cinder"), lowSpot = new THREE.SpotLight("#FFE0F4", 0, 30, 0.7, 0.8, 1.2); low.root.scale.setScalar(1.3); ark.scene.add(low.root, lowSpot, lowSpot.target); [scene, ark.scene].forEach((s) => veil.add(s));
-  const strike = new Strike([SX, 0, SZ], gy), deed = new Contract(), notes = new LetGo([SX, 0.4, -97]), pie = new Company15(N); deed.root.position.set(SX, 7.0, -100.6); scene.add(strike.root, deed.root, notes.root, pie.root);
+  const strike = new Strike([SX, 0, SZ], gy), deed = new Contract(), notes = new LetGo([SX, 0.4, -104.5]), pie = new Company15(N); deed.root.position.set(SX, 7.0, -100.6); scene.add(strike.root, deed.root, notes.root, pie.root);
   const R = (at: V3, scale: number, odds: number, n: number, verdict: string, color: string, t: [number, number, number, number, number]): Roll => ({ at, scale, odds, n, verdict, color, show: t[0], oddsAt: t[1], rollAt: t[2], land: t[3], hide: t[4] }), K: V3 = [57.1, gy(57, -87.8), -87.8];
-  const kit = new RollKit([R(K, 0.62, 45, 5, "HUGE WIN", outcome(45, 5), [45718, W.o45 - 4, W.roll1 - 28, W.n5 + 4, 45986]), R(K, 0.62, 40, 10, "THEY ACCEPT", PAL.white, [46574, 46582, W.roll2 - 14, W.n10 + 4, 46730])], [45, 40]); scene.add(kit.root);
+  const kit = new RollKit([R(K, 0.62, 45, 5, "HUGE WIN", PAL.white, [45718, W.o45 - 4, W.roll1 - 28, W.n5 + 4, 45986]), R(K, 0.62, 40, 10, "THEY ACCEPT", PAL.white, [46574, 46582, W.roll2 - 14, W.n10 + 4, 46730])], [45, 40]); scene.add(kit.root);
   const big = (t: string, size: number, c: string, e = 0.45) => { const m = text3(t, size, matte(c, { emissive: col(c, e), roughness: 0.8 }), paint("#3A0E9E", { roughness: 0.35 })); m.castShadow = true; scene.add(m); return m; }, year4 = big("YEAR 4", 2.7, PAL.yellow);
-  const diary = new Diary({ title: "LEDGER'S DIARY", day: "YEAR 4", main: PAL.orange, lite: PAL.yellow, paper: [0.12, 0.03, 0.0], size: 0.1, rows: [["The", "union", "calls", "it"], ["a", "victory."], ["My", "numbers", "agree"], ["with", "them."], ["That", "has", "never"], ["happened", "before."]], hot: ["victory.", "agree", "before."] }); diary.root.scale.setScalar(1.42); scene.add(diary.root);
+  const diary = new Diary({ title: "LEDGER'S DIARY", day: "YEAR 4", main: PAL.orange, lite: PAL.yellow, paper: [0.12, 0.03, 0.0], size: 0.092, rows: [["The", "union", "calls", "it"], ["a", "victory."], ["My", "numbers", "agree"], ["with", "them.", "That", "has"], ["never", "happened", "before."]], hot: ["victory.", "agree", "before."] }); diary.root.scale.setScalar(1.42); scene.add(diary.root);
   const spot = new THREE.SpotLight("#FFE9DC", 0, 46, 0.75, 0.85, 1.2); scene.add(spot, spot.target); const look = new THREE.Vector3(), budget = lightBudget(scene), aim = (p: V3, t: V3, i: number) => { spot.position.set(...p); spot.target.position.set(...t); spot.intensity = i; };
 
   world.update = (f: number) => {
@@ -59,7 +59,7 @@ export function createPart18(renderer: THREE.WebGLRenderer, env: THREE.Texture) 
     if (where === 0) { [strike.root, deed.root, notes.root, pie.root, year4, diary.root].forEach((o) => (o.visible = false)); if (f >= 44900) { mine.root.visible = false; const C = bots.cinder; put(C, -0.4, -94.4, 0.2, 1.3); let p: Pose = idle(f, 2, 0.6); p = blendPose(p, { ...p, spine: [0.16, 0, 0], head: [0.42, 0.06, 0], shR: [0.95, 0.1, -0.3], elR: 0.35, pointR: true, curlR: 0.9 }, ss(f, 44926, 44956)); C.pose(p); C.power(1); C.live(f, { blink: false }); aim([4, 9, -84], [-0.6, 1.5, -94.4], 34); } return; }
 
     // ── year four ──
-    mine.root.visible = true; mine.update(f, 0.75); mine.root.position.set(58, gy(58, -107.5), -107.5); { const a = sp(f, 45496, "HEAVY_SLAM"), o = ss(f, 45574, 45596); year4.visible = f > 45494 && o < 1; year4.position.set(57.4, 12.2 + (1 - a) * 9 + o * 12, -103); }
+    mine.root.visible = true; mine.update(f, 0.75); mine.root.position.set(58, gy(58, -107.5), -107.5); { const a = sp(f, 45496, "HEAVY_SLAM"), o = ss(f, 45574, 45596); year4.visible = f > 45494 && o < 1; year4.position.set(57.4, 10.0 + (1 - a) * 9 + o * 12, -103); }
     const own = ss(f, 46446, 46470), yell = f < 45720 ? inOut(f, 45560, 45736, 16) : 1; strike.root.visible = true; strike.update(f, f < 45860 ? 0.35 + 0.65 * yell : 1, 0, 1); strike.boards(1 - ss(f, 46232, 46262));
     const G = (i: number) => clamp01((f - (W.whole - 10) - i * 4) / 58), T = (i: number): V3 => { const p = strike.P[i]; return [p[0], p[1] + 2.55 + 0.1 * Math.max(0, Math.sin(f / 8 + i)) * ss(f, W.accept - 8, W.accept + 8), p[2] + 0.5]; };
     if (f > 46232) strike.folk.forEach((c, i) => { const g = G(i), yes = ss(f, W.accept - 10 + (i % 5) * 3, W.accept + 10 + (i % 5) * 3), b = Math.sin(f / 22 + i * 1.6); c.pose({ spine: [0.02 - 0.06 * yes, 0.05 * b, 0], head: [-0.1 * (1 - yes) - 0.05, 0.14 * b * (1 - g), 0], shL: [lerp(0.15, 1.9, g) + 0.5 * yes, 0.0, 0.12 - 0.1 * g], elL: lerp(0.4, 0.65, g) - 0.3 * yes, shR: [lerp(0.15, 1.9, g) + 0.5 * yes, 0.0, -0.12 + 0.1 * g], elR: lerp(0.4, 0.65, g) - 0.3 * yes }); });

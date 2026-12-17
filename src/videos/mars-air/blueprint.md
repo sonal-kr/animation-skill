@@ -117,3 +117,7 @@ Juniper ends at (−17.6, −96.2) holding the key. Last camera: (−9.8, 4.9, �
 ## Part 17 (42026 to 44866): the breakout, the broken rule, doors by hand
 `p8.mod` and `p8.twelve` again; `three/breakout.ts`: Antenna, Airlock (47, −96.2, on the module's front glass), LockWall (−14, −102; eight doors, four suits). The rule uses Part 2's wording in ShatterWords at z −104.
 Eleven people remain from 43084 on. The death is one white light; nobody is shown.
+
+## Part 18 (44866 to 47156): the ark, year four, free air
+Valley until DOWN 45022, ice cave until UP 45474, valley after; both cuts hidden by `IceVeil`. `three/ark.ts`: Ark (own scene, door at z −20, hand plate, 24 tanks) – reuse it for Cinder's last diary entry. `three/shares.ts`: Contract, LetGo, Company15.
+The buyout's odds (40 %) come from the simulation log. Last camera: (57.2, 2.75, −85.2) looking (57.75, 2.5, −91.4), fov 45.

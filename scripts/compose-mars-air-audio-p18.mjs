@@ -1,0 +1,32 @@
+// Original audio for Mars Air Part 18 (global frames 44866–47156).  node scripts/compose-mars-air-audio-p18.mjs
+import { mulberry32, biquad, run, sfx, setOut, SR } from "./audio-lib.mjs";
+import { studio } from "./mars-kit.mjs";
+setOut("public/mars-air/audio");
+const g = (f) => (f - 44866) / 60, M = studio(40);
+const { pad, pluck, box, bass, taiko, hat, snap, clock, boom, riser, choir, gliss, brass } = M;
+// ── Cinder has an idea ──
+pad(-1, g(45010), [25, 37, 44, 49], 0.015, { att: 0.1, rel: 0.4, bright: 560 }); { const X = 60 / 120; for (let i = 0, t = g(44890); t < g(45004); i++, t += X / 2) { pluck(t, [49, 56, 61, 64, 61, 56, 52, 56][i % 8], 0.026, i % 2 ? 0.5 : -0.5, 12); if (i % 4 === 0) taiko(t, 0.11, 46); if (i % 4 === 0) bass(t, 25, 0.06, 0.2); } } riser(g(44960), g(45022), 0.1, 371);
+// ── under the ice: glass, depth, a hymn that belongs to nobody else ──
+boom(g(45026), 0.28); pad(g(45024), g(45460), [25, 32, 37, 44, 49], 0.016, { att: 0.5, rel: 0.5, bright: 760 }); choir(g(45040), g(45250), [56, 61, 64, 68], 0.013); for (let i = 0; i < 12; i++) { box(g(45064 + i * 9), [73, 76, 80, 85, 88, 92, 85, 88, 92, 97, 92, 88][i], 0.026, i % 2 ? 0.6 : -0.6); taiko(g(45064 + i * 9), 0.07, 80); } brass(g(45103), [37, 44, 49], 0.024, 0.7); boom(g(45281), 0.32); brass(g(45281), [25, 37, 44, 49, 56], 0.044, 1.5); choir(g(45276), g(45450), [56, 61, 64], 0.016); for (let i = 0; i < 12; i++) taiko(g(45354 + i * 3), 0.1, 96 - i * 4); boom(g(45396), 0.22); gliss(g(45410), g(45470), 49, 37, 0.02, 1); riser(g(45430), g(45472), 0.08, 372);
+// ── YEAR 4: daylight ──
+boom(g(45478), 0.22); brass(g(45498), [50, 57, 62, 66], 0.032, 0.8); pad(g(45482), g(45640), [38, 50, 57, 62], 0.013, { att: 0.2, rel: 0.4, bright: 1400 }); { const H = 60 / 112, t0 = g(45560); for (let k = 0; t0 + (k * H) / 2 < g(45728); k++) { const t = t0 + (k * H) / 2, q = k % 8; if (q === 0 || q === 2) taiko(t, 0.24, 50); if (q === 4) { snap(t, 0.24); taiko(t, 0.13, 80); } if (k % 2) hat(t, 0.03, 0.2); if (q === 0) bass(t, 38, 0.08, H); if (q === 6) bass(t, 41, 0.06, H * 0.5); } choir(g(45600), g(45720), [50, 57, 62], 0.012); }
+const tense = (a, b, amp = 1) => { pad(g(a), g(b), [26, 38, 39], 0.014 * amp, { att: 0.2, rel: 0.12, bright: 480 }); for (let t = g(a), k = 0; t < g(b) - 0.05; k++) { const u = (t - g(a)) / (g(b) - g(a)); clock(t, 0.034 * amp, k % 2); if (k % 4 === 0) taiko(t, (0.05 + 0.05 * u) * amp, 100); t += 0.085 + u * u * 0.2; } };
+tense(45734, 45850, 1); boom(g(45860), 0.26); brass(g(45860), [38, 50, 57, 62, 66], 0.04, 1); for (let i = 0; i < 18; i++) pluck(g(45862) + i * 0.05, 62 + [0, 4, 7, 12, 16, 19, 24, 28][i % 8], 0.04, Math.sin(i) * 0.7, 5);
+// free: the strike beat and Ledger's till finally in the same bar
+const B = 60 / 120, band = (a, b, amp = 1) => { const t0 = g(a); for (let k = 0; t0 + (k * B) / 2 < g(b); k++) { const t = t0 + (k * B) / 2, bar = Math.floor(k / 8) % 4, r = [38, 43, 47, 45][bar]; if (k % 2 === 0) bass(t, r + (k % 4 ? 7 : 0), 0.072 * amp, B * 0.6); pluck(t, r + [24, 28, 31, 36, 40, 36, 31, 28][k % 8], 0.034 * amp, k % 2 ? 0.45 : -0.45, 7); if (k % 2) hat(t, 0.03 * amp, 0.3); if (k % 8 === 4) { snap(t, 0.18 * amp); taiko(t, 0.1 * amp, 80); } if (k % 8 === 0 || k % 8 === 2) taiko(t, 0.18 * amp, 50); } };
+band(45900, 46226); pad(g(45900), g(46230), [50, 57, 62, 66], 0.012, { att: 0.3, rel: 0.3, bright: 1500 }); [46012, 46064, 46177].forEach((f, i) => brass(g(f), [[50, 57], [50, 57, 62, 66], [55, 62, 67, 71]][i], 0.032, 0.5)); boom(g(46066), 0.2);
+// something nobody expected: one held chord, then the slices
+pad(g(46236), g(46590), [45, 52, 57, 61, 64], 0.015, { att: 0.5, rel: 0.4, bright: 1200 }); box(g(46301), 88, 0.03, 0.2); [46408, 46442, 46484].forEach((f, i) => box(g(f), [76, 81, 85][i], 0.04, -0.3 + i * 0.3)); for (let i = 0; i < 15; i++) pluck(g(46474 + i * 4 + 30), 69 + [0, 4, 7, 12, 16][i % 5] + Math.floor(i / 5) * 2, 0.034, -0.7 + i * 0.1, 6);
+tense(46576, 46640, 1); brass(g(46650), [50, 57, 62, 66], 0.034, 0.8); boom(g(46650), 0.18); band(46690, 46790, 0.85);
+// the diary: Ledger's chord, and this time the wrong note resolves
+pad(g(46780), g(47170), [38, 45, 50, 54], 0.013, { att: 0.8, rel: 1, bright: 820 }); [[46832, 62], [46900, 66], [46952, 69], [46999, 74], [47047, 73]].forEach(([f, n], i) => box(g(f), n + 12, 0.032, -0.4 + i * 0.2)); box(g(47090), 85, 0.034, 0.1); box(g(47112), 86, 0.044, 0); brass(g(47112), [50, 57, 62, 66], 0.018, 1);
+M.finish("music-p18.wav", 0.32, 1);
+
+// ice closing over the picture
+sfx("sfx-iceclose.wav", 1.6, (o, N) => { const r = mulberry32(381), hp = biquad("hp", 2800, 0.8), lp = biquad("lp", 600, 0.9), ev = Array.from({ length: 40 }, () => [r() * 1.1, 1400 + r() * 4200, 0.15 + r() * 0.35]); for (let i = 0; i < N; i++) { const t = i / SR; let x = run(hp, r() * 2 - 1) * 0.4 * Math.sin(Math.PI * Math.min(1, t / 1.5)) + run(lp, r() * 2 - 1) * Math.exp(-((t - 0.5) ** 2) * 12) * 1.6; for (const [a, f, k] of ev) { const w = t - a; if (w > 0 && w < 0.2) x += Math.sin(2 * Math.PI * f * w) * Math.exp(-w * 42) * k; } o[i] = x; } });
+// twelve bolts
+sfx("sfx-vaultbolts.wav", 2, (o, N) => { const r = mulberry32(382), lp = biquad("lp", 700, 0.9); for (let i = 0; i < N; i++) { const t = i / SR; let x = 0; for (let k = 0; k < 12; k++) { const w = t - 0.03 - k * 0.05; if (w > 0 && w < 0.6) x += (run(lp, r() * 2 - 1) * Math.exp(-w * 60) * 0.6 + Math.sin(2 * Math.PI * (210 + k * 9) * w) * Math.exp(-w * 26) * 0.5) * 0.7; } const d = t - 0.72; if (d > 0) x += Math.sin(2 * Math.PI * (48 * d + 1.4 * (1 - Math.exp(-d * 16)))) * Math.exp(-d * 3.6) * 1.5 + Math.sin(2 * Math.PI * 96 * d) * Math.exp(-d * 5) * 0.5; o[i] = x; } });
+// a stamp the size of a door
+sfx("sfx-bigstamp.wav", 1, (o, N) => { const r = mulberry32(383), lp = biquad("lp", 1100, 0.9); for (let i = 0; i < N; i++) { const t = i / SR; o[i] = run(lp, r() * 2 - 1) * Math.exp(-t * 30) * 2.6 + Math.sin(2 * Math.PI * (70 * t + 1.6 * (1 - Math.exp(-t * 24)))) * Math.exp(-t * 8) * 1.4; } });
+// paper leaving
+sfx("sfx-papers.wav", 2.4, (o, N) => { const r = mulberry32(384), bp = biquad("bp", 3200, 0.8), ev = Array.from({ length: 90 }, () => [r() * 2.1, 0.02 + r() * 0.05, 0.3 + r() * 0.7]); for (let i = 0; i < N; i++) { const t = i / SR; let e = 0.12; for (const [a, d, k] of ev) { const w = t - a; if (w > 0 && w < d) e += Math.sin((Math.PI * w) / d) * k; } o[i] = run(bp, r() * 2 - 1) * e * 0.8 * Math.min(1, t * 6) * Math.min(1, (2.4 - t) * 2); } });
