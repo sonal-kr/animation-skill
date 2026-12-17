@@ -149,3 +149,11 @@ export const W14 = {
   diary: 35882, w: [35959, 35965, 35976, 35994, 36014, 36031, 36098, 36104, 36116, 36130, 36139, 36161, 36164], themEnd: 36185, n20: 36211, days: 36236, left: 36272, vote: 36316, roll2: 36389, n29: 36419, yes: 36496, yesEnd: 36512, close: 36560, call: 36565, number2: 36600, number2End: 36625,
   ledgers: 36650, price: 36726, up: 36756, five: 36785, again: 36818, roll3: 36881, n99: 36916, n99End: 36962, disaster: 37032, riot: 37090, riotEnd: 37115, someone: 37153, smashes: 37169, valve: 37214, n10k: 37249, kilos: 37308, hiss: 37369, mars: 37427, marsEnd: 37450, n400: 37501, machines: 37544, carry: 37566, through: 37616, nobody: 37658, dies: 37670, diesEnd: 37696,
 } as const;
+
+/** Part 15 = 37716–40100 (628.60–668.33 s): rationing early, a colony asleep, the sun, who leaves. */
+export const P15 = { start: 37716, total: 2384 } as const;
+export const W15 = {
+  humans: 37739, learned: 37760, first: 37808, storm: 37822, ration: 37874, early: 37891, nobody: 37946, dies: 37963, either: 38003, cinders: 38068, wristbands: 38094, whole: 38164, colony: 38174, sleep: 38214, comes: 38269, dark: 38323, tanks: 38368, almost: 38395, full: 38429, fullEnd: 38438, sun: 38490, back: 38515, backEnd: 38534,
+  ship: 38560, flies: 38582, home: 38601, n300: 38638, seats: 38688, every: 38723, colonyEnd: 38770, n122: 38807, leave1: 38886, humansL: 38917, n72a: 38976, juniper: 39031, n72b: 39091, cinder: 39142, twenty: 39226, court: 39258, sends: 39316, kill: 39382, switch: 39406, luggage: 39436, luggageEnd: 39450,
+  twelve: 39496, cutters: 39533, offered: 39566, seats2: 39589, refuse: 39649, refuseEnd: 39677, ledger: 39718, three: 39778, leave2: 39811, workers: 39862, debt: 39892, arent: 39906, go: 39950, everyone: 39988, paid: 40032, well: 40064, wellEnd: 40085,
+} as const;

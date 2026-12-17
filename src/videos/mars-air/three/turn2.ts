@@ -84,7 +84,7 @@ export class Geyser { mesh: THREE.InstancedMesh; constructor(readonly at: V3, re
 
 /** exactly 1,000 people; each has a wristband light and a visible breath */
 export class Throng {
-  root = new THREE.Group(); static readonly N = 1000; private parts: THREE.InstancedMesh[]; private pos: V3[] = [];
+  root = new THREE.Group(); static readonly N = 1000; private parts: THREE.InstancedMesh[]; private pos: V3[] = []; private sv = new THREE.Vector3();
   constructor(at: V3, ground: (x: number, z: number) => number) {
     this.root.position.set(0, 0, 0); const n = Throng.N, I = (g: THREE.BufferGeometry, m: THREE.Material) => { const o = new THREE.InstancedMesh(g, m, n); o.frustumCulled = false; this.root.add(o); return o; };
     for (let i = 0; i < n; i++) { const x = at[0] + ((i % 40) - 19.5) * 1.06 + (rnd(i) - 0.5) * 0.5, z = at[2] + Math.floor(i / 40) * 0.84 + (rnd(i + 900) - 0.5) * 0.4; this.pos.push([x, ground(x, z), z]); }
@@ -92,10 +92,10 @@ export class Throng {
     const tones = ["#8A4B2A", "#F2BE97", "#C98655", "#5B2E1E", "#F5C9A6"], suits = [PAL.cyan, PAL.azure, "#8AD8FF", PAL.azure, PAL.purple]; for (let i = 0; i < n; i++) { body.setColorAt(i, new THREE.Color(suits[Math.floor(rnd(i + 5) * 5)])); head.setColorAt(i, new THREE.Color(tones[Math.floor(rnd(i + 7) * 5)])); } body.castShadow = true;
   }
   /** rise 0–1 wave front to back, less 0–1: each breath loses a fifth, in step */
-  update(f: number, rise: number, less: number) {
+  update(f: number, rise: number, less: number, sleep = 0) {
     this.root.visible = rise > 0.001; if (!this.root.visible) return; const m = new THREE.Matrix4(), [b, h, w, p] = this.parts;
-    this.pos.forEach(([x, y, z], i) => { const r = Math.min(1, Math.max(0, rise * 1.8 - (Math.floor(i / 40) / 25) * 0.6 - rnd(i + 3) * 0.2)), s = Math.max(0.0001, r < 1 ? 1 - (1 - r) ** 3 : 1), by = y + 0.012 * Math.sin(f / 19 + i); m.makeScale(s, s, s).setPosition(x, by + 0.5 * s, z); b.setMatrixAt(i, m); m.makeScale(s, s, s).setPosition(x, by + 1.14 * s, z); h.setMatrixAt(i, m); m.makeScale(s, s, s).setPosition(x + 0.2, by + 0.52 * s, z + 0.06); w.setMatrixAt(i, m);
-      const ph = rnd(i + 11) * (1 - less), u = (f / lerpN(66, 92, less) + ph) % 1, q = s * Math.sin(Math.PI * u) * (1.25 - 0.45 * less); m.makeScale(q, q, q).setPosition(x, by + 1.5 + u * 0.75, z); p.setMatrixAt(i, m); }); this.parts.forEach((o) => (o.instanceMatrix.needsUpdate = true));
+    this.pos.forEach(([x, y, z], i) => { const r = Math.min(1, Math.max(0, rise * 1.8 - (Math.floor(i / 40) / 25) * 0.6 - rnd(i + 3) * 0.2)), s = Math.max(0.0001, r < 1 ? 1 - (1 - r) ** 3 : 1), by = y + 0.012 * Math.sin(f / 19 + i); const zz = sleep > 0 ? Math.min(1, Math.max(0, sleep * 1.7 - (Math.floor(i / 40) / 25) * 0.55 - rnd(i + 21) * 0.15)) : 0, ly = zz * zz * (3 - 2 * zz), sc = s * (1 - 0.14 * ly), lie = (h0: number, o: THREE.InstancedMesh, dx = 0, dz = 0) => { const an = 1.5708 * ly; m.makeRotationZ(an).scale(this.sv.set(sc, sc, sc)).setPosition(x + dx * (1 - ly) + 0.5 * ly - Math.sin(an) * h0 * sc, by + Math.cos(an) * h0 * sc + 0.2 * ly, z + dz); o.setMatrixAt(i, m); }; lie(0.5, b); lie(1.14, h); lie(0.52, w, 0.2, 0.06 + 0.14 * ly);
+      const ph = rnd(i + 11) * (1 - less), u = (f / lerpN(66, 92, less) + ph) % 1, q = s * Math.sin(Math.PI * u) * (1.25 - 0.45 * less); m.makeScale(q, q, q).setPosition(x - 0.45 * ly, by + lerpN(1.5, 0.45, ly) + u * 0.75, z); p.setMatrixAt(i, m); }); this.parts.forEach((o) => (o.instanceMatrix.needsUpdate = true));
   }
 }
 /** Earth as seen from the deal: ocean, land, thin air */

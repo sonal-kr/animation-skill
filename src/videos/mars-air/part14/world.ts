@@ -80,5 +80,5 @@ export function createPart14(renderer: THREE.WebGLRenderer, env: THREE.Texture) 
     wallM.root.visible = sv; if (sv) wallM.update(f, 0.25 + 0.75 * ss(f, W.n400 - 6, W.machines + 10)); { const a = sp(f, W.nobody - 4, "HEAVY_SLAM"); nobody.visible = f > W.nobody - 6; nobody.position.set(41, 7.6 + (1 - a) * 8, -107); }
     budget();
   };
-  return Object.assign(world, { p13, wallM, mob, valve });
+  return Object.assign(world, { p13, p12, p11, p10, p9, p8, p7, p6, p5, reg, storm, wallM, mob, valve, nobody, hideAll14: () => { [months.root, left.root, valve.root, wallM.root, mob.root, kit.root, no, yes, close, old.root, diary.root, twenty, comma, nobody, odoA.root, odoB.root, kilos].forEach((o) => (o.visible = false)); spot.intensity = fill.intensity = 0; } });
 }

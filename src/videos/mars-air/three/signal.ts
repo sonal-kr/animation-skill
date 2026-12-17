@@ -40,6 +40,8 @@ export class Transit {
     this.agent = new Colonist({ ...EXTRAS[3], trim: PAL.magenta }, 320); this.agent.root.position.set(Transit.SEAT[0], Transit.SEAT[1] + 0.08, Transit.SEAT[2] + 0.42); this.agent.root.scale.setScalar(0.92); root.add(this.agent.root);
     const B = this.box; B.add(mesh(rbox(0.62, 0.2, 0.44, 0.05), metal("#2A0E60"), [0, 0.1, 0]), mesh(rbox(0.54, 0.03, 0.36, 0.02), matte("#12002E"), [0, 0.205, 0]), this.lid, mesh(new THREE.CylinderGeometry(0.135, 0.15, 0.05, 40), paint(PAL.yellow), [0, 0.22, 0.02])); this.button = mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.06, 44), new THREE.MeshBasicMaterial({ color: col(PAL.magenta, 1), toneMapped: false }), [0, 0.265, 0.02]); B.add(this.button, this.bl); this.bl.position.set(0, 0.6, 0.2); this.lid.position.set(0, 0.2, -0.21); const ld = mesh(rbox(0.62, 0.05, 0.44, 0.03), metal("#2A0E60"), [0, 0.02, 0.21]), lt = label("CINDER", 0.11, PAL.yellow, 1.2, 900, 4), l2 = label("OFF", 0.15, PAL.white, 1.3, 900, 4); this.lid.add(ld, lt, l2); lt.position.set(0, -0.012, 0.31); lt.rotation.x = Math.PI / 2; l2.position.set(0, -0.012, 0.15); l2.rotation.x = Math.PI / 2; B.position.set(Transit.SEAT[0], Transit.SEAT[1] + 0.34, Transit.SEAT[2] + 1.18); root.add(B); this.cabin.position.set(0, 1.4, 4.2); root.add(this.cabin); void fresnel; void group; void halo;
   }
+  /** how many of the hundred seats are taken; call after update */
+  seats(taken: number) { [this.body, this.head, this.mark, this.bag].forEach((o) => (o.count = Math.max(0, Math.min(100, Math.round(taken))))); }
   /** engines 0–1; call after update */
   engines(k: number) { this.flame.forEach((m) => { m.visible = k > 0.02; m.scale.multiplyScalar(Math.max(0.001, k)); }); }
   /** reveal 0–1: the twenty light up; box 0–1 opens */
