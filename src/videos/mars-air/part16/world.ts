@@ -76,5 +76,5 @@ export function createPart16(renderer: THREE.WebGLRenderer, env: THREE.Texture) 
     trust.update(f, clamp01(sp(f, 41806, "SNAPPY_POP")) * (f > 41800 ? 1 : 0), [lerp(0.62, 0.36, ss(f, W.fire2, W.trust + 10)), lerp(0.74, 0.13, ss(f, W.themselves - 4, W.less + 18))]); if (f <= 41800) trust.root.visible = false;
     budget();
   };
-  return Object.assign(world, { p15, key, people });
+  return Object.assign(world, { p15, p14, p13, p12, p11, p10, p9, p8, p7, p6, p5, reg, storm, key, people, hideAll16: () => { [shelter.root, third.root, fire.root, gone.mesh, lamps.root, kit.root, t16, diary.root, bank.root, marks.root, key.root, trust.root, ...tries].forEach((o) => (o.visible = false)); racks.forEach((b) => (b.root.visible = false)); crossed.forEach((m) => (m.root.visible = false)); people.forEach((c) => (c.root.visible = false)); spot.intensity = 0; } });
 }

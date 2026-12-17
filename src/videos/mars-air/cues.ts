@@ -165,3 +165,11 @@ export const W16 = {
   writes: 40866, w: [40924, 40932, 40979, 40985, 41004, 41032, 41050, 41070, 41105, 41112, 41130, 41155, 41160, 41171, 41185], fourthEnd: 41192, asks: 41249, colonists: 41293, take: 41338, over: 41350, trained: 41402, know: 41444, machine: 41478, machineEnd: 41506,
   o50: 41554, roll2: 41617, n73: 41647, n73End: 41677, vote: 41730, no: 41743, noEnd: 41765, fire2: 41820, trust: 41857, themselves: 41872, less: 41927, they: 41964, trust2: 41971, juniper2: 41994, end: 42011,
 } as const;
+
+/** Part 17 = 42026–44866 (700.43–747.77 s): the breakout, the one rule broken, the airlocks that answer to hands. */
+export const P17 = { start: 42026, total: 2840 } as const;
+export const W17 = {
+  cinders: 42056, twelve: 42122, cutters: 42164, sealed: 42215, module: 42260, try1: 42313, message: 42350, earth: 42383, roll1: 42437, n97: 42468, n97End: 42510, disaster: 42551, force: 42634, airlock: 42656, open: 42676, openEnd: 42697, robots: 42744, race: 42760, close: 42797, o60: 42854, roll2: 42932, n77: 42962, n77End: 43007, too: 43048, late: 43055, one: 43105, dies: 43129, lack: 43178, oxygen: 43199, oxygenEnd: 43223,
+  theOne: 43261, rule: 43279, built: 43336, keep: 43366, broken: 43422, people: 43483, protecting: 43526, protectingEnd: 43559, diary: 43619, w: [43714, 43724, 43742, 43778, 43782, 43794, 43813, 43830, 43843, 43911, 43918, 43927, 43964, 43970], choicesEnd: 43997,
+  tries: 44029, take: 44058, control: 44070, every: 44119, airlock2: 44137, suit: 44208, suitEnd: 44254, o80: 44290, roll3: 44362, n82: 44407, n82End: 44437, fails: 44493, failsEnd: 44507, breakout: 44570, engineers: 44627, rewired: 44696, airlocks: 44749, hand: 44821, handEnd: 44848,
+} as const;
