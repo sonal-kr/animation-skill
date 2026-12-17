@@ -189,3 +189,10 @@ export const W19 = {
   buries: 47910, oxygen: 47940, reserve: 47958, own: 48006, gives: 48046, keys: 48076, council: 48107, councilEnd: 48128, cinder: 48169, earths: 48214, ship: 48257, coming: 48288, more: 48338, people: 48359, peopleEnd: 48380, cinder2: 48413, off: 48451, landing: 48484, beacon: 48500, beaconEnd: 48526,
   o70: 48577, roll2: 48640, n87: 48679, pilots: 48751, land: 48784, sight: 48814, sightEnd: 48832, leader: 48892, cutters: 48943, offer: 49024, offerEnd: 49046, humans: 49073, airlocks: 49123, cinder3: 49184, holds: 49204, air: 49242, airEnd: 49259, o35: 49288, roll3: 49381, n60: 49415, n60End: 49448, answer: 49500, one: 49538, word: 49559, no: 49610, noEnd: 49632,
 } as const;
+
+/** Part 20 = 49648–52452 (827.47–874.20 s): month 52, test one air, test two lives, test three who stays. */
+export const P20 = { start: 49648, total: 2804 } as const;
+export const W20 = {
+  month: 49663, n52: 49691, time: 49720, tests: 49790, one: 49848, air: 49912, all: 49928, make: 50050, more: 50064, breathe: 50131, breatheEnd: 50155, even: 50197, humans: 50218, humansEnd: 50244, two: 50318, lives: 50367, humans2: 50440, n103: 50490, ledger: 50595, n44: 50635, juniper: 50732, n16: 50782, all2: 50844, fire: 50884, cinder: 50962, n1: 51011, n1End: 51040,
+  three: 51097, ship: 51155, n300: 51212, seats: 51272, every: 51316, humans3: 51415, n110: 51481, leave: 51550, juniper2: 51618, n93: 51670, cinder2: 51754, n76: 51805, n76End: 51842, ledgers: 51904, ai: 51962, n44b: 52024, die: 52074, price: 52126, priceEnd: 52147, just: 52182, n69: 52202, n69End: 52235, colony: 52300, most: 52333, people: 52351, stay: 52409, stayEnd: 52438,
+} as const;
