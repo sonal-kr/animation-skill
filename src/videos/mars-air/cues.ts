@@ -125,3 +125,11 @@ export const W11 = {
   n17: 28687, days17: 28720, lives: 28783, thin: 28835, air: 28842, n44: 28909, people44: 28924, die: 28966, dieEnd: 28991, writes: 29052, w: [29116, 29186, 29202, 29240, 29245, 29305, 29310, 29316, 29327, 29339, 29360, 29376, 29384, 29395, 29413, 29428, 29441], rightEnd: 29465,
   and: 29514, colony: 29528, noAi: 29561, noAiEnd: 29596, governor: 29644, orders: 29663, deep: 29692, rationing: 29712, rationingEnd: 29765, o55: 29810, roll2: 29872, n64: 29904, n64End: 29945, n12: 29982, short: 30017, shortEnd: 30046, n103: 30085, people103: 30112, die2: 30160, die2End: 30185,
 } as const;
+
+/** Part 12 = 30212–32540 (503.53–542.33 s): the toll, Cinder's message to Earth, the twenty, Ledger's strike. */
+export const P12 = { start: 30212, total: 2328 } as const;
+export const W12 = {
+  after: 30229, first: 30254, storm: 30269, juniper: 30347, zero1: 30370, cinder: 30440, zero2: 30455, ledger: 30539, n44: 30572, humans: 30643, n103: 30666, n103End: 30714, cinder2: 30779, takes: 30824, radio: 30869, sends: 30914, message: 30964, dont: 31033, people: 31060, send2: 31129, machines: 31138, machinesEnd: 31175,
+  o70: 31219, roll1: 31304, n95: 31338, n95End: 31370, one: 31423, point: 31435, disaster: 31469, disasterEnd: 31490, earth: 31533, reads: 31543, sends2: 31597, people2: 31616, anyway: 31639, anywayEnd: 31669, n20: 31705, hidden: 31762, colonists: 31812, oneJob: 31864, job: 31884, switch: 31945, off: 31992, offEnd: 32014,
+  ledgers: 32065, colony: 32095, workers: 32137, strike: 32158, free: 32215, air: 32224, airEnd: 32244, o40: 32280, roll2: 32354, n56: 32384, n56End: 32412, strike2: 32472, fails: 32509, failsEnd: 32525,
+} as const;
