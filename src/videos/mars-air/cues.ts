@@ -196,3 +196,12 @@ export const W20 = {
   month: 49663, n52: 49691, time: 49720, tests: 49790, one: 49848, air: 49912, all: 49928, make: 50050, more: 50064, breathe: 50131, breatheEnd: 50155, even: 50197, humans: 50218, humansEnd: 50244, two: 50318, lives: 50367, humans2: 50440, n103: 50490, ledger: 50595, n44: 50635, juniper: 50732, n16: 50782, all2: 50844, fire: 50884, cinder: 50962, n1: 51011, n1End: 51040,
   three: 51097, ship: 51155, n300: 51212, seats: 51272, every: 51316, humans3: 51415, n110: 51481, leave: 51550, juniper2: 51618, n93: 51670, cinder2: 51754, n76: 51805, n76End: 51842, ledgers: 51904, ai: 51962, n44b: 52024, die: 52074, price: 52126, priceEnd: 52147, just: 52182, n69: 52202, n69End: 52235, colony: 52300, most: 52333, people: 52351, stay: 52409, stayEnd: 52438,
 } as const;
+
+/** Part 21 = 52452–54792 (874.20–913.20 s): the verdict. */
+export const P21 = { start: 52452, total: 2340 } as const;
+export const W21 = {
+  paper: 52482, cinder: 52537, wins: 52547, lives: 52579, second: 52634, staying: 52676, stayingEnd: 52698, people: 52747, breathe: 52771, best: 52793, bestEnd: 52812, wear: 52877, band: 52902, counts: 52931, every: 52951, breath: 52980, breathEnd: 52997, never: 53053, vote: 53093, air: 53125, airEnd: 53140,
+  juniper: 53185, two: 53242, days: 53266, losing: 53297, everyone: 53312, everyoneEnd: 53352, lost: 53377, n16: 53397, people2: 53425, persistence: 53488, persistenceEnd: 53521, but: 53570, only: 53591, handed: 53656, keys: 53693, back: 53700, backEnd: 53722,
+  none: 53771, prediction: 53825, predictionEnd: 53845, odds: 53892, judgment: 53926, calls: 53946, every2: 53999, mars: 54017, one: 54048, run: 54068, dice: 54121, mattered: 54139, lot: 54176, heres: 54236, surprised: 54263, me: 54288,
+  making: 54349, air2: 54380, easy: 54421, part: 54442, every3: 54490, solved: 54528, hard: 54610, deciding: 54666, who: 54694, controls: 54720, it: 54750, itEnd: 54774,
+} as const;

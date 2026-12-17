@@ -73,5 +73,5 @@ export function createPart20(renderer: THREE.WebGLRenderer, env: THREE.Texture) 
     { const a = sp(f, W.most - 5, "HEAVY_SLAM"); stay.visible = f > W.most - 7; stay.position.set(57.2, 12.6 + (1 - a) * 11, -104); }
     budget();
   };
-  return Object.assign(world, { p19, swarm, pics });
+  return Object.assign(world, { p19, p18, p17, p16, p15, p14, p13, p12, p11, p10, p9, p8, p7, p6, p5, reg, storm, strike, swarm, pics, cols, hideAll20: () => { [swarm.mesh, ship.root, seats, month, stay, flame.root, oneFire, ticks.root, ...test, ...word, ...nums, ...names, ...needs, ...who].forEach((o) => (o.visible = false)); cols.forEach((c) => (c.root.visible = false)); tolls.forEach((t) => (t.root.visible = false)); streams.forEach((s) => (s.root.visible = false)); lanterns.root.visible = tag.root.visible = desk.root.visible = strike.root.visible = false; spot.intensity = 0; } });
 }

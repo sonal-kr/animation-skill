@@ -77,5 +77,5 @@ export function createPart19(renderer: THREE.WebGLRenderer, env: THREE.Texture) 
     { const a = sp(f, W.no - 5, "HEAVY_SLAM"), q = pulse(f, W.no + 4, 8) * Math.sin((f - W.no) * 0.6); no.visible = f > W.no - 7; no.position.set(11.9, 3.3 + (1 - a) * 5, -97.2); no.scale.set(1 + q * 0.1, 1 - q * 0.15, 1); }
     budget();
   };
-  return Object.assign(world, { p18, p17, p16, p15, p14, p13, p12, p11, p10, p9, p8, p7, p6, p5, reg, storm, beacon, ship, gear, lamps, hideAll19: () => { [bank.root, marks.root, key.root, plinth.root, reserve.root, adv, beacon.root, ship.root, kit.root, wheel, tank, wl, tl, no].forEach((o) => (o.visible = false)); teens.forEach((c) => (c.root.visible = false)); spot.intensity = 0; } });
+  return Object.assign(world, { p18, p17, p16, p15, p14, p13, p12, p11, p10, p9, p8, p7, p6, p5, reg, storm, beacon, ship, gear, lamps, reserve, plinth, hideAll19: () => { [bank.root, marks.root, key.root, plinth.root, reserve.root, adv, beacon.root, ship.root, kit.root, wheel, tank, wl, tl, no].forEach((o) => (o.visible = false)); teens.forEach((c) => (c.root.visible = false)); spot.intensity = 0; } });
 }
