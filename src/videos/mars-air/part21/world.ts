@@ -74,5 +74,5 @@ export function createPart21(renderer: THREE.WebGLRenderer, env: THREE.Texture) 
     }
     budget();
   };
-  return Object.assign(world, { p20 });
+  return Object.assign(world, { p20, who, hideAll21: () => { [card.root, lamps.root, two, t16, back, who, ticks.root, easy, key.root, plinth.root, gov.root, reserve.root].forEach((o) => (o.visible = false)); cols.forEach((c) => (c.root.visible = false)); warp.update(0, 0); spot.intensity = 0; } });
 }

@@ -205,3 +205,10 @@ export const W21 = {
   none: 53771, prediction: 53825, predictionEnd: 53845, odds: 53892, judgment: 53926, calls: 53946, every2: 53999, mars: 54017, one: 54048, run: 54068, dice: 54121, mattered: 54139, lot: 54176, heres: 54236, surprised: 54263, me: 54288,
   making: 54349, air2: 54380, easy: 54421, part: 54442, every3: 54490, solved: 54528, hard: 54610, deciding: 54666, who: 54694, controls: 54720, it: 54750, itEnd: 54774,
 } as const;
+
+/** Part 22 = 54792–56550 (913.20–942.50 s): the ark, your seat, the question. Voice ends 56249; five seconds of tail. */
+export const P22 = { start: 54792, total: 1758 } as const;
+export const W22 = {
+  cinder: 54811, diary: 54852, ark: 54944, w: [55004, 55018, 55033, 55046, 55067, 55084, 55096, 55145, 55159, 55180, 55217, 55279, 55284, 55291, 55303, 55337, 55355, 55366, 55381], door: 55159, key: 55217, hold: 55366, it: 55381,
+  so: 55442, ship: 55487, landed: 55511, seat: 55576, you: 55604, which: 55648, colony: 55656, stay: 55697, in: 55712, juniper: 55762, ledger: 55810, cinder2: 55850, tell: 55909, comments: 55939, and: 55996, pick: 56014, cinder3: 56026, already: 56077, counted: 56098, breaths: 56155, took: 56195, decided: 56225, end: 56249,
+} as const;
