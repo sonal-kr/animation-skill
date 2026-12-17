@@ -59,7 +59,7 @@ export function createPart6(renderer: THREE.WebGLRenderer, env: THREE.Texture) {
   world.update = (f: number) => {
     if (f < HAND) { p5.update(f); } else p5.hideAll();
     world.scene = scene; world.camera = camera; world.lens = lens;
-    const v = track(KEYS, f), h = f > 14680 && f < 15280 ? 0.16 : 0.022, shake = pulse(f, W.n85 + 18, 9) * 0.05 + pulse(f, W.roll2 - 30, 10) * 0.5 + pulse(f, BREAK + 2, 12) * 0.7 + pulse(f, W.n127 + 2, 8) * 0.05 + pulse(f, W.empty + 2, 10) * 0.09;
+    const v = track(KEYS, f), h = f > 14680 && f < 15280 ? 0.16 : lerp(0.012, 0.022, ss(f, 13758, 13830)), shake = pulse(f, W.n85 + 18, 9) * 0.05 + pulse(f, W.roll2 - 30, 10) * 0.5 + pulse(f, BREAK + 2, 12) * 0.7 + pulse(f, W.n127 + 2, 8) * 0.05 + pulse(f, W.empty + 2, 10) * 0.09;
     camera.position.set(v[0] + wob(f, 1, 260) * h, v[1] + wob(f, 2, 310) * h + Math.sin(f * 1.9) * shake, v[2]); look.set(v[3] + wob(f, 3, 280) * h, v[4] + wob(f, 4, 330) * h, v[5]); camera.up.set(0, 1, 0); camera.lookAt(look); camera.rotateZ(0.06 * inOut(f, 13790, 13850, 30) + 0.05 * inOut(f, 15580, 15640, 26) - 0.06 * inOut(f, 15726, 15790, 28)); camera.fov = v[6];
     const inC = ss(f, 13930, 13975) * (1 - ss(f, 14256, 14300)) + ss(f, 16146, 16200) * (1 - ss(f, 16540, 16580)), cyc = 0.5 - 0.5 * Math.cos(clamp01((f - 14672) / 112) * Math.PI * 6);
     const night = f < HAND ? 1 - ss(f, 13776, 13846) : f < 14672 ? 0 : f < 14790 ? cyc * 0.95 : 0.35 * ss(f, BREAK, BREAK + 12) * (1 - ss(f, 15560, 15640)) + 0.5 * ss(f, 15900, 16040) * (1 - ss(f, 16090, 16120));

@@ -107,7 +107,7 @@ export function createPart3(renderer: THREE.WebGLRenderer, env: THREE.Texture) {
   const fly = halo(PAL.cyan, 60, 0);
 
   const drive = (c: THREE.PerspectiveCamera, keys: Key[], f: number, shake: number) => {
-    const q = track(keys, f), h = 0.014; c.position.set(q[0] + wob(f, 1, 260) * h, q[1] + wob(f, 2, 310) * h + Math.sin(f * 1.9) * shake, q[2]); look.set(q[3] + wob(f, 3, 280) * h, q[4] + wob(f, 4, 330) * h, q[5]);
+    const q = track(keys, f), h = lerp(0.012, 0.014, ss(f, 5197, 5260)); c.position.set(q[0] + wob(f, 1, 260) * h, q[1] + wob(f, 2, 310) * h + Math.sin(f * 1.9) * shake, q[2]); look.set(q[3] + wob(f, 3, 280) * h, q[4] + wob(f, 4, 330) * h, q[5]);
     c.up.set(0, 1, 0); c.lookAt(look); c.rotateZ(0.22 * Math.sin(clamp01((f - 5232) / 96) * Math.PI) + 0.03 * inOut(f, 5790, 5950, 50)); c.fov = q[6];
   };
   const idle = (f: number, i: number, amp = 1): Pose => ({ spine: [0.012 * Math.sin(f / 34 + i) * amp, 0.02 * wob(f, i, 340), 0], head: [0.02 * wob(f, i + 5, 260), 0.06 * wob(f, i + 8, 380), 0], hips: [0, -0.004 * (1 + Math.sin(f / 34 + i)), 0] });
@@ -117,7 +117,7 @@ export function createPart3(renderer: THREE.WebGLRenderer, env: THREE.Texture) {
     if (f < SWAP) {
       if (!before) { before = createPart2(env); before.scene.add(fly); }
       before.update(f); drive(before.camera, KA, f, 0); world.scene = before.scene; world.camera = before.camera; world.lens = before.lens;
-      const g = ss(f, 5262, SWAP); fly.position.copy(before.camera.position).add(tmp.copy(UP).multiplyScalar(140)); fly.scale.setScalar(2 + 22 * g); (fly.material as THREE.SpriteMaterial).color.copy(col(PAL.cyan, 1.3 * g)); before.lens.exposure *= 1 + 0.5 * ss(f, 5276, SWAP); before.lens.focus = 60; before.lens.aperture = 0.04;
+      const g = ss(f, 5262, SWAP); fly.position.copy(before.camera.position).add(tmp.copy(UP).multiplyScalar(140)); fly.scale.setScalar(2 + 22 * g); (fly.material as THREE.SpriteMaterial).color.copy(col(PAL.cyan, 1.3 * g)); before.lens.exposure *= 1 + 0.5 * ss(f, 5276, SWAP); before.lens.focus = lerp(27, 60, ss(f, 5197, 5240)); before.lens.aperture = lerp(0.05, 0.04, ss(f, 5197, 5240));
       return;
     }
     world.scene = scene; world.camera = camera; world.lens = lens;
