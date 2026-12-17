@@ -95,5 +95,5 @@ export function createPart10(renderer: THREE.WebGLRenderer, env: THREE.Texture) 
     const bv = f > 27296; lw.root.visible = bv; if (bv) { lw.update(f, 1, 0.12 + 0.78 * ss(f, 27300, 27440), f >= LF ? f - LF : -1); if (f > 27345) aim([46, 9, -85], [41, 1.5, -97], 40 * (1 - 0.55 * ss(f, LF, LF + 40))); }
     void rnd; budget();
   };
-  return Object.assign(world, { p9, p8, p7, p6, p5, reg, storm, desk, lw, racks, crew, hideAll10: () => { [solar.root, cw.root, jw.root, lw.root, shelter.root, desk.root, kit.root, daysT, m90, pin, pinL, pinB, ...digits, ...halves].forEach((o) => (o.visible = false)); cols.forEach((c) => (c.root.visible = false)); spiders.forEach((c) => (c.root.visible = false)); racks.forEach((c) => (c.root.visible = false)); crew.forEach((c) => (c.root.visible = false)); wall.root.visible = false; spot.intensity = 0; } });
+  return Object.assign(world, { p9, p8, p7, p6, p5, reg, storm, desk, shelter, lw, racks, crew, hideAll10: () => { [solar.root, cw.root, jw.root, lw.root, shelter.root, desk.root, kit.root, daysT, m90, pin, pinL, pinB, ...digits, ...halves].forEach((o) => (o.visible = false)); cols.forEach((c) => (c.root.visible = false)); spiders.forEach((c) => (c.root.visible = false)); racks.forEach((c) => (c.root.visible = false)); crew.forEach((c) => (c.root.visible = false)); wall.root.visible = false; spot.intensity = 0; } });
 }

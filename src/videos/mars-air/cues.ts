@@ -157,3 +157,11 @@ export const W15 = {
   ship: 38560, flies: 38582, home: 38601, n300: 38638, seats: 38688, every: 38723, colonyEnd: 38770, n122: 38807, leave1: 38886, humansL: 38917, n72a: 38976, juniper: 39031, n72b: 39091, cinder: 39142, twenty: 39226, court: 39258, sends: 39316, kill: 39382, switch: 39406, luggage: 39436, luggageEnd: 39450,
   twelve: 39496, cutters: 39533, offered: 39566, seats2: 39589, refuse: 39649, refuseEnd: 39677, ledger: 39718, three: 39778, leave2: 39811, workers: 39862, debt: 39892, arent: 39906, go: 39950, everyone: 39988, paid: 40032, well: 40064, wellEnd: 40085,
 } as const;
+
+/** Part 16 = 40100–42026 (668.33–700.43 s): the third try, the fire, sixteen; nobody wants the key. */
+export const P16 = { start: 40100, total: 1926 } as const;
+export const W16 = {
+  juniper: 40117, batteries: 40190, tried: 40249, twice: 40264, third: 40345, try3: 40354, roll1: 40398, n96: 40427, n96End: 40478, disaster: 40512, batteries2: 40584, catch: 40609, fire: 40628, inside: 40654, habitat: 40690, n16: 40739, people: 40759, die: 40795, dieEnd: 40817,
+  writes: 40866, w: [40924, 40932, 40979, 40985, 41004, 41032, 41050, 41070, 41105, 41112, 41130, 41155, 41160, 41171, 41185], fourthEnd: 41192, asks: 41249, colonists: 41293, take: 41338, over: 41350, trained: 41402, know: 41444, machine: 41478, machineEnd: 41506,
+  o50: 41554, roll2: 41617, n73: 41647, n73End: 41677, vote: 41730, no: 41743, noEnd: 41765, fire2: 41820, trust: 41857, themselves: 41872, less: 41927, they: 41964, trust2: 41971, juniper2: 41994, end: 42011,
+} as const;
