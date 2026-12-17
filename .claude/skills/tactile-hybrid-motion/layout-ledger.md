@@ -262,3 +262,10 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · test lives · dusk · wide frontal · four numbers with lights, small fire beside one · row of four · continues
 - mars-air · test ship · dayBloom · wide frontal · ship with four streams, numbers in an arch · arch over tube · continues
 - mars-air · most stayed · dayBloom, gold · medium frontal · robot and cheering owners before a bright dome · centred figure, big title · continues (Part 21)
+
+<!-- mars-air (video 5), part 21 -->
+- mars-air · on paper · dusk · medium frontal · report card on posts, robot pointing, medals slam in · card right, robot left · continues
+- mars-air · two days · dusk · low wide · nearly empty glass tank by a rocket, big number · tank centre · continues
+- mars-air · keys back · dusk · medium · seven keys fly from robot to a ring of seven people · robot left, arc right · zDive (warp)
+- mars-air · one run · voidNight space · frontal · four ringed planets, drifting percentages, tumbling die · row over die · zDive (warp)
+- mars-air · who controls it · dusk · low medium · one tall key on a plinth, four reaching hands · symmetrical ring · continues (Part 22)

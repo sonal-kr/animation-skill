@@ -129,3 +129,8 @@ Last camera: (10.35, 2.9, −90) looking (10.6, 3, −96), fov 46, "NO." at (11.
 ## Part 20 (49648 to 52452): the three tests
 Everything is a callback: swarm `pictures()` (Part 4), AirColumn (Part 10, now rising), Toll (Part 12), Stream (Part 15), PriceTag + 44 Lanterns (Part 11), the fifteen owners (Part 18). Camera stays z −20 to −46 so numbers read.
 Last camera: (57, 4.6, −79.4) looking (57.3, 6.4, −108), fov 52; Ledger at (57, −90.6).
+
+## Part 21 (52452 to 54792): the verdict
+New: ReportCard, OddsCloud, Echoes (`three/verdict.ts`). Callbacks: Regime wristbands (Part 8), Tank (Part 1), Lanterns (Part 11), Reserve with seven keys (Part 19), Globe + Die (Part 4), AirColumns (Part 20), Key + Plinth.
+Deep scene (Globe/Die) is its own THREE.Scene between warps at 53756 and 54330.
+Last camera: (30.0, 3.5, -84.2) looking (29, 4.3, -94), fov 51; key at (29, 3.35, -93.5).
