@@ -90,3 +90,7 @@ Roll kits read best with the camera high (y 5+) so verdicts land on sand.
 Same storm constants as Part 10. `p6.tank` is moved to Ledger at (26, −112) for this part only. `three/loss.ts`: Odometer, PriceTag, Forty (exactly 40), Leaving(n) (exactly 44 / 103 lights), Lanterns(44), Podium (111, −104).
 Deaths are always lights leaving, never bodies; music drops its pulse there. Keep that rule for the rest of the film.
 Ends high behind the humans' crowd: camera (111, 10.4, −53.5) looking (111, 14.5, −101), fov 50.
+
+## Part 12 (30212 to 32540): the toll, the message, the twenty, the strike
+Valley until UP 31524 (hand-over hidden by `Warp`), space until DOWN 32038 (match cut: magenta button fills the frame → round magenta strike sign). `three/signal.ts`: Warp, Toll(n), Dish (−4, −101), Transit (exactly 100 seats, 20 marked), Strike.
+Storm is over from 30336 (clear air, fog 0.0032). Ledger's three machine racks at (57.8, −114) stand still during the strike.

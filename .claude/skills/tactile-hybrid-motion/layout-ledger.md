@@ -201,3 +201,9 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · forty-four · dark storm · high behind crowd · lights rising from a thousand people · symmetrical, open sky · continues
 - mars-air · unlit lanterns · dark storm · medium · robot alone, 44 dark lanterns, diary over the counter · left figure / right pane · continues
 - mars-air · no AI · dark storm, cyan · frontal stage · governor at a lectern, order board, twelve missing days, 103 lights · symmetrical · continues (Part 12)
+
+<!-- mars-air (video 5), part 12 -->
+- mars-air · the toll · dayBloom after dust · high wide · four numbers on plinths, lights hovering over 44 and 103 · row of four · continues
+- mars-air · radio · voidNight, magenta · low three-quarter · big dish changing colour ring by ring, two solid lines of text in the sky · left dish / right words · continues
+- mars-air · people anyway · void · orbit wide → macro · cut-open ship with two decks of passengers before Earth, case with one button · horizontal tube → centre button · continues
+- mars-air · strike · dayBloom · match cut from button, pull back · round FREE AIR sign, fifteen workers before stopped machines · crowd block · continues (Part 13)
