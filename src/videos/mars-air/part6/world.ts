@@ -5,7 +5,7 @@
  *   → Cinder's spiders: 20 days; everyone else: six weeks → Juniper's tank, DAY 127, EMPTY → back to the council for the rocket (75 %, roll 44) → yes, just in time.
  */
 import * as THREE from "three";
-import { PAL } from "../palette";
+import { AI, PAL } from "../palette";
 import type { World } from "../three/engine";
 import { clamp01, inOut, lerp, pulse, rnd, sp, ss, track, wob, type Key } from "../three/anim";
 import { col, label, matte, mesh, paint } from "../three/mats";
@@ -65,7 +65,7 @@ export function createPart6(renderer: THREE.WebGLRenderer, env: THREE.Texture) {
     const night = f < HAND ? 1 - ss(f, 13776, 13846) : f < 14672 ? 0 : f < 14790 ? cyc * 0.95 : 0.35 * ss(f, BREAK, BREAK + 12) * (1 - ss(f, 15560, 15640)) + 0.5 * ss(f, 15900, 16040) * (1 - ss(f, 16090, 16120));
     const at: V3 = f < 13900 ? [-42, 0, -114] : f < 14670 ? [-52, 0, -101] : f < 15280 ? [30, 0, -104] : f < 15596 ? [-13, 0, -119] : f < 15740 ? [44, 0, -119] : f < 16100 ? [-21, 0, -112] : [-46, 0, -108]; if (f >= 13776) V.light(f, night, camera.position, look, at, f > 14670 && f < 15280 ? 78 : 17);
     p5.spotL.intensity = f < 13800 ? p5.spotL.intensity : 0; p5.rimL.intensity = f < 13800 ? p5.rimL.intensity : 0; if (f >= HAND) Object.values(bots).forEach((b) => (b.root.visible = false)); flash.intensity = 0;
-    const down = ss(f, BREAK, BREAK + 10), colL = 1 - 0.72 * down * (1 - ss(f, 15500, 15620)); if (f > 14660) { V.colonies.forEach((c, i) => c.life(i === 1 ? Math.max(colL, ss(f, 15540, 15570)) : colL, f)); } humans.root.visible = f > 14650 && f < 15330; if (humans.root.visible) humans.life(colL, f, PAL.cyan);
+    const down = ss(f, BREAK, BREAK + 10), colL = 1 - 0.72 * down * (1 - ss(f, 15500, 15620)); if (f > 14660) { V.colonies.forEach((c, i) => c.life(i === 1 ? Math.max(colL, ss(f, 15540, 15570)) : colL, f, [AI.juniper.main, AI.cinder.main, AI.ledger.main][i])); } humans.root.visible = f > 14650 && f < 15330; if (humans.root.visible) humans.life(colL, f, PAL.cyan);
     const draw = ss(f, 16592, 16700); V.rockets.juniper.update(f, 0.92 - 0.5 * draw, ss(f, 16546, 16578)); V.rockets.ledger.update(f, 0.8, 0); V.rockets.cinder.update(f, 0, 0, 0);
 
     // ── Juniper ──
