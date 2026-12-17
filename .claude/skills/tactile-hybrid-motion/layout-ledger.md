@@ -219,3 +219,12 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · counting · near-black storm · two-shot · slate of cyan strokes going out beside a tank, 20 · stacked panes · continues
 - mars-air · ninety-nine · near-black storm, orange pool · frontal then running track · price tag falling, crowd running to a valve · lateral chase · continues
 - mars-air · ten thousand kilos · near-black storm, cyan light · low wide · oxygen plume beside a tank, racing number, machine wall with glowing pipe · vertical plume / right number · continues (Part 15)
+
+<!-- mars-air (video 5), part 15 -->
+- mars-air · day one · near-black storm, cyan · frontal stage · governor's order board under DAY 1 · symmetrical · continues
+- mars-air · asleep · near-black storm · high behind crowd · a thousand people lying down row by row before the control block · carpet of people · continues
+- mars-air · sunrise · storm → dayBloom · tilt up then rise · sun burning through dust over a full tank · sun top · continues
+- mars-air · ship home · dayBloom · high wide · three exact streams of people converging on a cut-open ship, 122 / 72 / 72 · converging lines · continues
+- mars-air · luggage · dayBloom · low side · belt of twenty pink cases tagged RETURN TO EARTH, robot waving · lateral belt · continues
+- mars-air · refused · dayBloom · frontal · glass room with twelve tickets flipping to NO · grid on box · continues
+- mars-air · three · dayBloom, gold · frontal · gate to Earth, rope of IOUs left, people on coin stacks right · symmetrical split · continues (Part 16)

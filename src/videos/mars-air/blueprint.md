@@ -104,3 +104,8 @@ Last camera: (21.4, 4.3, −75.4) looking (21.6, 3.5, −100), fov 49; the two d
 All in the Long Dark. Council votes accept negatives (magenta = no). `three/unrest.ts`: Tally(n, perRow, title, tint), Valve (31.6, −106.4), Mob(from, to, face), MachineWall (43, −106) = the 400 plugged into Ledger's tank.
 `p6.tank` stands at Juniper's (−27, −114) until 36640, then at Ledger's (26, −112). Second vote's odds (85 %) are from the simulation log; the script only gives the roll. Same for Ledger's 50 %.
 Last camera: (42.6, 5.6, −79.4) looking (38.8, 4.8, −108), fov 51.
+
+## Part 15 (37716 to 40100): the Long Dark ends, who leaves
+First 56 frames still run `p14.update` (camera already leaving). Storm lifts between SUN 38482 and 38586 (lid brightens first, then fades); clear day afterwards.
+`three/goodbye.ts`: Stream (exactly n people), Belt (twenty cases), Tickets (twelve), LastGate (57, −98). `Throng.update(…, sleep)` lays the thousand down; `Transit.seats(n)` fills the hundred seats. Ship at (29, 4.6, −84).
+Last camera: (57.2, 4.2, −80.8) looking (57, 3.7, −97), fov 50.
