@@ -207,3 +207,9 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · radio · voidNight, magenta · low three-quarter · big dish changing colour ring by ring, two solid lines of text in the sky · left dish / right words · continues
 - mars-air · people anyway · void · orbit wide → macro · cut-open ship with two decks of passengers before Earth, case with one button · horizontal tube → centre button · continues
 - mars-air · strike · dayBloom · match cut from button, pull back · round FREE AIR sign, fifteen workers before stopped machines · crowd block · continues (Part 13)
+
+<!-- mars-air (video 5), part 13 -->
+- mars-air · month 26 · dayBloom · wide · arc of lamps fills, cut-open ship lands on four legs with jets and dust · horizontal ship · continues
+- mars-air · the scan · dayBloom, magenta light · frontal then macro · ring sliding along the hull, twenty marks, spider closing a case · tube + ring · continues
+- mars-air · worst numbers · dusk · wide → low chase · desert-sized die lands on 1 then 3 while dust rises · horizontal track · continues
+- mars-air · the Long Dark · near-black storm · wide title then frontal row · huge title over dim domes, two machine banks stopping · stacked title / row of two · continues (Part 14)

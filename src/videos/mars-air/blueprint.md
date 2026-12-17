@@ -94,3 +94,8 @@ Ends high behind the humans' crowd: camera (111, 10.4, −53.5) looking (111, 14
 ## Part 12 (30212 to 32540): the toll, the message, the twenty, the strike
 Valley until UP 31524 (hand-over hidden by `Warp`), space until DOWN 32038 (match cut: magenta button fills the frame → round magenta strike sign). `three/signal.ts`: Warp, Toll(n), Dish (−4, −101), Transit (exactly 100 seats, 20 marked), Strike.
 Storm is over from 30336 (clear air, fog 0.0032). Ledger's three machine racks at (57.8, −114) stand still during the strike.
+
+## Part 13 (32540 to 34940): month 26 to the Long Dark
+`three/arrival.ts`: LandingKit (legs, jets, dust) and ScanRing, both children of the Transit ship at (24, 4.6, −98). `Transit.engines(k)` after update. Same twenty seats are marked as in Part 12.
+Long Dark = StormValley with lum 0.17, sun 0.015, night 0.86, fog 0.0108 near / 0.0072 wide, colonies' life 0.13. It is still on when Part 14 opens.
+Last camera: (21.4, 4.3, −75.4) looking (21.6, 3.5, −100), fov 49; the two dead banks stand at x 12.4 and 31, z −100.
