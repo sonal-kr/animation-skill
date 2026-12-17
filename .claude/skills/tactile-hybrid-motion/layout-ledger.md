@@ -255,3 +255,10 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · the beacon · night · low, looking up · lattice mast with sweeping beam, glowing landing rings, then all dark · left mast / right pad · continues
 - mars-air · by sight · night · low wide · cut-open ship landing on its own headlamps · descending tube · continues
 - mars-air · the offer · dusk · two-shot · robot and one person, tank over one, wheel over the other, then a single white NO. · balanced pair → right word · continues (Part 20)
+
+<!-- mars-air (video 5), part 20 -->
+- mars-air · month 52 · dusk · high wide · swarm badges 1 2 3 over the valley · centred sky · continues
+- mars-air · test air · dayBloom · wide frontal · four tall glass columns filling past a white mark, ticks · row of four · continues
+- mars-air · test lives · dusk · wide frontal · four numbers with lights, small fire beside one · row of four · continues
+- mars-air · test ship · dayBloom · wide frontal · ship with four streams, numbers in an arch · arch over tube · continues
+- mars-air · most stayed · dayBloom, gold · medium frontal · robot and cheering owners before a bright dome · centred figure, big title · continues (Part 21)

@@ -125,3 +125,7 @@ The buyout's odds (40 %) come from the simulation log. Last camera: (57.2, 2.75,
 ## Part 19 (47156 to 49648): seven keys, the dark beacon, one word
 `three/handover.ts`: Plinth, Reserve (−31, −97, seven keyholes: the mirror image of the ark's one door), Beacon (8, −103) with pad at (24, −100), Headlamps. A new Transit stands on the pad from 48832 on; it can stay for the final ship home.
 Last camera: (10.35, 2.9, −90) looking (10.6, 3, −96), fov 46, "NO." at (11.9, 3.3, −97.2).
+
+## Part 20 (49648 to 52452): the three tests
+Everything is a callback: swarm `pictures()` (Part 4), AirColumn (Part 10, now rising), Toll (Part 12), Stream (Part 15), PriceTag + 44 Lanterns (Part 11), the fifteen owners (Part 18). Camera stays z −20 to −46 so numbers read.
+Last camera: (57, 4.6, −79.4) looking (57.3, 6.4, −108), fov 52; Ledger at (57, −90.6).
