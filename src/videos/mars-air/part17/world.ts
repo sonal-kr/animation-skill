@@ -75,5 +75,5 @@ export function createPart17(renderer: THREE.WebGLRenderer, env: THREE.Texture) 
     } else crew.forEach((c) => (c.root.visible = false)); { const a = sp(f, W.hand - 14, "HEAVY_SLAM"); byHand.visible = f > W.hand - 16; byHand.position.set(LX, 9.7 + (1 - a) * 7, -101.6); }
     budget();
   };
-  return Object.assign(world, { p16, wall, crew });
+  return Object.assign(world, { p16, p15, p14, p13, p12, p11, p10, p9, p8, p7, p6, p5, reg, storm, wall, crew, hideAll17: () => { [mod.root, ant.root, lock.root, wall.root, one.mesh, kit.root, diary.root, byHand, ...words.map((w) => w.w.mesh)].forEach((o) => (o.visible = false)); [...crew, ...twelve].forEach((c) => (c.root.visible = false)); spiders.forEach((s) => (s.root.visible = false)); spot.intensity = 0; } });
 }

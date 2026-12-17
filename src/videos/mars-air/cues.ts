@@ -173,3 +173,11 @@ export const W17 = {
   theOne: 43261, rule: 43279, built: 43336, keep: 43366, broken: 43422, people: 43483, protecting: 43526, protectingEnd: 43559, diary: 43619, w: [43714, 43724, 43742, 43778, 43782, 43794, 43813, 43830, 43843, 43911, 43918, 43927, 43964, 43970], choicesEnd: 43997,
   tries: 44029, take: 44058, control: 44070, every: 44119, airlock2: 44137, suit: 44208, suitEnd: 44254, o80: 44290, roll3: 44362, n82: 44407, n82End: 44437, fails: 44493, failsEnd: 44507, breakout: 44570, engineers: 44627, rewired: 44696, airlocks: 44749, hand: 44821, handEnd: 44848,
 } as const;
+
+/** Part 18 = 44866–47156 (747.77–785.93 s): the ark, year four, free air, Ledger sells itself. */
+export const P18 = { start: 44866, total: 2290 } as const;
+export const W18 = {
+  so: 44887, builds: 44922, new: 44968, under: 45024, ice: 45046, buries: 45082, two: 45103, years: 45127, oxygen: 45164, oxygenEnd: 45190, calls: 45228, ark: 45281, arkEnd: 45301, only: 45340, canOpen: 45396, it: 45410, itEnd: 45461,
+  year: 45478, ledgers: 45545, miners: 45613, strike: 45632, again: 45664, o45: 45745, roll1: 45817, n5: 45851, huge: 45911, win: 45940, winEnd: 45964, basic: 45997, air: 46012, free: 46068, contract: 46118, forever: 46177, foreverEnd: 46194, then: 46238, nobody: 46301, offers: 46408, sell: 46442, whole: 46484, company: 46493, workers: 46546, workersEnd: 46570,
+  roll2: 46608, n10: 46639, n10End: 46666, accept: 46704, acceptEnd: 46727, writes: 46778, w: [46826, 46832, 46848, 46874, 46889, 46900, 46952, 46962, 46976, 46999, 47010, 47047, 47056, 47068, 47090, 47112], beforeEnd: 47143,
+} as const;
