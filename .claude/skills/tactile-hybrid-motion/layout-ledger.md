@@ -193,3 +193,11 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · battery wall · dark storm · three-quarter push · 72 glowing cells, spiders, robot presenting · grid · continues
 - mars-air · remember this · dark storm · medium · small dead rack with a map pin, then a cut-open round room with bunks and a lamp · left rack / centred circle · continues
 - mars-air · air loans · dark storm, warm pools · frontal · counter with bottles, IOU notes stacking, racks of machines rising; battery grid going dark · stacked shopfront · continues (Part 11)
+
+<!-- mars-air (video 5), part 11 -->
+- mars-air · dry tank · dark storm · low, looking up · empty glass tank beside a rocket, DAY 63 / DRY · left stack / right mass · continues
+- mars-air · five times the price · dark storm, warm pool · frontal · huge hanging price tag over a shop, coin stacks · symmetrical · continues
+- mars-air · forty bottles · dark storm · high three-quarter · forty people, bottles arcing into a tank · swarm arc · continues
+- mars-air · forty-four · dark storm · high behind crowd · lights rising from a thousand people · symmetrical, open sky · continues
+- mars-air · unlit lanterns · dark storm · medium · robot alone, 44 dark lanterns, diary over the counter · left figure / right pane · continues
+- mars-air · no AI · dark storm, cyan · frontal stage · governor at a lectern, order board, twelve missing days, 103 lights · symmetrical · continues (Part 12)

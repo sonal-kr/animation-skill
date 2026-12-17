@@ -85,3 +85,8 @@ Never calls earlier parts' update: everything visible is set here, so chunks agr
 Rover scene until IN 24704 (Veil), then the valley; HIT 25036 = the storm closes (`StormValley`: dust lid with a dying sun + streaks; V.fog denser, V.sun down, V.sky hidden). The storm lasts until the script says otherwise: reuse the same numbers (lum 0.34, night 0.72, fog 0.0125 near / 0.0062 wide) for P11.
 `three/power.ts`: BatteryWall(cols, rows, tint).update(f, built, charge, dead), SolarField, AirColumn, Shelter (−27, −99), LoanDesk (57.5, −101). Ledger's battery wall (39.6, −100) is dead at the end.
 Roll kits read best with the camera high (y 5+) so verdicts land on sand.
+
+## Part 11 (27560 to 30212): forty-four, a hundred and three
+Same storm constants as Part 10. `p6.tank` is moved to Ledger at (26, −112) for this part only. `three/loss.ts`: Odometer, PriceTag, Forty (exactly 40), Leaving(n) (exactly 44 / 103 lights), Lanterns(44), Podium (111, −104).
+Deaths are always lights leaving, never bodies; music drops its pulse there. Keep that rule for the rest of the film.
+Ends high behind the humans' crowd: camera (111, 10.4, −53.5) looking (111, 14.5, −101), fov 50.
