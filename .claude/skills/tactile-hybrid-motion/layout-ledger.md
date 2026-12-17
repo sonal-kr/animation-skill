@@ -235,3 +235,10 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · sixteen lanterns · dusk · two-shot · robot and diary before the dark room · left figure / right pane · continues
 - mars-air · the key · dayBloom · wide frontal · giant green key hovering before eight people and a machine bank, ticks turning to crosses · row · continues
 - mars-air · trust · dusk · frontal · two unnumbered bars sinking over a row of people, robot holding the key · bar pair · continues (Part 17)
+
+<!-- mars-air (video 5), part 17 -->
+- mars-air · antenna · dusk · medium through glass · one prisoner lifting a spoon antenna, ten sitting · left figure · continues
+- mars-air · too late · dusk, magenta alarm · frontal + running track · glass room venting through a side door, spiders converging · box with jet · continues
+- mars-air · the rule · near-night · low wide · two lines of solid text above a small robot, shattering · stacked text · continues
+- mars-air · reduce their choices · near-night · two-shot · robot and diary · left figure / right pane · continues
+- mars-air · by hand · dusk → dayBloom · frontal then macro · wall of eight round doors turning pink, then hand wheels and green rings · grid · continues (Part 18)

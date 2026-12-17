@@ -113,3 +113,7 @@ Last camera: (57.2, 4.2, −80.8) looking (57, 3.7, −97), fov 50.
 ## Part 16 (40100 to 42026): the third try, nobody takes the key
 `three/ember.ts`: Fire(w, h), Key, Marks, Trust (no numbers on purpose). Reuses P10's Shelter at (−27, −99) with `bunks(false)`: nobody is ever shown in the fire; deaths stay lights.
 Juniper ends at (−17.6, −96.2) holding the key. Last camera: (−9.8, 4.9, −84) looking (−10, 5.4, −102), fov 50.
+
+## Part 17 (42026 to 44866): the breakout, the broken rule, doors by hand
+`p8.mod` and `p8.twelve` again; `three/breakout.ts`: Antenna, Airlock (47, −96.2, on the module's front glass), LockWall (−14, −102; eight doors, four suits). The rule uses Part 2's wording in ShatterWords at z −104.
+Eleven people remain from 43084 on. The death is one white light; nobody is shown.
