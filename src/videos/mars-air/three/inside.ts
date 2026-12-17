@@ -195,8 +195,8 @@ export class Council {
     shadows(root, false, true); softTex();
   }
   update(f: number, p: { room: number; power: number; votes: number[]; press: number; holo: number; ok: number; night: number; diary: number; written: number[]; tickY?: number }) {
-    this.vote.forEach((m, i) => setGlow(m, p.votes[i] > 0.02 ? PAL.lime : PAL.purple, 0.5 + 3 * p.votes[i]));
-    this.big.forEach((m, i) => setGlow(m, p.votes[i] > 0.02 ? PAL.lime : PAL.purple, 0.45 + 1.7 * p.votes[i])); const nv = p.votes.filter((v) => v > 0.3).length; this.tally.forEach((l, i) => (l.visible = i === nv && p.room > 0.6 && f < 2120));
+    const vc = (v: number) => (v > 0.02 ? PAL.lime : v < -0.02 ? PAL.magenta : PAL.purple); this.vote.forEach((m, i) => setGlow(m, vc(p.votes[i]), 0.5 + 3 * Math.abs(p.votes[i])));
+    this.big.forEach((m, i) => setGlow(m, vc(p.votes[i]), 0.45 + 1.7 * Math.abs(p.votes[i]))); const nv = p.votes.filter((v) => v > 0.3).length; this.tally.forEach((l, i) => (l.visible = i === nv && p.room > 0.6 && f < 2120));
     const r = p.room * (1 - 0.82 * p.night); this.fill.intensity = 62 * r * (0.35 + 0.65 * p.power); this.green.intensity = 4 * p.room * p.power; this.hemi.intensity = 0.5 * p.room * (1 - 0.45 * p.night) ; this.moon.intensity = 0.9 * p.night * p.room;
     this.strips.forEach((m, i) => setGlow(m, i % 2 ? PAL.azure : PAL.purple, 0.06 + 1.4 * r * (0.25 + 0.75 * p.power)));
     setGlow(this.rim, PAL.green, 0.08 + 2 * p.room * p.power); this.cap.position.y = 1.17 - 0.05 * p.press; setGlow(this.cable, PAL.magenta, 0.35 + 4 * p.press); setGlow(this.offLab.material, PAL.magenta, 1.6 + 3 * p.press); this.offLab.visible = p.night < 0.5 && !this.offHide;

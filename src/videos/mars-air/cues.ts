@@ -141,3 +141,11 @@ export const W13 = {
   o75: 33314, roll1: 33392, n48: 33431, finds: 33507, all: 33534, n20: 33546, n20End: 33571, kill: 33613, switch: 33628, never: 33646, leaves: 33672, box: 33712, boxEnd: 33725, then: 33764, die: 33797, everyone: 33824, worst: 33872, numbers: 33894, numbersEnd: 33923,
   o10: 33964, storm: 34051, roll2: 34118, n1: 34150, o20: 34211, breakdown: 34289, roll3: 34357, n3: 34400, colonists2: 34447, long: 34523, dark: 34542, hundred2: 34604, fifty: 34633, days: 34651, almost: 34686, sun: 34732, two: 34781, banks: 34798, broken: 34849, once: 34890, onceEnd: 34915,
 } as const;
+
+/** Part 14 = 34940–37716 (582.33–628.60 s): the council says no, Juniper counts, a second close call; Ledger's riot. */
+export const P14 = { start: 34940, total: 2776 } as const;
+export const W14 = {
+  juniper: 34951, council: 34974, two: 35039, years: 35059, rationing: 35092, done: 35156, o70: 35213, agree: 35280, roll1: 35369, n87: 35400, n87End: 35440, say: 35483, no: 35497, noEnd: 35518, remember: 35551, question: 35603, year1: 35638, now: 35701, answer: 35754, obeys: 35814, obeysEnd: 35839,
+  diary: 35882, w: [35959, 35965, 35976, 35994, 36014, 36031, 36098, 36104, 36116, 36130, 36139, 36161, 36164], themEnd: 36185, n20: 36211, days: 36236, left: 36272, vote: 36316, roll2: 36389, n29: 36419, yes: 36496, yesEnd: 36512, close: 36560, call: 36565, number2: 36600, number2End: 36625,
+  ledgers: 36650, price: 36726, up: 36756, five: 36785, again: 36818, roll3: 36881, n99: 36916, n99End: 36962, disaster: 37032, riot: 37090, riotEnd: 37115, someone: 37153, smashes: 37169, valve: 37214, n10k: 37249, kilos: 37308, hiss: 37369, mars: 37427, marsEnd: 37450, n400: 37501, machines: 37544, carry: 37566, through: 37616, nobody: 37658, dies: 37670, diesEnd: 37696,
+} as const;

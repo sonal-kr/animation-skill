@@ -75,5 +75,5 @@ export function createPart13(renderer: THREE.WebGLRenderer, env: THREE.Texture) 
     const bv = f > 34690; pair.forEach((b, i) => { b.root.visible = broke[i].visible = bv; if (!bv) return; const die = [W.two + 2, W.banks + 8][i], dead = f - die, run = 1 - ss(f, die, die + 12), spin = 0.2 * Math.min(f, die) + 0.2 * 30 * (1 - Math.exp(-Math.max(0, dead) / 30)); b.update(f, run, dead >= 0 ? dead : -1, spin); const q = clamp01(sp(f, W.broken - 5 + i * 8, "SNAPPY_POP")); broke[i].scale.setScalar(Math.max(0.001, q)); broke[i].visible = q > 0.01; broke[i].position.set(12.4 + i * 18.6, 5.9, -99.4); }); if (bv) aim([14, 14, -78], [21, 1, -99], 70 * (1 - 0.6 * ss(f, W.banks, W.broken)));
     budget();
   };
-  return Object.assign(world, { p12, pair });
+  return Object.assign(world, { p12, p11, p10, p9, p8, p7, p6, p5, reg, storm, ship, pair, broke, hideAll13: () => { [arc.root, ship.root, crates.root, spider.root, kit.root, m26, hundred, newL, t400, macL, all20, dark, odo.root, daysT, ...broke].forEach((o) => (o.visible = false)); pair.forEach((b) => (b.root.visible = false)); spot.intensity = 0; } });
 }
