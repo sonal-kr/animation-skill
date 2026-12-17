@@ -1,0 +1,30 @@
+// Original audio for Mars Air Part 13 (global frames 32540–34940).  node scripts/compose-mars-air-audio-p13.mjs
+import { mulberry32, biquad, run, sfx, setOut, SR } from "./audio-lib.mjs";
+import { studio } from "./mars-kit.mjs";
+setOut("public/mars-air/audio");
+const g = (f) => (f - 32540) / 60, M = studio(42);
+const { pad, pluck, box, bass, taiko, hat, snap, clock, boom, riser, choir, gliss, brass } = M;
+// ── the months run out: twenty ticks up, then a door opens ──
+pad(-1, g(32650), [38, 45, 50, 57], 0.013, { att: 0.1, rel: 0.5, bright: 900 }); for (let i = 0; i < 20; i++) box(g(32552 + i * 2.1), 64 + i * 0.95, 0.022, -0.7 + i * 0.07); brass(g(32570), [45, 50, 57], 0.024, 0.5); brass(g(32592), [50, 57, 62, 66], 0.03, 0.8); boom(g(32592), 0.16); riser(g(32640), g(32730), 0.07, 271);
+// ── landing: the whole band for once, D major ──
+boom(g(32736), 0.32); taiko(g(32736), 0.3, 44); brass(g(32738), [38, 50, 57, 62, 66], 0.036, 1); { const B = 60 / 120, t0 = g(32758); for (let k = 0; t0 + (k * B) / 2 < g(33074); k++) { const t = t0 + (k * B) / 2, bar = Math.floor(k / 8) % 4, r = [38, 43, 47, 45][bar]; if (k % 2 === 0) bass(t, r + (k % 4 ? 7 : 0), 0.075, B * 0.6); pluck(t, r + [24, 28, 31, 36, 40, 36, 31, 28][k % 8], 0.036, k % 2 ? 0.45 : -0.45, 7); if (k % 2) hat(t, 0.03, 0.3); if (k % 8 === 4) snap(t, 0.16); if (k % 8 === 0) taiko(t, 0.12, 55); } pad(g(32758), g(33070), [50, 57, 62, 66], 0.011, { att: 0.4, rel: 0.4, bright: 1500 }); } brass(g(32993), [45, 52, 57, 61], 0.028, 0.5);
+// ── CINDER looks at everyone ──
+const X = 60 / 132, cin = (a, b, amp = 1) => { const t0 = g(a); for (let i = 0; t0 + (i * X) / 4 < g(b); i++) { const t = t0 + (i * X) / 4; if (i % 4 === 0) taiko(t, 0.14 * amp, 46); if (i % 2 === 0) bass(t, [25, 25, 28, 24][Math.floor(i / 16) % 4], 0.065 * amp, X * 0.35); pluck(t, [49, 56, 61, 64, 61, 56, 52, 56][i % 8], 0.02 * amp, i % 2 ? 0.5 : -0.5, 14); if (i % 4 === 2) hat(t, 0.03 * amp, -0.2); if (i % 8 === 4) snap(t, 0.12 * amp); } };
+pad(g(33076), g(33300), [25, 37, 44, 49], 0.014, { att: 0.4, rel: 0.2, bright: 600 }); cin(33092, 33290, 0.95); gliss(g(33100), g(33260), 61, 85, 0.014, 1);
+const tense = (a, b, amp = 1) => { pad(g(a), g(b), [26, 38, 39], 0.014 * amp, { att: 0.4, rel: 0.12, bright: 480 }); for (let t = g(a), k = 0; t < g(b) - 0.05; k++) { const u = (t - g(a)) / (g(b) - g(a)); clock(t, 0.034 * amp, k % 2); if (k % 4 === 0) taiko(t, (0.05 + 0.05 * u) * amp, 100); t += 0.085 + u * u * 0.2; } };
+tense(33300, 33430, 0.95); brass(g(33437), [37, 44, 49, 56], 0.03, 0.5); for (let i = 0; i < 20; i++) pluck(g(33504 + i * 3), 61 + (i % 5) * 3 + Math.floor(i / 5), 0.028, -0.7 + i * 0.07, 12); brass(g(33548), [37, 44, 49, 52], 0.034, 0.6); boom(g(33548), 0.22);
+pad(g(33580), g(33760), [37, 38, 44], 0.013, { att: 0.2, rel: 0.3, bright: 500 }); for (let t = g(33600); t < g(33650); t += 0.4) taiko(t, 0.12, 38); taiko(g(33653), 0.3, 60); [73, 68, 61].forEach((n, i) => box(g(33672) + i * 0.3, n, 0.036, 0.2 - i * 0.2));
+// ── the worst numbers: low, wide, and it keeps its word ──
+riser(g(33752), g(33800), 0.05, 272); boom(g(33800), 0.26); pad(g(33800), g(34450), [26, 33, 38, 41], 0.017, { att: 0.8, rel: 0.1, bright: 430 }); for (let t = g(33830), k = 0; t < g(34080); t += 60 / 80, k++) { taiko(t, 0.14, 44); taiko(t + 0.19, 0.08, 44); if (k % 4 === 3) brass(t, [26, 33], 0.012, 0.3); }
+const roll = (a, b) => { for (let t = g(a), k = 0; t < g(b) - 0.04; k++) { const u = (t - g(a)) / (g(b) - g(a)); taiko(t, 0.17 - 0.06 * u, 40); t += 0.09 + 0.18 * u * u; } }; roll(34086, 34150); boom(g(34156), 0.34); brass(g(34156), [26, 32, 38, 44], 0.04, 1); choir(g(34156), g(34400), [50, 51, 56], 0.011); for (let t = g(34214); t < g(34316); t += 0.5) taiko(t, 0.15, 42); roll(34324, 34400); boom(g(34406), 0.38); brass(g(34406), [25, 31, 37, 43], 0.044, 1.1); riser(g(34410), g(34452), 0.14, 273);
+// ── THE LONG DARK ──
+boom(g(34454), 0.34); pad(g(34456), g(34950), [23, 30, 35, 38], 0.02, { att: 0.3, rel: 1, bright: 330 }); brass(g(34524), [23, 35, 42, 47], 0.036, 1.4); boom(g(34524), 0.26); choir(g(34520), g(34760), [47, 50, 54], 0.013); for (let t = g(34600), k = 0; t < g(34662); k++, t += 0.05) clock(t, 0.026, k % 2); boom(g(34652), 0.18); [71, 69, 66, 62, 59].forEach((n, i) => box(g(34686) + i * 0.28, n, 0.026 - i * 0.002, -0.3 + i * 0.15));
+gliss(g(34783), g(34850), 54, 30, 0.034, 0.7); gliss(g(34806), g(34890), 49, 23, 0.036, 0.7); taiko(g(34783), 0.3, 40); taiko(g(34806), 0.34, 36); boom(g(34806), 0.28);
+M.finish("music-p13.wav", 0.31, 1.1);
+
+// downward engines, then the ground
+sfx("sfx-touchdown.wav", 2.6, (o, N) => { const r = mulberry32(281), a = biquad("lp", 340, 0.9), b = biquad("bp", 1100, 0.7); for (let i = 0; i < N; i++) { const t = i / SR, e = t < 1.3 ? (t / 1.3) ** 1.6 : Math.exp(-(t - 1.3) * 5), n = r() * 2 - 1, w = t - 1.32; o[i] = run(a, n) * 4 * e + run(b, n) * 1.3 * e + (w > 0 ? Math.sin(2 * Math.PI * (44 * w + 1.6 * (1 - Math.exp(-w * 20)))) * Math.exp(-w * 4.5) * 1.6 + Math.sin(2 * Math.PI * 163 * w) * Math.exp(-w * 11) * 0.5 : 0); } });
+// the ring passing over a row of people
+sfx("sfx-scan.wav", 2.7, (o, N) => { const r = mulberry32(282), bp = biquad("bp", 2400, 2); for (let i = 0; i < N; i++) { const t = i / SR, u = t / 2.7, e = Math.sin(Math.PI * Math.min(1, u)) ** 0.6, q = (t * 9.3) % 1; o[i] = (Math.sin(2 * Math.PI * (300 * t + 110 * t * t)) * 0.3 + Math.sin(2 * Math.PI * (302 * t + 110 * t * t)) * 0.3 + run(bp, r() * 2 - 1) * 0.3 + Math.sin(2 * Math.PI * 1900 * t) * Math.exp(-q * 14) * 0.22) * e; } });
+// a lid that will not open again
+sfx("sfx-lidshut.wav", 0.8, (o, N) => { const r = mulberry32(283), lp = biquad("lp", 1500, 0.9); for (let i = 0; i < N; i++) { const t = i / SR; let x = run(lp, r() * 2 - 1) * Math.exp(-t * 50) * 2.4 + Math.sin(2 * Math.PI * 148 * t) * Math.exp(-t * 18); for (const a of [0.2, 0.27]) if (t > a) { const w = t - a; x += Math.sin(2 * Math.PI * 1320 * w) * Math.exp(-w * 60) * 0.6 + run(lp, r() * 2 - 1) * Math.exp(-w * 160) * 1.2; } o[i] = x; } });
