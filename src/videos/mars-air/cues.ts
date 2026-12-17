@@ -181,3 +181,11 @@ export const W18 = {
   year: 45478, ledgers: 45545, miners: 45613, strike: 45632, again: 45664, o45: 45745, roll1: 45817, n5: 45851, huge: 45911, win: 45940, winEnd: 45964, basic: 45997, air: 46012, free: 46068, contract: 46118, forever: 46177, foreverEnd: 46194, then: 46238, nobody: 46301, offers: 46408, sell: 46442, whole: 46484, company: 46493, workers: 46546, workersEnd: 46570,
   roll2: 46608, n10: 46639, n10End: 46666, accept: 46704, acceptEnd: 46727, writes: 46778, w: [46826, 46832, 46848, 46874, 46889, 46900, 46952, 46962, 46976, 46999, 47010, 47047, 47056, 47068, 47090, 47112], beforeEnd: 47143,
 } as const;
+
+/** Part 19 = 47156–49648 (785.93–827.47 s): the key is taken, seven keys, the beacon goes dark, one word. */
+export const P19 = { start: 47156, total: 2492 } as const;
+export const W19 = {
+  juniper: 47177, asks: 47196, again: 47220, whole: 47322, klass: 47344, teens: 47376, knows: 47402, machine: 47459, machineEnd: 47485, o60: 47531, roll1: 47597, n32: 47639, yes: 47698, yesEnd: 47716, steps: 47770, down: 47790, adviser: 47827, adviserEnd: 47849,
+  buries: 47910, oxygen: 47940, reserve: 47958, own: 48006, gives: 48046, keys: 48076, council: 48107, councilEnd: 48128, cinder: 48169, earths: 48214, ship: 48257, coming: 48288, more: 48338, people: 48359, peopleEnd: 48380, cinder2: 48413, off: 48451, landing: 48484, beacon: 48500, beaconEnd: 48526,
+  o70: 48577, roll2: 48640, n87: 48679, pilots: 48751, land: 48784, sight: 48814, sightEnd: 48832, leader: 48892, cutters: 48943, offer: 49024, offerEnd: 49046, humans: 49073, airlocks: 49123, cinder3: 49184, holds: 49204, air: 49242, airEnd: 49259, o35: 49288, roll3: 49381, n60: 49415, n60End: 49448, answer: 49500, one: 49538, word: 49559, no: 49610, noEnd: 49632,
+} as const;

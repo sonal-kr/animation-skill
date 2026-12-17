@@ -71,5 +71,5 @@ export function createPart18(renderer: THREE.WebGLRenderer, env: THREE.Texture) 
     const dk = clamp01(sp(f, W.writes - 4, "SNAPPY_POP")); diary.update(dk, W.w.map((x) => clamp01(sp(f, x - 3, "SNAPPY_POP")))); diary.root.position.set(58.95, gy(58.9, -91) + 2.62 + 0.012 * Math.sin(f / 46), -90.8); diary.root.rotation.y = -0.18 + 0.02 * Math.sin(f / 70);
     aim([50, 11, -80], [57.4, 1.5, -95], 26); budget();
   };
-  return Object.assign(world, { p17, ark, strike });
+  return Object.assign(world, { p17, p16, p15, p14, p13, p12, p11, p10, p9, p8, p7, p6, p5, reg, storm, ark, strike, hideAll18: () => { [strike.root, deed.root, notes.root, pie.root, kit.root, year4, diary.root, mine.root].forEach((o) => (o.visible = false)); veil.update(0, 0); spot.intensity = 0; } });
 }
