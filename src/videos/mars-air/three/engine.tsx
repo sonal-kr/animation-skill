@@ -193,7 +193,7 @@ export const ThreeFilm: React.FC<{ create: (r: THREE.WebGLRenderer, env: THREE.T
   const ref = useRef<HTMLCanvasElement>(null);
   const st = useRef<{ film: Film; world: World; r: THREE.WebGLRenderer } | null>(null);
   const [ready, setReady] = useState(false);
-  const [handle] = useState(() => delayRender("3D fonts", { timeoutInMilliseconds: 110000 }));
+  const [handle] = useState(() => delayRender("3D fonts", { timeoutInMilliseconds: 560000 }));
   useLayoutEffect(() => {
     let alive = true;
     Promise.all(fonts.map((f) => document.fonts.load(f, "0123456789ABCabc"))).then(() => alive && setReady(true));

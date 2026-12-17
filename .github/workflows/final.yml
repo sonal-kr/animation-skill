@@ -1,0 +1,116 @@
+# Final master of a long 3D film: up to 256 small pieces (20 at a time), none of them crossing a part boundary,
+# joined without re-encoding and muxed once with the finished soundtrack. A failed piece can be re-run on its own.
+#
+#   gh workflow run final.yml -f output-name=MarsAir-Full-4K60                      (everything)
+#   gh workflow run final.yml -f only="0 120 239" -f output-name=test               (a few pieces, no join)
+#   gh run rerun <run-id> --failed
+
+name: final
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition: { description: Composition id, default: "MarsAir-Full" }
+      cues: { description: Cue file with the part table, default: "src/videos/mars-air/cues.ts" }
+      audio: { description: Finished soundtrack (AAC), default: "public/mars-air/final-mix.m4a" }
+      piece: { description: Frames per piece, default: "240" }
+      only: { description: "Piece numbers to test (blank = whole film)", default: "" }
+      extra: { description: Render flags, default: "--scale=2 --crf=14 --x264-preset=medium" }
+      concurrency: { description: Browser tabs per machine, default: "4" }
+      output-name: { description: Output file name, default: "MarsAir-Full-4K60" }
+
+permissions:
+  contents: read
+
+env:
+  FORCE_COLOR: "0"
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      total: ${{ steps.p.outputs.total }}
+      whole: ${{ steps.p.outputs.whole }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: "22", cache: npm }
+      - id: p
+        env: { CUES: "${{ inputs.cues }}", PIECE: "${{ inputs.piece }}", ONLY: "${{ inputs.only }}" }
+        run: node scripts/final-plan.mjs "$CUES" "$PIECE" "$ONLY"
+      - name: Install project
+        run: &install |
+          npm ci --no-audit --no-fund
+          fix() {
+            [ -f "node_modules/$1/package.json" ] || return 0
+            [ -d "node_modules/$2" ] && return 0
+            v=$(node -p "require('./node_modules/$1/package.json').version")
+            npm i --no-save --no-audit --no-fund "$2@$v"
+          }
+          fix @rspack/binding @rspack/binding-linux-x64-gnu
+          fix @remotion/renderer @remotion/compositor-linux-x64-gnu
+      - run: npx remotion bundle --out-dir=final-bundle
+      - uses: actions/upload-artifact@v7
+        with: { name: final-bundle, path: final-bundle, retention-days: 5, include-hidden-files: true, overwrite: true }
+
+  piece:
+    name: Piece ${{ matrix.index }} · part ${{ matrix.part }} (${{ matrix.start }}-${{ matrix.end }})
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: "22", cache: npm }
+      - name: Install project
+        run: *install
+      - uses: actions/download-artifact@v8
+        with: { name: final-bundle, path: final-bundle }
+      - name: Render
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+          RANGE: ${{ matrix.start }}-${{ matrix.end }}
+          N: ${{ matrix.index }}
+          EXTRA: ${{ inputs.extra }}
+          TABS: ${{ inputs.concurrency }}
+          COUNT_START: ${{ matrix.start }}
+          COUNT_END: ${{ matrix.end }}
+        run: |
+          mkdir -p piece-out; s=$(date +%s)
+          render() { npx remotion render final-bundle "$COMPOSITION" "piece-out/piece-$N.mkv" --codec=h264-mkv --muted --frames="$RANGE" --gl=swangle --concurrency="$1" --timeout=600000 --log=info $EXTRA | tail -40; }
+          set -o pipefail
+          render "$TABS" || { echo "retry with fewer tabs"; rm -f piece-out/*; render 2; }
+          want=$((COUNT_END - COUNT_START + 1)); got=$(npx remotion ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of default=nw=1:nk=1 "piece-out/piece-$N.mkv" | tr -dc 0-9)
+          t=$(( $(date +%s) - s )); echo "PIECE $N frames $got/$want seconds $t bytes $(stat -c %s piece-out/piece-$N.mkv)"; [ "$got" = "$want" ]
+      - uses: actions/upload-artifact@v7
+        with: { name: "piece-${{ matrix.index }}", path: piece-out/*, retention-days: 5, compression-level: 0, overwrite: true }
+
+  join:
+    needs: [plan, piece]
+    if: needs.plan.outputs.whole == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Make room
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: "22", cache: npm }
+      - name: Install project
+        run: *install
+      - uses: actions/download-artifact@v8
+        with: { pattern: "piece-*", path: pieces, merge-multiple: true }
+      - name: Join and add the soundtrack
+        env: { FILE: "${{ inputs.output-name }}.mp4", TOTAL: "${{ needs.plan.outputs.total }}", AUDIO: "${{ inputs.audio }}" }
+        run: |
+          set -euo pipefail; mkdir -p final; for f in pieces/piece-*.mkv; do echo "file '$PWD/$f'"; done | sort > list.txt; wc -l list.txt; du -sh pieces
+          npx remotion ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i list.txt -i "$AUDIO" -map 0:v:0 -map 1:a:0 -c copy -movflags +faststart "final/$FILE"
+          frames=$(npx remotion ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of default=nw=1:nk=1 "final/$FILE" | tr -dc 0-9); npx remotion ffprobe -hide_banner "final/$FILE" 2>&1 | grep -E "Duration|Stream"; ls -la final
+          [ "$frames" = "$TOTAL" ] || { echo "::error::Frame count $frames != $TOTAL"; exit 1; }
+      - uses: actions/upload-artifact@v7
+        with: { name: "${{ inputs.output-name }}", path: final/*, compression-level: 0, retention-days: 30 }
