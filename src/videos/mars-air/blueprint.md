@@ -109,3 +109,7 @@ Last camera: (42.6, 5.6, −79.4) looking (38.8, 4.8, −108), fov 51.
 First 56 frames still run `p14.update` (camera already leaving). Storm lifts between SUN 38482 and 38586 (lid brightens first, then fades); clear day afterwards.
 `three/goodbye.ts`: Stream (exactly n people), Belt (twenty cases), Tickets (twelve), LastGate (57, −98). `Throng.update(…, sleep)` lays the thousand down; `Transit.seats(n)` fills the hundred seats. Ship at (29, 4.6, −84).
 Last camera: (57.2, 4.2, −80.8) looking (57, 3.7, −97), fov 50.
+
+## Part 16 (40100 to 42026): the third try, nobody takes the key
+`three/ember.ts`: Fire(w, h), Key, Marks, Trust (no numbers on purpose). Reuses P10's Shelter at (−27, −99) with `bunks(false)`: nobody is ever shown in the fire; deaths stay lights.
+Juniper ends at (−17.6, −96.2) holding the key. Last camera: (−9.8, 4.9, −84) looking (−10, 5.4, −102), fov 50.

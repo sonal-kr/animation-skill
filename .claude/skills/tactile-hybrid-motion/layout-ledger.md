@@ -228,3 +228,10 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · luggage · dayBloom · low side · belt of twenty pink cases tagged RETURN TO EARTH, robot waving · lateral belt · continues
 - mars-air · refused · dayBloom · frontal · glass room with twelve tickets flipping to NO · grid on box · continues
 - mars-air · three · dayBloom, gold · frontal · gate to Earth, rope of IOUs left, people on coin stacks right · symmetrical split · continues (Part 16)
+
+<!-- mars-air (video 5), part 16 -->
+- mars-air · two tries · dayBloom · frontal medium · robot between two dead racks, crosses above · symmetrical pair · continues
+- mars-air · the fire · dusk, orange light · high three-quarter · cut-open round room burning, people outside, sixteen lights · centred bowl · continues
+- mars-air · sixteen lanterns · dusk · two-shot · robot and diary before the dark room · left figure / right pane · continues
+- mars-air · the key · dayBloom · wide frontal · giant green key hovering before eight people and a machine bank, ticks turning to crosses · row · continues
+- mars-air · trust · dusk · frontal · two unnumbered bars sinking over a row of people, robot holding the key · bar pair · continues (Part 17)
