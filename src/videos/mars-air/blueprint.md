@@ -121,3 +121,7 @@ Eleven people remain from 43084 on. The death is one white light; nobody is show
 ## Part 18 (44866 to 47156): the ark, year four, free air
 Valley until DOWN 45022, ice cave until UP 45474, valley after; both cuts hidden by `IceVeil`. `three/ark.ts`: Ark (own scene, door at z −20, hand plate, 24 tanks) – reuse it for Cinder's last diary entry. `three/shares.ts`: Contract, LetGo, Company15.
 The buyout's odds (40 %) come from the simulation log. Last camera: (57.2, 2.75, −85.2) looking (57.75, 2.5, −91.4), fov 45.
+
+## Part 19 (47156 to 49648): seven keys, the dark beacon, one word
+`three/handover.ts`: Plinth, Reserve (−31, −97, seven keyholes: the mirror image of the ark's one door), Beacon (8, −103) with pad at (24, −100), Headlamps. A new Transit stands on the pad from 48832 on; it can stay for the final ship home.
+Last camera: (10.35, 2.9, −90) looking (10.6, 3, −96), fov 46, "NO." at (11.9, 3.3, −97.2).

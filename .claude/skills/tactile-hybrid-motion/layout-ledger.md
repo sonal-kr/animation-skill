@@ -248,3 +248,10 @@ Format: `<video-slug> · <scene-id> · <world-mode> · <camera-grammar> · <hero
 - mars-air · free forever · dayBloom · frontal · giant contract over strikers, green FREE stamp, IOUs flying · stacked banner · continues
 - mars-air · fifteen slices · dayBloom · frontal · golden disc above a robot, slices flying to fifteen people · radial · continues
 - mars-air · my numbers agree · dayBloom · two-shot · robot thinking before people holding slices, diary pane · left figure / right pane · continues (Part 19)
+
+<!-- mars-air (video 5), part 19 -->
+- mars-air · in charge · dayBloom · wide frontal · robot on a plinth left, class of twelve before machines, key and ticks · left pedestal / row · continues
+- mars-air · seven keys · dayBloom · high frontal · round hatch, seven people in an arc each receiving a key · arc over circle · continues
+- mars-air · the beacon · night · low, looking up · lattice mast with sweeping beam, glowing landing rings, then all dark · left mast / right pad · continues
+- mars-air · by sight · night · low wide · cut-open ship landing on its own headlamps · descending tube · continues
+- mars-air · the offer · dusk · two-shot · robot and one person, tank over one, wheel over the other, then a single white NO. · balanced pair → right word · continues (Part 20)
