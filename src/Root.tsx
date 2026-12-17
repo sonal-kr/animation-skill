@@ -14,7 +14,8 @@ import { MarsAirLookDev } from "./videos/mars-air/LookDev";
 import { MarsAirPart1 } from "./videos/mars-air/Part1";
 import { MarsAirPart2 } from "./videos/mars-air/Part2";
 import { MarsAirPart3 } from "./videos/mars-air/Part3";
-import { P1 as MA_P1, P2 as MA_P2, P3 as MA_P3, P4 as MA_P4, P5 as MA_P5, P6 as MA_P6, P7 as MA_P7, P8 as MA_P8, P9 as MA_P9, P10 as MA_P10, P11 as MA_P11, P12 as MA_P12 } from "./videos/mars-air/cues";
+import { P1 as MA_P1, P2 as MA_P2, P3 as MA_P3, P4 as MA_P4, P5 as MA_P5, P6 as MA_P6, P7 as MA_P7, P8 as MA_P8, P9 as MA_P9, P10 as MA_P10, P11 as MA_P11, P12 as MA_P12, P13 as MA_P13 } from "./videos/mars-air/cues";
+import { MarsAirPart13 } from "./videos/mars-air/Part13";
 import { MarsAirPart12 } from "./videos/mars-air/Part12";
 import { MarsAirPart11 } from "./videos/mars-air/Part11";
 import { MarsAirPart10 } from "./videos/mars-air/Part10";
@@ -197,6 +198,19 @@ export const RemotionRoot: React.FC = () => (
       calculateMetadata={async () => {
         const timeline = await loadTimeline("mars-air/timestamps.json", { scriptPath: "mars-air/script.txt", fps: 60 });
         return { durationInFrames: MA_P12.total, props: { timeline } };
+      }}
+    />
+    <Composition
+      id="MarsAir-P13"
+      component={MarsAirPart13}
+      fps={60}
+      width={1920}
+      height={1080}
+      durationInFrames={MA_P13.total}
+      defaultProps={{ timeline: null as Timeline | null }}
+      calculateMetadata={async () => {
+        const timeline = await loadTimeline("mars-air/timestamps.json", { scriptPath: "mars-air/script.txt", fps: 60 });
+        return { durationInFrames: MA_P13.total, props: { timeline } };
       }}
     />
     <Composition id="MarsAir-LookDev" component={MarsAirLookDev} fps={60} width={1920} height={1080} durationInFrames={6} />

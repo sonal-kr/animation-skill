@@ -133,3 +133,11 @@ export const W12 = {
   o70: 31219, roll1: 31304, n95: 31338, n95End: 31370, one: 31423, point: 31435, disaster: 31469, disasterEnd: 31490, earth: 31533, reads: 31543, sends2: 31597, people2: 31616, anyway: 31639, anywayEnd: 31669, n20: 31705, hidden: 31762, colonists: 31812, oneJob: 31864, job: 31884, switch: 31945, off: 31992, offEnd: 32014,
   ledgers: 32065, colony: 32095, workers: 32137, strike: 32158, free: 32215, air: 32224, airEnd: 32244, o40: 32280, roll2: 32354, n56: 32384, n56End: 32412, strike2: 32472, fails: 32509, failsEnd: 32525,
 } as const;
+
+/** Part 13 = 32540–34940 (542.33–582.33 s): month 26, the scan, rolls 1 and 3, the Long Dark. */
+export const P13 = { start: 32540, total: 2400 } as const;
+export const W13 = {
+  month: 32570, n26: 32590, n26End: 32622, first: 32671, ship: 32712, lands: 32728, hundred: 32778, colonists: 32826, every: 32870, mars: 32893, ledgers: 32956, n400: 32993, machines: 33012, machinesEnd: 33056, cinder: 33096, scans: 33104, every2: 33128, passenger: 33157, step: 33221, off: 33235, offEnd: 33262,
+  o75: 33314, roll1: 33392, n48: 33431, finds: 33507, all: 33534, n20: 33546, n20End: 33571, kill: 33613, switch: 33628, never: 33646, leaves: 33672, box: 33712, boxEnd: 33725, then: 33764, die: 33797, everyone: 33824, worst: 33872, numbers: 33894, numbersEnd: 33923,
+  o10: 33964, storm: 34051, roll2: 34118, n1: 34150, o20: 34211, breakdown: 34289, roll3: 34357, n3: 34400, colonists2: 34447, long: 34523, dark: 34542, hundred2: 34604, fifty: 34633, days: 34651, almost: 34686, sun: 34732, two: 34781, banks: 34798, broken: 34849, once: 34890, onceEnd: 34915,
+} as const;
