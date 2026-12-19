@@ -24,9 +24,9 @@ fl, cl = Inst(ROOT, "Woodwinds/Flute/susvib", -9), Inst(ROOT, "Woodwinds/Clarine
 pno = Inst(ROOT, "Keys/Upright Nr1", -5)
 bd = Inst(ROOT, "Percussion", 0, tonal=False, keep=r"^BDrumNewhit_")
 giant = Inst(ROOT, "VSCO 1 Percussion/drums/other/ethnic/giant/hand", -2, tonal=False, keep=r"hit_(f|ff|mp)_")
-timp = Inst(ROOT, "Percussion/Timpani", -3, keep=r"(?i)hit|^(?!.*roll)")
+timp = Inst(ROOT, "Percussion/Timpani", -3, keep=r"_Hit_")
 cymR = Inst(ROOT, "VSCO 1 Percussion/varMetal/Cymbals/susp", -12, tonal=False, keep=r"softmall_roll2_cresc")
-gong = Inst(ROOT, "VSCO 1 Percussion/varMetal/Gong/gong", -10, tonal=False, keep=r"gong_hit_(mp|mf)")
+gong = Inst(ROOT, "VSCO 1 Percussion/varMetal/Gong", -10, tonal=False, keep=r"gong_hit_(mp|mf)")
 
 m = Stage(DUR, 3)  # the orchestra
 UP, DOWN, SWELL, SOFT = [(0, 0.12), (1, 1)], [(0, 1), (1, 0.1)], [(0, 0.15), (0.6, 1), (1, 0.25)], [(0, 0.45), (0.4, 0.75), (1, 0.4)]

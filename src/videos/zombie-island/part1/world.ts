@@ -34,7 +34,8 @@ const gl = (f: number, p: V3, l: V3, fov: number): Key => k(f, [p[0] + GAL[0], p
 const KEYS: Key[] = [
   gl(0, [-1.35, 1.86, -2.2], [0.06, 1.86, 0.2], 33),
   gl(62, [-2.3, 1.95, -3.0], [0.5, 1.9, 0.5], 35),
-  gl(128, [-13, 5.5, -8], [4, 3.2, 3], 40),
+  gl(104, [-5.6, 3.1, -5.4], [2.2, 2.5, 1.6], 38),
+  gl(136, [-24, 9, -12], [6, 4.5, 4], 41),
   k(218, [-1010, 112, 88], [-560, 52, -120], 44),
   k(306, [-1052, 122, 60], [-600, 50, -190], 44),
   k(372, [-1010, 66, -330], [-960, 30, -860], 46),
@@ -42,12 +43,13 @@ const KEYS: Key[] = [
   k(450, [-1012.4, 3.55, -693], [-1010.6, 4.5, -712], 38),
   k(462, [-1011.6, 4.0, -695.5], [-1009, 4.8, -716], 39),
   k(490, [-1003, 13, -712], [-960, 8, -790], 45),
-  k(522, [-966, 27, -768], [-650, 12, -640], 47),
+  k(508, [-985, 20.5, -742], [-780, 8, -800], 47),
+  k(526, [-963, 28, -772], [-600, 10, -640], 47),
   k(556, [-930, 35, -800], [-420, 4, -160], 45),
   k(612, [-958, 25, -792], [-640, 3, -140], 44),
   k(672, [-994, 10.5, -764], [-996, 3, -520], 42),
   k(732, [-1008.5, 5.9, -735], [-1019, 1.9, -600], 40),
-  k(868, [-1010.5, 5.1, -726], [-1020, 1.5, -600], 40),
+  k(868, [-1011, 4.9, -724], [-1020, 1.5, -600], 39),
   k(990, [-1012, 6.0, -713], [-1021, 1.5, -590], 42),
   k(1036, [-1017, 16, -628], [-1016, 6, -400], 46),
   k(1078, [-984, 36, -300], [-900, 12, -60], 48),
@@ -56,9 +58,10 @@ const KEYS: Key[] = [
   k(1316, [-858, 11.4, -13.5], [-835, 10.6, 9], 41),
   k(1392, [-850, 33, 2], [-596, 20, 290], 43),
   k(1474, [-838, 40, 22], [-560, 24, 330], 43),
-  k(1548, [-780, 112, 462], [-310, 118, -206], 49),
-  k(1640, [-762, 117, 476], [-326, 122, -206], 49),
-  k(1690, [-720, 79, 40], [-722, 69, -128], 46),
+  k(1510, [-806, 78, 258], [-380, 62, 170], 47),
+  k(1550, [-780, 112, 462], [-310, 118, -206], 49),
+  k(1630, [-764, 117, 474], [-330, 122, -206], 49),
+  k(1688, [-720, 80, 60], [-722, 69, -128], 46),
   rm(1726, [0.1, 3.0, 9.6], [0, 1.6, -1], 46),
   rm(1792, [-0.9, 2.72, 7.0], [0.05, 1.55, -0.6], 43),
   rm(1890, [-1.55, 2.4, 6.1], [0.1, 1.45, -0.2], 41),
@@ -66,7 +69,7 @@ const KEYS: Key[] = [
   rm(2052, [1.3, 2.0, 5.45], [0.1, 1.28, 0.8], 40),
   rm(2128, [0.95, 1.98, 3.6], [0.68, 1.66, 0], 41),
   rm(2180, [0.86, 1.86, 2.95], [0.84, 1.74, 0], 41),
-  rm(2356, [0.8, 1.84, 2.62], [0.84, 1.76, 0], 41),
+  rm(2370, [0.8, 1.83, 2.42], [0.9, 1.77, 0], 41),
 ];
 
 export function createPart1(env: THREE.Texture): World & { late: () => void } {
@@ -114,7 +117,7 @@ export function createPart1(env: THREE.Texture): World & { late: () => void } {
 
   const update = (f: number) => {
     // ── camera ──
-    const c = track(KEYS, f), inside = f >= 1700, hand = f < 130 || inside ? 0.012 : 0.05 * (1 - 0.6 * inOut(f, 600, 1000, 40));
+    const c = glideCam(f), inside = f >= 1700, hand = f < 130 || inside ? 0.012 : 0.05 * (1 - 0.6 * inOut(f, 600, 1000, 40));
     camera.position.set(c[0] + wob(f, 1, 260) * hand, c[1] + wob(f, 2, 310) * hand, c[2] + wob(f, 5, 290) * hand); look.set(c[3] + wob(f, 3, 280) * hand, c[4] + wob(f, 4, 330) * hand, c[5]);
     const jolt = pulse(f, W.n120 + 2, 8) * 0.12 + pulse(f, W.days + 2, 8) * 0.07 + pulse(f, W.off + 1, 8) * 0.02; camera.position.y += Math.sin(f * 1.9) * jolt;
     camera.up.set(0, 1, 0); camera.lookAt(look); camera.rotateZ(0.06 * inOut(f, 140, 230, 60) - 0.09 * inOut(f, 452, 520, 40) + 0.05 * inOut(f, 1030, 1090, 30) - 0.07 * inOut(f, 1480, 1530, 30)); camera.fov = c[6];
@@ -153,7 +156,7 @@ export function createPart1(env: THREE.Texture): World & { late: () => void } {
         const p = path(Math.max(0.02, u), Math.sign(off) * Math.min(4.1, Math.abs(off)) || 0), a = path(Math.max(0.01, u - 0.01), off); q.put(i, p[0], p[1], p[2], Math.atan2(a[0] - p[0], a[2] - p[2]) + (rnd(id) - 0.5) * 0.35, 0.12 + 0.88 * Math.min(1, t / 40), 0.15 + 0.85 * rnd(id * 6.1), 0.06 + 0.12 * rnd(id * 8.8));
       } q.done(f); });
       far.forEach((q, n) => { for (let i = 0; i < q.n; i++) {
-        const id = i * 2 + n, east = id % 3 !== 0, x = east ? JX - 120 + Math.pow(rnd(id * 1.1), 0.8) * 620 : JX - 172 + (rnd(id * 1.9) - 0.5) * 70, z = east ? -712 - Math.pow(rnd(id * 2.7), 1.5) * 62 : -746 - rnd(id * 2.7) * 70;
+        const id = i * 2 + n, east = id % 3 !== 0, x = east ? JX - 120 + Math.pow(rnd(id * 1.1), 0.8) * 620 : JX - 172 + (rnd(id * 1.9) - 0.32) * 96, z = east ? -712 - Math.pow(rnd(id * 2.7), 1.5) * 62 : -738 - rnd(id * 2.7) * 66;
         const st = Math.max(0, f - 330) * 0.004 * (0.5 + rnd(id)); q.put(i, x, Math.max(shoreY(x, z + st), tide - 0.9), z + st, (rnd(id * 7) - 0.5) * 0.7, 0.3 + 0.5 * rnd(id * 3), 0.2 + 0.8 * rnd(id * 6.1), 0.04);
       } q.done(f); });
     }
@@ -225,6 +228,9 @@ export function createPart1(env: THREE.Texture): World & { late: () => void } {
   return { scene, camera, lens, update, late };
 }
 
+/** the camera rail, with its accelerations softened by a short bell-shaped average (still a pure function of the frame) */
+const BELL = Array.from({ length: 13 }, (_, i) => Math.exp(-(((i - 6) * 3.4) ** 2) / (2 * 9.5 ** 2))), BELL_SUM = BELL.reduce((a, b) => a + b, 0);
+function glideCam(f: number) { const o = new Array(7).fill(0) as number[]; BELL.forEach((w, i) => track(KEYS, f + (i - 6) * 3.4).forEach((v, d) => (o[d] += (v * w) / BELL_SUM))); return o; }
 /** a lamp catching: dark, two flickers, full with a flare */
 function ignite(f: number, at: number) { return f < at ? 0 : (f < at + 12 ? 0.35 + 0.65 * Math.sign(Math.sin((f - at) * 1.5 + 1)) * 0.5 + 0.2 : 1) * (1 + 0.9 * pulse(f, at + 11, 12)); }
 /** Juniper's power: 1, except while the council's lever is down */

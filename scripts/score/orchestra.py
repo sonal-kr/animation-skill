@@ -65,7 +65,16 @@ class Inst:
             lay = int(v.group(1)) if v else {"pp": 1, "p": 1, "mp": 2, "mf": 2, "f": 3, "ff": 4}.get((re.findall(r"_(pp|p|mp|mf|ff|f)(?:_|$)", b) or ["mf"])[0], 2)
             self.items.append({"f": f, "n": NAMES[m[-1][0]] + 12 * (int(m[-1][1]) + 1) if m else 60, "v": lay})
         self.layers = sorted({i["v"] for i in self.items})
-        if tonal:
+        if tonal and not any(re.search(r"(?:^|[_\- ])[A-G](?:#|b)?-?\d(?=$|[_\- ])", os.path.basename(f)[:-4]) for f in files):
+            # drums named by number only (timpani): tune each drum by ear, folded into the instrument's real range
+            for g in sorted({os.path.basename(f).split("_")[0] for f in files}):
+                mine = [i for i in self.items if os.path.basename(i["f"]).startswith(g + "_")]
+                p = [69 + 12 * np.log2(pitch_of(self.raw(i["f"])) / 440) for i in mine]
+                q = float(np.median([38 + (v - 38) % 12 for v in p])) + (12 if int(re.sub(r"\D", "", g) or 0) > 3 else 0)
+                for i in mine:
+                    i["n"] = q
+                print(f"{sub:32} {g}: {len(mine)} samples tuned to {q:.2f}")
+        elif tonal:
             off = []
             for i in self.items[:: max(1, len(self.items) // 9)]:
                 hz = pitch_of(self.raw(i["f"]))

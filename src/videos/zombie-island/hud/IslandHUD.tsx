@@ -75,8 +75,8 @@ const PlaceTag: React.FC<{ w: PlaceWindow; f: number }> = ({ w, f }) => {
     <div style={{ position: "absolute", left: 56, bottom: 54, display: "flex", alignItems: "stretch", gap: 16, fontFamily: FONT, color: PAL.white, opacity: k, transform: `translateX(${(1 - k) * -60}px)` }}>
       <div style={{ width: 7, borderRadius: 7, background: c, boxShadow: `0 0 20px ${c}`, transform: `scaleY(${k})` }} />
       <div style={{ textShadow: `0 3px 16px ${PAL.ink}, 0 0 4px ${PAL.ink}` }}>
-        <div style={{ fontSize: 18, fontWeight: 900, letterSpacing: 4, color: zone }}>{p.zone}</div>
-        <div style={{ fontSize: 38, lineHeight: 1.12, fontWeight: 900, letterSpacing: 1 }}>{p.label}</div>
+        <div style={{ fontSize: 22, fontWeight: 900, letterSpacing: 4, color: zone }}>{p.zone}</div>
+        <div style={{ fontSize: 44, lineHeight: 1.12, fontWeight: 900, letterSpacing: 1 }}>{p.label}</div>
       </div>
     </div>
   );
@@ -91,7 +91,7 @@ export const IslandHUD: React.FC<{ show: HudWindow[]; places: PlaceWindow[]; low
     <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
       {w && <>
         <Day day={key.day} was={prev.day} at={key.frame} f={f} arrive={arrive(0)} lowTide={lowTide.some(([a, b]) => f >= a && f < b)} />
-        <div style={{ position: "absolute", top: 34, right: 40 }}>
+        <div style={{ position: "absolute", top: 34, right: 40, transform: "scale(1.14)", transformOrigin: "top right" }}>
           {LANES.map((id, n) => <Lane key={id} id={id} now={key.lanes[id]} was={prev.lanes[id]} at={key.frame} f={f} arrive={arrive(n + 1)} mode={w.mode} focus={key.focus === id} fill={w.fill ? glide(f, w.from + 12 + n * 7, 78) : 1} />)}
         </div>
       </>}

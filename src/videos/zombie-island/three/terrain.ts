@@ -68,7 +68,7 @@ export function groundGeo() {
   const N = g.attributes.normal as THREE.BufferAttribute, c = new Float32Array(p.count * 3), o = new THREE.Color(), k = (s: string) => new THREE.Color(s);
   const sand = k("#E08A6A"), wet = k("#4A2A90"), grass = k("#0E7A4E"), grass2 = k("#2FA63A"), rock = k("#4B2AA8"), rock2 = k("#7A3AC0"), field = [k("#D8B020"), k("#4FAE22"), k("#8A3AA0")], t = new THREE.Color();
   for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), s = 1 - N.getY(i), v = fbm(x * 0.05, z * 0.05, 4), r = Math.hypot(x, z);
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), s = 1 - N.getY(i), v = fbm(x * 0.05, z * 0.05, 4);
     o.copy(grass).lerp(grass2, st(0.35, 0.65, v));
     o.lerp(sand, st(3.6, 2.2, y + v * 1.2) * st(0.35, 0.12, s)).lerp(wet, st(0.6, -0.6, y) * 0.75);
     o.lerp(t.copy(rock).lerp(rock2, 0.5 + 0.5 * Math.sin(y * 1.3 + v * 9)), st(0.1, 0.34, s));
