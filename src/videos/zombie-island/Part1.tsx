@@ -19,6 +19,6 @@ export const ZombieIslandPart1: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "#05002A" }}>
     <ThreeFilm create={(_r, env) => createPart1(env)} />
     <Part1Hud />
-    <Audio src={staticFile("zombie-island/audio/mix-p1.wav")} />
+    <Audio src={staticFile("zombie-island/audio/mix-p1.flac")} />
   </AbsoluteFill>
 );

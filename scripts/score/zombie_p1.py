@@ -235,7 +235,7 @@ for t, o in [(15.3, 0), (15.75, 12), (16.1, 25)]:
 bed("3346", 18.6, 22.9, -5, off=30, lp=1500, fi=0.8, fo=1.2, hall=0.35)  # people in the square
 bed("1046", 22.4, 28.4, -3, off=60, lp=4500, fi=1.0, fo=0.5)
 bed("2443", 28.2, DUR - 0.2, -7, off=40, lp=600, fi=0.4, fo=1.0)  # wind outside the glass
-bed("0467", 28.5, s(1998), -9, off=0.3, lp=900, fi=0.6, fo=0.02)  # hum of the great lamp
+bed("0467", 28.5, 32.7, -9, off=0.3, lp=900, fi=0.6, fo=0.8)  # hum of the great lamp
 for f, g, p in [(19, -17, 0.15), (41, -23, -0.1), (59, -25, 0.3)]:
     shot("3061", s(f), g, d=1.2, lp=2600, pan=p, hall=0.6)  # lamps thrown on, near to far
 shot("2106", 6.95, -15, d=2.2, lp=2400, pan=-0.35, hall=0.5, speed=0.82, peak=False)
