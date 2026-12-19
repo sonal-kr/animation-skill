@@ -193,5 +193,5 @@ export function createPart4(env: THREE.Texture) {
     if (A) lens.aoK = 0.85 * (1 - cover);
   };
   void unitBox; void X; void UP;
-  return { scene, camera, lens, update, late: () => {}, set: { ...set, holy, wood, night, badges: B } };
+  return { scene, camera, lens, update, late: () => {}, set: { ...set, holy, wood, night, badges: B, d120, p4all: all } };
 }

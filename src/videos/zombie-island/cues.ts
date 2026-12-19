@@ -35,3 +35,11 @@ export const W4 = {
   our: 8977, simpler: 9025, oneBite: 9077, six: 9128, hours: 9142, later: 9158, youre: 9197, them: 9230, follow: 9274, noise: 9290, light: 9336, theyWalk: 9385, cant: 9438, swim: 9456, least: 9511, thinks: 9577, dayOne: 9622,
   three: 9692, tests: 9704, n120: 9764, did: 9850, inside: 9916, town: 9950, howMany: 10004, alive: 10060, carrier: 10147, seat: 10235, how2: 10275, stay: 10325,
 } as const;
+/** Part 5: day one, turn one (hidden bite, Juniper's two votes, Ledger's gate; ends in the pause before "Cinder doesn't ask") */
+export const P5 = { start: 10380, total: 2440 };
+export const W5 = {
+  day: 10405, one: 10415, thousand: 10485, step: 10555, boats: 10601, somewhere: 10660, crowd: 10697, man: 10735, bandage: 10771, sleeve: 10817, odds1: 10878, pc50: 10952, roll1: 11042, n45: 11089, every: 11188, island: 11208,
+  juniper: 11281, asks: 11300, bite: 11375, checks: 11386, odds2: 11444, pc55: 11473, roll2: 11556, n63: 11590, theySay: 11628, no: 11682, nobody: 11734, rollUp: 11782, sleeves: 11812, machine: 11860,
+  asks2: 11924, barricade: 11969, gate: 12017, roll3: 12067, n80: 12098, noAgain: 12154, again: 12164,
+  ledger: 12227, hires: 12240, hundred: 12276, guards: 12292, pays: 12330, double: 12352, rations: 12376, build: 12443, steel: 12468, gate2: 12484, causeway: 12522, pc60: 12605, roll4: 12667, n5: 12707, aHuge: 12748, win: 12785,
+} as const;
