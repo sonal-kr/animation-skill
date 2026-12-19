@@ -38,9 +38,12 @@ export const KEYS: Key[] = [
   lb(5012, [-0.6, 13.6, 7.4], [0, 0, 0.1], 49),
   lb(5082, [-2.4, 10.4, 12.2], [0, -0.3, 0.7], 46),
   // round the table from the inside: Juniper, Ledger, Cinder
-  lb(5140, [-0.9, 3.0, 3.0], [-6.4, 0.2, 6.0], 39),
+  lb(5116, [-2.0, 6.4, 7.4], [-7.6, 0.0, 1.6], 43),
+  lb(5145, [-1.7, 3.2, 3.3], [-8.6, 0.2, 4.2], 39),
   lb(5174, [-1.7, 1.8, 1.65], [-6.7, 0.5, 6.7], 36),
+  lb(5195, [-2.35, 1.8, 0], [-9.45, 0.5, 0], 36),
   lb(5216, [-1.7, 1.8, -1.7], [-6.7, 0.5, -6.7], 36),
+  lb(5237, [0, 1.8, -2.35], [0, 0.5, -9.45], 36),
   lb(5258, [1.7, 1.8, -1.7], [6.7, 0.5, -6.7], 36),
   lb(5348, [2.4, 1.75, -2.4], [6.8, 0.6, -6.8], 35),
   // the referee
@@ -135,7 +138,7 @@ export function createPart3(env: THREE.Texture) {
       const a = ANG[ids[i]]; b.root.visible = true; b.root.position.set(...pol(a, R_STAND - (i === 2 ? 0 : 0.05), LAB[1] + FLOOR)); b.root.rotation.y = a + Math.PI; b.live(f, { blink: i !== 2 }); b.power(1);
       const lean: Pose = { ...idle(f, i), spine: [0.2, 0, 0], chest: [0.1, 0, 0], head: [0.14, 0.04 * wob(f, i + 8, 380), 0], shL: [0.62, 0, 0.3], elL: 0.55, wrL: [-0.5, 0, 0], curlL: 0.2, shR: [0.62, 0, -0.3], elR: 0.55, wrR: [-0.5, 0, 0], curlR: 0.2 }, put: Pose = { ...lean, spine: [0.34, 0, 0], shR: [1.35, 0.1, -0.02], elR: 0.16, curlR: 0.3, head: [0.2, 0, 0] }, write: Pose = { ...lean, spine: [0.06, 0, 0], head: [0.2, -0.1, 0], shL: [0.95, -0.35, 0.16], elL: 1.1, shR: [1.02 + 0.03 * Math.sin(f / 4), 0.3 + 0.05 * Math.sin(f / 9), -0.1], elR: 0.95, pointR: true, curlR: 0.9 };
       let p = blendPose(lean, put, inOut(f, mv[i] - 16, mv[i] + 8, 14)); p = blendPose(p, write, inOut(f, W.writes - 6, 5384, 18)); const watch = inOut(f, 5776, 6330, 40); p = blendPose(p, { ...lean, spine: [0.12, 0, 0], head: [0.12, 0, 0] }, watch * 0.6); b.pose(p);
-      const q = sp(f, mv[i], "HEAVY_SLAM"), m = moves[i]; m.visible = f > mv[i]; m.position.y = 0.1 + (1 - q) * 2.2; m.scale.set(0.62, 0.62 * (1 - 0.2 * pulse(f, mv[i] + 8, 5)), 0.62);
+      const q = sp(f, mv[i], "HEAVY_SLAM"), m = moves[i]; m.visible = f > mv[i]; m.position.y = 0.1 + (1 - q) * 1.2; m.scale.set(0.62, 0.62 * (1 - 0.2 * pulse(f, mv[i] + 8, 5)), 0.62);
       const d = diaries[i], z = pop(d.g, f, W.writes - 4 + i * 4, 5396); void z; d.g.position.y = 0.8 + 0.02 * Math.sin(f / 30 + i); d.lock.scale.setScalar(Math.max(0.001, sp(f, W.private_ - 2 + i * 3, "HEAVY_SLAM")));
       const o = T.oddsTags[i]; pop(o, f, W.everyMove - 4 + i * 9, 5764); o.quaternion.copy(camera.quaternion);
     });
@@ -143,7 +146,7 @@ export function createPart3(env: THREE.Texture) {
     verdicts.forEach(({ m, a, b }) => { const q = sp(f, a - 8, "HEAVY_SLAM"), z = pulse(f, a + 1, 6) * Math.sin((f - a) * 0.62); m.visible = f > a - 8 && f < b; m.position.set(0, 1.42 + (1 - q) * 4 + 3 * ss(f, b - 16, b), -3.3); m.scale.set((1 + z * 0.1) * (1 - 0.8 * ss(f, b - 16, b)), (1 - z * 0.15) * (1 - 0.8 * ss(f, b - 16, b)), 1); });
 
     // ── locked ──
-    T.drawers.forEach((d, i) => { const go = 6318 + i * 11, t = ss(f, go, go + 46), shut = ss(f, go + 44, go + 58), lockAt = W.locked - 8 + i * 5, lk = sp(f, lockAt, "HEAVY_SLAM"), tug = inOut(f, W.nobody - 4, W.again + 8, 8) * (i === 1 ? 1 : 0); d.card.visible = f >= go && shut < 1; const sx = (i - 1) * 0.9; d.card.position.set(lerp(sx, (i - 1) * 2.75, t), lerp(1.7, 3.75, t) + Math.sin(t * Math.PI) * 2.2, lerp(0.6, -16.05, t) - 0.75 * shut); d.card.rotation.set(0, (1 - t) * 0.2 + t * (1 - t) * 5, 0); d.card.scale.setScalar(lerp(0.5, 1, t) * clamp01((f - go) / 6));
+    T.drawers.forEach((d, i) => { const go = 6318 + i * 11, t = ss(f, go, go + 46), shut = ss(f, go + 44, go + 58), lockAt = W.locked - 8 + i * 5, lk = sp(f, lockAt, "HEAVY_SLAM"), tug = inOut(f, W.nobody - 4, W.again + 8, 8) * (i === 1 ? 1 : 0); d.card.visible = f >= go && f < 6570; const sx = (i - 1) * 0.9; d.card.position.set(lerp(sx, (i - 1) * 2.75, t), lerp(1.7, 3.75, t) + Math.sin(t * Math.PI) * 2.2, lerp(0.6, -16.05, t) - 0.42 * shut + 0.1 * tug * Math.max(0, Math.sin(f * 0.55))); d.card.rotation.set(0, (1 - t) * 0.2 + t * (1 - t) * 5, 0); d.card.scale.setScalar(lerp(0.5, 1, t) * clamp01((f - go) / 6));
       d.g.position.z = -16.75 + 0.55 * ss(f, go + 10, go + 30) * (1 - shut) + 0.1 * tug * Math.max(0, Math.sin(f * 0.55)); d.bolt.position.x = lerp(1.6, 0, clamp01(lk)); d.bolt.visible = f > lockAt; d.led.color.set(f > lockAt ? PAL.pink : PAL.green).multiplyScalar(f > lockAt ? 1.6 + 2.5 * pulse(f, lockAt, 10) : 0.8 * ss(f, go, go + 20)); });
     { const q = sp(f, W.nobody - 6, "HEAVY_SLAM"); noRe.visible = f > W.nobody - 6 && f < 6560; noRe.position.y = 5.45 + (1 - q) * 3; }
 
@@ -156,7 +159,7 @@ export function createPart3(env: THREE.Texture) {
     { const q = sp(f, W.noAi - 2, "HEAVY_SLAM") * (1 - ss(f, 6950, 6972)); noAi.visible = q > 0.01 && f > W.noAi - 2 && f < 7180; noAi.scale.setScalar(Math.max(0.001, q)); noAi.position.set(...hp(R_STAND, 0, FLOOR + 1.35)); }
     const come = (i: number) => ss(f, W.people - 24 + i * 5, W.people + 34 + i * 5), L2 = [0, -1.5, 1.45, -0.75, 0.8, -2.2, 2.15], R2 = [9.35, 9.4, 9.45, 10.0, 10.05, 10.1, 10.2];
     people.forEach((c2, i) => {
-      const t = come(i), r = lerp(13.4, R2[i], t), step = Math.sin((f + i * 9) * 0.16) * Math.sin(Math.PI * t); c2.root.visible = f > W.people - 30 + i * 5; c2.root.position.set(...hp(r, L2[i])); const hail = i === 0 ? 0 : inOut(f, W.elected - 8 + i * 3, W.mayor + 22 + i * 3, 12), hold = i === 0 ? ss(f, W.sameDice - 26, W.sameDice) : 0, br = Math.sin(f / 24 + i);
+      const t = come(i), r = lerp(13.4, R2[i], t), step = Math.sin((f + i * 9) * 0.16) * Math.sin(Math.PI * t); c2.root.visible = f > W.people - 30 + i * 5; c2.root.position.set(...hp(r, L2[i], FLOOR + (i === 0 ? 0.11 * t : 0))); const hail = i === 0 ? 0 : inOut(f, W.elected - 8 + i * 3, W.mayor + 22 + i * 3, 12), hold = i === 0 ? ss(f, W.sameDice - 26, W.sameDice) : 0, br = Math.sin(f / 24 + i);
       const p: CPose = { spine: [0.04 + 0.012 * br + 0.06 * t, 0, 0], head: [0.06 + (i === 0 ? -0.04 : 0), wob(f, i, 300) * 0.16 + (i === 0 ? 0 : -0.25 * Math.sign(L2[i]) * hail), 0], legL: step * 0.5, legR: -step * 0.5, knL: Math.max(0, -step) * 0.6, knR: Math.max(0, step) * 0.6, shL: [0.12 - step * 0.4 + 0.5 * hold, 0, 0.14], elL: 0.4 + 0.8 * hold, shR: [lerp(lerp(0.12 + step * 0.4, 2.7, hail), 1.42, hold), 0, lerp(-0.14, 0.12, hail)], elR: lerp(lerp(0.4, 0.2, hail), 0.75, hold) }; c2.pose(p); c2.live(f);
     });
     sash.visible = f > W.elected - 6; sash.scale.setScalar(Math.max(0.001, sp(f, W.elected - 6, "SNAPPY_POP"))); { const s = pop(mayorT, f, W.elected + 2, 7136); void s; mayorT.position.set(...hp(9.2, 0, 1.22)); }

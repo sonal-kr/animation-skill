@@ -91,8 +91,10 @@ class Film:
         e = np.minimum(1, np.minimum(np.arange(k) / (fi * SR), np.arange(k)[::-1] / (fo * SR)))
         self.x.put(z * e[:, None].astype(np.float32), t0, db(g), pan, hall)
 
-    def shot(self, n, t, g, off=0.0, d=3.0, lp=None, hp=None, pan=0.0, hall=0.3, speed=1.0, fo=0.4, peak=True):
+    def shot(self, n, t, g, off=0.0, d=3.0, lp=None, hp=None, pan=0.0, hall=0.3, speed=1.0, fo=0.4, peak=True, loud=False):
         y = self.cut(n)[int(off * SR) :]
+        if loud:  # start just before the strongest moment of a long recording
+            y = y[max(0, int(np.argmax(follow(y, 0.001, 0.08))) - int(0.12 * SR)) :]
         k = min(int(d * SR), int(len(y) / speed) - 1)
         y = np.stack([np.interp(np.arange(k) * speed, np.arange(len(y)), y[:, c]) for c in (0, 1)], axis=1).astype(np.float32)
         y = lowpass(y, lp) if lp else y

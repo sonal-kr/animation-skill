@@ -145,6 +145,8 @@ for f, q in [(7332, 74), (7396, 62), (7455, 69), (7545, 72)]:  # four rows
     n("harp", q, s(f), 1.4, 0.46, hall=0.5, rel=0.9, human=0.002)
 
 # ── real recorded effects ───────────────────────────────────────────────────
+F.bed("2443", s(4990), F.dur - 0.2, -10, off=30, lp=420, fi=0.8, fo=0.8, hall=0.3)  # the air of a big stone room
+F.bed("0467", s(4990), F.dur - 0.2, -13, off=0.2, lp=260, fi=1.0, fo=0.8, hall=0.3)
 F.bed("1046", 0, s(4965), -2, off=40, lp=6000, fi=0.1, fo=0.6)
 F.bed("2443", s(4915), s(5015), -2, off=20, lp=2600, hp=90, fi=0.4, fo=0.6)
 for i, f in enumerate([5176, 5216]):
@@ -153,11 +155,11 @@ F.shot("3233", s(5300), -24, d=1.1, lp=5000, pan=0.2, hall=0.3, peak=False)
 F.shot("3061", s(5318), -20, d=0.7, lp=3000, hall=0.4)
 F.shot("3233", s(5516), -23, off=2, d=1.6, lp=5000, hall=0.4, peak=False)
 for a, b in [(5776, 5892), (6022, 6094), (6184, 6256), (6548, 6606)]:  # the die: a fall, two knocks, it settles
-    F.shot("0581", s(a + 16), -15, d=min(1.5, (b - a) / 60), lp=5200, hall=0.35)
+    F.shot("0581", s(a + 16), -14, loud=True, d=min(1.5, (b - a) / 60), lp=5200, hall=0.35)
 for i in range(3):
-    F.shot("0792", s(6362 + i * 11), -17, d=0.8, lp=3600, pan=-0.35 + i * 0.35, hall=0.5)
+    F.shot("0792", s(6362 + i * 11), -16, loud=True, d=0.8, lp=3600, pan=-0.35 + i * 0.35, hall=0.5)
     F.shot("3062", s(6386 + i * 5), -15, d=0.8, lp=3200, pan=-0.35 + i * 0.35, hall=0.55)
-F.shot("0792", s(6452), -21, d=0.9, lp=2600, hall=0.45, peak=False)
+F.shot("0792", s(6452), -19, loud=True, d=0.9, lp=2600, hall=0.45, peak=False)
 F.bed("3202", s(6606), s(6712), -3, off=5, lp=2200, fi=0.4, fo=0.1, speed=0.72)
 F.shot("2106", s(6640), -20, d=1.4, lp=1800, pan=0.3, hall=0.5, speed=0.8, peak=False)
 F.shot("1771", s(6707), -16, d=1.4, lp=1000, hall=0.6, speed=0.55)
