@@ -1,0 +1,63 @@
+# Zombie Island handbook: read this before touching any part
+
+Purpose: keep the same quality and continuity in every part, even when the conversation was summarised or a new one was started.
+Order of reading: this file → `plan.md` (parts, decisions) → `blueprint.md` (what happened on screen, "Ends on") → look at `reference/*.jpg` (approved frames) → the last part's `partN/world.ts`.
+
+## 1. The quality bar (what the approved parts do)
+- One unbroken camera move per part. A set change is allowed only behind something that covers the whole picture (frost, steel shutter, darkness, clouds). List those frames as CUTS.
+- Every spoken idea gets a picture that explains it without the voice: an object, not a caption. Words on screen are short, stand in the world, and land on their word.
+- One focal point per shot. Compose heroes left of x = 1480 when the scoreboard is on.
+- Real detail at the distance the camera reaches: bevels, rivets, window frames, cloth that moves. If a surface fills the frame, it needs texture.
+- Nothing pops, fades or vanishes on camera. Visibility is a pure function of the frame (cloud renders in 20 pieces). No Math.random, no state.
+- Own critique before the draft: at least two rounds of still sheets, fix, then `speed()` check, then cloud stills, then the draft.
+
+## 2. Look settings that were approved
+- Palette only from `palette.ts`. World: royal blue sea and sky, violet rock, pink dusk, yellow windows. The dead have yellow-lime eyes (`DEAD`).
+- Juniper green, Ledger orange, Cinder magenta, humans cyan. Lane and left-to-right order is always J, L, C, H. Robots wear capes (`cape(bot, wind)`).
+- `lens`: exposure 1.06, saturation 1.1, vignette 0.62 to 0.66, bloom 1, aoK 0.85. ao radius: 0.3 close-ups and rooms, 0.6 to 0.9 streets and cliffs, 2.4 aerials. Set aoK to 0.85 × (1 − cover) while a full-screen cover is on.
+- Depth of field: aperture 0.25 to 0.42 in close-ups only, 0 outdoors. Nothing bright and tiny behind a blurred shot (stars uniform 0.3).
+- Light levels that looked right (three.js units): Ledger square key 26, warm 30; council room key 74, lamp 3.2; map room key 46, rims 26 and 22, hemi 0.36; cliff key 62, rim 26; floodlights 88. The usual mistake is 3× too bright: white blobs, flat colour. Start low.
+- Day one nights: night 0.62 to 0.72, tide LOW. Day 120: night 0.02 (sunrise). Great tide: night 0.95.
+- Camera: `glideCam(KEYS, f, CUTS)`. Turning under 2.5 degrees per frame (aim for 1.8), flights up to 10 m per frame outdoors, always a slow push in held shots. When the camera turns, add key frames so the look point stays far away and the angle grows evenly.
+- A new part starts with the last part's keys plus a duplicate of its last key one frame later, so the join is exact.
+
+## 3. Geography (never move)
+`three/terrain.ts` PLACE. Local origin = town square, x east, z south. Islands at x = −840 J, −280 L, 280 C, 840 H. Mainland at z < −690. Lighthouse room floor y 66.4. High tide 0, low tide −3.2.
+Juniper's council room is open to the south, windows north to the mainland, OFF lever in front of the middle chair.
+The dead: outside towns or at sea only, except the breaches listed in ANIMATION.md part 2. Never inside Cinder's town.
+One on-screen figure = twenty people (fifty figures = 1,000). Deaths are lights going out, never bodies. No blood.
+
+## 4. What already exists (reuse, do not rebuild)
+| File | Gives |
+|---|---|
+| `three/engine.tsx` | ThreeFilm, Film pipeline, makeEnv |
+| `three/sea.ts` | makeSky, Sea (water lights), skyU (night, time) |
+| `three/island.ts`, `town.ts`, `mainland.ts` | Island.update({lamp, lit, spin, tide, beam, near}), Causeway, Mainland |
+| `three/figures.ts` | Crowd(n, dead, kind, colours, lite): put(i, x, y, z, yaw, gait, reach, lean, scale), done(f) |
+| `three/lamproom.ts` | ROOM, LampRoom, islander(look, seed, coat, scarf, hat), cape |
+| `three/projection.ts` | Giant (figure of light), Carrier (drawn in light), carrierGeo |
+| `three/ledgerco.ts` | LedgerSquare, Scroll, priceTag |
+| `three/coldstore.ts` | ColdStore (Cinder's freezer), FrostVeil, Shutter, frostTex |
+| `three/steelwall.ts` | SteelWall (gate bend 0 to 1), outside(x0, d, y, s) |
+| `three/farewell.ts` | RealCarrier, Launch (seats, YOU) |
+| `three/table.ts` | GameTable (map room, dial, throws, hordes, vault), cloudVeil, LAB, pol, ANG |
+| `hud/IslandHUD.tsx` | scoreboard (windows, marks), place tags |
+| mars-air `three/*` | Robot + blendPose, Colonist, text3, label, Die, Referee, ShatterWord, makeCoin |
+Each `createPartN(env)` wraps the part before it and returns `set` with everything shared.
+
+## 5. Workflow and commands (Git Bash, project root)
+1. Words and frames: `public/zombie-island/timeline.json`. Cut parts in a pause, about 40 to 46 s. Add `PN` and `WN` to `cues.ts`.
+2. Preview on this PC: `scripts/preview/` holds the server and page (copied to `out/zi/`); launch config `zi`; in the page run `sheet("name", [frames], 3, 960)`, `cams(...)`, `speed(a, b, 10)`. Results in `out/zi/*.jpg`. Point `main.ts` at the part being built. Run long jobs without awaiting and poll. Stop the server afterwards.
+3. Cloud stills: `bash scripts/preview/cstill.sh ZombieIsland-PN tag "0 100 200" 0.5` (frames are local to the part).
+4. Score: `scripts/score/zombie_pN.py` on top of `film.py`; `bash scripts/preview/score.sh zombie_pN.py zombie-island pNv1`; copy `out/score/pNv1/mix-pN.flac` to `public/zombie-island/audio/`.
+5. Draft: `bash scripts/preview/draft.sh ZombieIsland-PN ZombieIsland-PN-draft1` (about 25 to 45 minutes). Send the file with the run link. No self-review of the finished video: the user does that.
+6. After approval: update plan, blueprint, memory, and add reference frames.
+
+## 6. Sound rules
+- Voice leads: voice −14.6 LUFS with Part 1's gain in every part; while speaking music about 17 dB and effects 21 to 25 dB under it. The script prints this. Never ship without reading it.
+- Recorded orchestra only, themes: ISLAND piano D A F E · THE DEAD spiccato D / E flat · JUNIPER rising D E F A · LEDGER pizzicato walk and bassoon in G minor · CINDER low brass D against E flat · THE WALL march · THE GAME harp and pizzicato clockwork · THE REFEREE bare fifths and glockenspiel · THE PEOPLE oboe in F. Hits land on the word or the impact frame.
+- Effects: few, deep, real recordings in `assets/sfx-cc0` (CC0, check each page, add to LICENSE.md). Always a quiet room or sea tone so effects never drop to dead silence.
+- Dice beat: a short hush before the number, then the result.
+
+## 7. Dice and numbers
+Every spoken roll is real and must match the script. Never invent or change one. Scoreboard numbers come from the dice log, not by hand. `hud-timeline.ts` and `log.jsonl` are still missing (asked 2026-12-19); needed from S03.
