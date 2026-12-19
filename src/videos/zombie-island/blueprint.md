@@ -99,3 +99,43 @@ Time of day: morning dock, afternoon council, violet evening at the gate. Part 6
 Rejected: a paper vote (lamps read faster); a hundred small guards (five with two crates explain double rations); text for "he's on every island".
 Ends on: Ledger's closed gate, HUGE WIN, scoreboard on (it leaves at 12880). Part 6 opens there ("Cinder doesn't ask", 12842).
 Score theme added: ARRIVAL (the people's oboe tune, F major); every dial has the same clockwork, slowing runner and hush.
+
+## Part 6 (12820 to 15510): Cinder's first night, pod 1, night two
+| Beat | Frames | Set / metaphor | Camera |
+|---|---|---|---|
+| Doesn't ask | 12842 to 12940 | Ledger's gate drops away, night falls, Cinder's lamp flares across the water | straight up over the gate, east over the sea |
+| Drones | 12930 to 13040 | seventy-two drones pour out of the lamp into the streets; the town's windows go dark | down over the square to one window |
+| Every bedroom | 13042 to 13250 | a child's bed under a scan line, then the house cut open: 35 bedrooms, a drone over every bed | inside, straight back, then into his room |
+| 85 exactly | 13250 to 13512 | the dial stands round the drone; 85 is the last green tick, 86 would fail | push to the edge of the green |
+| The bite | 13532 to 13606 | the sleeve slides up, lime spots | to the forearm |
+| No cure | 13606 to 13770 | Cinder was standing behind the bed; a vial in its palm runs empty and breaks, then a snowflake | low, looking up |
+| Fish factory | 13770 to 13890 | Cinder carries him along the quay, neon fish, cold door slides open | follow from behind |
+| Minus thirty | 13890 to 14000 | the glass drops, the thermometer falls from +18 to −30, frost | on pod 1, four empty pods beside it |
+| 36 | 14000 to 14290 | dial round the glass, his heartbeat stops at the number | slow push |
+| Paused | 14290 to 14530 | a needle with three states: DEAD and ZOMBIE push it away, PAUSED holds it and ices over; scoreboard 999 + 1 FROZEN | slide right, make room for the board |
+| Diary | 14552 to 14810 | Cinder beside pod 1 | back, then into his closed eyes |
+| Night 2 | 14835 to 15140 | one building, three identical rooms, the same man three times; three pairs of eyes open together | wide, then into Ledger's room |
+| Ledger's guards | 15141 to 15510 | five guards close round him, the dial lies on the street as their circle; 64; four lanterns go out and become eyes; scoreboard 994, 6 lost | crane up, then over the roofs |
+
+Hidden set changes: 13042 (curtain), 13770 (Cinder's cape), 13890 (cold mist), 14835 (frost), 15141 (curtain).
+Ends on: above Ledger's street, scoreboard on. Part 7 opens there ("On the humans' island", 15545).
+Score themes added: THE SLEEPERS (the people's tune as a music box; on night two with a wrong E flat), PAUSED (one held chord that stops dead).
+
+## Part 7 (15510 to 18240): two outbreaks, the diary, the road
+| Beat | Frames | Set / metaphor | Camera |
+|---|---|---|---|
+| 87 | 15536 to 15700 | the round town itself is the dial, seen from above | down through cloud |
+| 75 turn | 15644 to 15860 | one light per person; lime lines from who bit whom, 75 turn, 38 go out | slow sink |
+| Juniper, 99 | 15881 to 16290 | Juniper with its arms out between the man and the houses; the dial bursts | eye level behind its shoulder |
+| 44 and 22 | 16297 to 16560 | DISASTER breaks over the roofs; 44 real windows turn lime, 22 go dark; sunrise | up and back over the square |
+| Diary | 16600 to 17016 | Juniper alone at dawn, dark windows behind | down to its face |
+| Remember that | 17016 to 17050 | the page folds into a small light that Juniper puts in its chest | hold |
+| Turn two | 17084 to 17176 | map-room table, plate 2, DAY 16 | over the table to Cinder's road |
+| 73 | 17176 to 17640 | six barrels; a small blast, cracks, the road holds; 70 and 73 side by side | low on the road |
+| 65 | 17640 to 17860 | twelve barrels, 2×, the road goes up | backing away |
+| The road is gone | 17860 to 18240 | a thirty metre gap; scoreboard CAUSEWAY GONE; the dead stop at the edge, Cinder looks across | over the gap, then a long lens from behind Cinder |
+
+Hidden set changes: 15536 (cloud), 15881 (dark), 17084 (cloud), 17176 (cloud).
+Ends on: Cinder's back, the dead across the water. Part 8 opens there ("Just in time", 18259).
+Score themes added: SPREADING (the dead's two notes, twice as dense every bar), MEMORY (D E F A on glockenspiel: reuse it whenever Juniper's respected "no" matters again).
+

@@ -48,6 +48,11 @@ One on-screen figure = twenty people (fifty figures = 1,000). Deaths are lights 
 | `part4/world.ts` | cw(s, y, d) points on our causeway, three test badges (`set.badges`) |
 | `three/oddsdial.ts` | OddsDial(rolls): dice ring for story scenes |
 | `three/dayone.ts` | Dock, the man with the bandage, Mark (lime light over a dock), Proposal (Juniper's plan in light), Guards + crates, forecourt, courtY |
+| `three/nightwatch.ts` | ClothVeil (curtain pair or a cape that sweeps across), Drone, Swarm, Rooms (house cut open: `who(id)` per room), RoomDrones, LIE (lying pose) |
+| `three/paused.ts` | Turning(person).set(skin, eyes, ice), Palm (empty cure, snowflake), FishFactory (neon fish, cold door, quay), Temp, Needle (DEAD / PAUSED / ZOMBIE) |
+| `three/stage.ts` | Stage: cam, world (islands, sea, sky, lamps), key (sun and shadow box), rig (three moving lights), film (lens). Use it in every new part |
+| `three/outbreak.ts` | Contagion (a town's people as lights, who bit whom), Shards (a dial that bursts on a disaster), TownWindows (real windows that turn or go dark) |
+| `three/gap.ts` | Gap: barrels, both blasts, the hole in Cinder's road; later parts call `gap.final(f, tide, camera.position)` whenever Cinder's road is in view; onRoad(x0, d, y, s) |
 | `hud/IslandHUD.tsx` | scoreboard (windows, marks), place tags |
 | mars-air `three/*` | Robot + blendPose, Colonist, text3, label, Die, Referee, ShatterWord, makeCoin |
 Each `createPartN(env)` wraps the part before it and returns `set` with everything shared.
@@ -61,6 +66,10 @@ Each `createPartN(env)` wraps the part before it and returns `set` with everythi
 6. After the draft is sent (no approval needed per part from Part 6 on, user decision 2026-12-20): update plan, blueprint, handbook tables, memory, and add reference frames from the draft. Then start the next part.
 7. Stop for approval twice: the full audio on its own, and before the final 4K render.
 Pitfalls: `score.sh` takes the file name with `.py` and runs what is pushed, so commit first (`git add` the file, check `git log`). Write long files with the Write tool, not a heredoc. Missing effects stop the score job: check every number used exists in `assets/sfx-cc0`. Type-check takes 1 to 3 minutes, use a long timeout.
+
+- Preview jobs run from the address: `http://localhost:4378/?j=[["sheet","a1",[frames],3,960],["speed",from,to,10]]` (add `old=1` for the previous part), `bash out/job.sh` waits and prints the log. `python out/addpart.py N` registers a new part in Root.tsx and the page. `bash out/sfx.sh slug-s1234` fetches a CC0 sound from bigsoundbank.com after checking its page (all slugs in `out/bsb-slugs.txt`).
+- Number plates and labels: check that nobody stands in front of the plate, that the scoreboard (right 400 px) does not cover the hero, and that marker posts are not in the foreground.
+- White surfaces: cloth, pillows and walls blow out first. Interior spot lights 4 to 8, points 2 to 3.
 
 ## 6. Sound rules
 - Voice leads: voice −14.6 LUFS with Part 1's gain in every part; while speaking music about 17 dB and effects 21 to 25 dB under it. The script prints this. Never ship without reading it.
@@ -81,7 +90,7 @@ Every roll is real and must match the script. Never invent or change one.
 |---|---|---|---|
 | 10456 | stone quay, planks, gangways, luggage (`Dock`) | ferry dock, every island | luggage may go after day one, the rest stays |
 | 12446 | Ledger's gate: two towers, two side plates, steel gate (`SteelWall` with `rise`), stone forecourt (`forecourt`) | Ledger, tide gate | gate falls in turn 4 (shown) |
-| 14000 | freezer pod 1 lit, then 2, 5, 3, 11, 13 | Cinder, cold store | the two thawed pods stay dark and open from turn 5 |
+| 14000 | freezer pod 1 (leftmost, `podX(0)`, the man in the orange coat) lit, then 2, 5, 3, 11, 13 | Cinder, cold store | the two thawed pods stay dark and open from turn 5 |
 | 18001 | causeway gap | Cinder | end |
 | 19067 | container wall; two containers fall at 19494; ferry built in at 25712 | Juniper, round the town | end |
 | 24084 | anchored refugee boats; dragged onto the sand at 26172, then wrecks | Cinder, South Cove | end |
