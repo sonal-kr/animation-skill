@@ -62,3 +62,22 @@ Scoreboard: mode "full" moves the day clock left; `marks` light one row at a tim
 Rejected: the Mars arena in space (already used); a straight 1 to 100 track (a dial reads as good left, bad right); explaining the bars without showing them.
 Ends on: wide table, scoreboard leaving. Part 4 opens there ("That stone road is based on a real one").
 Score themes added: THE GAME (harp and pizzicato clockwork), THE REFEREE (bare fifths, glockenspiel), THE PEOPLE (oboe tune in F).
+
+## Part 4 (7634 to 10380): what is real, what the dead can do, the three tests
+| Beat | Frames | Set / metaphor | Camera |
+|---|---|---|---|
+| A real one | 7634 to 7950 | the lens goes under the table's sea and comes up at Holy Island as the water falls off the road | down into the table, then a low drift |
+| Twice a day | 7950 to 8090 | the sea takes the road, the sun runs round once, out, in, out, in; 2× A DAY | slow rise |
+| Stranded | 8092 to 8340 | a pink car drives on, the tide lifts it, the driver waves from the roof beside the refuge hut | round to the car |
+| The fungus | 8392 to 8961 | ant height: a queue of ants, one spore, yellow veins, the others walk on, one climbs, bites the main vein, the stalk grows, spores | sideways, up the stem, under the leaf |
+| One bite, six hours | 8962 to 9230 | one person in front of the dead; six segments and HOURS count down; colour drains, eyes light | slow push |
+| Noise, light, walk | 9266 to 9430 | a bell rings and every head turns; a beam and they turn back; they walk | high, then road level |
+| Can't swim | 9431 to 9683 | the tide closes over them; ninety pairs of eyes open under the surface | rising, then down to the water |
+| Three tests | 9684 to 10380 | hexagon badges land over the table: wall with two loose bricks and eyes, heads with a running number, the carrier | badge to badge, then wide |
+
+Hidden set changes: 7722 (water), 8392 (leaf), 8962 (spores), 9684 (dark water).
+Facts: the tide cuts Holy Island off twice a day; Ophiocordyceps ants climb, bite a leaf vein, and a stalk grows from the head.
+The eyes under water are a hint (the dead walk on the sea bed later). Do not explain it before the script does.
+Rejected: a text card for the real place (the place tag does it); a map of England; blood at the bite.
+Ends on: wide table, three badges, HOW MANY STAY?, camera in a slow push. Part 5 opens there ("Day one", 10405).
+Score themes added: THE REAL ROAD (G major, oboe and harp), THE FUNGUS (lullaby in E minor with a wrong B flat), UNDER WATER (the DEAD theme, slowed).

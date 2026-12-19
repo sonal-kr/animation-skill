@@ -4,7 +4,7 @@ Purpose: keep the same quality and continuity in every part, even when the conve
 Order of reading: this file → `plan.md` (parts, decisions) → `blueprint.md` (what happened on screen, "Ends on") → look at `reference/*.jpg` (approved frames) → the last part's `partN/world.ts`.
 
 ## 1. The quality bar (what the approved parts do)
-- One unbroken camera move per part. A set change is allowed only behind something that covers the whole picture (frost, steel shutter, darkness, clouds). List those frames as CUTS.
+- One unbroken camera move per part. A set change is allowed only behind something that covers the whole picture (frost, steel shutter, darkness, clouds, water, a leaf, spores). List those frames as CUTS.
 - Every spoken idea gets a picture that explains it without the voice: an object, not a caption. Words on screen are short, stand in the world, and land on their word.
 - One focal point per shot. Compose heroes left of x = 1480 when the scoreboard is on.
 - Real detail at the distance the camera reaches: bevels, rivets, window frames, cloth that moves. If a surface fills the frame, it needs texture.
@@ -18,6 +18,7 @@ Order of reading: this file → `plan.md` (parts, decisions) → `blueprint.md` 
 - Depth of field: aperture 0.25 to 0.42 in close-ups only, 0 outdoors. Nothing bright and tiny behind a blurred shot (stars uniform 0.3).
 - Light levels that looked right (three.js units): Ledger square key 26, warm 30; council room key 74, lamp 3.2; map room key 46, rims 26 and 22, hemi 0.36; cliff key 62, rim 26; floodlights 88. The usual mistake is 3× too bright: white blobs, flat colour. Start low.
 - Day one nights: night 0.62 to 0.72, tide LOW. Day 120: night 0.02 (sunrise). Great tide: night 0.95.
+- Real places (daylight) look different from the story on purpose: blue sky, orange sand, exposure 0.98, vignette 0.4. Rim lights near leaves must be directional, never points (hot spots).
 - Camera: `glideCam(KEYS, f, CUTS)`. Turning under 2.5 degrees per frame (aim for 1.8), flights up to 10 m per frame outdoors, always a slow push in held shots. When the camera turns, add key frames so the look point stays far away and the angle grows evenly.
 - A new part starts with the last part's keys plus a duplicate of its last key one frame later, so the join is exact.
 
@@ -41,6 +42,9 @@ One on-screen figure = twenty people (fifty figures = 1,000). Deaths are lights 
 | `three/steelwall.ts` | SteelWall (gate bend 0 to 1), outside(x0, d, y, s) |
 | `three/farewell.ts` | RealCarrier, Launch (seats, YOU) |
 | `three/table.ts` | GameTable (map room, dial, throws, hordes, vault), cloudVeil, LAB, pol, ANG |
+| `three/holyisland.ts` | HolyIsland (real tide road, car, hut, castle), WaterVeil (water over the lens) |
+| `three/forest.ts` | Forest, Ant (infection, jaws, stalk), LeafWipe, SporeVeil |
+| `part4/world.ts` | cw(s, y, d) points on our causeway, three test badges (`set.badges`) |
 | `hud/IslandHUD.tsx` | scoreboard (windows, marks), place tags |
 | mars-air `three/*` | Robot + blendPose, Colonist, text3, label, Die, Referee, ShatterWord, makeCoin |
 Each `createPartN(env)` wraps the part before it and returns `set` with everything shared.
