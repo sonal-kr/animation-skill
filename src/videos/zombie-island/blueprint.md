@@ -22,3 +22,23 @@ Rejected: opening on the sea with no character (no hook); a locked scoreboard (u
 
 Continuity to keep: Juniper's council room looks north at the mainland, open side south. Lever in front of the middle chair. No walls or gates exist yet on any island. Humans' lamp is plain cyan-white, no figure of light.
 Score themes (D minor): ISLAND piano D A F E; THE DEAD low D / E flat spiccato; JUNIPER rising D E F A. Switching an AI off = the whole orchestra runs down like a stopped tape.
+
+## Part 2 (2356 to 4906): the same move goes on
+| Beat | Frames | Set / metaphor | Camera |
+|---|---|---|---|
+| Like a company | 2383 to 2500 | Juniper's window, the sea, Ledger's island | out between two window posts, over the water |
+| Everyone has a contract | 2500 to 2740 | one contract unrolls from the clock tower over the square; fifty people in lines each get a page; wax seal NEVER BROKEN | down into the square, centred, slow push |
+| Diary, prices | 2796 to 3060 | Ledger at its desk flipping a coin; tags on soup, room, light, guard | two-shot, mirror of Juniper's |
+| One rule | 3095 to 3400 | Cinder on its bare cliff; the rule in metal, line by line | low, wide |
+| Everything else | 3386 to 3520 | PRIVACY, VOTES, COMFORT stand up and break in turn | push to the eye |
+| Freeze its own people | 3522 to 3784 | frost closes the lens → freezer row, hand print on the glass, −30° | back from the glass |
+| Strongest wall, most lost | 3766 to 4118 | steel shutter → plates slam up, forty lanterns; three blows bend the gate; lights die one by one | back over the heads of the dead |
+| The lamp told to stay dark | 4118 to 4400 | from full dark: the sea is full, the lamp is off, LEAVE DARK; Juniper's hand next to the cord | up the tower, in through the north pane |
+| A seat for everyone | 4400 to 4670 | sunrise, the real carrier, a launch; twenty seats light up | out of the open side, down to the boat, round it |
+| Pick an island | 4686 to 4906 | behind the seat marked YOU: three figures of light; PICK ONE, WOULD YOU STAY? | settle and hold |
+
+Hidden set changes: 3556 (frost), 3784 (shutter), 4118 (dark). Teasers carry the tag FLASH-FORWARD and never name the AI on screen.
+Reusable: `three/ledgerco.ts`, `three/coldstore.ts` (Cinder's freezer), `three/steelwall.ts` (Ledger's wall, gate bend 0 to 1), `three/farewell.ts` (carrier, launch).
+Trees on the lighthouse cliff are a separate mesh, absent on Cinder's island (clear stage). Boulders are kept off every tide gate.
+Ends on: behind the YOU seat at sunrise. Part 3 opens there ("Here's how it works").
+Score themes added: LEDGER (pizzicato walk, bassoon and clarinet, G minor), CINDER (low brass, D against E flat), THE WALL march.
