@@ -76,7 +76,7 @@ const way = (P: [number, number][]) => { const c = new THREE.CatmullRomCurve3(P.
 const shipA = way([[-30, 190], [-52, 120], [-72, 70], [-92, 62], [-118, 84], [-190, 150]]), shipB = way([[-150, 230], [-112, 160], [-96, 104], [-110, 92], [-150, 120], [-230, 190]]), shipC = way([[150, 200], [120, 130], [92, 78], [76, 50], [71, 27]]);
 
 export function createPart8(env: THREE.Texture) {
-  const p7 = createPart7(env), { scene, camera, lens, set } = p7, { stage, roads, J, C, L, dock, mist, wall, shutter, gap } = set, all = [...scene.children], keep = stage.keep(); [J, C, L].forEach((b) => keep.add(b.root)); const navy = paint("#1A0E80", { roughness: 0.35 });
+  const p7 = createPart7(env), { scene, camera, lens, set } = p7, { stage, J, C, L, dock, mist, wall, shutter, gap } = set, all = [...scene.children], keep = stage.keep(); [J, C, L].forEach((b) => keep.add(b.root)); const navy = paint("#1A0E80", { roughness: 0.35 });
   const eyes = [JX, LX, HX].map((x) => { const e = new Eyes(x); scene.add(e.pts); return e; }), moon = new Moon(); moon.root.position.set(...MO); moon.root.scale.setScalar(150); scene.add(moon.root);
   const horde = new OddsDial([{ on: 18690, odds: 70, oddsAt: W.pc70, spin: 18766, land: W.n57, n: 57, off: 18884, color: PAL.yellow }], 0.42); horde.root.position.set(MO[0], MO[1], MO[2] - 20); horde.root.scale.setScalar(158); scene.add(horde.root); const four = label("400", 1, PAL.yellow, 1.6, 900, 6); four.renderOrder = 14; scene.add(four);
   const cont = new ContainerWall(JX); scene.add(cont.root); const brk = new OddsDial([{ on: 19252, odds: 60, oddsAt: W.pc60, spin: 19316, land: W.n83, n: 83, off: 19462, color: PAL.pink }], 0.5); brk.root.position.set(...atWall(JX, 0, 4.9, 4.4)); brk.root.scale.setScalar(3.5); scene.add(brk.root);
@@ -144,6 +144,6 @@ export function createPart8(env: THREE.Texture) {
       stage.key([SAMOA[0] + (f < 20440 ? 0 : f < 20790 ? -74 : 74), SAMOA[1] + 4, SAMOA[2] + 14], f < 20440 ? 150 : f < 20470 || (f > 20742 && f < 20830) ? 130 : 62, 2.5, "#FFF0D0", { dir: [0.45, 0.62, 0.64], moon: 0, hemi: 0.95, env: 0.75 }); stage.rig(null, null, null); stage.film({ ao: 1.4, cover, vignette: 0.4, exposure: 0.98 });
     }
   };
-  void v; void roads; void inOut;
+  void v;
   return { scene, camera, lens, update, late: () => {}, set: { ...set, cont, refugees: ref, scrap, dead8: dead, guards8, samoa, tideV, moon8: moon } };
 }
