@@ -250,6 +250,16 @@ def compress(x, th, ratio, att=0.006, rel=0.12):
     return x * (g[:, None] if x.ndim == 2 else g)
 
 
+def ride(x, target, amount=0.55, win=2.6, top=10):
+    """a slow hand on the fader: quiet passages come up, loud ones come down, the shape of each phrase stays"""
+    k = int(win * SR) | 1
+    p = np.maximum(1e-9, fftconvolve((x**2).mean(axis=1), np.hanning(k) / np.hanning(k).sum(), mode="same"))
+    g = np.clip((target - 10 * np.log10(p)) * amount, -top, top)
+    g[10 * np.log10(p) < -62] = 0
+    g = fftconvolve(g, np.hanning(SR // 2) / np.hanning(SR // 2).sum(), mode="same")
+    return x * db(g)[:, None].astype(np.float32)
+
+
 def limit(x, ceil=-1.2):
     """look-ahead limiter"""
     c = db(ceil)

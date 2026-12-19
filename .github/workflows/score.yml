@@ -47,6 +47,7 @@ jobs:
           python3 -m venv .venv && .venv/bin/pip install --quiet numpy scipy soundfile
           ffmpeg -loglevel error -y -i "public/$SLUG/voiceover.mp3" -ac 1 -ar 48000 -c:a pcm_s16le voice48.wav
           .venv/bin/python "scripts/score/$SCRIPT" vsco assets/sfx-cc0 voice48.wav "public/$SLUG/timeline.json" out/score
+          for f in out/score/*.flac; do ffmpeg -loglevel error -y -i "$f" -lavfi showspectrumpic=s=1600x500:legend=0:scale=log:fscale=log:drange=90 "${f%.flac}.png"; done
       - uses: actions/upload-artifact@v7
         with:
           name: score

@@ -4,7 +4,7 @@ Usage: python zombie_p1.py <VSCO root> <effects dir> <voiceover.wav 48k> <timeli
 import json, os, sys
 import numpy as np
 import soundfile as sf
-from orchestra import SR, Inst, Stage, band, compress, db, follow, hall_ir, highpass, limit, load, lowpass, lufs
+from orchestra import SR, Inst, Stage, band, compress, db, follow, hall_ir, highpass, limit, load, lowpass, lufs, ride
 from scipy.signal import fftconvolve
 
 ROOT, FX, VOICE, TL, OUT = sys.argv[1:6]
@@ -190,6 +190,7 @@ for t, n, d in [(36.5, 57, 1.5), (38.05, 58, 1.0), (39.0, 57, 2.0)]:
     m.note(vc, n, t, d, vel=0.5, pan=0.28, hall=0.5, att=0.12, rel=0.7)
 second = m.out()
 music = highpass(first + second, 30)
+music = ride(music * db(-20 - lufs(music[: int(END * SR)])), -22)
 music = compress(music * db(-14 - lufs(music[: int(END * SR)])), -16, 1.8, 0.03, 0.3)
 
 # ── real recorded effects: few, deep, always behind the voice ───────────────
@@ -242,7 +243,7 @@ shot("2108", 7.4, -14, d=2.4, lp=2600, pan=0.3, hall=0.5, speed=0.8, peak=False)
 shot("2107", 15.5, -19, d=2.6, lp=1800, pan=0.4, hall=0.6, speed=0.78, peak=False)
 shot("2109", 16.6, -19, d=2.4, lp=1800, pan=-0.4, hall=0.6, speed=0.8, peak=False)
 shot("0572", 18.2, -18, d=1.6, lp=2200, hall=0.4, speed=0.7)
-shot("3507", 23.15, -16, d=3.4, lp=900, pan=0.25, hall=0.8, speed=0.9, peak=False)  # the carrier, far away
+shot("3507", 23.15, -25, d=3.4, lp=900, pan=0.25, hall=0.8, speed=0.9, peak=False)  # the carrier, far away
 shot("0572", 28.05, -18, d=1.6, lp=2400, hall=0.4, speed=0.75)
 shot("1092", s(1998), -9, d=1.4, lp=5200, hall=0.4)  # OFF
 shot("3062", s(2046), -12, d=1.4, lp=4200, hall=0.45)  # ON
@@ -268,10 +269,10 @@ for i, q in enumerate(talk):
 d = np.interp(np.arange(len(v)) / 48, np.arange(len(d)), d).astype(np.float32)[:, None]
 
 hush = np.ones((len(v), 1), np.float32)
-mus = music * db(-9.0)  # level in the pauses
+mus = music * db(-7.6)  # level in the pauses
 mid = band(mus, 900, 5200).astype(np.float32)
-mus = (mus - mid * d * 0.55) * db(-7.5 * d)
-eff = fx * db(5.0) * db(-5.0 * d)
+mus = (mus - mid * d * 0.55) * db(-7.0 * d)
+eff = fx * db(2.5) * db(-7.0 * d)
 eff = compress(eff, -24, 3, 0.002, 0.15)
 bus = np.stack([v, v], axis=1) * 0.98 + mus + eff
 bus = limit(bus, -1.2)
@@ -281,6 +282,20 @@ fade[-int(0.18 * SR) :] = np.linspace(1, 0, int(0.18 * SR))
 sf.write(f"{OUT}/mix-p1.flac", (bus[:n] * fade[:, None]).astype(np.float32), SR, subtype="PCM_16")
 sf.write(f"{OUT}/score-p1.flac", limit(music[:n] * db(-1)), SR, subtype="PCM_16")
 sf.write(f"{OUT}/effects-p1.flac", limit(fx[:n] * db(12)), SR, subtype="PCM_16")
+
+# ── is the harmony what was written? strongest notes per passage (score only) ──
+NN = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"]
+for a, b, want in [(1.6, 3.4, "Dm"), (3.7, 5.1, "Bb"), (6.4, 7.4, "D/Eb cluster"), (8.5, 10.3, "Dm9"), (10.6, 12.4, "Bbmaj7"), (15.2, 18.4, "D pedal"), (18.8, 20.4, "Bb"), (22.9, 24.9, "F"), (30.8, 32.0, "Bb"), (36.6, 37.9, "Bb"), (38.1, 39.0, "Gm7")]:
+    seg = music[int(a * SR) : int(b * SR)].mean(axis=1)
+    sp = np.abs(np.fft.rfft(seg * np.hanning(len(seg)))) ** 2
+    fr = np.fft.rfftfreq(len(seg), 1 / SR)
+    ch = np.zeros(12)
+    k = (fr > 50) & (fr < 1800)
+    mm = 69 + 12 * np.log2(fr[k] / 440)
+    near = np.abs(mm - np.round(mm)) < 0.3
+    np.add.at(ch, np.round(mm[near]).astype(int) % 12, sp[k][near])
+    o = np.argsort(-ch)[:5]
+    print(f"  {a:5.1f}s written {want:13} heard " + " ".join(f"{NN[i]}:{ch[i]/ch.sum()*100:.0f}%" for i in o) + f"  off-pitch {sp[k][~near].sum()/sp[k].sum()*100:.0f}%")
 
 # ── measure, do not guess ───────────────────────────────────────────────────
 W = int(0.4 * SR)
