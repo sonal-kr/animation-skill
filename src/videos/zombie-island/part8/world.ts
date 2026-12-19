@@ -19,7 +19,7 @@ import { onRoad } from "../three/gap";
 import { WaterVeil } from "../three/holyisland";
 import { OddsDial } from "../three/oddsdial";
 import { Refugees, Samoa, SAMOA } from "../three/samoa";
-import { atWall, CH, ContainerWall, Eyes, Moon, ScrapWall, siteY, WALL_YAW } from "../three/siege";
+import { atWall, ContainerWall, Eyes, Moon, ScrapWall, siteY, WALL_YAW } from "../three/siege";
 import { idle, key as k, type V3 } from "../three/stage";
 import { GATE, outside } from "../three/steelwall";
 import { ISLE_X } from "../three/terrain";
@@ -55,11 +55,11 @@ export const KEYS: Key[] = [
   gh(19831, 13.5, 5.2, 6.5, 0, 5.6, -0.5, 49),
   gh(19931, 16, 5.6, 4.6, 0, 5.4, -0.2, 49),
   // the ferry dock, the boats
-  dk(19932, [101, 1.2, 33], [74, 1.0, 8], 46),
-  dk(19990, [92, 2.2, 27], [70, 1.2, 6], 46),
+  dk(19932, [38, 0.4, 13], [78, 2.2, 16], 47),
+  dk(19994, [47, 1.2, 10.5], [80, 1.2, 14], 47),
   dk(20066, [63.5, 3.0, 0.6], [78, 0.0, 10.5], 46),
   dk(20150, [61.6, 2.7, 0.2], [75, 0.2, 9.8], 46),
-  dk(20296, [63.6, 1.9, 1.7], [72.5, 0.7, 9.0], 43),
+  dk(20296, [66.6, 1.75, 2.9], [73.6, 0.75, 9.4], 41),
   // Samoa
   sm(20297, [10, 52, 186], [0, 8, 4], 47),
   sm(20392, [-12, 40, 166], [-6, 9, 4], 47),
@@ -111,10 +111,10 @@ export function createPart8(env: THREE.Texture) {
       const br = (f - BR) / 60, fast = ss(f, 19100, 19168), built = f < 19100 ? [0, 1, 2, 3, 4, 5, 6].reduce((s, i) => s + clamp01((f - 18920 - i * 24) / 18), 0) : 7 + (cont.total - 7) * fast, race = ss(f, W.holds, W.n83), pound = inOut(f, 19236, BR, 24); stage.world(f, { open: true, night: 0.88, tide: -2.6, lit: 0.5, beam: 0.4, lamps: [0.8, 0, 0, 0], show: (i) => i === 0, stars: 0.8, time: 12600 + 5200 * race });
       cont.update(f, { built, yes: clamp01(sp(f, 18926, "SNAPPY_POP")) * (1 - ss(f, 19172, 19190)), shake: pound * (0.4 + 0.6 * Math.max(0, Math.sin(f * 0.21)) ** 6), br, clock: (f - W.holds) / (W.n83 - 6 - W.holds), board: clamp01(sp(f, W.holds - 4, "SNAPPY_POP")) * (1 - ss(f, BR - 16, BR - 6)), tally: [73 * clamp01((f - W.die0) / (W.die - W.die0 + 10)), 73 * clamp01((f - W.more0) / (W.turn - W.more0 + 14))] });
       brk.update(f); brk.root.lookAt(px);
-      dead.forEach((q, n) => { q.mesh.visible = f > 19120; if (!q.mesh.visible) return; for (let i = 0; i < q.n; i++) { const g = i * 2 + n, row = Math.floor(g / 9), s0 = ((g % 9) - 4) * 1.35 + (rnd(g * 3) - 0.5) * 0.8, d0 = 2.5 + row * 1.25 + rnd(g * 5) * 0.6, t = clamp01((f - 19112 - row * 6) / 150), far = d0 + 40 * (1 - t) ** 1.2, go = clamp01((f - BR - 34 - row * 15 - rnd(g * 7) * 24) / 130), e = go * go * (3 - 2 * go), d = lerp(far, -34 - rnd(g * 11) * 20, e), sx = lerp(s0, (rnd(g * 13) - 0.5) * 4.2, clamp01(e * 2.4)) + (rnd(g * 17) - 0.5) * 22 * clamp01(e * 2 - 1); q.put(i, ...atWall(JX, sx, siteY(sx, d), d), WALL_YAW + Math.PI + (rnd(g * 9) - 0.5) * 0.3, t < 1 || e > 0 ? 1 : 0.15, t < 1 ? 0.4 : 0.95, 0.06); } q.done(f * (1 + 0.5 * pound)); });
+      dead.forEach((q, n) => { q.mesh.visible = f > 19120; if (!q.mesh.visible) return; for (let i = 0; i < q.n; i++) { const g = i * 2 + n, row = Math.floor(g / 9), s0 = ((g % 9) - 4) * 1.35 + (rnd(g * 3) - 0.5) * 0.8, d0 = 2.5 + row * 1.25 + rnd(g * 5) * 0.6, t = clamp01((f - 19112 - row * 6) / 150), far = d0 + 40 * (1 - t) ** 1.2, go = clamp01((f - BR - 34 - row * 15 - rnd(g * 7) * 24) / 130), e = go * go * (3 - 2 * go), d = lerp(far, -34 - rnd(g * 11) * 20, e), sx = lerp(s0, (rnd(g * 13) - 0.5) * 4.2, clamp01(e * 2.4)) + (rnd(g * 17) - 0.5) * 22 * clamp01(e * 2 - 1); q.put(i, ...atWall(JX, sx, Math.max(siteY(sx, d), br > 1.1 && Math.abs(sx) < 6.4 ? 2.5 * clamp01((6.2 - d) / 1.4) * clamp01((d + 0.4) / 1.2) : -9), d), WALL_YAW + Math.PI + (rnd(g * 9) - 0.5) * 0.3, t < 1 || e > 0 ? 1 : 0.15, t < 1 ? 0.4 : 0.95, 0.06); } q.done(f * (1 + 0.5 * pound)); });
       // people on the wall with their lanterns; Juniper stands among them
-      guards8.mesh.visible = f > 19172; if (guards8.mesh.visible) { for (let i = 0; i < 8; i++) { const s = [8, 11.5, 15, 18.5, -8, -12, -16, -20][i], gone = f > BR + 60 + i * 10; guards8.put(i, ...atWall(JX, s, 3 * CH + 0.06, 0.1), WALL_YAW + (rnd(i) - 0.5) * 0.6, 0, 0.3 + 0.2 * Math.sin(f * 0.05 + i), 0.05); if (gone) guards8.hide(i); } guards8.done(f); }
-      const id = idle(f, 0), up = ss(f, 19176, 19200), call = inOut(f, 18916, 19130, 24), drop = Math.max(0, Math.sin((f - 18920) * 0.2618)); J.root.position.set(...(up < 0.5 ? atWall(JX, 7.4, siteY(7.4, 9.5), 9.5) : atWall(JX, 6.6, 3 * CH + 0.05, 0.1))); J.root.visible = f < 19136 || f > 19174; J.root.rotation.y = up < 0.5 ? WALL_YAW + Math.PI + 0.5 : WALL_YAW; let p = blendPose(id, { ...id, shL: [2.1 - 0.5 * drop, 0, 0.5], elL: 0.5, curlL: 0.1, shR: [1.7 - 0.5 * drop, 0, -0.5], elR: 0.6, curlR: 0.1, head: [-0.2, 0, 0] }, call); p = blendPose(p, { ...id, spine: [0.16, 0, 0], head: [0.24, 0, 0], shL: [0.9, 0, 0.4], elL: 0.5, shR: [0.9, 0, -0.4], elR: 0.5 }, up); J.pose(p); J.power(1); J.live(f);
+      guards8.mesh.visible = f > 19172; if (guards8.mesh.visible) { for (let i = 0; i < 8; i++) { const s = [8, 11.5, 15, 18.5, -8, -12, -16, -20][i], gone = f > BR + 60 + i * 10; guards8.put(i, ...cont.top(s), WALL_YAW + (rnd(i) - 0.5) * 0.6, 0, 0.3 + 0.2 * Math.sin(f * 0.05 + i), 0.05); if (gone) guards8.hide(i); } guards8.done(f); }
+      const id = idle(f, 0), up = ss(f, 19176, 19200), call = inOut(f, 18916, 19130, 24), drop = Math.max(0, Math.sin((f - 18920) * 0.2618)); J.root.position.set(...(up < 0.5 ? atWall(JX, 7.4, siteY(7.4, 9.5), 9.5) : cont.top(7.4))); J.root.visible = f < 19136 || f > 19174; J.root.rotation.y = up < 0.5 ? WALL_YAW + Math.PI + 0.5 : WALL_YAW; let p = blendPose(id, { ...id, shL: [2.1 - 0.5 * drop, 0, 0.5], elL: 0.5, curlL: 0.1, shR: [1.7 - 0.5 * drop, 0, -0.5], elR: 0.6, curlR: 0.1, head: [-0.2, 0, 0] }, call); p = blendPose(p, { ...id, spine: [0.16, 0, 0], head: [0.24, 0, 0], shL: [0.9, 0, 0.4], elL: 0.5, shR: [0.9, 0, -0.4], elR: 0.5 }, up); J.pose(p); J.power(1); J.live(f);
       const cold = ss(f, BR, BR + 40); stage.key(atWall(JX, 0, 2, 3), 26, 0.95, "#8A9CFF", { dir: [-0.55, 0.62, -0.5], moon: 0.75, hemi: 0.5 }); stage.rig([atWall(JX, 8, 4, 12), 10 * (1 - up), PAL.lime], [atWall(JX, 0, 2.2, 9), 16 * ss(f, 19180, 19240), PAL.yellow], [atWall(JX, -9, 15, 26), atWall(JX, 0, 3, 0), lerp(120, 90, cold), "#E4DCFF"]);
       stage.film({ ao: 0.8, cover, fade: ss(f, 19750, 19764) });
     }
@@ -130,7 +130,7 @@ export function createPart8(env: THREE.Texture) {
 
     // ── sixty people on five boats ──
     if (pier) {
-      stage.world(f, { open: true, night: 0.07, tide: -0.1, lit: 0.1, show: (i) => i === 0, lamps: [0.3, 0, 0, 0], time: 30000, stars: 0 }); dock.root.visible = true; dock.man.root.visible = false; dock.wrap.visible = false; dock.update(f, { on: 0, show: 0, cuff: 1 }); ref.root.visible = true;
+      stage.world(f, { open: true, night: 0.07, tide: -0.1, lit: 0.1, show: (i) => i < 2, lamps: [0.3, 0.3, 0, 0], time: 30000, stars: 0 }); dock.root.visible = true; dock.man.root.visible = false; dock.wrap.visible = false; dock.update(f, { on: 0, show: 0, cuff: 1 }); ref.root.visible = true;
       const END: [number, number, number][] = [[75.5, 8.6, 2.42], [83.5, 4.2, 2.9], [70.5, 15.8, 2.05], [84, 14.5, 2.62], [78.5, 22.5, 2.25]]; ref.update(f, (i) => { const [x, z, y] = END[i], t = ss(f, 19900 + i * 12, 20090 + i * 22), e = 1 - t; return { p: [Q[0] + x + 46 * e * Math.cos(y - Math.PI) * -1, -0.4 + 0.14 * Math.sin(f * 0.03 + i * 2), Q[2] + z + 40 * e * (0.6 + 0.15 * i)], yaw: y + 0.35 * e }; }, (id) => clamp01((f - W.begging + 34 - (id % 12) * 5) / 34) * (1.5 + 0.45 * rnd(id)));
       const s = sp(f, W.sixty - 5, "HEAVY_SLAM") * (1 - ss(f, 20206, 20222)); sixty.visible = f > W.sixty - 5 && s > 0.01; sixty.scale.setScalar(Math.max(0.001, s)); sixty.position.set(Q[0] + 82, Q[1] + 3.6, Q[2] + 12); sixty.lookAt(px.x, sixty.position.y, px.z);
       dock.extras.forEach((m, i) => { m.root.visible = i < 3; if (i > 2) return; m.root.position.set([66.5, 67.4, 68.6][i], deckY(60) + 0.06, [2.9, 1.3, 3.2][i] - 1.4 * (i === 1 ? 1.4 : 0)); m.root.rotation.y = 0.9 + 0.2 * i; m.pose({ spine: [0.02 * Math.sin(f / 30 + i), 0, 0], head: [0.1, 0.1 * Math.sin(f / 50 + i), 0], shL: [0.62, -0.85, 0.08], elL: 1.72, shR: [0.9, 0.72, -0.08], elR: 1.66 }); m.live(f); });
