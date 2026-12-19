@@ -40,10 +40,11 @@ const LAST = KEYS1[KEYS1.length - 1];
 export const KEYS: Key[] = [
   ...KEYS1.filter((q) => q.f >= 2000), { f: LAST.f + 1, v: LAST.v },
   // out of the window, over the sea
-  rm(2400, [2.5, 2.35, 2.5], [7.2, 2.2, 1.0], 45),
-  rm(2421, [6.6, 2.75, 0.5], [22, 1.4, 0], 47),
-  k(2440, [-690, 70, -124], [-500, 46, -84], 47),
-  k(2478, [-512, 50, -56], [-300, 15, -12], 46),
+  rm(2388, [1.5, 2.1, 2.6], [5.2, 2.0, -2.6], 43),
+  rm(2408, [3.3, 2.5, 2.1], [11, 2.2, 0.2], 45),
+  rm(2428, [6.6, 2.75, 0.5], [22, 1.4, 0], 47),
+  k(2446, [-690, 70, -124], [-500, 46, -84], 47),
+  k(2482, [-512, 50, -56], [-300, 15, -12], 46),
   // Ledger's square
   k(2520, [-346, 25, 30], [LX - 1, 13.5, -13], 46),
   k(2566, [LX - 11, 15, 25], [LX, 12.4, -14], 45),
@@ -52,7 +53,8 @@ export const KEYS: Key[] = [
   lg(2806, [-0.62, 1.95, 4.3], [-0.6, 1.72, 0.4], 42),
   lg(2870, [-0.76, 1.86, 3.35], [-0.74, 1.7, 0.2], 41),
   lg(3012, [-0.72, 1.84, 3.15], [-0.72, 1.72, 0.2], 41),
-  lg(3058, [-0.5, 2.5, 4.7], [-0.2, 2.9, -2], 44),
+  lg(3052, [-0.5, 2.5, 4.7], [-0.2, 3.0, -6], 44),
+  k(3076, [LX + 4, 18, 2], [LX + 42, 19, -44], 46),
   // up and over to Cinder
   k(3098, [LX + 40, 46, 24], [CX, 40, -90], 47),
   k(3142, [CX - 150, 62, 0], [CX + 96, 38, -112], 46),
@@ -89,9 +91,12 @@ export const KEYS: Key[] = [
   k(4478, [-560, 66, 250], [-200, 22, 800], 47),
   k(4524, [-236, 24, 576], [-150, 14, 960], 47),
   bt(4572, [-6.5, 6.4, -15.5], [0.5, 4.2, 14], 45),
-  bt(4622, [4.6, 4.1, -9.0], [-0.4, 2.2, 3], 45),
-  bt(4662, [7.4, 4.4, 2.5], [-3, 2.6, -2], 47),
-  bt(4706, [2.4, 3.7, 11.2], [-0.2, 12, -80], 50),
+  bt(4598, [0.4, 4.5, -12.2], [0.2, 2.6, 8], 45),
+  bt(4621, [5.0, 4.2, -8.8], [-4.2, 2.3, 7], 45),
+  bt(4644, [7.6, 4.3, -3.2], [-8, 2.4, 3], 46),
+  bt(4667, [8.0, 4.4, 2.8], [-8, 3.4, -2], 47),
+  bt(4689, [5.6, 4.1, 8.2], [-5, 6.5, -10], 49),
+  bt(4713, [1.8, 3.6, 11.0], [-0.6, 12, -80], 50),
   bt(4752, [0.12, 3.25, 10.4], [0, 13.5, -90], 50),
   bt(4906, [0, 3.1, 9.3], [0, 13.5, -90], 49),
 ];
@@ -170,7 +175,7 @@ export function createPart2(env: THREE.Texture) {
     C.root.visible = rule.visible = cliff; cKey.intensity = cliff ? 62 : 0; cRim.intensity = cliff ? 26 : 0;
     if (cliff) {
       const hitAt = [W.human - 14, W.may - 4, W.become - 3, W.zombie - 4], ys = [11.4, 8.2, 5.0, 1.5]; lines.forEach((m, i) => { const s = sp(f, hitAt[i] - 8, "HEAVY_SLAM"), q = pulse(f, hitAt[i] + 1, 6) * Math.sin((f - hitAt[i]) * 0.62); m.visible = f > hitAt[i] - 8; m.position.set(0, ys[i], (1 - s) * 22); m.scale.set(1 + q * 0.08, 1 - q * 0.12, 1); }); rm3.emissive.copy(col(PAL.magenta, 0.42 + 0.06 * Math.sin(f * 0.07) + 0.5 * inOut(f, W.negotiable, 3540, 16))); cText.intensity = 34 * ss(f, 3210, 3380);
-      negs.forEach((w, i) => { const a = W.everything - 34 + i * 9, b = [W.else_ - 4, W.else_ + 18, W.negotiable - 2][i], s = sp(f, a, "SNAPPY_POP"); w.mesh.visible = f > a; const X = CP[0] + [-10.9, -6.5, -2.4][i], Z = CP[2] + [-6.0, -5.4, -6.6][i]; w.mesh.position.set(X, heightAt(X - CX, Z) + 0.1 + (1 - s) * -1.6, Z); w.mesh.rotation.y = 0.18 - i * 0.12; w.mesh.scale.setScalar(Math.max(0.001, s)); w.set(Math.max(0, (f - b) / 60), 0.6 * ss(f, b - 12, b) * (f < b ? 1 : 0)); if (f > a && f < b + 100) w.mesh.visible = true; });
+      negs.forEach((w, i) => { const a = W.everything - 34 + i * 9, b = [W.else_ - 4, W.else_ + 18, W.negotiable - 2][i], s = sp(f, a, "SNAPPY_POP"); w.mesh.visible = f > a; const X = CP[0] + [-11.3, -6.7, -2.2][i], Z = CP[2] + [-6.0, -5.4, -6.6][i]; w.mesh.position.set(X, heightAt(X - CX, Z) + 0.1 + (1 - s) * -1.6, Z); w.mesh.rotation.y = 0.18 - i * 0.12; w.mesh.scale.setScalar(Math.max(0.001, s)); w.set(Math.max(0, (f - b) / 60), 0.6 * ss(f, b - 12, b) * (f < b ? 1 : 0)); if (f > a && f < b + 100) w.mesh.visible = true; });
       C.root.position.set(...CP); C.root.rotation.y = -0.42 + 0.5 * ss(f, 3486, 3524); const sweep = ss(f, W.else_ - 22, W.else_ - 2) * (1 - ss(f, W.negotiable + 6, W.negotiable + 30)), across = ss(f, W.else_ - 6, W.negotiable), still = idle(f, 2, 0.5);
       let p: Pose = { ...still, shL: [0.06, 0, 0.26], shR: [0.06, 0, -0.26], elL: 0.3, elR: 0.3, curlL: 0.85, curlR: 0.85, head: [0.05, 0.3 * (1 - ss(f, 3486, 3520)), 0] }; p = blendPose(p, { ...still, chest: [-0.06, 0, 0], shR: [1.35, 0, -0.1], elR: 0.25, pointR: true, curlR: 0.9, shL: [0.06, 0, 0.26], elL: 0.3, curlL: 0.85, head: [0, 0.35, 0] }, inOut(f, W.no - 12, W.zombie + 24, 18)); p = blendPose(p, { ...still, shR: [1.5, 0, -1.2 + 1.5 * across], elR: 0.16, curlR: 0.05, shL: [0.1, 0, 0.3], elL: 0.4, curlL: 0.9, spine: [0, -0.3 + 0.5 * across, 0], head: [0.04, 0.4 - 0.2 * across, 0] }, sweep);
       C.pose(p); C.live(f, { blink: false }); C.power(1, 1 + 0.7 * ss(f, 3500, 3545));
