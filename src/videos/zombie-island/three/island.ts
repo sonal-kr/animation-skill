@@ -42,13 +42,15 @@ export class Island {
   lampPos: THREE.Vector3;
   readonly tint: THREE.Color;
   light: THREE.PointLight;
+  /** trees round the edge of town */
+  site: THREE.Mesh;
   private pool = new THREE.MeshBasicMaterial({ map: softTex(), color: "#FF9A20", transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -4 }); private win = winMat(); private towerWin = winMat(); private beams: THREE.ShaderMaterial; private head = new THREE.Group(); private lens: THREE.MeshBasicMaterial; private core: THREE.MeshBasicMaterial; private ring: THREE.MeshBasicMaterial;
   private arms: THREE.Group[] = []; private halos: THREE.Sprite[]; private rotors: THREE.Group[] = []; private boats: THREE.Group[] = [];
   constructor(readonly id: LaneId) {
     const c = AI[id].main, { root, head } = this; this.tint = new THREE.Color(c); root.position.x = ISLE_X[id]; root.name = `island-${id}`;
     const add = (g: THREE.BufferGeometry, m: THREE.Material, to: THREE.Object3D = root, sh = true) => { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = sh; to.add(o); return o; };
     add(groundGeo(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, bumpMap: groundBump(), bumpScale: 1.6, envMapIntensity: 0.4 }));
-    const solid = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.74, envMapIntensity: 0.5 }), t = town(); add(t.solid, solid); if (id !== "cinder") add(t.cliff, solid); add(t.win, this.win, root, false); add(streetGeo(), streetMat()).castShadow = false; const pool = new THREE.Mesh(poolGeo(), this.pool); pool.renderOrder = 1; root.add(pool);
+    const solid = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.74, envMapIntensity: 0.5 }), t = town(); add(t.solid, solid); this.site = add(t.site, solid); if (id !== "cinder") add(t.cliff, solid); add(t.win, this.win, root, false); add(streetGeo(), streetMat()).castShadow = false; const pool = new THREE.Mesh(poolGeo(), this.pool); pool.renderOrder = 1; root.add(pool);
     _tower ??= tower(); const L = new THREE.Group(); L.position.set(LH.x, LH.ground, LH.z); root.add(L);
     add(_tower.solid, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, envMapIntensity: 0.7, side: THREE.DoubleSide }), L); add(_tower.win, this.towerWin, L, false);
     this.ring = glow(c, 2); L.add(mesh(new THREE.TorusGeometry(8.15, 0.11, 8, 72), this.ring, [0, 43.3, 0], [Math.PI / 2, 0, 0]), mesh(new THREE.TorusGeometry(9.82, 0.1, 8, 72), this.ring, [0, 36.1, 0], [Math.PI / 2, 0, 0]));

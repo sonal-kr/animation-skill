@@ -56,9 +56,9 @@ const RIG = `
     float limp = dead>.5 ? .55+.45*fract(iA.x*13.7) : 1.;
     vec3 pv = vec3(0.); mat3 R = mat3(1.);
     float side = (L==1.||L==3.||L==6.||L==8.) ? 1. : -1.;
-    if(L==6.||L==7.){ pv = vec3(side*.225,1.02,.03); float be = dead>.5 ? -.25-.75*iA.z*(.6+.4*fract(iA.x*5.1)) : -.35-.35*g - iA.z*1.3; R = rx(be); p = R*(p-pv)+pv; n = R*n; }
+    if(L==6.||L==7.){ pv = vec3(side*.225,1.02,.03); float be = dead>.5 ? -.25-.75*iA.z*(.6+.4*fract(iA.x*5.1)) : -.35-.35*g - min(iA.z,1.)*1.3 + max(iA.z-1.,0.)*1.15; R = rx(be); p = R*(p-pv)+pv; n = R*n; }
     if(L==8.||L==9.){ pv = vec3(side*.095,.45,0.); float kn = g*max(0., sin(ph*1. + (side>0.?0.:3.1416) - 1.2))*(dead>.5?.5:.85)*(side>0.?1.:limp); R = rx(kn); p = R*(p-pv)+pv; n = R*n; }
-    if(L==1.||L==2.||L==6.||L==7.){ pv = vec3(side*.225,1.31,.03); float a = dead>.5 ? -iA.z*(1.05+.35*fract(iA.x*9.1*(side+2.))) + .12*sin(ph*.7+side) : -side*-1.*sw*.5*g - iA.z*.5; R = rx(a); p = R*(p-pv)+pv; n = R*n; R = rz(side*(dead>.5?.10+.08*sin(ph*.5+iA.x*9.):.10)); p = R*(p-pv)+pv; n = R*n; }
+    if(L==1.||L==2.||L==6.||L==7.){ pv = vec3(side*.225,1.31,.03); float a = dead>.5 ? -iA.z*(1.05+.35*fract(iA.x*9.1*(side+2.))) + .12*sin(ph*.7+side) : -side*-1.*sw*.5*g - iA.z*.5 - max(iA.z-1.,0.)*1.85; R = rx(a); p = R*(p-pv)+pv; n = R*n; R = rz(side*(dead>.5?.10+.08*sin(ph*.5+iA.x*9.):.10)); p = R*(p-pv)+pv; n = R*n; }
     if(L==3.||L==4.||L==8.||L==9.){ pv = vec3(side*.095,.86,0.); float a = -side*sw*(dead>.5?.36:.52)*g*(side>0.?1.:limp); R = rx(a); p = R*(p-pv)+pv; n = R*n; }
     if(L==5.){ pv = vec3(0.,1.42,.05); float a = dead>.5 ? .16+.10*sin(ph*.5+2.) : .03*sin(uT*.02+iA.x*20.); R = rx(a)*rz((dead>.5?.42:.06)*sin(iA.x*31.)); p = R*(p-pv)+pv; n = R*n; }
     if(L<3.||L==5.||L==6.||L==7.){ pv = vec3(0.,.8,0.); R = rx((dead>.5?.16:.02)+iA.w)*rz((dead>.5?.10:.035)*sin(ph)*max(g,.25)); p = R*(p-pv)+pv; n = R*n; }
