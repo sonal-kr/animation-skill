@@ -7,7 +7,8 @@
  * All frames are global. Everything visible is a pure function of the frame (cloud renders work in pieces).
  */
 import * as THREE from "three";
-import { clamp01, inOut, lerp, pulse, rnd, sp, ss, track, wob, type Key } from "../../mars-air/three/anim";
+import { clamp01, inOut, lerp, pulse, rnd, sp, ss, wob, type Key } from "../../mars-air/three/anim";
+import { glideCam } from "../three/cam";
 import { EXTRAS, type CPose } from "../../mars-air/three/colonist";
 import { col, glow, label, matte, paint, setGlow } from "../../mars-air/three/mats";
 import { blendPose, Robot, type Pose } from "../../mars-air/three/robot";
@@ -31,7 +32,7 @@ const k = (f: number, p: V3, l: V3, fov: number): Key => ({ f, v: [...p, ...l, f
 const rm = (f: number, p: V3, l: V3, fov: number): Key => k(f, [p[0] + ROOM[0], p[1] + ROOM[1], p[2] + ROOM[2]], [l[0] + ROOM[0], l[1] + ROOM[1], l[2] + ROOM[2]], fov);
 const gl = (f: number, p: V3, l: V3, fov: number): Key => k(f, [p[0] + GAL[0], p[1] + GAL[1], p[2] + GAL[2]], [l[0] + GAL[0], l[1] + GAL[1], l[2] + GAL[2]], fov);
 
-const KEYS: Key[] = [
+export const KEYS: Key[] = [
   gl(0, [-1.35, 1.86, -2.2], [0.06, 1.86, 0.2], 33),
   gl(62, [-2.3, 1.95, -3.0], [0.5, 1.9, 0.5], 35),
   gl(104, [-5.6, 3.1, -5.4], [2.2, 2.5, 1.6], 38),
@@ -72,7 +73,7 @@ const KEYS: Key[] = [
   rm(2370, [0.8, 1.83, 2.42], [0.9, 1.77, 0], 41),
 ];
 
-export function createPart1(env: THREE.Texture): World & { late: () => void } {
+export function createPart1(env: THREE.Texture) {
   const scene = new THREE.Scene(); scene.environment = env;
   const fog = new THREE.FogExp2("#000000", 0.0005); scene.fog = fog;
   const camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.12, 9000);
@@ -117,7 +118,7 @@ export function createPart1(env: THREE.Texture): World & { late: () => void } {
 
   const update = (f: number) => {
     // ── camera ──
-    const c = glideCam(f), inside = f >= 1700, hand = f < 130 || inside ? 0.012 : 0.05 * (1 - 0.6 * inOut(f, 600, 1000, 40));
+    const c = glideCam(KEYS, f), inside = f >= 1700, hand = f < 130 || inside ? 0.012 : 0.05 * (1 - 0.6 * inOut(f, 600, 1000, 40));
     camera.position.set(c[0] + wob(f, 1, 260) * hand, c[1] + wob(f, 2, 310) * hand, c[2] + wob(f, 5, 290) * hand); look.set(c[3] + wob(f, 3, 280) * hand, c[4] + wob(f, 4, 330) * hand, c[5]);
     const jolt = pulse(f, W.n120 + 2, 8) * 0.12 + pulse(f, W.days + 2, 8) * 0.07 + pulse(f, W.off + 1, 8) * 0.02; camera.position.y += Math.sin(f * 1.9) * jolt;
     camera.up.set(0, 1, 0); camera.lookAt(look); camera.rotateZ(0.06 * inOut(f, 140, 230, 60) - 0.09 * inOut(f, 452, 520, 40) + 0.05 * inOut(f, 1030, 1090, 30) - 0.07 * inOut(f, 1480, 1530, 30)); camera.fov = c[6];
@@ -225,12 +226,11 @@ export function createPart1(env: THREE.Texture): World & { late: () => void } {
   };
   /** the sea follows the final camera */
   const late = () => sea.update(camera.position, tide, lights);
-  return { scene, camera, lens, update, late };
+  /** everything later parts keep using */
+  const set = { isles, roads, main, sea, room, sky, sun, moon, hemi, face, rimL, fog, wind, J, giants, near, far, folk, lights };
+  return { scene, camera, lens, update, late, set } satisfies World & { late: () => void; set: unknown };
 }
 
-/** the camera rail, with its accelerations softened by a short bell-shaped average (still a pure function of the frame) */
-const BELL = Array.from({ length: 13 }, (_, i) => Math.exp(-(((i - 6) * 3.4) ** 2) / (2 * 9.5 ** 2))), BELL_SUM = BELL.reduce((a, b) => a + b, 0);
-function glideCam(f: number) { const o = new Array(7).fill(0) as number[]; BELL.forEach((w, i) => track(KEYS, f + (i - 6) * 3.4).forEach((v, d) => (o[d] += (v * w) / BELL_SUM))); return o; }
 /** a lamp catching: dark, two flickers, full with a flare */
 function ignite(f: number, at: number) { return f < at ? 0 : (f < at + 12 ? 0.35 + 0.65 * Math.sign(Math.sin((f - at) * 1.5 + 1)) * 0.5 + 0.2 : 1) * (1 + 0.9 * pulse(f, at + 11, 12)); }
 /** Juniper's power: 1, except while the council's lever is down */

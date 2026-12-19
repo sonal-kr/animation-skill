@@ -6,7 +6,7 @@ import { Bag, ball, cyl, gable, unitBox, type V3 } from "./bag";
 import { coast, heightAt, LH, nearRay, PLACE, RAYS, WIND } from "./terrain";
 
 const ROOF = ["#D81E7A", "#6A1FD0", "#E0701A", "#1A58D8", "#B0149A", "#3A2AC8"], WALL = ["#D8D4FF", "#B9C6FF", "#F3CFE4", "#FFE2B8", "#A9B4F4"], TRIM = "#1A1270", FRAME = "#F4F6FF";
-export interface TownGeo { solid: THREE.BufferGeometry; win: THREE.BufferGeometry }
+export interface TownGeo { solid: THREE.BufferGeometry; win: THREE.BufferGeometry; /** the trees on the lighthouse cliff (cleared on Cinder's island) */ cliff: THREE.BufferGeometry }
 export const place = (p: V3, yaw: number) => new THREE.Matrix4().makeRotationY(yaw).setPosition(...p);
 
 function house(b: Bag, w: Bag, p: V3, yaw: number, id: number) {
@@ -35,7 +35,7 @@ const LAMPS: V3[] = [];
 let _town: TownGeo | null = null;
 export function town(): TownGeo {
   if (_town) return _town;
-  const b = new Bag(), w = new Bag();
+  const b = new Bag(), w = new Bag(), cl = new Bag();
   let id = 1;
   for (const [r, n] of [[32, 14], [48, 22], [64.5, 30], [82, 38]] as [number, number][]) for (let i = 0; i < n; i++) {
     const a = ((i + 0.5) / n) * 6.283 - 3.1416 + (rnd(id) - 0.5) * 0.03; id++;
@@ -105,14 +105,14 @@ export function town(): TownGeo {
   for (let i = 0; i < 620; i++) { // trees
     const x = (rnd(i * 1.3) - 0.5) * 400, z = (rnd(i * 2.7 + 5) - 0.5) * 400; if (coast(x, z) < 16 || Math.hypot(x, z) < 97 || (Math.abs(x + 138) < 40 && Math.abs(z - 20) < 40)) continue;
     if (Math.hypot(x - LH.x, z - LH.z) < 30 || Math.hypot(x - 80, z - 150) < 38 || Math.hypot(x - 178, z - 42) < 28 || Math.hypot(x + 108, z + 104) < 26 || Math.hypot(x + 95, z - 128) < 42 || fbm(x * 0.02 + 8, z * 0.02, 3) < 0.4) continue;
-    const y = heightAt(x, z); if (y < 4) continue; const k = 0.8 + rnd(i + 0.2) * 0.8;
-    b.add(cyl(0.22, 0.34, 2.4, 6), "#3A1E80", { p: [x, y + 0.9, z], s: k }); for (let q = 0; q < 3; q++) b.add(new THREE.ConeGeometry(2.3 - q * 0.6, 3.4, 8), ["#0B6A58", "#0E8A4A", "#084A70", "#1FA044"][i % 4], { p: [x, y + (3 + q * 1.8) * k, z], r: [0, i, 0], s: k });
+    const y = heightAt(x, z); if (y < 4) continue; const k = 0.8 + rnd(i + 0.2) * 0.8, b2 = Math.hypot(x - LH.x, z - LH.z) < 62 ? cl : b;
+    b2.add(cyl(0.22, 0.34, 2.4, 6), "#3A1E80", { p: [x, y + 0.9, z], s: k }); for (let q = 0; q < 3; q++) b2.add(new THREE.ConeGeometry(2.3 - q * 0.6, 3.4, 8), ["#0B6A58", "#0E8A4A", "#084A70", "#1FA044"][i % 4], { p: [x, y + (3 + q * 1.8) * k, z], r: [0, i, 0], s: k });
   }
   for (let i = 0; i < 260; i++) { // shore rocks
-    const a = rnd(i * 3.7) * 6.283, r = 150 + rnd(i * 5.1) * 70, x = Math.cos(a) * r, z = Math.sin(a) * r, d = coast(x, z); if (d > 12 || d < -34) continue;
+    const a = rnd(i * 3.7) * 6.283, r = 150 + rnd(i * 5.1) * 70, x = Math.cos(a) * r, z = Math.sin(a) * r, d = coast(x, z); if (d > 12 || d < -34 || Math.hypot(x + 120, z + 122) < 30) continue;
     const s = 0.7 + Math.pow(rnd(i * 9.1), 3) * 4.2; b.add(new THREE.DodecahedronGeometry(1, 0), ["#4B2AA8", "#3A1E80", "#6A3AB8"][i % 3], { p: [x, heightAt(x, z) + s * 0.2, z], r: [i, i * 2, i * 3], s: [s, s * 0.75, s * 1.1] });
   }
-  return (_town = { solid: b.geo(), win: w.geo() });
+  return (_town = { solid: b.geo(), win: w.geo(), cliff: cl.geo() });
 }
 
 export function boat(i: number) {

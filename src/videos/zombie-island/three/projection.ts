@@ -33,17 +33,23 @@ export class Giant {
   }
 }
 
-/** the navy carrier, 330 m, drawn in light on the open sea: it will only be real on day 120 */
-export class Carrier {
-  root = new THREE.Group(); mat: THREE.ShaderMaterial; private lines: THREE.LineBasicMaterial;
-  constructor() {
+let _ship: THREE.BufferGeometry | null = null;
+/** the navy carrier, 330 m long, waterline at y = 0, bow towards +x */
+export function carrierGeo() {
+  if (_ship) return _ship;
     const b = new Bag(), w = "#ffffff", g = new THREE.BoxGeometry(330, 20, 42, 26, 3, 6), p = g.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i) / 165, y = p.getY(i), bow = Math.max(0, x - 0.45) / 0.55, low = y < 0 ? 0.5 : 1; p.setZ(i, p.getZ(i) * (1 - bow * bow * (y > 9 ? 0.45 : 0.97)) * (y < -9 ? 0.62 : low + (1 - low) * 0.5)); p.setX(i, p.getX(i) + bow * bow * (y > 0 ? 8 : -14)); } g.computeVertexNormals();
     b.add(g, w, { p: [0, 10, 0] }).add(unitBox(), w, { p: [-8, 20.6, 4], s: [318, 1.4, 62] }).add(unitBox(), w, { p: [96, 20.6, -2], s: [128, 1.4, 48] });
     b.add(unitBox(), w, { p: [-22, 29, 27], s: [44, 16, 11] }).add(unitBox(), w, { p: [-14, 40, 27], s: [26, 8, 9.5] }).add(unitBox(), w, { p: [-14, 45, 27], s: [32, 1.4, 13] }).add(cyl(0.9, 1.6, 26, 10), w, { p: [-20, 56, 27] }).add(unitBox(), w, { p: [-20, 58, 27], s: [2, 1, 16] }).add(unitBox(), w, { p: [-20, 63, 27], s: [2, 1, 11] }).add(ball(3, 12), w, { p: [-4, 48, 27] });
     for (let i = 0; i < 11; i++) { const x = -140 + i * 17 + (i > 6 ? 40 : 0), z = i % 2 ? -20 : -12; b.add(new THREE.ConeGeometry(1.7, 15, 8), w, { p: [x, 23.4, z], r: [0, 0, -Math.PI / 2] }).add(unitBox(), w, { p: [x - 2, 23.2, z], s: [4.6, 0.35, 12] }).add(unitBox(), w, { p: [x - 6.6, 25, z], r: [0, 0, 0.3], s: [2.6, 3, 0.4] }); }
     for (let i = 0; i < 24; i++) b.add(ball(0.55, 6), w, { p: [-160 + i * 14, 21.8, i % 2 ? -26 : 34], glow: 1 });
-    const geo = b.geo(); this.mat = holoMat(PAL.cyan, "#B8F6FF"); this.mat.uniforms.h.value = 60; const pre = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false })), m = new THREE.Mesh(geo, this.mat); pre.renderOrder = 10; m.renderOrder = 11; m.frustumCulled = pre.frustumCulled = false;
+    return (_ship = b.geo());
+}
+/** the carrier drawn in light on the open sea: it will only be real on day 120 */
+export class Carrier {
+  root = new THREE.Group(); mat: THREE.ShaderMaterial; private lines: THREE.LineBasicMaterial;
+  constructor() {
+    const geo = carrierGeo(); this.mat = holoMat(PAL.cyan, "#B8F6FF"); this.mat.uniforms.h.value = 60; const pre = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false })), m = new THREE.Mesh(geo, this.mat); pre.renderOrder = 10; m.renderOrder = 11; m.frustumCulled = pre.frustumCulled = false;
     this.lines = new THREE.LineBasicMaterial({ color: PAL.cyan, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }); const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 34), this.lines); e.renderOrder = 12; e.frustumCulled = false; this.root.add(pre, m, e);
   }
   update(f: number, k: number, rise: number) { this.root.visible = k > 0.01; this.mat.uniforms.k.value = k; this.mat.uniforms.t.value = f * 0.4; this.mat.uniforms.rise.value = rise; this.lines.opacity = 0.75 * k * Math.min(1, rise); this.root.position.y = 0.6 * Math.sin(f * 0.02); }

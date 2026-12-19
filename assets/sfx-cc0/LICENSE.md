@@ -34,3 +34,9 @@ Real recordings by Joseph SARDIN, https://bigsoundbank.com. Each file page was c
 - 1022.mp3: https://bigsoundbank.com/fall-of-stone-s1022.html
 
 Orchestra: VSCO 2 Community Edition, CC0 1.0, https://github.com/sgossner/VSCO-2-CE (downloaded by the cloud job, not stored here).
+- 1251.mp3: https://bigsoundbank.com/news-paper-manipulations-s1251.html
+- 2205.mp3: https://bigsoundbank.com/cracking-ice-1-s2205.html
+- 2206.mp3: https://bigsoundbank.com/cracking-ice-2-s2206.html
+- 1771.mp3: https://bigsoundbank.com/falling-sheet-steel-bar-1-s1771.html
+- 2358.mp3: https://bigsoundbank.com/grinding-metal-barrier-closure-1-s2358.html
+- 0263.mp3: https://bigsoundbank.com/helicopter-1-s0263.html
