@@ -123,5 +123,7 @@ export class GameTable {
     this.hordes.forEach((h, n) => { const a = ANG[LANES[n]]; h.mesh.visible = show > 0.01; for (let i = 0; i < h.n; i++) { const row = Math.floor(i / 3), lane = (i % 3) - 1 + (rnd(i * 3.3) - 0.5) * 0.4, r = Math.min(R_GATE - 0.12 - row * 0.02, 2.75 + 1.45 * walk * 1.28 - row * 0.15 * (0.4 + 0.6 * Math.min(1, walk * 3)) - rnd(i) * 0.04), p = pol(a, Math.max(2.62, r), 0.045); h.put(i, p[0] + Math.cos(a) * lane * 0.17, p[1], p[2] - Math.sin(a) * lane * 0.17, a + (rnd(i * 7) - 0.5) * 0.4, walk > 0.01 && walk < 1 ? 1 : 0.2, 0.3 + 0.7 * rnd(i * 5), 0.08, 0.2 * show * (r > 2.62 ? 1 : 0.001)); } h.done(f * 1.4); });
     this.flashes.forEach(({ r, h }) => { r.material.color.set(PAL.yellow).multiplyScalar(4 * hit); r.visible = hit > 0.01; r.scale.setScalar(0.5 + 1.1 * (1 - hit)); h.material.color.set(PAL.yellow).multiplyScalar(1.1 * hit); });
   }
+  /** light k of the eight turn plates */
+  turnsTo(k: number) { this.turns.forEach((t, i) => { const q = clamp01(k - i); t.m.emissiveIntensity = 0.85 * q; t.l.material.color.set("#FFFFFF").multiplyScalar(0.5 + q); }); }
   shock(r: number, k: number) { this.wave.visible = k > 0.01; this.wave.material.uniforms.r.value = r; this.wave.material.uniforms.k.value = k; }
 }

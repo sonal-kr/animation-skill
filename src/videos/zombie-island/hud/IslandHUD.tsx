@@ -73,7 +73,7 @@ const Day: React.FC<{ day: number; was: number; at: number; f: number; arrive: n
 
 /** where we are: slides up on arrival, stays long enough to read, leaves */
 const PlaceTag: React.FC<{ w: PlaceWindow; f: number }> = ({ w, f }) => {
-  const k = glide(f, w.from, 34) * (1 - ss(f, w.to - 26, w.to)), p = PLACES[w.place], c = w.island === "all" ? PAL.white : AI[w.island].main, zone = p.zone === "INSIDE TOWN" ? PAL.sun : p.zone === "AT SEA" ? PAL.cyan : PAL.pink;
+  const k = glide(f, w.from, 34) * (1 - ss(f, w.to - 26, w.to)), p = PLACES[w.place], c = w.island === "all" ? PAL.white : AI[w.island].main, zone = p.zone === "INSIDE TOWN" || p.zone.startsWith("A REAL") ? PAL.sun : p.zone === "AT SEA" ? PAL.cyan : PAL.pink;
   if (k < 0.004) return null;
   return (
     <div style={{ position: "absolute", left: 56, bottom: 54, display: "flex", alignItems: "stretch", gap: 16, fontFamily: FONT, color: PAL.white, opacity: k, transform: `translateX(${(1 - k) * -60}px)` }}>

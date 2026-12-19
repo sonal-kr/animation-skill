@@ -42,3 +42,7 @@ Orchestra: VSCO 2 Community Edition, CC0 1.0, https://github.com/sgossner/VSCO-2
 - 0263.mp3: https://bigsoundbank.com/helicopter-1-s0263.html
 - 0581.mp3: https://bigsoundbank.com/two-dice-on-wooden-table-s0581.html
 - 0792.mp3: https://bigsoundbank.com/metal-drawers-1-s0792.html
+- 3002.mp3: https://bigsoundbank.com/cicadas-s3002.html
+- 2715.mp3: https://bigsoundbank.com/forest-3-s2715.html
+- 2703.mp3: https://bigsoundbank.com/bronze-bell-1-s2703.html
+- 2987.mp3: https://bigsoundbank.com/car-passing-50km-h-3-s2987.html

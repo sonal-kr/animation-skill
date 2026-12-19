@@ -27,3 +27,11 @@ export const W3 = {
   hordes: 6534, once: 6586, hit: 6625, island: 6660, same: 6707, moment: 6721, fourth: 6794, noAi: 6862, atAll: 6917, people: 6966, elected: 7018, mayor: 7038, sameDice: 7092, dice: 7112,
   watch: 7177, bars: 7199, right: 7240, alive: 7354, lost: 7414, wall: 7499, food: 7585, left: 7597,
 } as const;
+/** Part 4: the real road, the real fungus, our zombies' rules, the three tests (ends in the pause before "Day one") */
+export const P4 = { start: 7634, total: 2746 };
+export const W4 = {
+  that: 7649, road: 7681, real: 7757, holy: 7855, england: 7912, disappears: 7948, under: 7978, sea: 8017, twice: 8026, day: 8066, every: 8105, drivers: 8149, stranded: 8218,
+  and: 8288, madeUp: 8376, forests: 8460, fungus: 8528, takes: 8551, carpenter: 8592, ants: 8622, walks: 8658, up: 8684, plant: 8706, bite: 8760, down: 8778, leaf: 8816, grows: 8855, out: 8884, heads: 8918,
+  our: 8977, simpler: 9025, oneBite: 9077, six: 9128, hours: 9142, later: 9158, youre: 9197, them: 9230, follow: 9274, noise: 9290, light: 9336, theyWalk: 9385, cant: 9438, swim: 9456, least: 9511, thinks: 9577, dayOne: 9622,
+  three: 9692, tests: 9704, n120: 9764, did: 9850, inside: 9916, town: 9950, howMany: 10004, alive: 10060, carrier: 10147, seat: 10235, how2: 10275, stay: 10325,
+} as const;
