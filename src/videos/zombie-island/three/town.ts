@@ -19,6 +19,7 @@ function house(b: Bag, w: Bag, p: V3, yaw: number, id: number) {
     const nx = Math.sin(ry), nz = Math.cos(ry), at = (d: number): V3 => [x + nx * d, y, z + nz * d], r: V3 = [0, ry, 0];
     b.add(unitBox(), FRAME, { m, p: at(0), r, s: [ww + 0.34, hh + 0.34, 0.1] });
     w.add(unitBox(), "#ffffff", { m, p: at(0.05), r, s: [ww, hh, 0.08], seed: rnd(id * 5.3 + k * 1.7) });
+    { const q = new THREE.Vector3(...at(0.09)).applyMatrix4(m); WINDOWS.push({ p: [q.x, q.y, q.z], ry: ry + yaw, w: ww, h: hh }); }
     b.add(unitBox(), FRAME, { m, p: at(0.1), r, s: [0.09, hh, 0.04] }).add(unitBox(), FRAME, { m, p: at(0.1), r, s: [ww, 0.09, 0.04] });
   };
   for (const s of [0, Math.PI]) {
@@ -32,6 +33,8 @@ function house(b: Bag, w: Bag, p: V3, yaw: number, id: number) {
 }
 
 const LAMPS: V3[] = [];
+/** every house window: centre (island space), the way it faces, size. Filled by town(). */
+export const WINDOWS: { p: V3; ry: number; w: number; h: number }[] = [];
 let _town: TownGeo | null = null;
 export function town(): TownGeo {
   if (_town) return _town;

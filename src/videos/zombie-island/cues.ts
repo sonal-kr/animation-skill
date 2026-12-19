@@ -51,3 +51,12 @@ export const W6 = {
   dead: 14327, zombie: 14404, hes: 14455, paused: 14478, writes: 14552, w: [14597, 14599, 14611, 14628, 14644, 14687, 14712, 14718, 14735, 14752, 14762], wEnd: 14800,
   nightTwo: 14835, two: 14858, other: 14923, three: 14934, islands: 14951, man2: 14996, wakes: 15050, up: 15065, hungry: 15082, ledgers: 15144, guards: 15169, corner: 15181, minutes: 15235, roll3: 15295, n64: 15323, four: 15400, people: 15412, turn3: 15428, before: 15450, over: 15485,
 } as const;
+/** Part 7: the outbreak on the humans' island and on Juniper's, its diary, turn two, Cinder blows up the road (ends in the pause before "Just in time") */
+export const P7 = { start: 15510, total: 2730 };
+export const W7 = {
+  humans: 15545, island: 15570, roll1: 15607, n87: 15632, seventy: 15716, turn: 15784, night: 15836,
+  and: 15884, juniper: 15907, odds: 15976, stopping: 16000, pc45: 16048, roll2: 16146, n99: 16175, disaster: 16297, fortyFour: 16338, turn2: 16392, twenty: 16432, killed: 16495, sunrise: 16540,
+  writes: 16626, w: [16669, 16672, 16694, 16705, 16716, 16759, 16766, 16777, 16825, 16831, 16858, 16903, 16909, 16927, 16946, 16957, 16966, 16979], remember: 17026, that: 17046,
+  turnTwo: 17105, two: 17117, cinder: 17180, tried: 17202, blow: 17234, causeway: 17267, turn1: 17305, pc70: 17388, roll3: 17455, n73: 17490, so: 17567, close: 17584, again: 17664, twice: 17704, explosives: 17738, roll4: 17812, n65: 17842, road: 17922, mainland: 17959, gone: 18001,
+  no: 18050, horde: 18066, ever: 18107, walk: 18122, cinders: 18156, again2: 18200,
+} as const;

@@ -23,7 +23,6 @@ import { bedOf, BED_Y, BED_Z, ClothVeil, Drone, LIE, PX, PY, RoomDrones, Rooms, 
 import { OddsDial } from "../three/oddsdial";
 import { FishFactory, Needle, Palm, Temp, Turning } from "../three/paused";
 import { skyU } from "../three/sea";
-import { outside } from "../three/steelwall";
 import { cloudVeil } from "../three/table";
 import { ISLE_X, LH } from "../three/terrain";
 
@@ -44,8 +43,9 @@ const LAST = KEYS5[KEYS5.length - 1];
 export const KEYS: Key[] = [
   ...KEYS5.filter((q) => q.f >= 12700), { f: 12842, v: LAST.v },
   // up from the gate, across the water
-  k(12872, [-392, 24, -108], [-250, 22, 30], 48),
-  k(12902, [-318, 42, -72], [-60, 44, 10], 49),
+  k(12858, [LAST.v[0] - 1.5, 15.5, LAST.v[2] - 3.5], [LAST.v[3] + 26, 12.5, LAST.v[5] + 14], 47.5),
+  k(12880, [-400, 31, -124], [-230, 26, -10], 48),
+  k(12908, [-318, 44, -84], [-60, 44, -20], 49),
   k(12936, [-120, 52, -40], [250, 46, -60], 49),
   k(12968, [92, 43, -12], [400, 34, -72], 49),
   k(12996, [222, 27, 2], [400, 8, -48], 48),
@@ -81,8 +81,10 @@ export const KEYS: Key[] = [
   cd(13984, [P0 + 0.72, 1.74, 1.9], [P0 + 0.34, 1.68, -2], 45),
   cd(14050, [P0 + 0.5, 1.74, 2.1], [P0 + 0.1, 1.78, -2], 45),
   cd(14250, [P0 + 0.36, 1.72, 1.65], [P0 + 0.06, 1.76, -2], 45),
-  cd(14312, [P0 + 1.6, 1.72, 2.2], [P0 + 1.1, 1.62, -1.9], 46),
-  cd(14470, [P0 + 1.62, 1.7, 1.85], [P0 + 1.14, 1.62, -1.9], 46),
+  cd(14312, [P0 + 1.6, 1.72, 2.3], [P0 + 1.1, 1.62, -1.9], 46),
+  cd(14424, [P0 + 1.64, 1.71, 2.2], [P0 + 1.16, 1.62, -1.9], 46),
+  cd(14468, [P0 + 2.1, 1.7, 2.35], [P0 + 1.86, 1.62, -1.9], 46),
+  cd(14500, [P0 + 2.1, 1.7, 2.3], [P0 + 1.86, 1.62, -1.9], 46),
   cd(14540, [P0 + 1.2, 1.66, 2.7], [P0 + 0.8, 1.6, -1.9], 46),
   cd(14790, [P0 + 1.12, 1.66, 2.4], [P0 + 0.76, 1.6, -1.9], 45),
   cd(14834, [P0 + 0.06, 1.72, -0.35], [P0 + 0.02, 1.68, -2.2], 40),
@@ -229,5 +231,5 @@ export function createPart6(env: THREE.Texture) {
     lens.ao = fly ? 1.6 : street || walk ? 0.6 : 0.3; lens.aoK = 0.85 * (1 - clamp01(cover)); lens.exposure = 1.06; lens.fade = 0; lens.bloom = 1; lens.vignette = 0.64; lens.saturation = 1.1;
     if (open) { lights.length = 0; isles.forEach((s, i) => lights.push({ p: s.lampPos, c: s.tint, k: i === 3 ? 0.5 : 1.5 * (i === 2 && fly ? 1 + call : 1) })); main.fires.filter((_, i) => i % 2 === 0).slice(0, 8).forEach((p) => lights.push({ p: new THREE.Vector3(...p), c: fireC, k: 0.7 })); sea.update(camera.position, tide, lights); }
   };
-  return { scene, camera, lens, update, late: () => {}, set: { ...set, rooms, trio, twins, turns, swarm, dA, dB, net, street: sw, rigLights: [lA, lB, lC] as const, cloth, mist, needle, temp, diary6: diary, helm, fish } };
+  return { scene, camera, lens, update, late: () => {}, set: { ...set, rooms, trio, twins, turns, swarm, dA, dB, net, street: sw, rigLights: [lA, lB, lC] as const, cloth, mist, needle, temp, diary6: diary, helm, fish, lab: (g: number) => p5.update(g) } };
 }
