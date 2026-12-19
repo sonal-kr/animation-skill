@@ -57,7 +57,7 @@ for i, q in enumerate([62, 64, 65, 69, 74, 76, 77]):
     for k in range(3):
         n("vcS", [50, 57, 53][k], t + 0.1 + k * 0.1, 0.1, 0.28, hall=0.4, rel=0.08, human=0.003)
 F.swell(s(19107), 0.6, -4)
-c("horn", [57, 60, 65], s(19107), 0.85, 0.56, hall=0.55, att=0.03, rel=0.7, shape=DOWN, voices=2)
+c("horn", [57, 60, 69], s(19107), 0.85, 0.56, hall=0.55, att=0.03, rel=0.7, shape=DOWN, voices=2)
 c("tbn", [41, 48, 53], s(19107), 0.85, 0.54, hall=0.55, att=0.03, rel=0.7, shape=DOWN)
 st([41, 53, 60, 65, 69], s(19107), 1.0, 0.44, DOWN, att=0.05, rel=0.7)
 
@@ -102,7 +102,7 @@ n("anvil", 60, s(19791), 0.9, 0.46, hall=0.45, rel=0.5, human=0)
 c("tbn", [43, 50, 55], s(19792), 0.5, 0.62, hall=0.5, att=0.02, rel=0.4, shape=DOWN, voices=2)
 c("horn", [58, 62], s(19792), 0.5, 0.56, hall=0.5, att=0.02, rel=0.4, shape=DOWN)
 F.hit(s(19859), 0.62, 0, 45)
-c("horn", [57, 60, 65], s(19860), 0.8, 0.58, hall=0.55, att=0.02, rel=0.6, shape=DOWN, voices=2)
+c("horn", [57, 60, 69], s(19860), 0.8, 0.58, hall=0.55, att=0.02, rel=0.6, shape=DOWN, voices=2)
 st([41, 53, 57, 65], s(19860), 0.9, 0.4, DOWN, att=0.04, rel=0.5)
 for i, q in enumerate([81, 77, 74, 72, 69, 65, 62, 60]):  # the tide comes back
     n("harp", q, s(19896) + i * 0.08, 1.4, 0.32, hall=0.5, rel=0.9)
