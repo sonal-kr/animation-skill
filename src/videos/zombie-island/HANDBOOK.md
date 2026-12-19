@@ -70,7 +70,7 @@ Each `createPartN(env)` wraps the part before it and returns `set` with everythi
 7. Stop for approval twice: the full audio on its own, and before the final 4K render.
 Pitfalls: `score.sh` takes the file name with `.py` and runs what is pushed, so commit first (`git add` the file, check `git log`). Write long files with the Write tool, not a heredoc. Missing effects stop the score job: check every number used exists in `assets/sfx-cc0`. Type-check takes 1 to 3 minutes, use a long timeout.
 
-- Preview jobs run from the address: `http://localhost:4378/?j=[["sheet","a1",[frames],3,960],["speed",from,to,10]]` (add `old=1` for the previous part), `bash out/job.sh` waits and prints the log. `python out/addpart.py N` registers a new part in Root.tsx and the page. `bash out/sfx.sh slug-s1234` fetches a CC0 sound from bigsoundbank.com after checking its page (all slugs in `out/bsb-slugs.txt`).
+- Preview jobs run from the address: `http://localhost:4378/?j=[["sheet","a1",[frames],3,960],["speed",from,to,10]]` (add `old=1` for the previous part), `bash out/job.sh` waits and prints the log. `python out/addpart.py N` registers a new part in Root.tsx and the page. `bash out/sfx.sh slug-s1234` fetches a CC0 sound from bigsoundbank.com after checking its page (all slugs in `out/bsb-slugs.txt`). `bash out/refs.sh N "seconds name" ...` saves reference frames from a draft. Master copies of all these tools are in `scripts/preview/`.
 - Number plates and labels: check that nobody stands in front of the plate, that the scoreboard (right 400 px) does not cover the hero, and that marker posts are not in the foreground.
 - White surfaces: cloth, pillows and walls blow out first. Interior spot lights 4 to 8, points 2 to 3.
 

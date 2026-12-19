@@ -1,6 +1,8 @@
 import * as THREE from "three";
 import { Film, makeEnv, type World } from "../../src/videos/zombie-island/three/engine";
-import { createPart3 as createPart1 } from "../../src/videos/zombie-island/part3/world";
+import { createPart7 as older } from "../../src/videos/zombie-island/part7/world";
+import { createPart8 as newer } from "../../src/videos/zombie-island/part8/world";
+const createPart1 = new URLSearchParams(location.search).get("old") ? older : newer;
 let r: THREE.WebGLRenderer, film: Film, world: World, W = 0;
 const boot = async (w: number) => {
   await Promise.all(["900 100px Nunito", "800 100px Nunito"].map((f) => document.fonts.load(f, "0123456789ABCabc")));
@@ -25,3 +27,6 @@ const save = async (c: HTMLCanvasElement, n: string) => { const b: Blob = await 
   for (let f = a; f < b; f += st) { const [p, d] = at(f), [q, e] = at(f + 1); o.push(`${f}:${p.distanceTo(q).toFixed(2)}m ${(d.angleTo(e) * 57.3).toFixed(2)}d`); } void p0; void d0; return o.join("  "); };
 (window as any).info = () => ({ err: r?.getContext().getError() });
 document.title = "ready";
+
+/** run a list of jobs given in the address: ?j=[["sheet","c1",[1,2,3],3,960],["cams",...],["speed",a,b,step]]; the log lands in out/zi/log.jpg (a text file) */
+(async () => { const q = new URLSearchParams(location.search).get("j"); if (!q) return; const L: string[] = [], say = (t: string) => { L.push(t); return fetch("/save?n=log", { method: "POST", body: L.join("\n") }); }; await say("START"); try { for (const [k, ...a] of JSON.parse(q)) await say(`${k} ${a[0]}: ${await (window as any)[k](...a)}`); await say("DONE"); } catch (e: any) { await say("ERR " + e.stack); } })();
