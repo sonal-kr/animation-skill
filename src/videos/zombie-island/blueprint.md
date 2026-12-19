@@ -139,3 +139,21 @@ Hidden set changes: 15536 (cloud), 15881 (dark), 17084 (cloud), 17176 (cloud).
 Ends on: Cinder's back, the dead across the water. Part 8 opens there ("Just in time", 18259).
 Score themes added: SPREADING (the dead's two notes, twice as dense every bar), MEMORY (D E F A on glockenspiel: reuse it whenever Juniper's respected "no" matters again).
 
+## Part 8 (18240 to 21096): the first horde, the boats, 1918
+| Beat | Frames | Set / metaphor | Camera |
+|---|---|---|---|
+| Just in time | 18240 to 18330 | the dead left behind on Cinder's broken road | up and away |
+| Three roads, 400 | 18330 to 18690 | all four islands from behind the burning city: three roads crawl with eyes, Cinder's is dark | high, slow |
+| 57 | 18690 to 18890 | the low moon is the dial | tilt up, into the moonlight |
+| Seven yeses | 18905 to 19170 | seven containers land, each with a YES; then the whole ring round the town; scoreboard WALL 40 | low, then back over the dead |
+| Two hours, 83 | 19175 to 19486 | a board counts 2:00 to 0:00 while they push; dial over the wall | slow push |
+| The wall breaks | 19486 to 19750 | two containers fall, the dead climb over them into the town; two chalk tallies of 73; scoreboard | back, hold |
+| Both hold | 19766 to 19931 | Ledger's gate; the wall the humans nailed together (doors, boats, planks, road signs) | one shove each |
+| Sixty | 19932 to 20290 | five fishing boats with exactly sixty people, Juniper with its hand up, arms raised | from the water up on the pier |
+| 1918 | 20297 to 21096 | two Samoan islands: a line of floats closes the left bay and ships turn away, one steamship docks in the right bay, ten of fifty lights leave | wide, left bay, right bay |
+
+Hidden set changes: 18330 (cloud), 18905 (moonlight), 19766 (dark), 19831 (steel shutter), 19932 (the tide), 20297 (steam).
+Facts: American Samoa kept every ship in quarantine from November 1918 and had no flu deaths; in Western Samoa one ship from Auckland docked and about a fifth of the people died.
+Ends on: the right bay, the ship, WESTERN SAMOA, 1 IN 5 LOST. Part 9 opens there ("Every island has to make the same choice", 21126); it needs a cover (smoke of the ship, or the sea) to get back to Juniper's dock or council.
+Score themes added: SEVEN YESES (Juniper's D E F A climbs one note per container), THE TALLY, PLEADING (solo cello under the people's oboe).
+

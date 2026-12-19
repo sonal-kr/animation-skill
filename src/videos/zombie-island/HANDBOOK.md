@@ -53,6 +53,9 @@ One on-screen figure = twenty people (fifty figures = 1,000). Deaths are lights 
 | `three/stage.ts` | Stage: cam, world (islands, sea, sky, lamps), key (sun and shadow box), rig (three moving lights), film (lens). Use it in every new part |
 | `three/outbreak.ts` | Contagion (a town's people as lights, who bit whom), Shards (a dial that bursts on a disaster), TownWindows (real windows that turn or go dark) |
 | `three/gap.ts` | Gap: barrels, both blasts, the hole in Cinder's road; later parts call `gap.final(f, tide, camera.position)` whenever Cinder's road is in view; onRoad(x0, d, y, s) |
+| `three/siege.ts` | Moon (with a dial round it), Eyes (a far column of the dead), ContainerWall (Juniper: `update(f, { built: cont.total, br: 99 })` = standing with its gap), ScrapWall (the humans' wall), Tally, atWall, siteY |
+| `three/samoa.ts` | Refugees (five boats, sixty people, `place(i)`, `reach(id)`, `n`), Samoa (real-world insert), steamer |
+| `three/holyisland.ts` daySky, dayWater | blue real-world sky and sea for other real places |
 | `hud/IslandHUD.tsx` | scoreboard (windows, marks), place tags |
 | mars-air `three/*` | Robot + blendPose, Colonist, text3, label, Die, Referee, ShatterWord, makeCoin |
 Each `createPartN(env)` wraps the part before it and returns `set` with everything shared.
@@ -70,6 +73,10 @@ Pitfalls: `score.sh` takes the file name with `.py` and runs what is pushed, so 
 - Preview jobs run from the address: `http://localhost:4378/?j=[["sheet","a1",[frames],3,960],["speed",from,to,10]]` (add `old=1` for the previous part), `bash out/job.sh` waits and prints the log. `python out/addpart.py N` registers a new part in Root.tsx and the page. `bash out/sfx.sh slug-s1234` fetches a CC0 sound from bigsoundbank.com after checking its page (all slugs in `out/bsb-slugs.txt`).
 - Number plates and labels: check that nobody stands in front of the plate, that the scoreboard (right 400 px) does not cover the hero, and that marker posts are not in the foreground.
 - White surfaces: cloth, pillows and walls blow out first. Interior spot lights 4 to 8, points 2 to 3.
+
+- The scoreboard also has a day clock at the top centre (x 440 to 1010, y 0 to 110): keep odds labels and big words below it, or hide the scoreboard while a dial is up.
+- Run `speed()` on the whole part: a turn of more than 2.5 degrees per frame usually means the camera crosses its own target. Change the starting side instead of adding keys.
+- The PC has 0.2 to 1 GB free. Never type-check and render sheets at the same time; a sheet that takes over 3 minutes means low memory. If `out/zi/log.jpg` does not appear, the page did not compile: run the type check.
 
 ## 6. Sound rules
 - Voice leads: voice −14.6 LUFS with Part 1's gain in every part; while speaking music about 17 dB and effects 21 to 25 dB under it. The script prints this. Never ship without reading it.
@@ -91,10 +98,13 @@ Every roll is real and must match the script. Never invent or change one.
 | 10456 | stone quay, planks, gangways, luggage (`Dock`) | ferry dock, every island | luggage may go after day one, the rest stays |
 | 12446 | Ledger's gate: two towers, two side plates, steel gate (`SteelWall` with `rise`), stone forecourt (`forecourt`) | Ledger, tide gate | gate falls in turn 4 (shown) |
 | 14000 | freezer pod 1 (leftmost, `podX(0)`, the man in the orange coat) lit, then 2, 5, 3, 11, 13 | Cinder, cold store | the two thawed pods stay dark and open from turn 5 |
-| 18001 | causeway gap | Cinder | end |
-| 19067 | container wall; two containers fall at 19494; ferry built in at 25712 | Juniper, round the town | end |
+| 18001 | causeway gap (`set.gap.final(...)` and `gap.root.visible = true` whenever Cinder's road is in view) | Cinder | end |
+| 19067 | container wall (`set.cont`); the trees round the town are felled (`isles[0].site.visible = false` in every later part); two containers fall at 19494 and stay down; ferry built in at 25712 | Juniper, round the town | end |
+| 19838 | the humans' wall of doors, boats and planks (`set.scrap`) | humans, tide gate | end |
+| 19958 | five refugee boats (`set.refugees`) | every ferry dock, then Cinder's South Cove | see 24084 |
 | 24084 | anchored refugee boats; dragged onto the sand at 26172, then wrecks | Cinder, South Cove | end |
 | 24994 | full steel ring (all 13 plates) | Ledger | stays, only the gate falls |
 | 25446 | stone ring | Cinder | end |
 | 34133 | electric beach fences | Cinder | end |
+Zones: from 19067 on, places outside a wall use the zone OUTSIDE WALL, the towns INSIDE WALL.
 No walls exist on day one or two. The dead are inside a town only in the scripted breaches, never in Cinder's.
