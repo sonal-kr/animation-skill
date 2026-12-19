@@ -76,3 +76,10 @@ export const W9 = {
   thirteen: 22349, turn: 22375, none: 22471, out: 22517, ledger: 22568, sign: 22657, contracts: 22688, nobody: 22752, bites2: 22805, twelve: 22848, lost: 22906, guards: 22964, stop: 22975,
   humans: 23048, check: 23071, every2: 23099, arm: 23118, gate: 23155, roll2: 23204, n65: 23239, catch: 23314, all2: 23332, six2: 23353,
 } as const;
+/** Part 10: Cinder's waterline, then turn three: three walls (ends in the pause before "Remember those boats") */
+export const P10 = { start: 23392, total: 2556 };
+export const W10 = {
+  cinder: 23420, asks: 23472, boats: 23502, offshore: 23537, two: 23582, days: 23596, drones: 23645, watch: 23664, roll1: 23729, n72: 23762, refuse: 23852, so: 23899, refuses: 23947, them: 23972, drop: 24044, anchor: 24065, cove: 24108, stay: 24139,
+  diary: 24214, w: [24284, 24289, 24298, 24314, 24329, 24342, 24388, 24404, 24418, 24445, 24460, 24470], wEnd: 24500, turn: 24542, three: 24553, everyone: 24596, builds: 24624,
+  ledger: 24684, pays: 24706, double: 24722, steel: 24788, ring: 24803, n5: 24947, huge: 24994, strongest: 25062, island: 25150, cinders: 25216, robots: 25240, pile: 25258, stone: 25318, n2: 25403, huge2: 25446, junipers: 25542, lets: 25586, ferry: 25640, itself: 25654, wall: 25732, n65: 25811, exactly: 25874, enough: 25910,
+} as const;

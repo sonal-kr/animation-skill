@@ -52,11 +52,11 @@ export class SteelWall {
   }
   private towers: THREE.Mesh; private ramp!: THREE.Mesh;
   /** up0 = frame the outer plates start to slam; bend 0–1; out(i) 0–1 lantern still lit; flood 0–1 each */
-  update(f: number, o: { up0: number; bend: number; lantern: (i: number) => number; flood: (i: number) => number; people: (i: number) => number; /** day one: only the gate, its two side plates and the towers exist; rise(part) 0–1 for 5, 6 (gate), 7 and 0 (towers) */ rise?: (part: number) => number }) {
-    this.plates.forEach((p, i) => { const d = Math.abs(i - 6), k = o.rise ? (d > 1 ? 0 : o.rise(i)) : d < 3 ? 1 : sp(f, o.up0 + (d - 3) * 13, "HEAVY_SLAM"); p.visible = k > 0.01; p.position.y = o.rise && i === 6 ? (1 - k) * 15 : (k - 1) * 11; });
+  update(f: number, o: { up0: number; bend: number; lantern: (i: number) => number; flood: (i: number) => number; people: (i: number) => number; /** day one: only the gate, its two side plates and the towers exist; rise(part) 0–1 for 5, 6 (gate), 7 and 0 (towers) */ rise?: (part: number) => number; /** the outer plates once Ledger finishes its ring (turn three on) */ ring?: (plate: number) => number }) {
+    this.plates.forEach((p, i) => { const d = Math.abs(i - 6), k = o.rise ? (d > 1 ? o.ring?.(i) ?? 0 : o.rise(i)) : d < 3 ? 1 : sp(f, o.up0 + (d - 3) * 13, "HEAVY_SLAM"); p.visible = k > 0.01; p.position.y = o.rise && i === 6 ? (1 - k) * 15 : (k - 1) * 11; });
     this.u.bend.value = o.bend; const c = new THREE.Color(), q = new THREE.Matrix4();
     this.floods.forEach((w, i) => { const k = o.flood(i); setGlow(w.m, "#E8F4FF", 0.05 + 4 * k); w.h.material.color.set("#CFE8FF").multiplyScalar(0.55 * k); w.c.material.uniforms.k.value = k; }); this.lights.forEach((L, i) => (L.intensity = 88 * o.flood(i)));
     for (let i = 0; i < 40; i++) { const k = o.lantern(i), s = o.people(i); this.lanterns.setColorAt(i, c.set(PAL.sun).multiplyScalar(0.02 + 5 * k)); const [x, y, z] = this.spots[i]; q.makeScale(s, s, s); q.setPosition(x, y, z); this.people.setMatrixAt(i, q); }
-    this.lanterns.instanceColor!.needsUpdate = true; this.people.instanceMatrix.needsUpdate = true; const tk = o.rise ? o.rise(0) : 1; this.towers.visible = tk > 0.01; this.towers.position.y = (tk - 1) * 13; this.ramp.visible = this.people.visible = this.lanterns.visible = !o.rise; this.floods.forEach((w, i) => { const s = !o.rise || (i < 2 && tk > 0.97); w.h.visible = w.c.visible = w.b.visible = s; });
+    this.lanterns.instanceColor!.needsUpdate = true; this.people.instanceMatrix.needsUpdate = true; const tk = o.rise ? o.rise(0) : 1; this.towers.visible = tk > 0.01; this.towers.position.y = (tk - 1) * 13; this.ramp.visible = this.people.visible = this.lanterns.visible = !o.rise || (o.ring ? o.ring(0) > 0.95 : false); this.floods.forEach((w, i) => { const s = !o.rise || (i < 2 && tk > 0.97); w.h.visible = w.c.visible = w.b.visible = s; });
   }
 }
