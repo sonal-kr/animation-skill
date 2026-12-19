@@ -20,6 +20,7 @@ Order of reading: this file → `plan.md` (parts, decisions) → `blueprint.md` 
 - Day one nights: night 0.62 to 0.72, tide LOW. Day 120: night 0.02 (sunrise). Great tide: night 0.95.
 - Real places (daylight) look different from the story on purpose: blue sky, orange sand, exposure 0.98, vignette 0.4. Rim lights near leaves must be directional, never points (hot spots).
 - Camera: `glideCam(KEYS, f, CUTS)`. Turning under 2.5 degrees per frame (aim for 1.8), flights up to 10 m per frame outdoors, always a slow push in held shots. When the camera turns, add key frames so the look point stays far away and the angle grows evenly.
+- The ground at the tide gates is 4.1 m up and covers the first 40 m of the road: use `courtY(d)`, never `roadY`, near Ledger's gate. At LOW tide the flats around the islands look white from close by; use tide −0.4 for daytime gate shots.
 - A new part starts with the last part's keys plus a duplicate of its last key one frame later, so the join is exact.
 
 ## 3. Geography (never move)
@@ -45,6 +46,8 @@ One on-screen figure = twenty people (fifty figures = 1,000). Deaths are lights 
 | `three/holyisland.ts` | HolyIsland (real tide road, car, hut, castle), WaterVeil (water over the lens) |
 | `three/forest.ts` | Forest, Ant (infection, jaws, stalk), LeafWipe, SporeVeil |
 | `part4/world.ts` | cw(s, y, d) points on our causeway, three test badges (`set.badges`) |
+| `three/oddsdial.ts` | OddsDial(rolls): dice ring for story scenes |
+| `three/dayone.ts` | Dock, the man with the bandage, Mark (lime light over a dock), Proposal (Juniper's plan in light), Guards + crates, forecourt, courtY |
 | `hud/IslandHUD.tsx` | scoreboard (windows, marks), place tags |
 | mars-air `three/*` | Robot + blendPose, Colonist, text3, label, Die, Referee, ShatterWord, makeCoin |
 Each `createPartN(env)` wraps the part before it and returns `set` with everything shared.
@@ -64,4 +67,23 @@ Each `createPartN(env)` wraps the part before it and returns `set` with everythi
 - Dice beat: a short hush before the number, then the result.
 
 ## 7. Dice and numbers
-Every spoken roll is real and must match the script. Never invent or change one. Scoreboard numbers come from the dice log, not by hand. `hud-timeline.ts` and `log.jsonl` are still missing (asked 2026-12-19); needed from S03.
+Every roll is real and must match the script. Never invent or change one.
+- `scripts/zombie/scoreboard.py` holds all of it: 76 rolls and 59 scoreboard changes, taken from the "# DICE" and "# HUD" notes of the annotated script (those notes come from the locked roll log). It finds each spoken word in the voice timeline, writes `hud/timeline.ts` and `hud/dice.ts`, and stops if any island does not end exactly on the final table (Juniper 821 alive / 239 lost, Ledger 726 / 364, Cinder 957 / 30 + 13 frozen, humans 907 / 153).
+- The original `log.jsonl` and `hud-timeline.ts` were never found; this replaces them (user agreed 2026-12-19).
+- `null` in a lane = the script never gives this value (food after day one except Ledger's twenty days, the humans' wall height). It is not shown. Never fill it in.
+- Keys marked INFERRED: the total is certain, the exact moment is not (small losses that the voice never mentions). Do not call attention to them on screen.
+- Dice in story scenes use `three/oddsdial.ts`: a standing ring, the thing being decided in the middle, odds filled green, the number on a plate in the gap. Let the dial leave before the scoreboard comes in.
+
+## 8. Continuity: what is built stays built
+| From | Asset | Where | Until |
+|---|---|---|---|
+| 10456 | stone quay, planks, gangways, luggage (`Dock`) | ferry dock, every island | luggage may go after day one, the rest stays |
+| 12446 | Ledger's gate: two towers, two side plates, steel gate (`SteelWall` with `rise`), stone forecourt (`forecourt`) | Ledger, tide gate | gate falls in turn 4 (shown) |
+| 14000 | freezer pod 1 lit, then 2, 5, 3, 11, 13 | Cinder, cold store | the two thawed pods stay dark and open from turn 5 |
+| 18001 | causeway gap | Cinder | end |
+| 19067 | container wall; two containers fall at 19494; ferry built in at 25712 | Juniper, round the town | end |
+| 24084 | anchored refugee boats; dragged onto the sand at 26172, then wrecks | Cinder, South Cove | end |
+| 24994 | full steel ring (all 13 plates) | Ledger | stays, only the gate falls |
+| 25446 | stone ring | Cinder | end |
+| 34133 | electric beach fences | Cinder | end |
+No walls exist on day one or two. The dead are inside a town only in the scripted breaches, never in Cinder's.

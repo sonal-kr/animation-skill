@@ -16,7 +16,7 @@ Slug `zombie-island`. Sources: `Desktop/Begining/production video/VIDEO 6 AI/` (
 3. Vanishing objects: every object is always in the world; visibility changes only while it is out of frame or through a shown action.
 
 ## Missing files
-`hud-timeline.ts` (39 keys), `places.ts`, `continuity.ts` and the dice log `log.jsonl` were not in the folder, on this PC, in any Claude Code session or on GitHub (searched 2026-12-19). Needed before the Turn 1 part (S03, from frame ~8700). Until then `hud/timeline.ts` holds day one only.
+The original `hud-timeline.ts`, `continuity.ts` and `log.jsonl` were never found. `scripts/zombie/scoreboard.py` rebuilds the numbers and rolls from the annotated script (see HANDBOOK section 7); continuity is the table in HANDBOOK section 8.
 
 ## How it is built
 - `three/engine.tsx` film pipeline (ambient occlusion, depth of field, bloom, halation, grade). `three/sea.ts` sky + sea. `three/terrain.ts` map. `three/town.ts`, `three/island.ts`, `three/mainland.ts` (causeway, ruined coast), `three/figures.ts` (crowds), `three/lamproom.ts` (council room, capes, islanders), `three/projection.ts` (figures of light, carrier).
@@ -31,6 +31,7 @@ Slug `zombie-island`. Sources: `Desktop/Begining/production video/VIDEO 6 AI/` (
 | P2 | 2356 to 4906 | out of Juniper's window → Ledger's square (contract unrolls, fifty in lines, seal, diary, price tags) → Cinder's cliff (one rule, three words break) → frost → freezer row → shutter → the strongest wall loses its lights → dark → LEAVE DARK → sunrise, carrier, seats → YOU: pick one, would you stay? |
 | P3 | 4906 to 7634 | up through clouds → the four islands are models on the map-room table → eight turn plates, 15 DAYS → each AI's move and private diary → referee writes the odds → d100: 42 works, 9 huge win, 98 disaster → locked in the vault, NO RE-ROLLS → one throw (57), four hordes, SAME MOMENT → NO AI: people, elected mayor, same dice → scoreboard explained row by row |
 | P4 | 7634 to 10380 | under the table's sea → the real Holy Island road, tide twice a day, a stranded car → ant height: spore, climb, bite, stalk → our dead: one bite, six hours, noise, light, walk, the tide, eyes under water → three tests for day 120 |
-| later | from ~8700 | S03 Turn 1: needs the missing hud-timeline.ts and dice log |
+| P5 | 10380 to 12820 | DAY 1 on the table → the ferry dock, a thousand people, one bandage → dial: 50, 45 → the same mark over four docks → Juniper's council: bite checks 63 no, barricade 80 no → Ledger: 100 guards, double rations, steel gate, 5 huge win, WALL 50 |
+| P6 | 12820 to ~15500 | first night: drones scan every bedroom, 85 exactly, the freezer, night two begins |
 
 Build notes: `createPartN` wraps the part before it (`createPart1(env).set` has the shared world). `three/cam.ts` glideCam(keys, f, CUTS): CUTS are frames where a full cover (frost, shutter, dark) hides a set change. Score from Part 2 on: `scripts/score/film.py` + `zombie_pN.py`. Draft: `out/draft.sh ZombieIsland-PN ZombieIsland-PN-draft1`.

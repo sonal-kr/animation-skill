@@ -81,3 +81,21 @@ The eyes under water are a hint (the dead walk on the sea bed later). Do not exp
 Rejected: a text card for the real place (the place tag does it); a map of England; blood at the bite.
 Ends on: wide table, three badges, HOW MANY STAY?, camera in a slow push. Part 5 opens there ("Day one", 10405).
 Score themes added: THE REAL ROAD (G major, oboe and harp), THE FUNGUS (lullaby in E minor with a wrong B flat), UNDER WATER (the DEAD theme, slowed).
+
+## Part 5 (10380 to 12820): day one, turn one
+| Beat | Frames | Set / metaphor | Camera |
+|---|---|---|---|
+| Day one | 10380 to 10452 | badges fly off, turn plate 1 stays lit, DAY 1 lands on the table | down into Juniper's model |
+| A thousand step off | 10452 to 10660 | clouds open over the real ferry dock: three boats, gangways, fifty figures (one = twenty people), luggage | crane down to eye level |
+| One bandage | 10660 to 10870 | the crowd flows round one man; he slides his sleeve back: wrapped cloth, lime spots | push in to the forearm |
+| 50, 45 | 10870 to 11150 | the dial stands round him, he looks over his shoulder | hold |
+| Every island | 11160 to 11262 | four lime lights over four docks, J, L, C, H | up and back |
+| Bite checks | 11281 to 11870 | Juniper draws an arm under a scanner; 63, seven lamps say no; they fold their arms and cover their sleeves | through the open side, round to the council's faces |
+| Barricade | 11921 to 12170 | a barricade in light; 80, no again | same angle, so the second no is felt |
+| Ledger's gate | 12227 to 12820 | five guards, a crate each, then a second; towers, plates; the dial spans the gateway; 5; the gate drops; scoreboard WALL 0 to 50 | out of the window, along the guards, back down the road |
+
+Hidden set change: 10452 (clouds). Council to Ledger is one real flight, no cut.
+Time of day: morning dock, afternoon council, violet evening at the gate. Part 6 is the first night.
+Rejected: a paper vote (lamps read faster); a hundred small guards (five with two crates explain double rations); text for "he's on every island".
+Ends on: Ledger's closed gate, HUGE WIN, scoreboard on (it leaves at 12880). Part 6 opens there ("Cinder doesn't ask", 12842).
+Score theme added: ARRIVAL (the people's oboe tune, F major); every dial has the same clockwork, slowing runner and hush.
