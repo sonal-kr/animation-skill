@@ -51,7 +51,7 @@ export const POD_Z = -2.2, POD_W = 1.5, GLASS_Z = POD_Z + 0.62;
 /** local x of pod i, the hero is in the middle */
 export const podX = (i: number) => (i - 2) * 1.86;
 export class ColdStore {
-  root = new THREE.Group(); folk: Colonist[] = []; private glass: THREE.ShaderMaterial[] = []; private strips: THREE.MeshBasicMaterial[] = []; private inner: THREE.PointLight[] = []; private mist: THREE.Sprite[] = []; private key: THREE.PointLight; private back: THREE.PointLight; sign: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
+  root = new THREE.Group(); folk: Colonist[] = []; /** the glass doors (y 1.42 = shut) */ panes: THREE.Mesh[] = []; private glass: THREE.ShaderMaterial[] = []; private strips: THREE.MeshBasicMaterial[] = []; private inner: THREE.PointLight[] = []; private mist: THREE.Sprite[] = []; private key: THREE.PointLight; private back: THREE.PointLight; sign: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
   constructor() {
     const { root } = this; root.position.set(...COLD);
     const b = new Bag(), st = "#3C4CC0", dk = "#121A78", ice = "#CFF4FF";
@@ -72,16 +72,16 @@ export class ColdStore {
         fragmentShader: `varying vec2 q, w; varying vec3 n, v; uniform float hand, lum; ${FROST} float cap(vec2 p, vec2 a, vec2 b, float r){ vec2 d=b-a; float h=clamp(dot(p-a,d)/dot(d,d),0.,1.); return length(p-a-d*h)-r; }
           void main(){ float r; float a = grow(q, r); vec2 p = (w-vec2(-.18,.16))*vec2(1.,1.); float h = length(p*vec2(1.,.9))-.052; h = min(h, cap(p, vec2(-.03,.04), vec2(-.045,.125), .0125)); h = min(h, cap(p, vec2(-.008,.045), vec2(-.012,.145), .013)); h = min(h, cap(p, vec2(.014,.045), vec2(.02,.14), .0125)); h = min(h, cap(p, vec2(.034,.035), vec2(.05,.115), .0115)); h = min(h, cap(p, vec2(.045,-.005), vec2(.092,.035), .0135));
             float pr = hand*smoothstep(.012,-.004,h); float rim = hand*smoothstep(.022,.006,abs(h-.006)); a = mix(a, a*.12, pr); vec3 c = mix(vec3(.03,.18,.70), vec3(.78,.96,1.), smoothstep(.2,1.,r)) + vec3(.6,.9,1.)*rim*.5; float f = pow(1.-abs(dot(normalize(n),normalize(v))), 3.); gl_FragColor = vec4(c*lum*(.55+.65*r) + vec3(.3,.7,1.)*f*.4, clamp(a*.88 + rim*.35 + f*.2 + .05, 0., .97)); }` });
-      this.glass.push(g); const pane = new THREE.Mesh(new THREE.PlaneGeometry(POD_W - 0.3, 2.3), g); pane.position.set(x, 1.42, GLASS_Z); pane.renderOrder = 6; root.add(pane);
+      this.glass.push(g); const pane = new THREE.Mesh(new THREE.PlaneGeometry(POD_W - 0.3, 2.3), g); pane.position.set(x, 1.42, GLASS_Z); pane.renderOrder = 6; root.add(pane); this.panes.push(pane);
     }
     const m = new THREE.Mesh(b.geo(), new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.38, metalness: 0.25, clearcoat: 0.5, clearcoatRoughness: 0.25, envMapIntensity: 0.55 })); m.receiveShadow = true; root.add(m);
     this.sign = label("−30°", 0.5, PAL.cyan, 1.7, 900, 4); this.sign.position.set(podX(2), 3.42, POD_Z + 0.72); root.add(this.sign);
     for (let i = 0; i < 26; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex(), color: "#8AC8FF", transparent: true, opacity: 0.14, depthWrite: false, fog: false })); s.position.set((rnd(i) - 0.5) * 13, 0.15 + rnd(i * 3) * 0.5, -1.4 + rnd(i * 5) * 4); s.scale.set(3 + rnd(i * 7) * 3, 0.7 + rnd(i * 9) * 0.8, 1); s.renderOrder = 7; root.add(s); this.mist.push(s); }
     this.key = new THREE.PointLight("#9AD8FF", 0, 16, 1.3); this.key.position.set(-2.8, 3.9, 2.4); this.back = new THREE.PointLight("#FF7A20", 0, 14, 1.5); this.back.position.set(4.6, 1.2, 2.6); root.add(this.key, this.back);
   }
-  /** clear: 0 frosted shut … 1 a clear patch in the ice; pods: 5 × 0–1 lit */
-  update(f: number, clear: number, pods: number[], sign: number) {
-    this.glass.forEach((g, i) => { g.uniforms.k.value = i === 2 ? 1.0 - 0.56 * clear : 0.5; g.uniforms.lum.value = 0.35 + 0.65 * pods[i]; });
+  /** clear: 0 frosted shut … 1 a clear patch in the ice; pods: 5 × 0–1 lit; frost: growth per pod (first use of the store: one person, four empty pods) */
+  update(f: number, clear: number, pods: number[], sign: number, frost?: number[]) {
+    this.glass.forEach((g, i) => { g.uniforms.k.value = frost ? frost[i] : i === 2 ? 1.0 - 0.56 * clear : 0.5; if (frost) g.uniforms.hand.value = 0; g.uniforms.lum.value = 0.35 + 0.65 * pods[i]; });
     pods.forEach((p, i) => { this.inner[i].intensity = 4.2 * p * (1 + 0.04 * Math.sin(f * 0.3 + i)); setGlow(this.strips[i], PAL.cyan, 0.06 + 2 * p); });
     this.mist.forEach((m, i) => { m.center.x = 0.5 + 0.16 * Math.sin(f * 0.008 + i * 1.9); m.material.opacity = 0.10 + 0.05 * Math.sin(f * 0.02 + i * 2.1); });
     this.key.intensity = 15; this.back.intensity = 11 * clamp01(0.85 + 0.15 * Math.sin(f * 0.09)); this.sign.visible = sign > 0.01; this.sign.scale.setScalar(Math.max(0.001, sign));

@@ -6,5 +6,6 @@ export const PLACES = {
   maproom: { label: "The map room", zone: "THE GAME" }, later: { label: "What is coming", zone: "FLASH-FORWARD" }, end: { label: "Day 120, open water", zone: "AT SEA" },
   holyisland: { label: "Holy Island, England", zone: "A REAL PLACE" }, rainforest: { label: "Ophiocordyceps, rainforest floor", zone: "A REAL FUNGUS" },
   dock: { label: "Ferry dock", zone: "OUTSIDE TOWN" }, council: { label: "Lighthouse, council room", zone: "OUTSIDE TOWN" }, gate: { label: "Tide gate", zone: "OUTSIDE TOWN" },
+  bedrooms: { label: "Every bedroom", zone: "INSIDE TOWN" }, cannery: { label: "Fish factory", zone: "OUTSIDE TOWN" }, coldstore: { label: "Fish factory, cold store", zone: "OUTSIDE TOWN" }, streets: { label: "Town streets", zone: "INSIDE TOWN" },
 } as const satisfies Record<string, { label: string; zone: Zone }>;
 export type PlaceId = keyof typeof PLACES;

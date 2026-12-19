@@ -47,3 +47,14 @@ Orchestra: VSCO 2 Community Edition, CC0 1.0, https://github.com/sgossner/VSCO-2
 - 2703.mp3: https://bigsoundbank.com/bronze-bell-1-s2703.html
 - 2987.mp3: https://bigsoundbank.com/car-passing-50km-h-3-s2987.html
 - 1519.mp3: https://bigsoundbank.com/splash-big-1-s1519.html
+- 3545.mp3: https://bigsoundbank.com/drone-1-s3545.html
+- 3548.mp3: https://bigsoundbank.com/drone-4-s3548.html
+- 0446.mp3: https://bigsoundbank.com/freezer-closure-s0446.html
+- 1157.mp3: https://bigsoundbank.com/fridge-s1157.html
+- 0013.mp3: https://bigsoundbank.com/cloth-s0013.html
+- 0243.mp3: https://bigsoundbank.com/heartbeat-1-s0243.html
+- 2195.mp3: https://bigsoundbank.com/man-breathing-s2195.html
+- 2118.mp3: https://bigsoundbank.com/neon-or-transformer-1-s2118.html
+- 2207.mp3: https://bigsoundbank.com/cracking-ice-3-s2207.html
+- 1845.mp3: https://bigsoundbank.com/walk-on-pontoon-s1845.html
+- 1254.mp3: https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html

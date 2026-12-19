@@ -43,3 +43,11 @@ export const W5 = {
   asks2: 11924, barricade: 11969, gate: 12017, roll3: 12067, n80: 12098, noAgain: 12154, again: 12164,
   ledger: 12227, hires: 12240, hundred: 12276, guards: 12292, pays: 12330, double: 12352, rations: 12376, build: 12443, steel: 12468, gate2: 12484, causeway: 12522, pc60: 12605, roll4: 12667, n5: 12707, aHuge: 12748, win: 12785,
 } as const;
+/** Part 6: Cinder's first night (drones, the bite found, the first frozen person), night two begins on Ledger's island (ends in the pause before "On the humans' island") */
+export const P6 = { start: 12820, total: 2690 };
+export const W6 = {
+  cinder: 12842, ask: 12881, first: 12943, night: 12956, drones: 12997, float: 13031, through: 13040, every: 13055, bedroom: 13081, scan: 13122, every2: 13150, body: 13198, pc85: 13294, roll1: 13346, n85: 13379, exactly: 13456, it: 13532, bite: 13562,
+  noOne: 13609, turn: 13644, noCure: 13697, cure: 13711, cinder2: 13774, carries: 13794, man: 13831, fish: 13859, factory: 13871, freezes: 13922, minus: 13966, thirty: 13981, pc50: 14039, cold: 14092, stops: 14108, turn2: 14147, roll2: 14202, n36: 14232,
+  dead: 14327, zombie: 14404, hes: 14455, paused: 14478, writes: 14552, w: [14597, 14599, 14611, 14628, 14644, 14687, 14712, 14718, 14735, 14752, 14762], wEnd: 14800,
+  nightTwo: 14835, two: 14858, other: 14923, three: 14934, islands: 14951, man2: 14996, wakes: 15050, up: 15065, hungry: 15082, ledgers: 15144, guards: 15169, corner: 15181, minutes: 15235, roll3: 15295, n64: 15323, four: 15400, people: 15412, turn3: 15428, before: 15450, over: 15485,
+} as const;
