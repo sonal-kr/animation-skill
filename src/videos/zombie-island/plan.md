@@ -1,0 +1,31 @@
+# Video 6: "I Gave 3 AIs Their Own Island to Survive a Zombie Apocalypse": production plan
+
+Slug `zombie-island`. Sources: `Desktop/Begining/production video/VIDEO 6 AI/` (SCRIpT/ANIMATION.md = animator notes, `script-annotated 2.txt` = beats, `script-voice 2.txt` = what was recorded, IslandHUD.tsx = first scoreboard idea; voiceover/final voiceover.mp3). Voiceover 880.6 s = 52,836 frames at 60 fps.
+
+## Decisions (user, 2026-12-19)
+- Like the Mars video, but more refined, cinematic, studio quality. One continuous 3D camera move per part, no cuts.
+- AIs = the Mars robots in Mars colours (Juniper green, Ledger orange, Cinder magenta, humans cyan), now with weather capes.
+- Zombies: eerie, no blood. Dark figures in mist, glowing yellow-lime eyes. Deaths = lights going out, never bodies.
+- **Scoreboard is not locked on screen.** It glides in only when numbers matter, fills smoothly, glides out. Lane order never changes.
+- Music and effects must sound like a studio: score played by recorded orchestra instruments, effects from real recordings, voice first. This is the method for this video and all future ones.
+- Palette strictly from the three references (`palette.ts`).
+
+## Fixes for the Mars problems
+1. Progress mixed up: one scoreboard, fixed order, `hud/IslandHUD.tsx` (modes "alive" and "full", red chunk on every loss).
+2. Wrong place: one island map (`three/terrain.ts` PLACE), a place tag on every arrival (`hud/places.ts`), the dead only where ANIMATION.md part 2 allows.
+3. Vanishing objects: every object is always in the world; visibility changes only while it is out of frame or through a shown action.
+
+## Missing files
+`hud-timeline.ts` (39 keys), `places.ts`, `continuity.ts` and the dice log `log.jsonl` were not in the folder, on this PC, in any Claude Code session or on GitHub (searched 2026-12-19). Needed before the Turn 1 part (S03, from frame ~8700). Until then `hud/timeline.ts` holds day one only.
+
+## How it is built
+- `three/engine.tsx` film pipeline (ambient occlusion, depth of field, bloom, halation, grade). `three/sea.ts` sky + sea. `three/terrain.ts` map. `three/town.ts`, `three/island.ts`, `three/mainland.ts` (causeway, ruined coast), `three/figures.ts` (crowds), `three/lamproom.ts` (council room, capes, islanders), `three/projection.ts` (figures of light, carrier).
+- Fast preview on this PC: launch config `zi` (out/zi/server.mjs), then `sheet(name, frames, cols, width)`, `cams(...)`, `speed(from, to, step)` in the page; images land in out/zi/.
+- Sound: `scripts/score/orchestra.py` (sampler, hall, mix tools) + one `zombie_pN.py` per part, run with `out/score.sh zombie_pN.py zombie-island <tag>` (score.yml). It prints loudness, voice distance and heard harmony. Copy mix-pN.flac to public/zombie-island/audio/.
+- Draft: `gh workflow run coldframe.yml -f composition=ZombieIsland-PN -f chunks=20 -f quality=1080p`.
+
+## Parts
+| Part | Frames | Covers |
+|---|---|---|
+| P1 | 0 to 2356 | lamp ignites on Juniper → three figures of light over three islands, 1,000 survivors each → burning mainland, the dead → four identical islands → LOW TIDE, the road, the dead walk → town square, 120 DAYS, scoreboard → carrier in light → three rules → council room: 7 votes, OFF lever, diary |
+| P2 | 2356 to ~5000 | Ledger's company and contracts, diary; Cinder's one rule; flash-forwards; pick an island |
