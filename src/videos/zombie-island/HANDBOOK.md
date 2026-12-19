@@ -58,7 +58,9 @@ Each `createPartN(env)` wraps the part before it and returns `set` with everythi
 3. Cloud stills: `bash scripts/preview/cstill.sh ZombieIsland-PN tag "0 100 200" 0.5` (frames are local to the part).
 4. Score: `scripts/score/zombie_pN.py` on top of `film.py`; `bash scripts/preview/score.sh zombie_pN.py zombie-island pNv1`; copy `out/score/pNv1/mix-pN.flac` to `public/zombie-island/audio/`.
 5. Draft: `bash scripts/preview/draft.sh ZombieIsland-PN ZombieIsland-PN-draft1` (about 25 to 45 minutes). Send the file with the run link. No self-review of the finished video: the user does that.
-6. After approval: update plan, blueprint, memory, and add reference frames.
+6. After the draft is sent (no approval needed per part from Part 6 on, user decision 2026-12-20): update plan, blueprint, handbook tables, memory, and add reference frames from the draft. Then start the next part.
+7. Stop for approval twice: the full audio on its own, and before the final 4K render.
+Pitfalls: `score.sh` takes the file name with `.py` and runs what is pushed, so commit first (`git add` the file, check `git log`). Write long files with the Write tool, not a heredoc. Missing effects stop the score job: check every number used exists in `assets/sfx-cc0`. Type-check takes 1 to 3 minutes, use a long timeout.
 
 ## 6. Sound rules
 - Voice leads: voice −14.6 LUFS with Part 1's gain in every part; while speaking music about 17 dB and effects 21 to 25 dB under it. The script prints this. Never ship without reading it.
