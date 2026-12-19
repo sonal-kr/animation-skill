@@ -55,6 +55,8 @@ One on-screen figure = twenty people (fifty figures = 1,000). Deaths are lights 
 | `three/gap.ts` | Gap: barrels, both blasts, the hole in Cinder's road; later parts call `gap.final(f, tide, camera.position)` whenever Cinder's road is in view; onRoad(x0, d, y, s) |
 | `three/siege.ts` | Moon (with a dial round it), Eyes (a far column of the dead), ContainerWall (Juniper: `update(f, { built: cont.total, br: 99 })` = standing with its gap), ScrapWall (the humans' wall), Tally, atWall, siteY |
 | `three/samoa.ts` | Refugees (five boats, sixty people, `place(i)`, `reach(id)`, `n`), Samoa (real-world insert), steamer |
+| `three/choice.ts` | Undecided (signs that keep turning), Cargo, Console (YES / NO), SchoolLock + atSchool, Classroom, ContractRoad |
+| `three/ring.ts` | cove(x0, x, y, z) points at Cinder's South Cove (z from the water's edge), LightLine, Anchor, StoneRing (`update(stone.n + 30)` = finished, `top(s, d)`), Loader, Ferry (`set.ferry`), Logs |
 | `three/holyisland.ts` daySky, dayWater | blue real-world sky and sea for other real places |
 | `hud/IslandHUD.tsx` | scoreboard (windows, marks), place tags |
 | mars-air `three/*` | Robot + blendPose, Colonist, text3, label, Die, Referee, ShatterWord, makeCoin |
@@ -105,6 +107,7 @@ Every roll is real and must match the script. Never invent or change one.
 | 24084 | anchored refugee boats; dragged onto the sand at 26172, then wrecks | Cinder, South Cove | end |
 | 24994 | full steel ring (all 13 plates) | Ledger | stays, only the gate falls |
 | 25446 | stone ring | Cinder | end |
+| 25874 | Juniper's ferry stands in the gap (`set.ferry`, wall with `cleared: true`) | Juniper, round the town | end |
 | 34133 | electric beach fences | Cinder | end |
 Zones: from 19067 on, places outside a wall use the zone OUTSIDE WALL, the towns INSIDE WALL.
 No walls exist on day one or two. The dead are inside a town only in the scripted breaches, never in Cinder's.

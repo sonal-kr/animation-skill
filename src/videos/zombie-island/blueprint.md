@@ -157,3 +157,30 @@ Facts: American Samoa kept every ship in quarantine from November 1918 and had n
 Ends on: the right bay, the ship, WESTERN SAMOA, 1 IN 5 LOST. Part 9 opens there ("Every island has to make the same choice", 21126); it needs a cover (smoke of the ship, or the sea) to get back to Juniper's dock or council.
 Score themes added: SEVEN YESES (Juniper's D E F A climbs one note per container), THE TALLY, PLEADING (solo cello under the people's oboe).
 
+## Part 9 (21096 to 23392): the same choice on every island
+| Beat | Frames | Set / metaphor | Camera |
+|---|---|---|---|
+| The same choice | 21118 to 21270 | the map table: a small boat at every dock, a sign over each island that keeps turning over | round the table |
+| Put yourself | 21270 to 21827 | the viewer's chair in Juniper's council: two buttons, sixty people in light, one of them lime, then all sixty | first person, hardly moves |
+| But it locks them in | 21827 to 22001 | seven lamps say yes; sixty people walk into the school, chain, padlock | towards the doors |
+| Six bites | 22001 to 22128 | inside the classroom: six sleeves glow | slow push |
+| 9 | 22128 to 22547 | the padlock hangs in the dial; thirteen panes, thirteen pairs of eyes | back from the doors |
+| Contracts | 22547 to 23022 | Ledger's gangway is a contract: sixty signatures, nobody looks at the sleeves, twelve are struck through | along the paper |
+| Every arm | 23022 to 23392 | the humans' gate: arms up, a lantern goes down the line; 65, all six caught | along the line |
+
+Hidden set changes: 21118 (smoke), 21270 (cloud), 21827 (doors), 22001 (curtain), 22128 (dark), 22547 (paper), 23022 (cloud).
+
+## Part 10 (23392 to 25948): Cinder's answer, then turn three
+| Beat | Frames | Set / metaphor | Camera |
+|---|---|---|---|
+| Two days offshore | 23472 to 23880 | drones draw a line of light on the sea in front of five boats; two suns and two moons pass; 70 against 72 | low over the cove |
+| They drop anchor | 23880 to 24140 | the line becomes a curtain, five anchors go down | to the boats, then back |
+| Diary | 24214 to 24500 | the curtain sinks to the water's edge and stops at Cinder's feet | down to Cinder |
+| Day 31 | 24540 to 24660 | map table, four rings of light | over the table |
+| Ledger pays double | 24684 to 25180 | every steel plate costs two coins; 5, all plates slam up | at the gate, up and round |
+| Cinder's stone ring | 25216 to 25540 | three quarry machines lay the ring; 2 | past the machines |
+| The ferry | 25542 to 25948 | Juniper's ferry rolls on logs into the gap; 65 of 65 | from the side, then inside the wall |
+
+Ends on: the ferry standing in Juniper's wall. Part 11 opens there ("Remember those boats", 25969).
+Score themes added: LINE (high strings, very still), FERRY (rolling low strings under Juniper's four notes).
+

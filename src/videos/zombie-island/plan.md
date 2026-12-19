@@ -35,6 +35,8 @@ The original `hud-timeline.ts`, `continuity.ts` and `log.jsonl` were never found
 | P6 | 12820 to 15510 | first night: drones scan every bedroom, 85 exactly, the freezer (DEAD / PAUSED / ZOMBIE needle), night two on three islands, Ledger's guards 64 |
 | P7 | 15510 to 18240 | the humans' town as a dial 87, 75 turn → Juniper 99, 44 turn and 22 die → diary, "Remember that" → turn two: Cinder's road 73, then 65, gone |
 | P8 | 18240 to 21096 | four hundred on three roads, the moon is the dial 57 → seven yeses, Juniper's container wall, 83, 73 dead and 73 turned → Ledger and the humans hold → sixty people on five boats → Samoa 1918 |
-| P9 | 21096 to ~23900 | the same choice on every island: "do you let them in?", Juniper's school, Ledger's contracts, the humans' gate, Cinder's boats at anchor (24480 ends turn two) |
+| P9 | 21096 to 23392 | the same choice on every island: your seat at the council → Juniper's school, 9, thirteen → Ledger's contracts, twelve struck out → the humans' gate 65, all six |
+| P10 | 23392 to 25948 | Cinder's line of light on the sea, 70 against 72 → five anchors, diary → day 31: Ledger's full steel ring 5 → Cinder's stone ring 2 → Juniper's ferry in the gap, 65 of 65 |
+| P11 | 25948 to 28798 | the squall throws the boats ashore, forty climb out → Cinder holds, two die, a third is frozen → diary → six hundred at three walls: 4, holds, 70 of 70 → Ledger's food store, the fish deal 52, twenty days left |
 
 Build notes: `createPartN` wraps the part before it (`createPart1(env).set` has the shared world). `three/cam.ts` glideCam(keys, f, CUTS): CUTS are frames where a full cover (frost, shutter, dark) hides a set change. Score from Part 2 on: `scripts/score/film.py` + `zombie_pN.py`. Draft: `out/draft.sh ZombieIsland-PN ZombieIsland-PN-draft1`.
