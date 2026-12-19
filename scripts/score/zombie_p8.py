@@ -101,7 +101,7 @@ F.hit(s(19791), 0.66, 0, 43)
 n("anvil", 60, s(19791), 0.9, 0.46, hall=0.45, rel=0.5, human=0)
 c("tbn", [43, 50, 55], s(19792), 0.5, 0.62, hall=0.5, att=0.02, rel=0.4, shape=DOWN, voices=2)
 c("horn", [58, 62], s(19792), 0.5, 0.56, hall=0.5, att=0.02, rel=0.4, shape=DOWN)
-F.hit(s(19859), 0.62, 0, 41)
+F.hit(s(19859), 0.62, 0, 45)
 c("horn", [57, 60, 65], s(19860), 0.8, 0.58, hall=0.55, att=0.02, rel=0.6, shape=DOWN, voices=2)
 st([41, 53, 57, 65], s(19860), 0.9, 0.4, DOWN, att=0.04, rel=0.5)
 for i, q in enumerate([81, 77, 74, 72, 69, 65, 62, 60]):  # the tide comes back
