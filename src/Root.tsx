@@ -18,7 +18,8 @@ import { ZombieIslandPart5 } from "./videos/zombie-island/Part5";
 import { ZombieIslandPart6 } from "./videos/zombie-island/Part6";
 import { ZombieIslandPart7 } from "./videos/zombie-island/Part7";
 import { ZombieIslandPart8 } from "./videos/zombie-island/Part8";
-import { P1 as ZI_P1, P2 as ZI_P2, P3 as ZI_P3, P4 as ZI_P4, P5 as ZI_P5, P6 as ZI_P6, P7 as ZI_P7, P8 as ZI_P8 } from "./videos/zombie-island/cues";
+import { ZombieIslandPart9 } from "./videos/zombie-island/Part9";
+import { P1 as ZI_P1, P2 as ZI_P2, P3 as ZI_P3, P4 as ZI_P4, P5 as ZI_P5, P6 as ZI_P6, P7 as ZI_P7, P8 as ZI_P8, P9 as ZI_P9 } from "./videos/zombie-island/cues";
 import { MarsAirLookDev } from "./videos/mars-air/LookDev";
 import { MarsAirPart1 } from "./videos/mars-air/Part1";
 import { MarsAirPart2 } from "./videos/mars-air/Part2";
@@ -71,6 +72,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ZombieIsland-P6" component={ZombieIslandPart6} fps={60} width={1920} height={1080} durationInFrames={ZI_P6.total} />
     <Composition id="ZombieIsland-P7" component={ZombieIslandPart7} fps={60} width={1920} height={1080} durationInFrames={ZI_P7.total} />
     <Composition id="ZombieIsland-P8" component={ZombieIslandPart8} fps={60} width={1920} height={1080} durationInFrames={ZI_P8.total} />
+    <Composition id="ZombieIsland-P9" component={ZombieIslandPart9} fps={60} width={1920} height={1080} durationInFrames={ZI_P9.total} />
     <Composition
       id="MarsAir-P1"
       component={MarsAirPart1}

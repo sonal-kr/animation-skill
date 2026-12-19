@@ -68,3 +68,11 @@ export const W8 = {
   ledgers: 19781, gate: 19805, humans: 19838, hwall: 19866, both: 19876, hold: 19911, boats: 19958, ferry: 20026, dock: 20041, sixty: 20094, refugees: 20112, mainland: 20173, begging: 20221, land: 20254,
   y1918: 20324, flu: 20420, american: 20459, samoa: 20480, closed: 20503, harbor: 20548, every2: 20575, ship: 20600, lostNo: 20654, flu2: 20717, western: 20766, infected: 20902, dock2: 20946, lost2: 20986, fifth: 21032, people: 21065,
 } as const;
+/** Part 9: do you let them in? (ends in the pause before "And Cinder?") */
+export const P9 = { start: 21096, total: 2296 };
+export const W9 = {
+  every: 21126, same: 21218, choice: 21235, put: 21299, junipers: 21342, sixty: 21427, boat: 21486, one: 21520, bite: 21540, kill: 21585, all: 21604, doYou: 21652, in: 21679,
+  says: 21774, yes: 21794, but: 21839, locks: 21845, school: 21889, first: 21914, good: 21962, six: 22020, hiding: 22057, bites: 22080, quarantine: 22142, holds: 22171, roll1: 22256, n9: 22292,
+  thirteen: 22349, turn: 22375, none: 22471, out: 22517, ledger: 22568, sign: 22657, contracts: 22688, nobody: 22752, bites2: 22805, twelve: 22848, lost: 22906, guards: 22964, stop: 22975,
+  humans: 23048, check: 23071, every2: 23099, arm: 23118, gate: 23155, roll2: 23204, n65: 23239, catch: 23314, all2: 23332, six2: 23353,
+} as const;
