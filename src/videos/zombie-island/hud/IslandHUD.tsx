@@ -13,6 +13,8 @@ import { PLACES, type PlaceId } from "./places";
 import { HUD_KEYS, type HudKey, type LaneState } from "./timeline";
 
 export interface HudWindow { from: number; to: number; mode: "alive" | "full"; /** count every bar up from zero as it arrives */ fill?: boolean }
+/** while a row is being explained it is lit and the others step back */
+export interface Mark { from: number; to: number; row: "alive" | "lost" | "wall" | "food"; text: string }
 export interface PlaceWindow { from: number; to: number; place: PlaceId; island: LaneId | "all" }
 const FONT = "Nunito, sans-serif", TWEEN = 40, GHOST_HOLD = 20, GHOST_DRAIN = 40, SCALE = 1100;
 const glass: React.CSSProperties = { background: `linear-gradient(180deg, ${PAL.deep}D9, ${PAL.ink}E0)`, boxShadow: `inset 0 0 0 2px ${PAL.blue}40, inset 0 2px 0 ${PAL.cyan}30, 0 14px 34px ${PAL.ink}99`, color: PAL.white, fontFamily: FONT };
@@ -28,22 +30,24 @@ const Bar: React.FC<{ v: number; max: number; c: string; lite: string; ghost?: n
   </div>
 );
 
-const Lane: React.FC<{ id: LaneId; now: LaneState; was: LaneState; at: number; f: number; arrive: number; mode: "alive" | "full"; fill: number; focus: boolean }> = ({ id, now, was, at, f, arrive, mode, fill, focus }) => {
+const Lane: React.FC<{ id: LaneId; now: LaneState; was: LaneState; at: number; f: number; arrive: number; mode: "alive" | "full"; fill: number; focus: boolean; lit: (row: Mark["row"]) => number }> = ({ id, now, was, at, f, arrive, mode, fill, focus, lit }) => {
   const c = AI[id], k = glide(f, at, TWEEN), t = f - at, v = (a: number, b: number) => lerp(a, b, k), lostWas = was.dead + was.turned, lostNow = now.dead + now.turned;
   const hit = now.alive < was.alive, flash = hit ? Math.max(0, 1 - Math.max(0, t) / 34) * (t >= 0 ? 1 : 0) : 0, ghost = hit && t >= 0 ? lerp(was.alive, now.alive, glide(f, at + GHOST_HOLD, GHOST_DRAIN)) : undefined, alive = v(was.alive, now.alive) * fill, food = v(was.food, now.food) * fill;
+  const on = (r: Mark["row"]): React.CSSProperties => ({ opacity: 0.34 + 0.66 * lit(r), transform: `scale(${0.985 + 0.015 * lit(r)})`, transformOrigin: "left center" });
   const row: React.CSSProperties = { display: "grid", gridTemplateColumns: "58px 1fr 46px", alignItems: "center", gap: 10, marginTop: 8, fontSize: 16, fontWeight: 900, letterSpacing: 1 };
   return (
     <div style={{ ...glass, position: "relative", width: 340, padding: "14px 20px 16px 26px", marginBottom: 14, borderRadius: 22, boxSizing: "border-box", overflow: "hidden", opacity: clamp01(arrive * 1.6), transform: `translateX(${(1 - arrive) * 420}px) scale(${focus ? 1.03 : 1})`, outline: flash > 0.02 ? `${3 + flash * 4}px solid ${PAL.pink}` : "none" }}>
       <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 8, background: c.main, boxShadow: `0 0 22px ${c.main}` }} />
-      <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
+      <div style={{ display: "flex", alignItems: "baseline", gap: 8, ...(mode === "full" ? { opacity: 0.45 + 0.55 * lit("alive") } : {}) }}>
         <span style={{ fontSize: 21, fontWeight: 900, letterSpacing: 3, color: c.main }}>{c.name}</span><span style={{ flex: 1 }} />
         <span style={{ fontSize: 34, lineHeight: 1, fontWeight: 900, fontVariantNumeric: "tabular-nums" }}>{num(alive)}</span><span style={{ fontSize: 14, fontWeight: 900, opacity: 0.75, letterSpacing: 1.5 }}>ALIVE</span>
       </div>
-      <div style={{ marginTop: 9 }}><Bar v={alive} max={SCALE} c={c.main} lite={c.lite} ghost={ghost} h={14} /></div>
+      <div style={{ marginTop: 9, ...(mode === "full" ? on("alive") : {}) }}><Bar v={alive} max={SCALE} c={c.main} lite={c.lite} ghost={ghost} h={14} /></div>
       {mode === "full" && <>
-        <div style={row}><span>WALL</span><Bar v={v(was.wall, now.wall) * fill} max={100} c={PAL.white} lite={PAL.white} h={9} /><span style={{ textAlign: "right" }}>{num(v(was.wall, now.wall) * fill)}</span></div>
-        <div style={row}><span>FOOD</span><Bar v={food} max={120} c={PAL.sun} lite={PAL.sun} h={9} low={now.food < 14} /><span style={{ textAlign: "right" }}>{num(food)}d</span></div>
-        <div style={{ display: "flex", gap: 12, marginTop: 8, fontSize: 16, fontWeight: 900 }}><span style={{ color: PAL.pink }}>{num(v(lostWas, lostNow))} LOST</span>{now.frozen > 0 && <span style={{ color: PAL.aqua }}>{num(v(was.frozen, now.frozen))} FROZEN</span>}<span style={{ flex: 1 }} />{now.flags.map((g) => <span key={g} style={{ fontSize: 12, padding: "2px 8px", borderRadius: 8, background: `${PAL.pink}AA` }}>{g}</span>)}</div>
+        <div style={{ ...row, ...on("lost") }}><span>LOST</span><Bar v={v(lostWas, lostNow)} max={SCALE} c={PAL.pink} lite={PAL.magenta} h={9} /><span style={{ textAlign: "right", color: PAL.pink }}>{num(v(lostWas, lostNow))}</span></div>
+        <div style={{ ...row, ...on("wall") }}><span>WALL</span><Bar v={v(was.wall, now.wall) * fill} max={100} c={PAL.white} lite={PAL.white} h={9} /><span style={{ textAlign: "right" }}>{num(v(was.wall, now.wall) * fill)}</span></div>
+        <div style={{ ...row, ...on("food") }}><span>FOOD</span><Bar v={food} max={120} c={PAL.sun} lite={PAL.sun} h={9} low={now.food < 14} /><span style={{ textAlign: "right" }}>{num(food)}d</span></div>
+        {(now.frozen > 0 || now.flags.length > 0) && <div style={{ display: "flex", gap: 12, marginTop: 8, fontSize: 16, fontWeight: 900 }}>{now.frozen > 0 && <span style={{ color: PAL.aqua }}>{num(v(was.frozen, now.frozen))} FROZEN</span>}<span style={{ flex: 1 }} />{now.flags.map((g) => <span key={g} style={{ fontSize: 12, padding: "2px 8px", borderRadius: 8, background: `${PAL.pink}AA` }}>{g}</span>)}</div>}
       </>}
     </div>
   );
@@ -82,17 +86,23 @@ const PlaceTag: React.FC<{ w: PlaceWindow; f: number }> = ({ w, f }) => {
   );
 };
 
-export const IslandHUD: React.FC<{ show: HudWindow[]; places: PlaceWindow[]; lowTide?: [number, number][] }> = ({ show, places, lowTide = [] }) => {
+export const IslandHUD: React.FC<{ show: HudWindow[]; places: PlaceWindow[]; lowTide?: [number, number][]; marks?: Mark[] }> = ({ show, places, lowTide = [], marks = [] }) => {
   const f = useCurrentFrame();
   let i = 0; while (i + 1 < HUD_KEYS.length && HUD_KEYS[i + 1].frame <= f) i++;
   const key: HudKey = HUD_KEYS[i], prev = HUD_KEYS[Math.max(0, i - 1)], w = show.find((s) => f >= s.from && f <= s.to);
   const arrive = (n: number) => (w ? clamp01(sp(f, w.from + n * 5, "TACTILE_WEIGHT")) * (1 - ss(f, w.to - 34 + n * 3, w.to - 8 + n * 2)) : 0);
+  // how strongly a row is lit: 1 for all until the first explanation, then only the row being named
+  const env = (m: Mark) => ss(f, m.from, m.from + 12) * (1 - ss(f, m.to - 4, m.to + 10)), any = Math.max(0, ...marks.map(env)), lit = (r: Mark["row"]) => Math.max(1 - any, ...marks.filter((m) => m.row === r).map(env)), mark = marks.find((m) => f >= m.from && f <= m.to + 8);
   return (
     <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+      {w && mark && <div style={{ position: "absolute", right: 446, top: 46 + { alive: 34, lost: 74, wall: 106, food: 138 }[mark.row], display: "flex", alignItems: "center", gap: 14, fontFamily: FONT, opacity: env(mark), transform: `translateX(${(1 - glide(f, mark.from, 26)) * -50}px)` }}>
+        <div style={{ ...glass, padding: "10px 22px", borderRadius: 16, fontSize: 32, fontWeight: 900, letterSpacing: 1 }}>{mark.text}</div>
+        <div style={{ width: 0, height: 0, borderTop: "15px solid transparent", borderBottom: "15px solid transparent", borderLeft: `24px solid ${PAL.sun}`, filter: `drop-shadow(0 0 10px ${PAL.sun})`, transform: `translateX(${4 * Math.sin(f / 6)}px)` }} />
+      </div>}
       {w && <>
         <Day day={key.day} was={prev.day} at={key.frame} f={f} arrive={arrive(0)} lowTide={lowTide.some(([a, b]) => f >= a && f < b)} />
         <div style={{ position: "absolute", top: 34, right: 40, transform: "scale(1.14)", transformOrigin: "top right" }}>
-          {LANES.map((id, n) => <Lane key={id} id={id} now={key.lanes[id]} was={prev.lanes[id]} at={key.frame} f={f} arrive={arrive(n + 1)} mode={w.mode} focus={key.focus === id} fill={w.fill ? glide(f, w.from + 12 + n * 7, 78) : 1} />)}
+          {LANES.map((id, n) => <Lane key={id} id={id} now={key.lanes[id]} was={prev.lanes[id]} at={key.frame} f={f} arrive={arrive(n + 1)} mode={w.mode} focus={key.focus === id} lit={lit} fill={w.fill ? glide(f, w.from + 12 + n * 7, 78) : 1} />)}
         </div>
       </>}
       {places.map((p, n) => (f >= p.from && f <= p.to ? <PlaceTag key={n} w={p} f={f} /> : null))}

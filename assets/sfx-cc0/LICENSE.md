@@ -40,3 +40,5 @@ Orchestra: VSCO 2 Community Edition, CC0 1.0, https://github.com/sgossner/VSCO-2
 - 1771.mp3: https://bigsoundbank.com/falling-sheet-steel-bar-1-s1771.html
 - 2358.mp3: https://bigsoundbank.com/grinding-metal-barrier-closure-1-s2358.html
 - 0263.mp3: https://bigsoundbank.com/helicopter-1-s0263.html
+- 0581.mp3: https://bigsoundbank.com/two-dice-on-wooden-table-s0581.html
+- 0792.mp3: https://bigsoundbank.com/metal-drawers-1-s0792.html

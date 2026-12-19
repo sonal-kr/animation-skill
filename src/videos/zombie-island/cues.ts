@@ -18,3 +18,12 @@ export const W2 = {
   one3: 4129, decide: 4193, light: 4248, lamp: 4274, told: 4318, leave: 4355, dark: 4364,
   at: 4426, end: 4458, carrier: 4510, everyone: 4550, seat: 4603, off: 4610, so: 4686, pick: 4693, island: 4716, because: 4772, decide2: 4819, stay: 4872, stayEnd: 4888,
 } as const;
+/** Part 3: how the game works (ends in the pause before "That stone road is based on a real one") */
+export const P3 = { start: 4906, total: 2728 };
+export const W3 = {
+  heres: 4924, works: 4954, eight: 4999, turns: 5009, fifteen: 5056, days: 5077, each: 5131, every: 5183, ai: 5198, moves: 5254, writes: 5291, private_: 5318, diary: 5336,
+  separate: 5401, referee: 5470, writes2: 5516, odds: 5557, everyMove: 5586, first: 5632, then: 5671, die: 5782, rolled: 5814, roll: 5861, orLower: 5897, itWorks: 5946, worksEnd: 5975,
+  fifth: 6015, huge: 6114, win: 6130, n96: 6175, higher: 6218, disaster: 6275, everyRoll: 6340, locked: 6392, nobody: 6446, again: 6481,
+  hordes: 6534, once: 6586, hit: 6625, island: 6660, same: 6707, moment: 6721, fourth: 6794, noAi: 6862, atAll: 6917, people: 6966, elected: 7018, mayor: 7038, sameDice: 7092, dice: 7112,
+  watch: 7177, bars: 7199, right: 7240, alive: 7354, lost: 7414, wall: 7499, food: 7585, left: 7597,
+} as const;
