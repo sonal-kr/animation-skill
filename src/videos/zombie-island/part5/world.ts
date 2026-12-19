@@ -152,5 +152,5 @@ export function createPart5(env: THREE.Texture) {
     lens.ao = f > 11320 && f < 12205 ? 0.32 : onDock && f > 10600 && f < 11170 ? 0.5 : f > 12290 ? 0.8 : 2.2; lens.aoK = 0.85 * (1 - cover); lens.exposure = 1.06; lens.fade = 0; lens.bloom = 1; lens.vignette = 0.62; lens.saturation = 1.1;
     lights.length = 0; isles.forEach((s) => lights.push({ p: s.lampPos, c: s.tint, k: 0.8 + 0.7 * ss(night, 0.3, 0.55) })); main.fires.filter((_, i) => i % 2 === 0).slice(0, 8).forEach((p) => lights.push({ p: new THREE.Vector3(...p), c: fireC, k: 0.7 })); sea.update(camera.position, tide, lights);
   };
-  return { scene, camera, lens, update, late: () => {}, set: { ...set, dock, guards, steelDial: steel, day1 } };
+  return { scene, camera, lens, update, late: () => {}, set: { ...set, dock, guards, steelDial: steel, day1, court } };
 }

@@ -11,7 +11,7 @@ loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 
 export const Part6Hud: React.FC = () => (
   <IslandHUD
-    show={[{ from: 12730, to: 12880, mode: "full" }, { from: 14456, to: 14604, mode: "full" }, { from: 15378, to: 15850, mode: "full" }]}
+    show={[{ from: 12730, to: 12880, mode: "full" }, { from: 14456, to: 14604, mode: "full" }, { from: 15378, to: 15556, mode: "full" }, { from: 15698, to: 15850, mode: "full" }]}
     places={[
       { from: 13104, to: 13240, place: "bedrooms", island: "cinder" }, { from: 13796, to: 13872, place: "cannery", island: "cinder" }, { from: 13934, to: 14060, place: "coldstore", island: "cinder" },
       { from: 15168, to: 15300, place: "streets", island: "ledger" },

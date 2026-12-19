@@ -60,3 +60,11 @@ export const W7 = {
   turnTwo: 17105, two: 17117, cinder: 17180, tried: 17202, blow: 17234, causeway: 17267, turn1: 17305, pc70: 17388, roll3: 17455, n73: 17490, so: 17567, close: 17584, again: 17664, twice: 17704, explosives: 17738, roll4: 17812, n65: 17842, road: 17922, mainland: 17959, gone: 18001,
   no: 18050, horde: 18066, ever: 18107, walk: 18122, cinders: 18156, again2: 18200,
 } as const;
+/** Part 8: the first horde, the boats, Samoa 1918 (ends in the pause before "Every island has to make the same choice") */
+export const P8 = { start: 18240, total: 2856 };
+export const W8 = {
+  just: 18259, time: 18289, night: 18396, low: 18409, four: 18463, dead: 18515, walk: 18528, every: 18628, other: 18647, pc70: 18725, n57: 18851,
+  juniper: 18917, council: 18950, yes: 19015, wall: 19067, containers: 19106, holds: 19175, two: 19210, hours: 19226, pc60: 19289, n83: 19399, breaks: 19494, die0: 19528, die: 19614, more0: 19656, turn: 19720,
+  ledgers: 19781, gate: 19805, humans: 19838, hwall: 19866, both: 19876, hold: 19911, boats: 19958, ferry: 20026, dock: 20041, sixty: 20094, refugees: 20112, mainland: 20173, begging: 20221, land: 20254,
+  y1918: 20324, flu: 20420, american: 20459, samoa: 20480, closed: 20503, harbor: 20548, every2: 20575, ship: 20600, lostNo: 20654, flu2: 20717, western: 20766, infected: 20902, dock2: 20946, lost2: 20986, fifth: 21032, people: 21065,
+} as const;
