@@ -1,0 +1,7 @@
+/** Place names for the place tag (one fixed map, see three/terrain.ts PLACE). Zones become INSIDE WALL / OUTSIDE WALL once walls exist. */
+export type Zone = "INSIDE TOWN" | "OUTSIDE TOWN" | "AT SEA" | "THE MAINLAND";
+export const PLACES = {
+  mainland: { label: "Mainland shore", zone: "THE MAINLAND" }, causeway: { label: "The causeway", zone: "OUTSIDE TOWN" }, town: { label: "Town square", zone: "INSIDE TOWN" },
+  lighthouse: { label: "Lighthouse, council room", zone: "OUTSIDE TOWN" }, sea: { label: "Open water", zone: "AT SEA" },
+} as const satisfies Record<string, { label: string; zone: Zone }>;
+export type PlaceId = keyof typeof PLACES;

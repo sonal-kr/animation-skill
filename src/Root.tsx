@@ -10,6 +10,8 @@ import { P1 as OO_P1, P2 as OO_P2, P3 as OO_P3, P4 as OO_P4, P5 as OO_P5, P6 as 
 import { loadTimeline, type Timeline } from "./components/hybrid-kit";
 import { AskAiPart1, AskAiPart2, AskAiPart3, AskAiPart4, AskAiPart5, AskAiPart6, AskAiPart7, AskAiFull, ASK_AI_TOTAL } from "./videos/ask-ai/Video";
 import { P1 as AA_P1, P2 as AA_P2, P3 as AA_P3, P4 as AA_P4, P5 as AA_P5, P6 as AA_P6, P7 as AA_P7 } from "./videos/ask-ai/cues";
+import { ZombieIslandPart1 } from "./videos/zombie-island/Part1";
+import { P1 as ZI_P1 } from "./videos/zombie-island/cues";
 import { MarsAirLookDev } from "./videos/mars-air/LookDev";
 import { MarsAirPart1 } from "./videos/mars-air/Part1";
 import { MarsAirPart2 } from "./videos/mars-air/Part2";
@@ -54,6 +56,7 @@ export const RemotionRoot: React.FC = () => (
       }}
     />
     
+    <Composition id="ZombieIsland-P1" component={ZombieIslandPart1} fps={60} width={1920} height={1080} durationInFrames={ZI_P1.total} />
     <Composition
       id="MarsAir-P1"
       component={MarsAirPart1}
