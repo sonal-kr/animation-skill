@@ -1,0 +1,54 @@
+# Orchestral score + effects + voice-first mix, rendered in the cloud from recorded instruments
+# (VSCO 2 Community Edition, CC0 1.0, https://github.com/sgossner/VSCO-2-CE).
+#
+#   gh workflow run score.yml -f script=zombie_p1.py -f slug=zombie-island
+#   gh run download <run-id> -n score -D out/score/<tag>
+
+name: score
+
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: File in scripts/score
+        required: true
+      slug:
+        description: Folder in public/
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  score:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v4
+        id: vsco
+        with:
+          path: vsco
+          key: vsco-2-ce-v1
+      - name: Orchestra samples
+        if: steps.vsco.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/sgossner/VSCO-2-CE.git vsco
+          cd vsco
+          git sparse-checkout set --no-cone "/Strings/*" "/Brass/F Horn/sus/*" "/Brass/Tenor Trombone/sus/*" "/Brass/Tuba/sus/*" "/Brass/Trumpet/sus/*" "/Woodwinds/Flute/*" "/Woodwinds/Clarinet/*" "/Woodwinds/Oboe/*" "/Woodwinds/Bassoon/*" "/Keys/Upright Nr1/*" "/Percussion/*" "/VSCO 1 Percussion/drums/other/*" "/VSCO 1 Percussion/varMetal/*" "/LICENSE"
+          rm -rf .git
+          du -sh .
+      - name: Perform and mix
+        env:
+          SCRIPT: ${{ inputs.script }}
+          SLUG: ${{ inputs.slug }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          python3 -m venv .venv && .venv/bin/pip install --quiet numpy scipy soundfile
+          ffmpeg -loglevel error -y -i "public/$SLUG/voiceover.mp3" -ac 1 -ar 48000 -c:a pcm_s16le voice48.wav
+          .venv/bin/python "scripts/score/$SCRIPT" vsco assets/sfx-cc0 voice48.wav "public/$SLUG/timeline.json" out/score
+      - uses: actions/upload-artifact@v7
+        with:
+          name: score
+          path: out/score
+          retention-days: 7

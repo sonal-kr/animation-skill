@@ -1,0 +1,36 @@
+# Sound effects (CC0 1.0, public domain)
+
+Real recordings by Joseph SARDIN, https://bigsoundbank.com. Each file page was checked on 2026-12-19 and says "CC0 (public domain)". No credit required. File name = the number at the end of the page address.
+
+- 0266.mp3: https://bigsoundbank.com/sea-waves-s0266.html
+- 2570.mp3: https://bigsoundbank.com/cliff-1-s2570.html
+- 1046.mp3: https://bigsoundbank.com/small-waves-facing-the-ocean-s1046.html
+- 2443.mp3: https://bigsoundbank.com/masts-whistling-1-s2443.html
+- 2573.mp3: https://bigsoundbank.com/gulls-on-the-harbor-s2573.html
+- 2106.mp3: https://bigsoundbank.com/zombie-1-s2106.html
+- 2107.mp3: https://bigsoundbank.com/zombie-2-s2107.html
+- 2108.mp3: https://bigsoundbank.com/zombie-3-s2108.html
+- 2109.mp3: https://bigsoundbank.com/zombie-4-s2109.html
+- 2110.mp3: https://bigsoundbank.com/zombie-5-s2110.html
+- 2111.mp3: https://bigsoundbank.com/zombie-6-s2111.html
+- 2112.mp3: https://bigsoundbank.com/zombie-7-s2112.html
+- 3507.mp3: https://bigsoundbank.com/ocean-liner-horn-3-s3507.html
+- 0261.mp3: https://bigsoundbank.com/horn-of-a-ship-1-s0261.html
+- 3061.mp3: https://bigsoundbank.com/industrial-switch-1-s3061.html
+- 3062.mp3: https://bigsoundbank.com/industrial-switch-2-s3062.html
+- 1092.mp3: https://bigsoundbank.com/electric-circuit-breaker-s1092.html
+- 0134.mp3: https://bigsoundbank.com/electric-shock-s0134.html
+- 1787.mp3: https://bigsoundbank.com/flag-1-s1787.html
+- 3346.mp3: https://bigsoundbank.com/covered-market-1-s3346.html
+- 3233.mp3: https://bigsoundbank.com/pencil-2-s3233.html
+- 0987.mp3: https://bigsoundbank.com/big-branching-fire-1-s0987.html
+- 3202.mp3: https://bigsoundbank.com/footsteps-on-gravels-3-s3202.html
+- 0839.mp3: https://bigsoundbank.com/feet-on-pebbles-s0839.html
+- 0572.mp3: https://bigsoundbank.com/whoosh-1-s0572.html
+- 1796.mp3: https://bigsoundbank.com/whoosh-4-s1796.html
+- 1802.mp3: https://bigsoundbank.com/whoosh-9-s1802.html
+- 0467.mp3: https://bigsoundbank.com/tansfo-electrique-s0467.html
+- 3116.mp3: https://bigsoundbank.com/thunder-5-s3116.html
+- 1022.mp3: https://bigsoundbank.com/fall-of-stone-s1022.html
+
+Orchestra: VSCO 2 Community Edition, CC0 1.0, https://github.com/sgossner/VSCO-2-CE (downloaded by the cloud job, not stored here).
