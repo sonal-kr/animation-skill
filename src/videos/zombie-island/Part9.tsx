@@ -13,7 +13,7 @@ export const Part9Hud: React.FC = () => (
   <IslandHUD
     show={[{ from: 21752, to: 21846, mode: "full" }, { from: 22334, to: 22536, mode: "full" }, { from: 22558, to: 22680, mode: "full" }, { from: 22836, to: 23008, mode: "full" }, { from: 23296, to: 23410, mode: "full" }]}
     places={[
-      { from: 21296, to: 21420, place: "council", island: "juniper" }, { from: 21870, to: 21990, place: "school", island: "juniper" }, { from: 22690, to: 22810, place: "dock", island: "ledger" },
+      { from: 21870, to: 21990, place: "school", island: "juniper" }, { from: 22690, to: 22810, place: "dock", island: "ledger" },
       { from: 23050, to: 23150, place: "gate", island: "humans" },
     ]}
   />

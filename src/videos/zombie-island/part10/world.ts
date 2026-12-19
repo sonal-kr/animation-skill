@@ -25,23 +25,23 @@ import { LAB } from "../three/table";
 import { heightAt, ISLE_X } from "../three/terrain";
 
 export const CUTS = [23402, 24530, 24660, 25197, 25525];
-const JX = ISLE_X.juniper, LX = ISLE_X.ledger, CX = ISLE_X.cinder, FZ = 46;
+const JX = ISLE_X.juniper, LX = ISLE_X.ledger, CX = ISLE_X.cinder, FZ = 31;
 const cv = (f: number, p: V3, l: V3, fov: number) => k(f, cove(CX, ...p), cove(CX, ...l), fov), lb = (f: number, p: V3, l: V3, fov: number) => k(f, [LAB[0] + p[0], LAB[1] + p[1], LAB[2] + p[2]], [LAB[0] + l[0], LAB[1] + l[1], LAB[2] + l[2]], fov), gl = (f: number, d: number, y: number, s: number, ld: number, ly: number, ls: number, fov: number) => k(f, outside(LX, d, y, s), outside(LX, ld, ly, ls), fov), wc = (f: number, p: V3, l: V3, fov: number) => k(f, atWall(CX, ...p), atWall(CX, ...l), fov), wj = (f: number, p: V3, l: V3, fov: number) => k(f, atWall(JX, ...p), atWall(JX, ...l), fov), LAST = KEYS9[KEYS9.length - 1];
 /** where Cinder stands: its toes on the water's edge */
 const CP: V3 = [CX - 8 - 2.2, 0, 0]; CP[2] = shoreZ(-8 - 2.2, -0.2) - 0.9; CP[1] = heightAt(CP[0] - CX, CP[2]) + 0.04;
 export const KEYS: Key[] = [
   ...KEYS9.filter((q) => q.f >= 23300), { f: 23394, v: LAST.v }, { f: 23401, v: LAST.v },
   // the line on the sea
-  cv(23402, [-17, 8.5, -16], [3, 1.5, 40], 48),
-  cv(23480, [-14, 7.6, -9], [3, 1.6, 42], 47),
-  cv(23560, [-11, 6.6, -2], [4, 4.0, 46], 46),
-  cv(23680, [-9, 6.2, 2], [4, 6.4, 50], 46),
-  cv(23790, [-8, 6.0, 5], [3.5, 6.6, 50], 45),
-  cv(23860, [-6, 4.6, 12], [3, 4.6, 52], 45),
-  cv(23900, [-10, 4.4, 4], [2, 5.0, 50], 46),
-  cv(23985, [-17, 4.2, -9], [-2, 5.0, 40], 47),
-  cv(24050, [-17, 3.0, 26], [2, 1.2, 56], 46),
-  cv(24120, [-15, 2.7, 29], [3, 1.0, 57], 45),
+  cv(23402, [-15, 7.4, -13], [2, 1.5, 28], 48),
+  cv(23480, [-12, 6.4, -8], [2.5, 1.6, 30], 47),
+  cv(23560, [-9, 5.4, -4], [3, 3.6, 34], 46),
+  cv(23680, [-7.5, 5.0, -1], [3, 4.6, 36], 46),
+  cv(23790, [-6.5, 4.8, 1], [3, 4.8, 36], 45),
+  cv(23860, [-5, 3.8, 6], [2.6, 3.2, 38], 45),
+  cv(23900, [-8, 3.8, 1], [1.6, 3.8, 36], 46),
+  cv(23985, [-10.5, 4.0, -9], [-1, 3.8, 30], 47),
+  cv(24050, [-13, 2.6, 18], [2, 1.4, 42], 46),
+  cv(24120, [-11.5, 2.4, 20], [3, 1.1, 43], 45),
   cv(24186, [-9, 3.6, -5.6], [0, 1.3, 14], 46),
   { f: 24236, v: [CP[0] - 0.9, CP[1] + 1.85, CP[2] - 4.3, CP[0] + 0.95, CP[1] + 1.35, CP[2] + 4, 45] },
   { f: 24484, v: [CP[0] - 0.75, CP[1] + 1.8, CP[2] - 3.85, CP[0] + 0.95, CP[1] + 1.35, CP[2] + 4, 44] },
@@ -76,8 +76,8 @@ export function createPart10(env: THREE.Texture) {
   const far = new LightLine(Array.from({ length: 61 }, (_, i) => cove(CX, -42 + i * 1.5, -0.75, FZ + 2.4 * Math.cos((i - 30) / 11))), PAL.magenta), shore = new LightLine(Array.from({ length: 101 }, (_, i) => { const x = -8 - 50 + i; return [CX + x, -0.4, shoreZ(x, -0.2) + 0.35] as V3; }), PAL.magenta); scene.add(far.mesh, shore.mesh);
   const anchors = Array.from({ length: 5 }, () => { const a = new Anchor(); scene.add(a.root); return a; }), splash = Array.from({ length: 15 }, () => { const s = halo("#B8C8FF", 1, 0); s.renderOrder = 8; scene.add(s); return s; });
   const swarm = new Swarm(24, (i, f, o) => { const b = i % 8, a = f * 0.021 + i * 0.9, x = -31 + b * 8.8; if (i < 8) o.set(...cove(CX, x + 1.4 * Math.sin(f * 0.02 + i), 3.4 + 0.5 * Math.sin(f * 0.05 + i * 2), FZ + 1.5)); else { const q = [-11, -1, 8, 17, 4][i % 5]; o.set(...cove(CX, q + 6.5 * Math.cos(a), 8.5 + 1.6 * Math.sin(f * 0.04 + i), FZ + 14 + 6.5 * Math.sin(a))); } }, 1.7); scene.add(swarm.root);
-  const wait = new OddsDial([{ on: 23672, odds: 70, oddsAt: 23694, spin: 23690, land: W.n72, n: 72, off: 23836, color: PAL.pink }], 0.5); wait.root.position.set(...cove(CX, 4.5, 11.6, FZ + 12)); wait.root.scale.setScalar(6.6); scene.add(wait.root); const edge = ([["70", 70, PAL.lime], ["72", 72, PAL.pink]] as const).map(([t, n, c], i) => { const l = label(t, 0.17, c, 1.7, 900, 1), a = ((-150 + (n - 0.5) * 3) * Math.PI) / 180; l.position.set(Math.sin(a) * 0.79, Math.cos(a) * 0.79 + (i ? -0.1 : 0.07), 0.03); wait.root.add(l); return l; });
-  const days = text3("2 DAYS", 3.2, matte("#FFFFFF", { emissive: col("#FFFFFF", 0.3), roughness: 0.5 }), navy, 0.25); days.castShadow = true; scene.add(days); const sunD = halo("#FFD070", 34, 0); sunD.renderOrder = -3; scene.add(sunD);
+  const wait = new OddsDial([{ on: 23672, odds: 70, oddsAt: 23694, spin: 23690, land: W.n72, n: 72, off: 23836, color: PAL.pink }], 0.5); wait.root.position.set(...cove(CX, 3.8, 8.6, FZ + 8)); wait.root.scale.setScalar(4.7); scene.add(wait.root); const edge = ([["70", 70, PAL.lime], ["72", 72, PAL.pink]] as const).map(([t, n, c], i) => { const l = label(t, 0.17, c, 1.7, 900, 1), a = ((-150 + (n - 0.5) * 3) * Math.PI) / 180; l.position.set(Math.sin(a) * 0.79, Math.cos(a) * 0.79 + (i ? -0.1 : 0.07), 0.03); wait.root.add(l); return l; });
+  const days = text3("2 DAYS", 2.3, matte("#FFFFFF", { emissive: col("#FFFFFF", 0.3), roughness: 0.5 }), navy, 0.25); days.castShadow = true; scene.add(days); const sunD = halo("#FFD070", 34, 0); sunD.renderOrder = -3; scene.add(sunD);
   const diary = new Diary({ title: "CINDER · PRIVATE DIARY", day: "DAY 16", main: PAL.magenta, lite: PAL.pink, paper: [0.16, 0.0, 0.12], rows: [["They", "are", "not"], ["on", "my", "island."], ["My", "rule", "ends"], ["at", "the", "waterline."]], hot: ["island.", "waterline."], size: 0.142 }); scene.add(diary.root);
   const day31 = text3("DAY 31", 0.92, matte(PAL.sun, { emissive: col(PAL.sun, 0.5), roughness: 0.5 }), navy, 0.24); day31.castShadow = true; scene.add(day31);
   const coins = Array.from({ length: 20 }, () => { const c = makeCoin(0.95); scene.add(c); return c; }), steel = new OddsDial([{ on: 24860, odds: 55, oddsAt: 24884, spin: 24880, land: W.n5, n: 5, off: 24992, color: PAL.cyan }], 0.5), yaw = Math.atan2(GATE.out.x, GATE.out.z); steel.root.position.set(...outside(LX, 2.2, 10.2, 0)); steel.root.rotation.y = yaw; steel.root.scale.setScalar(5.2); scene.add(steel.root);
@@ -103,7 +103,7 @@ export function createPart10(env: THREE.Texture) {
       const dayk = f < 23548 ? 0 : clamp01((f - 23548) / 112), turn = dayk * 2, nt = Math.pow(Math.sin(Math.PI * turn), 2), night = f < 23548 ? 0.42 : f < 23660 ? lerp(0.42, 0.95, nt) : lerp(0.42, 0.74, ss(f, 23900, 24200)), tide = -0.5 - 0.35 * Math.sin(dayk * Math.PI * 4);
       stage.world(f, { open: true, night, tide, lit: lerp(0.3, 0.5, night), show: (i) => i === 2 || i === 3, lamps: [0, 0, 0.8, 0.4], beam: 0.7, stars: ss(night, 0.5, 0.85), time: 36000 + 3800 * dayk });
       // two suns, two moons
-      const arc = (u: number): V3 => cove(CX, 170 * Math.cos(Math.PI * (1 - u)), 20 + 120 * Math.sin(Math.PI * u), 620); const day = f > 23548 && f < 23660, ph = (turn + 0.5) % 1; moon8.root.visible = day; if (day) { moon8.set(nt); moon8.root.position.set(...arc(clamp01((((turn + 0.0) % 1) - 0.15) / 0.7))); moon8.root.scale.setScalar(44); moon8.root.lookAt(px); } sunD.visible = day; sunD.position.set(...arc(clamp01((ph - 0.15) / 0.7))); sunD.scale.setScalar(130); sunD.material.color.set("#FFC860").multiplyScalar(1.1 * (1 - nt)); const dk = clamp01(sp(f, W.two - 6, "HEAVY_SLAM")) * (1 - ss(f, 23668, 23682)); days.visible = f > W.two - 6 && dk > 0.01; days.position.set(...cove(CX, 6, 8.5, FZ + 6)); days.scale.setScalar(Math.max(0.001, dk)); days.lookAt(px.x, days.position.y, px.z);
+      const arc = (u: number): V3 => cove(CX, 170 * Math.cos(Math.PI * (1 - u)), 20 + 120 * Math.sin(Math.PI * u), 620); const day = f > 23548 && f < 23660, ph = (turn + 0.5) % 1; moon8.root.visible = day; if (day) { moon8.set(nt); moon8.root.position.set(...arc(clamp01((((turn + 0.0) % 1) - 0.15) / 0.7))); moon8.root.scale.setScalar(44); moon8.root.lookAt(px); } sunD.visible = day; sunD.position.set(...arc(clamp01((ph - 0.15) / 0.7))); sunD.scale.setScalar(130); sunD.material.color.set("#FFC860").multiplyScalar(2.0 * (1 - nt)); const dk = clamp01(sp(f, W.two - 6, "HEAVY_SLAM")) * (1 - ss(f, 23668, 23682)); days.visible = f > W.two - 6 && dk > 0.01; days.position.set(...cove(CX, 4, 6.6, FZ + 4)); days.scale.setScalar(Math.max(0.001, dk)); days.lookAt(px.x, days.position.y, px.z);
       // the boats come, wait, try once more, stay
       const come = ss(f, 23380, 23500), push = inOut(f, W.refuse - 12, W.so, 22); refugees.root.visible = true; refugees.update(f, (i) => { const [x, z, y] = END[i]; return { p: cove(CX, x, tide + 0.14 * Math.sin(f * 0.03 + i * 2), FZ + z + 60 * (1 - come) - 6.5 * push * (i < 4 ? 1 : 0.6) + 3 * ss(f, 23940, 24040)), yaw: Math.PI / 2 + y + 0.1 * Math.sin(f * 0.012 + i) }; }, (id) => (f < 23600 ? 0.2 + 0.3 * rnd(id) : push * (1.4 + 0.5 * rnd(id)))); for (let b = 0; b < 5; b++) void b;
       const draw = ss(f, 23436, 23520), rise = ss(f, W.so + 6, W.refuses + 6) * (1 - ss(f, 24140, 24176)), gone = ss(f, 24150, 24186); far.update(f, (1 + 1.4 * push * (0.6 + 0.4 * Math.sin(f * 0.5))) * (1 - gone), draw, 1 + 13 * rise); shore.update(f, ss(f, 24168, 24200) * (0.9 + 0.5 * ss(f, W.w[11] - 8, W.w[11])), 1, 1.0 + 0.7 * ss(f, W.w[11] - 8, W.w[11] + 8)); swarm.root.visible = f < 24220; swarm.update(f, (i) => clamp01((f - 23404 - i) / 14) * (1 - ss(f, 24180 + i, 24200 + i)));
