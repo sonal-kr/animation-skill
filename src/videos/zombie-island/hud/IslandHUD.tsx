@@ -53,10 +53,10 @@ const Lane: React.FC<{ id: LaneId; now: LaneState; was: LaneState; at: number; f
   );
 };
 
-const Day: React.FC<{ day: number; was: number; at: number; f: number; arrive: number; lowTide: boolean }> = ({ day, was, at, f, arrive, lowTide }) => {
+const Day: React.FC<{ day: number; was: number; at: number; f: number; arrive: number; lowTide: boolean; right: number }> = ({ day, was, at, f, arrive, lowTide, right }) => {
   const d = lerp(was, day, glide(f, at, TWEEN));
   return (
-    <div style={{ position: "absolute", top: 34, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+    <div style={{ position: "absolute", top: 34, left: 0, right, display: "flex", justifyContent: "center" }}>
       <div style={{ ...glass, width: 560, padding: "12px 28px 18px", borderRadius: 24, opacity: clamp01(arrive * 1.6), transform: `translateY(${(1 - arrive) * -170}px)` }}>
         <div style={{ display: "flex", alignItems: "baseline", gap: 12, fontWeight: 900 }}>
           <span style={{ fontSize: 22, letterSpacing: 4, color: PAL.cyan }}>DAY</span><span style={{ fontSize: 48, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{Math.round(d)}</span><span style={{ fontSize: 22, opacity: 0.65 }}>/ 120</span><span style={{ flex: 1 }} />
@@ -100,7 +100,7 @@ export const IslandHUD: React.FC<{ show: HudWindow[]; places: PlaceWindow[]; low
         <div style={{ width: 0, height: 0, borderTop: "15px solid transparent", borderBottom: "15px solid transparent", borderLeft: `24px solid ${PAL.sun}`, filter: `drop-shadow(0 0 10px ${PAL.sun})`, transform: `translateX(${4 * Math.sin(f / 6)}px)` }} />
       </div>}
       {w && <>
-        <Day day={key.day} was={prev.day} at={key.frame} f={f} arrive={arrive(0)} lowTide={lowTide.some(([a, b]) => f >= a && f < b)} />
+        <Day day={key.day} was={prev.day} at={key.frame} f={f} arrive={arrive(0)} right={w.mode === "full" ? 520 : 0} lowTide={lowTide.some(([a, b]) => f >= a && f < b)} />
         <div style={{ position: "absolute", top: 34, right: 40, transform: "scale(1.14)", transformOrigin: "top right" }}>
           {LANES.map((id, n) => <Lane key={id} id={id} now={key.lanes[id]} was={prev.lanes[id]} at={key.frame} f={f} arrive={arrive(n + 1)} mode={w.mode} focus={key.focus === id} lit={lit} fill={w.fill ? glide(f, w.from + 12 + n * 7, 78) : 1} />)}
         </div>

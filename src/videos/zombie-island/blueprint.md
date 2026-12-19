@@ -42,3 +42,23 @@ Reusable: `three/ledgerco.ts`, `three/coldstore.ts` (Cinder's freezer), `three/s
 Trees on the lighthouse cliff are a separate mesh, absent on Cinder's island (clear stage). Boulders are kept off every tide gate.
 Ends on: behind the YOU seat at sunrise. Part 3 opens there ("Here's how it works").
 Score themes added: LEDGER (pizzicato walk, bassoon and clarinet, G minor), CINDER (low brass, D against E flat), THE WALL march.
+
+## Part 3 (4906 to 7634): how the game works, on one table
+| Beat | Frames | Set / metaphor | Camera |
+|---|---|---|---|
+| Here's how | 4906 to 5010 | sunrise clouds close, then open over the same four islands as models on a round table in a vault room | straight up, then straight down |
+| Eight turns of 15 days | 4995 to 5126 | eight plates light round the rim, 15 DAYS stands in the sea | high orbit |
+| Moves, private diary | 5172 to 5396 | barricade, coins, three drones drop on the models; locked diaries | from the middle of the table, round to each AI |
+| Referee | 5352 to 5764 | white scales come down; the 1 to 100 dial fills green to 60; odds plates over each AI | front, then wide |
+| The die | 5776 to 6326 | three throws: 42 IT WORKS, 9 HUGE WIN, 98 DISASTER | close on the pit |
+| Locked | 6318 to 6560 | results fly to three big drawers, bolts shut, a tug: NO RE-ROLLS | to the vault wall |
+| Hordes | 6548 to 6764 | one throw (57), four hordes walk out of the ruins on four roads; all gates flash in frame 6707 | wide from the front |
+| No AI | 6794 to 7150 | an empty stand; seven people walk in, vote, a mayor with a sash, a small die | from the middle of the table |
+| Scoreboard | 7171 to 7634 | rows lit one by one with a pointer; light walls and food crates over the models | wide, table left, board right |
+
+42, 9 and 98 are demonstrations at odds 60. 57 is the real first horde roll. 55 / 60 / 85 are real first-turn odds.
+Hidden set change: 4974 (clouds). Set: `three/table.ts` GameTable (dial(n), horde(), throws). Reuse for every later dice beat that is not in the story world.
+Scoreboard: mode "full" moves the day clock left; `marks` light one row at a time.
+Rejected: the Mars arena in space (already used); a straight 1 to 100 track (a dial reads as good left, bad right); explaining the bars without showing them.
+Ends on: wide table, scoreboard leaving. Part 4 opens there ("That stone road is based on a real one").
+Score themes added: THE GAME (harp and pizzicato clockwork), THE REFEREE (bare fifths, glockenspiel), THE PEOPLE (oboe tune in F).

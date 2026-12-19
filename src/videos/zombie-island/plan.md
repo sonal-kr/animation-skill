@@ -29,7 +29,8 @@ Slug `zombie-island`. Sources: `Desktop/Begining/production video/VIDEO 6 AI/` (
 |---|---|---|
 | P1 | 0 to 2356 | lamp ignites on Juniper → three figures of light over three islands, 1,000 survivors each → burning mainland, the dead → four identical islands → LOW TIDE, the road, the dead walk → town square, 120 DAYS, scoreboard → carrier in light → three rules → council room: 7 votes, OFF lever, diary |
 | P2 | 2356 to 4906 | out of Juniper's window → Ledger's square (contract unrolls, fifty in lines, seal, diary, price tags) → Cinder's cliff (one rule, three words break) → frost → freezer row → shutter → the strongest wall loses its lights → dark → LEAVE DARK → sunrise, carrier, seats → YOU: pick one, would you stay? |
-| P3 | 4906 to ~7500 | S02 how it works (LAB: four models, turn clock, d100, referee, hordes, humans' island, scoreboard explained, Holy Island, ant fungus) |
+| P3 | 4906 to 7634 | up through clouds → the four islands are models on the map-room table → eight turn plates, 15 DAYS → each AI's move and private diary → referee writes the odds → d100: 42 works, 9 huge win, 98 disaster → locked in the vault, NO RE-ROLLS → one throw (57), four hordes, SAME MOMENT → NO AI: people, elected mayor, same dice → scoreboard explained row by row |
+| P4 | 7634 to ~10100 | real inserts (Holy Island causeway, ant fungus), our zombies' rules, the three tests, day one |
 | later | from ~8700 | S03 Turn 1: needs the missing hud-timeline.ts and dice log |
 
 Build notes: `createPartN` wraps the part before it (`createPart1(env).set` has the shared world). `three/cam.ts` glideCam(keys, f, CUTS): CUTS are frames where a full cover (frost, shutter, dark) hides a set change. Score from Part 2 on: `scripts/score/film.py` + `zombie_pN.py`. Draft: `out/draft.sh ZombieIsland-PN ZombieIsland-PN-draft1`.
