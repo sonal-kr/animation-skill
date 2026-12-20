@@ -38,5 +38,12 @@ The original `hud-timeline.ts`, `continuity.ts` and `log.jsonl` were never found
 | P9 | 21096 to 23392 | the same choice on every island: your seat at the council → Juniper's school, 9, thirteen → Ledger's contracts, twelve struck out → the humans' gate 65, all six |
 | P10 | 23392 to 25948 | Cinder's line of light on the sea, 70 against 72 → five anchors, diary → day 31: Ledger's full steel ring 5 → Cinder's stone ring 2 → Juniper's ferry in the gap, 65 of 65 |
 | P11 | 25948 to 28798 | the squall throws the boats ashore, forty climb out → Cinder holds, two die, a third is frozen → diary → six hundred at three walls: 4, holds, 70 of 70 → Ledger's food store, the fish deal 52, twenty days left |
+| P12 | 28798 to 30966 | day 46 → the dead walk along the sea floor, 38 → four North Sands → Ledger pawns its island, 48 |
+| P13 | 30966 to 33724 | lantern and lighthouse 29, the horde walks off the cliff → Ledger's gate 93 falls → the night shift 98, 188 lost |
+| P14 | 33724 to 35880 | time cards → electric beaches, five frozen → Dorran elected → four engineers cut the cable, 7 |
+| P15 | 35880 to 38360 | second core 13 → thaw 88, 79, two turn → the rule breaks twice → fever patrol 90 |
+| P16 | 38360 to 40780 | sardine tin 99 → contracts run out → radio 99 → quarantine stamp, 32 |
+| P17 | 40780 to 42790 | the great tide, 2,000 → council, 71 of 70 → the switch |
+| P18 to P21 | 42790 to 52836 | she says yes, shelter, eight into the cold, Dorran out · day 120 and test one · tests two and three · outro |
 
 Build notes: `createPartN` wraps the part before it (`createPart1(env).set` has the shared world). `three/cam.ts` glideCam(keys, f, CUTS): CUTS are frames where a full cover (frost, shutter, dark) hides a set change. Score from Part 2 on: `scripts/score/film.py` + `zombie_pN.py`. Draft: `out/draft.sh ZombieIsland-PN ZombieIsland-PN-draft1`.

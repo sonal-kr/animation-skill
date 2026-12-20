@@ -57,6 +57,14 @@ One on-screen figure = twenty people (fifty figures = 1,000). Deaths are lights 
 | `three/samoa.ts` | Refugees (five boats, sixty people, `place(i)`, `reach(id)`, `n`), Samoa (real-world insert), steamer |
 | `three/choice.ts` | Undecided (signs that keep turning), Cargo, Console (YES / NO), SchoolLock + atSchool, Classroom, ContractRoad |
 | `three/ring.ts` | cove(x0, x, y, z) points at Cinder's South Cove (z from the water's edge), LightLine, Anchor, StoneRing (`update(stone.n + 30)` = finished, `top(s, d)`), Loader, Ferry (`set.ferry`), Logs |
+| `three/squall.ts` | Rain, Bolt + lightning(), Pantry (crates = days), FishDeal |
+| `three/seabed.ts` | Seabed (under water, BED), AirGauge |
+| `three/pawn.ts` | Pawn (balance, island, parachutes, owner tag) |
+| `three/blackout.ts` | TimeCards, BeachFence (`update(f, power, hits)`), Election, PowerCable |
+| `three/thaw.ts` | HiddenCore, ThawKit (temperature, drips, pod plates), RuleLine, HidingPlaces, feverStick, beamCone |
+| `three/quarantine.ts` | SardineTin, Expiry, RadioRoom, ChartRoom (stamp, label, tags) |
+| `three/greattide.ts` | TwoThousand (2,000 eyes), Vision, PowersPlate, LampSwitch |
+| `part13/world.ts` fellGate | `fellGate(wall, 1)` after every `wall.update` from 32752 on |
 | `three/holyisland.ts` daySky, dayWater | blue real-world sky and sea for other real places |
 | `hud/IslandHUD.tsx` | scoreboard (windows, marks), place tags |
 | mars-air `three/*` | Robot + blendPose, Colonist, text3, label, Die, Referee, ShatterWord, makeCoin |
@@ -78,6 +86,12 @@ Pitfalls: `score.sh` takes the file name with `.py` and runs what is pushed, so 
 
 - The scoreboard also has a day clock at the top centre (x 440 to 1010, y 0 to 110): keep odds labels and big words below it, or hide the scoreboard while a dial is up.
 - Run `speed()` on the whole part: a turn of more than 2.5 degrees per frame usually means the camera crosses its own target. Change the starting side instead of adding keys.
+- Every frame must be right on its own: set position, rotation and scale of shared objects (ferry, robots' scale, isles' lamps) in every segment that shows them, never rely on an earlier frame. Check by rendering a sheet with the frames in mixed order (Part 11's ferry was invisible when a render started in the middle).
+- Keep the camera above the ground: compare with `heightAt` along the path. Under the terrain you see white foam stripes instead of land.
+- Show the neighbouring islands whenever the horizon is in view at low tide: hidden islands leave white sandbanks in the sea, and their lamps still reflect (`glint`).
+- `#include <...>` in a shader string must stand at the start of a line.
+- White paper, pale walls and signs: use mid tones (#B8A890), they blow out under the spot.
+- Long shell commands fail on this PC: write worlds and scripts with the Write tool, never in one giant heredoc. Start drafts and scores as tracked background jobs, `out/dl.sh <run> <name>` fetches a finished draft by hand.
 - The PC has 0.2 to 1 GB free. Never type-check and render sheets at the same time; a sheet that takes over 3 minutes means low memory. If `out/zi/log.jpg` does not appear, the page did not compile: run the type check.
 
 ## 6. Sound rules
@@ -108,6 +122,8 @@ Every roll is real and must match the script. Never invent or change one.
 | 24994 | full steel ring (all 13 plates) | Ledger | stays, only the gate falls |
 | 25446 | stone ring | Cinder | end |
 | 25874 | Juniper's ferry stands in the gap (`set.ferry`, wall with `cleared: true`) | Juniper, round the town | end |
+| 32752 | Ledger's gate lies flat inside (`fellGate(wall, 1)`) | Ledger, tide gate | end |
+| 33740 | Ledger's fish factory: dark, 188 time cards on the wall (`set.fishL.update(f, 0, 0)`) | Ledger, cannery | end |
 | 34133 | electric beach fences | Cinder | end |
 Zones: from 19067 on, places outside a wall use the zone OUTSIDE WALL, the towns INSIDE WALL.
 No walls exist on day one or two. The dead are inside a town only in the scripted breaches, never in Cinder's.

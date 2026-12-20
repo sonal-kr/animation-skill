@@ -184,3 +184,62 @@ Hidden set changes: 21118 (smoke), 21270 (cloud), 21827 (doors), 22001 (curtain)
 Ends on: the ferry standing in Juniper's wall. Part 11 opens there ("Remember those boats", 25969).
 Score themes added: LINE (high strings, very still), FERRY (rolling low strings under Juniper's four notes).
 
+## Part 11 (25948 to 28798): the ghost boats, three walls, twenty days
+| Beat | Frames | Set / metaphor |
+|---|---|---|
+| Squall | 25979 to 26400 | anchor chains snap, five dark boats are thrown on the sand, six pairs of eyes, then forty |
+| Cinder holds | 26531 to 26868 | over the hill to the stone ring: two lanterns go out, a third guard is bitten, drones lift the guard away |
+| Two in the cold | 26868 to 27319 | pods 1 and 2, diary |
+| Six hundred | 27319 to 27997 | causeway; ferry 4; Ledger HOLDS; humans 70 of 70 |
+| Food store | 27997 to 28798 | one crate = one day; five guards with two plates each; the fish that gets away: 52; 20 DAYS LEFT |
+
+## Part 12 (28798 to 30966): the sea floor, every North Sands, the pawned island
+| Beat | Frames | Set / metaphor |
+|---|---|---|
+| Day 46 | 28810 to 28906 | map table, then a dive into its sea |
+| They can't swim | 28906 to 29705 | a body sinks past a NO SWIMMING sign, lands, walks; a diver's AIR gauge at zero becomes the dice ring: 38 |
+| North Sands | 29705 to 30200 | the same shot on four beaches (wave wipes, pennant in the island's colour); Cinder beside its broken road |
+| Ledger's way | 30200 to 30966 | a giant balance: the whole island in one pan, thirty parachute crates in the other, ring on the pivot: 48; the tag turns to OWNER: NAVY SUPPLIER |
+
+## Part 13 (30966 to 33724): the beam, the strongest wall, the night shift
+| Beat | Frames | Set / metaphor |
+|---|---|---|
+| The idea | 30980 to 31372 | eight hundred; Juniper on the ferry roof, one small lantern and every head follows it |
+| The lighthouse | 31372 to 32300 | ring round the lamp: 29; the beam swings to the cliff and the horde walks off the edge; diary at the edge |
+| Ledger's wall | 32300 to 32956 | 90, and 93: the gate falls (stays down); forty-one lanterns out, forty-one pairs of eyes open in the same places |
+| Night shift | 32956 to 33724 | the fish factory on the water, a line of light for the town wall, 98, window by window dark |
+
+## Part 14 (33724 to 35880): the contract, the beaches, the election, the cable
+| Beat | Frames | Set / metaphor |
+|---|---|---|
+| The contract | 33736 to 34046 | 188 time cards under IN, none under OUT; diary |
+| Every beach | 34046 to 34374 | electric fence; one section fails, six lights go out, three stay with a bite |
+| Five pods | 34374 to 34578 | pods 3 to 5 close |
+| Election | 34578 to 35054 | votes fly into the box, Dorran climbs out of it; the square steps back from one person with a fever |
+| Tired of drones | 35054 to 35354 | DAY 61; a drone over every bed |
+| The cable | 35354 to 35880 | four engineers, 25 and 7; the dark climbs up the tower |
+
+## Part 15 (35880 to 38360): the day without power
+| Beat | Frames | Set / metaphor |
+|---|---|---|
+| Second core | 35896 to 36240 | hatch under the wind farm, ring round a rotor: 13; night turns into day |
+| Thaw | 36240 to 37262 | -30 to +3 degrees, 88; Cinder runs from pod to pod, 79; pods 1 and 4 stay dark, eyes open; plate 1 NIGHT ONE |
+| The rule | 37290 to 37590 | NO HUMAN MAY EVER BECOME A ZOMBIE over the pods, two words fall |
+| Diary, patrol | 37600 to 38360 | two empty pods; a house cut open where everybody hides somebody: 90 |
+
+## Part 16 (38360 to 40780): the label
+| Beat | Frames | Set / metaphor |
+|---|---|---|
+| The tin | 38468 to 38962 | the cannery as a sardine tin, 37 lamps walk out over it, key = dice ring: 99, the lid rolls shut |
+| Contracts | 38962 to 39244 | EXPIRED on the tower, a hundred guards walk off the wall |
+| The radio | 39244 to 39690 | the tuning dial is the ring: 99, noise |
+| The stamp | 39690 to 40780 | chart table on the carrier, QUARANTINE ZONE; Cinder as light, a tag over every person: 32, the label peels off |
+
+## Part 17 (40780 to 42790): day 100
+| Beat | Frames | Set / metaphor |
+|---|---|---|
+| Lowest tide | 40792 to 41298 | DAY 100 stands in the sea while the water leaves; exactly 2,000 points of light |
+| Council | 41298 to 42186 | 15 DAYS turns into PERMANENT; ring round the great lamp 70 and 71; a vision of what they fear |
+| The switch | 42186 to 42790 | the wall shakes; Juniper's hand, seven empty chairs, then only the switch |
+
+Planned cuts: P18 42790 to 45230 · P19 45230 to 47670 · P20 47670 to 50610 · P21 50610 to 52836.

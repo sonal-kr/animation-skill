@@ -32,9 +32,9 @@ export const KEYS: Key[] = [
   lb(38467, [0.6, 4.8, 8.0], [0.0, 0.5, 0.3], 45),
   // the tin
   tn(38468, [13.5, 6.4, 15.5], [2.6, 1.6, 0], 48),
-  tn(38560, [9.5, 6.0, 12.5], [1.2, 2.0, 0], 47),
-  tn(38640, [4.6, 5.9, 10.6], [-1.4, 2.4, 0.6], 47),
-  tn(38720, [2.6, 6.2, 10.2], [-1.8, 2.5, 0.6], 47),
+  tn(38560, [10.5, 6.2, 12.8], [2.4, 2.0, 0], 48),
+  tn(38640, [5.2, 6.3, 11.2], [-0.8, 2.4, 0.6], 49),
+  tn(38720, [2.6, 6.8, 10.8], [-1.3, 2.4, 0.6], 49),
   tn(38790, [1.0, 8.6, 9.2], [-0.8, 1.6, 0], 48),
   tn(38880, [0.4, 8.2, 11.4], [-0.2, 1.8, 0], 48),
   tn(38961, [-0.4, 6.2, 14.6], [-0.2, 1.5, 0], 47),
@@ -56,8 +56,8 @@ export const KEYS: Key[] = [
   br(40030, [-0.6, 4.1, 6.4], [0.1, 0.8, 0.2], 46),
   br(40150, [0.6, 4.3, 6.6], [0.1, 0.9, 0.0], 46),
   br(40260, [2.0, 3.0, 6.0], [0.0, 1.4, -1.0], 46),
-  br(40340, [1.5, 3.0, 4.6], [0.0, 1.0, -0.6], 45),
-  br(40430, [0.9, 2.9, 3.9], [0.2, 0.9, -0.3], 45),
+  br(40340, [1.5, 3.5, 5.9], [0.0, 1.5, -0.8], 46),
+  br(40430, [0.9, 3.4, 5.1], [0.05, 1.4, -0.7], 46),
   br(40520, [0.3, 3.5, 6.2], [0.0, 1.25, -0.3], 46),
   br(40680, [0.0, 3.5, 6.4], [0.0, 1.25, -0.3], 46),
   br(40780, [-0.8, 4.2, 8.4], [0.0, 1.3, -0.6], 47),
@@ -70,7 +70,7 @@ export function createPart16(env: THREE.Texture) {
   const bill = new Expiry(), yaw = Math.atan2(GATE.out.x, GATE.out.z); bill.root.position.set(...outside(LX, 1.7, 11.2, 0)); bill.root.rotation.y = yaw; const hang = new THREE.Group(); hang.position.copy(bill.root.position); hang.rotation.y = yaw; bill.root.position.set(0, 0, 0); bill.root.rotation.y = 0; hang.add(bill.root); scene.add(hang); const guards = [0, 1].map((q) => new Crowd(50, false, q ? 0 : 3, ["#14307A", "#1A50E0", "#2A2A90", "#E88410"])); guards.forEach((q) => scene.add(q.mesh)); const lan = Array.from({ length: 100 }, () => { const h = halo(PAL.sun, 1.1, 0); h.renderOrder = 10; scene.add(h); return h; });
   const radio = new RadioRoom(); scene.add(radio.root); const talkers = [1, 6, 3, 8, 5].map((l, i) => { const c = islander(EXTRAS[l], 400 + i, ["#B0149A", "#E0701A", "#1A58D8", "#8A1FD0", "#E8ECFF"][i], ["#FFC8E8", "#2A0A6E", "#FDD43B", "#FF8AC8", "#B0149A"][i], i % 2 === 0); scene.add(c.root); return c; }), tune = new OddsDial([{ on: 39476, odds: 30, oddsAt: 39492, spin: 39486, land: W.n99b, n: 99, off: 39684, color: PAL.magenta }], 0.5); tune.root.position.set(RADIO[0], RADIO[1] + 2.36, RADIO[2] - 1.0); tune.root.scale.setScalar(0.8); scene.add(tune.root);
   const chart = new ChartRoom(); scene.add(chart.root); const officers = [4, 9].map((l, i) => { const c = islander(EXTRAS[l % EXTRAS.length], 410 + i, "#F4F6FF", "#14307A", false), b = matte("#F4F6FF"), n = matte("#14063A"); c.head.add(mesh(new THREE.CylinderGeometry(0.165, 0.135, 0.07, 30), b, [0, 0.235, 0]), mesh(new THREE.CylinderGeometry(0.137, 0.137, 0.045, 30), n, [0, 0.19, 0]), mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.015, 30, 1, false, -1, 2), n, [0, 0.17, 0.05], [0.2, 0, 0])); scene.add(c.root); return c; });
-  const off = new OddsDial([{ on: 40466, odds: 35, oddsAt: W.odds + 4, spin: 40524, land: W.n32, n: 32, off: 40680, color: PAL.lime }], 0.5); off.root.position.set(BRIDGE[0], BRIDGE[1] + 1.55, BRIDGE[2] + 2.0); off.root.scale.setScalar(1.55); scene.add(off.root); const aura = halo(PAL.magenta, 7, 0); aura.renderOrder = 4; scene.add(aura);
+  const off = new OddsDial([{ on: 40466, odds: 35, oddsAt: W.odds + 4, spin: 40524, land: W.n32, n: 32, off: 40680, color: PAL.lime }], 0.5); off.root.position.set(BRIDGE[0], BRIDGE[1] + 1.85, BRIDGE[2] + 1.6); off.root.scale.setScalar(1.28); scene.add(off.root); const aura = halo(PAL.magenta, 7, 0); aura.renderOrder = 4; scene.add(aura);
   const mine = scene.children.filter((o) => !all.includes(o)), mk = mist.material.uniforms, v = new THREE.Vector3();
 
   const update = (f: number) => {
@@ -82,7 +82,7 @@ export function createPart16(env: THREE.Texture) {
 
     // ── the tin ──
     if (can) {
-      stage.world(f, { open: false, night: 0.34, tide: 0, sky: true, stars: 0, time: 98000 }); tin.root.visible = true; const open = ss(f, 38500, 38610) * (1 - ss(f, 38800, 38866)), drop = clamp01((f - W.disaster + 2) / 18), fear = ss(f, W.n99, W.n99 + 14), eyes = ss(f, W.n99 - 1, W.n99 + 10), shut = ss(f, 38800, 38866), outAt = (i: number) => W.lost37 - 4 + ((i * 11) % 37) * 1.35; tin.update(f, open, 13.4 * ss(f, 38470, 38672), drop, (i) => 1 - ss(f, outAt(i), outAt(i) + 4), fear);
+      stage.world(f, { open: false, night: 0.34, tide: 0, sky: true, stars: 0, time: 98000 }); tin.root.visible = true; const open = ss(f, 38500, 38610) * (1 - ss(f, 38800, 38866)), drop = clamp01((f - W.disaster + 2) / 18), fear = ss(f, W.n99, W.n99 + 14), eyes = ss(f, W.n99 - 1, W.n99 + 10), shut = ss(f, 38800, 38866), outAt = (i: number) => W.lost37 - 4 + ((i * 11) % 37) * 1.35; tin.update(f, open, 22.4 * clamp01((f - 38472) / 214), drop, (i) => 1 - ss(f, outAt(i), outAt(i) + 4), fear);
       catchC.forEach((q, n) => { q.mesh.visible = shut < 0.995; q.u.uGlow.value = 20 * eyes; for (let i = 0; i < 44; i++) { const g = i * 2 + n, cx = g % 11, cz = Math.floor(g / 11), x = -5.0 + cx * 0.98 + 0.2 * (rnd(g * 3) - 0.5), z = -2.75 + cz * 0.79 + 0.2 * (rnd(g * 5) - 0.5), mid = Math.abs(z) < 1.2; if (x < -5 + 0.4 && Math.abs(z) > 2.4) { q.hide(i); continue; } q.put(i, TIN[0] + x, TIN[1] + (mid ? -0.35 : 0.06), TIN[2] + z, Math.PI / 2 + (rnd(g * 7) - 0.5) * 2.4 + (z > 0 ? 1 : -1) * 1.4 * (1 - eyes), 0.35 * eyes, 0.95 * eyes, 0.06); } q.done(f * (0.2 + 1.2 * eyes)); });
       key9.update(f); key9.root.position.x = TIN[0] + TW / 2 - 0.2 - (TW - 1.9); key9.root.lookAt(px); stage.key([TIN[0], TIN[1] + 1.5, TIN[2]], 15, 1.7, "#FFD8B0", { open: false, dir: [-0.5, 0.75, 0.45], moon: 0.3, hemi: 0.62, env: 0.7 }); stage.rig([[TIN[0] - 2, TIN[1] + 1.6, TIN[2]], 14 * eyes * (1 - shut), PAL.yellow], [[TIN[0] + 7, TIN[1] + 5, TIN[2] - 5], 18, PAL.pink], [[TIN[0] - 4, TIN[1] + 10, TIN[2] + 9], [TIN[0], TIN[1] + 2, TIN[2]], 26, "#FFEEDC"]); stage.film({ ao: 0.6, cover }); return;
     }
@@ -90,13 +90,13 @@ export function createPart16(env: THREE.Texture) {
     // ── the contracts run out ──
     if (led) {
       stage.world(f, { open: true, night: 0.8, tide: -0.6, lit: 0.45, show: (i) => i === 1, lamps: [0, 0.5, 0, 0], beam: 0.4, stars: 0.7, time: 99000 }); wall.root.visible = set.court.visible = true; const left = 1 - clamp01((f - 38990) / 62), torn = clamp01((f - 39112) / 60); wall.update(f, { up0: 99999, bend: 0.6, lantern: () => 0, people: () => 0, flood: (i) => (i < 2 ? 0.8 * (1 - ss(f, 39176, 39196)) : 0), rise: () => 1, ring: () => 1 }); fellGate(wall, 1);
-      hang.visible = torn < 1; bill.update(f, left, clamp01(sp(f, 39058, "HEAVY_SLAM")), torn); hang.position.set(...outside(LX, 1.7 + 4 * torn, 11.2 - 16 * torn * torn, 0)); guards.forEach((q, n) => { q.mesh.visible = true; for (let i = 0; i < 50; i++) { const g = i * 2 + n, s0 = -31 + (g % 50) * 1.26 + 0.3 * rnd(g), row = Math.floor(g / 50), t0 = 39086 + (49 - (g % 50)) * 0.7 + 6 * rnd(g * 3), s = s0 + Math.max(0, f - t0) * 0.21, h = lan[g]; const y = 10.92 - (s > 33 ? (s - 33) * 0.9 : 0), w = outside(LX, -1.3 - row * 0.8, y, s); if (s > 41) { q.hide(i); h.visible = false; continue; } const go = f > t0 ? 1 : 0; q.put(i, ...w, go ? Math.atan2(GATE.along.x, GATE.along.z) : yaw, go, 0.5, 0.03); h.visible = true; h.position.set(w[0] + GATE.out.x * 0.3, w[1] + 1.0, w[2] + GATE.out.z * 0.3); (h.material as THREE.SpriteMaterial).color.set(PAL.sun).multiplyScalar(0.8); } q.done(f * 1.3); });
-      stage.key(outside(LX, 2, 9, 6), 28, 0.8, "#8A9CFF", { dir: [-0.4, 0.62, -0.4], moon: 0.7, hemi: 0.46 }); stage.rig([outside(LX, 5, 12.5, 1), 22 * (1 - torn), "#FFE0B0"], [outside(LX, 3, 12.5, 16), 14 * (1 - ss(f, 39170, 39230)), PAL.sun], [outside(LX, 15, 16, -6), outside(LX, 0, 11, 2), 40, "#FFE8D0"]); stage.film({ ao: 0.8, cover }); return;
+      hang.visible = torn < 1; bill.update(f, left, clamp01(sp(f, 39058, "HEAVY_SLAM")), torn); hang.position.set(...outside(LX, 1.7 + 4 * torn, 11.2 - 16 * torn * torn, 0)); guards.forEach((q, n) => { q.mesh.visible = true; for (let i = 0; i < 50; i++) { const g = i * 2 + n, s0 = -31 + (g % 50) * 1.26 + 0.3 * rnd(g), row = Math.floor(g / 50), t0 = 39086 + (49 - (g % 50)) * 0.7 + 6 * rnd(g * 3), s = s0 + Math.max(0, f - t0) * 0.36, h = lan[g]; const y = 10.92 - (s > 33 ? (s - 33) * 0.9 : 0), w = outside(LX, -1.3 - row * 0.8, y, s); if (s > 41) { q.hide(i); h.visible = false; continue; } const go = f > t0 ? 1 : 0; q.put(i, ...w, go ? Math.atan2(GATE.along.x, GATE.along.z) : yaw, go, 0.5, 0.03); h.visible = true; h.position.set(w[0] + GATE.out.x * 0.3, w[1] + 1.0, w[2] + GATE.out.z * 0.3); (h.material as THREE.SpriteMaterial).color.set(PAL.sun).multiplyScalar(0.8); } q.done(f * 1.3); });
+      stage.key(outside(LX, 2, 9, 6), 28, 0.8, "#8A9CFF", { dir: [-0.4, 0.62, -0.4], moon: 0.7, hemi: 0.46 }); stage.rig([outside(LX, 6, 12.5, 3), 3 * (1 - torn), "#FFE0B0"], [outside(LX, 3, 12.5, 16), 14 * (1 - ss(f, 39170, 39230)), PAL.sun], [outside(LX, 15, 16, -6), outside(LX, 0, 11, 2), 40, "#FFE8D0"]); stage.film({ ao: 0.8, cover }); return;
     }
 
     // ── one microphone ──
     if (rad) {
-      stage.world(f, { open: false, night: 0.9, tide: 0 }); radio.root.visible = true; const talk = f < W.early + 20 ? 1 : 1 - ss(f, W.early + 20, W.early + 40); radio.update(f, talk, noise); const S: [number, number, number][] = [[-0.35, -0.15, 2.95], [-1.45, 0.35, 2.6], [1.35, 0.2, -2.7], [-2.5, -0.4, 2.1], [2.45, -0.3, -2.2]]; talkers.forEach((c, i) => { const beg = f < W.n99b ? 1 : 1 - ss(f, W.n99b + 4, W.n99b + 40), lead = i === 0 ? 1 : 0; c.root.visible = true; c.root.position.set(RADIO[0] + S[i][0] - (i === 0 ? 0.75 : 0), RADIO[1] + 0.02, RADIO[2] + S[i][1]); c.root.rotation.set(0, S[i][2], 0); const t = Math.sin(f * 0.11 + i * 1.7); c.pose({ spine: [0.2 * lead + 0.05 + 0.1 * (1 - beg), 0, 0.02 * t], head: [0.05 + 0.3 * (1 - beg), 0.1 * t, 0], shL: [lerp(0.35, lead ? 1.1 : 0.9 + 0.2 * t, beg), -0.5 * beg, 0.1], elL: lerp(0.3, 1.5, beg), shR: [lerp(0.35, lead ? 1.25 : 0.9 - 0.2 * t, beg), 0.5 * beg, -0.1], elR: lerp(0.3, 1.45, beg) }); c.live(f + i * 37); }); tune.update(f);
+      stage.world(f, { open: false, night: 0.9, tide: 0, sky: true, stars: 0.9, time: 100000 }); radio.root.visible = true; const talk = f < W.early + 20 ? 1 : 1 - ss(f, W.early + 20, W.early + 40); radio.update(f, talk, noise); const S: [number, number, number][] = [[-0.35, -0.15, 2.95], [-1.45, 0.35, 2.6], [1.35, 0.2, -2.7], [-2.5, -0.4, 2.1], [2.45, -0.3, -2.2]]; talkers.forEach((c, i) => { const beg = f < W.n99b ? 1 : 1 - ss(f, W.n99b + 4, W.n99b + 40), lead = i === 0 ? 1 : 0; c.root.visible = true; c.root.position.set(RADIO[0] + S[i][0] - (i === 0 ? 0.75 : 0), RADIO[1] + 0.02, RADIO[2] + S[i][1]); c.root.rotation.set(0, S[i][2], 0); const t = Math.sin(f * 0.11 + i * 1.7); c.pose({ spine: [0.2 * lead + 0.05 + 0.1 * (1 - beg), 0, 0.02 * t], head: [0.05 + 0.3 * (1 - beg), 0.1 * t, 0], shL: [lerp(0.35, lead ? 1.1 : 0.9 + 0.2 * t, beg), -0.5 * beg, 0.1], elL: lerp(0.3, 1.5, beg), shR: [lerp(0.35, lead ? 1.25 : 0.9 - 0.2 * t, beg), 0.5 * beg, -0.1], elR: lerp(0.3, 1.45, beg) }); c.live(f + i * 37); }); tune.update(f);
       stage.key([RADIO[0], RADIO[1] + 1.5, RADIO[2]], 8, 0.35, "#9A8CFF", { open: false, hemi: 0.3, env: 0.38 }); stage.rig([[RADIO[0], RADIO[1] + 2.5, RADIO[2] + 0.1], 4.5, noise > 0.5 ? PAL.pink : "#FFC880"], [[RADIO[0] - 4.5, RADIO[1] + 3.6, RADIO[2] + 2.4], 8, PAL.magenta], [[RADIO[0] + 3.5, RADIO[1] + 4.4, RADIO[2] + 4.2], [RADIO[0], RADIO[1] + 1.5, RADIO[2] - 1], 15, "#FFE4D0"]); stage.film({ ao: 0.4, cover, focus: [RADIO[0], RADIO[1] + 2.3, RADIO[2] - 1.2], blur: 0.08, vignette: 0.72 }); return;
     }
 
