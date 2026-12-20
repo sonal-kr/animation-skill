@@ -62,10 +62,10 @@ export const KEYS: Key[] = [
   // four beaches
   ...beach(29705, 29774, ISL[0], 0), ...beach(29775, 29839, ISL[1], 1), ...beach(29840, 29904, ISL[2], 2),
   nk(29905, CX, [-3.1, 1.35, 8.5], [0.8, 1.1, -10], 46),
-  nk(29978, CX, [-2.4, 1.6, 9], [0.4, 1.1, -10], 46),
-  { f: 30056, v: [...GV, GAPP[0], -12, GAPP[2], 37] },
+  nk(29964, CX, [-2.4, 1.6, 9], [0.4, 1.1, -10], 46),
+  { f: 30056, v: [...GV, GAPP[0], -20, GAPP[2], 38] },
   
-  { f: 30199, v: [GV[0] - 2.2, GV[1] + 0.7, GV[2] - 1, GAPP[0], -11, GAPP[2], 34] },
+  { f: 30199, v: [GV[0] - 2.2, GV[1] + 0.7, GV[2] - 1, GAPP[0], -19, GAPP[2], 36] },
   // the pawn scale
   pw(30200, [-4.5, 6.4, 19], [-0.6, 6.2, 0], 48),
   pw(30330, [-5.4, 3.4, 14.2], [-1.8, 4.0, 0], 47),
@@ -117,7 +117,7 @@ export function createPart12(env: THREE.Texture) {
 
     // ── the same beach four times ──
     if (shore) {
-      const x0 = ISL[isl], li = [0, 1, 3, 2][isl], t0 = [c2, c3, c4, c5][isl], t = f - t0, tide = lev(x0); stage.world(f, { open: true, night: 0.86, tide, lit: 0.5, show: (i) => i === li, lamps: [0.7, 0.7, 0.7, 0.3], stars: 0.8, time: 66000 }); if (isl === 3) { gap.root.visible = true; gap.final(f, tide, px); stone.mesh.visible = true; stone.update(stone.n + 30); }
+      const x0 = ISL[isl], li = [0, 1, 3, 2][isl], t0 = [c2, c3, c4, c5][isl], t = f - t0, tide = lev(x0); stage.world(f, { open: true, night: 0.86, tide, lit: 0.5, show: (i) => i === li, lamps: [0.7, 0.7, 0.7, 0.3], stars: 0.8, time: 66000, glint: [0, 1, 2, 3].map((i) => (i === li ? 1 : 0)) }); if (isl === 3) { gap.root.visible = true; gap.final(f, tide, px); stone.mesh.visible = true; stone.update(stone.n + 30); }
       waders.forEach((q, n) => { q.mesh.visible = true; for (let i = 0; i < 56; i++) { const id = i * 2 + n, row = Math.floor(id / 12), x = ((id % 12) - 5.5) * (isl === 3 ? 3.4 : 2.5) - (isl === 3 ? 11 : 0) + (rnd(id * 3 + isl) - 0.5) * 1.8, d = (isl === 3 ? -3.4 : -2.2) - row * 2.1 - rnd(id * 5 + isl) * 2.2 + t * (isl === 3 ? 0.034 : 0.05), [lx, Z] = gx(x0, x, d), X = x0 + lx, hy = heightAt(lx, Z); q.put(i, X, hy, Z, (rnd(id * 9) - 0.5) * 0.3, 1, 0.4 + 0.5 * rnd(id * 11), 0.08); if (id < 26) { const r = rings[id], wet2 = hy < tide - 0.15 && hy > tide - 1.7; r.visible = wet2; r.position.set(X, tide + 0.1, Z); r.scale.set(1.5 + 0.3 * Math.sin(f * 0.2 + id), 0.34, 1); (r.material as THREE.SpriteMaterial).color.set("#A8B8FF").multiplyScalar(0.28); } } q.done(f * 1.1); });
       const cc = TINT[isl]; pole.visible = true; pole.position.set(...ns(x0, 2.9, -0.1, 1.6)); flagM.color.set(cc); flagM.emissive.set(cc); setGlow(lampM, cc, 2.4); const P = cloth.attributes.position as THREE.BufferAttribute; for (let i = 0; i < P.count; i++) { const u = base[i * 3] / 1.9 + 0.5; P.setXYZ(i, base[i * 3] - 0.1 * u, base[i * 3 + 1] * (1 - 0.8 * u) - 0.1 * u, 0.2 * u * Math.sin(u * 7 - f * 0.17)); } P.needsUpdate = true; cloth.computeVertexNormals();
       if (isl === 3) { const id = idle(f, 2), look = ss(f, 30110, 30160); C.root.visible = f > 29990; C.root.position.set(...CS); C.root.rotation.set(0, Math.atan2(GD.x, GD.z) + 0.18, 0); C.pose(blendPose(id, { ...id, head: [0.3, 0.1, 0], spine: [0.1, 0, 0], shL: [0.5, 0, 0.2], elL: 0.9, shR: [0.25, 0, -0.24], elR: 0.5 }, look)); C.power(1); C.live(f); }
