@@ -8,7 +8,7 @@ export const PLACES = {
   dock: { label: "Ferry dock", zone: "OUTSIDE TOWN" }, council: { label: "Lighthouse, council room", zone: "OUTSIDE TOWN" }, gate: { label: "Tide gate", zone: "OUTSIDE TOWN" },
   bedrooms: { label: "Every bedroom", zone: "INSIDE TOWN" }, cannery: { label: "Fish factory", zone: "OUTSIDE TOWN" }, coldstore: { label: "Fish factory, cold store", zone: "OUTSIDE TOWN" }, streets: { label: "Town streets", zone: "INSIDE TOWN" },
   school: { label: "The school", zone: "INSIDE WALL" }, cove: { label: "South Cove", zone: "AT SEA" },
-  ring: { label: "The steel wall", zone: "OUTSIDE WALL" }, radioroom: { label: "Radio room", zone: "INSIDE WALL" }, bridge: { label: "The carrier, bridge", zone: "AT SEA" },
+  home: { label: "The chair, at home", zone: "INSIDE WALL" }, ring: { label: "The steel wall", zone: "OUTSIDE WALL" }, radioroom: { label: "Radio room", zone: "INSIDE WALL" }, bridge: { label: "The carrier, bridge", zone: "AT SEA" },
   windfarm: { label: "Wind farm", zone: "OUTSIDE WALL" },
   square: { label: "Town square", zone: "INSIDE WALL" },
   factory: { label: "Fish factory", zone: "OUTSIDE WALL" }, tidegate: { label: "Tide gate", zone: "OUTSIDE WALL" }, lamp: { label: "Lighthouse", zone: "OUTSIDE WALL" },

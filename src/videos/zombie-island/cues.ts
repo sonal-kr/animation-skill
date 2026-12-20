@@ -134,3 +134,11 @@ export const W17 = {
   day: 40813, n100: 40822, lowest: 40900, year: 40957, about: 41003, n2000: 41015, dead: 41083, once: 41120, causeway: 41186, sea0: 41255, morning: 41324, council: 41398, makes: 41408, powers: 41471, permanent: 41509, but: 41564, against: 41591, lighting: 41617, lamp: 41652, seventy: 41737, n71: 41849, point: 41938,
   scared: 42010, pull: 42044, dead2: 42071, sea: 42110, question: 42244, night: 42308, wall: 42353, shaking: 42380, could: 42496, itself: 42559, council2: 42632, no: 42672, would: 42742, youDo: 42761,
 } as const;
+/** Part 18: the call, the shelter, eight into the cold, voted out (ends in the pause before "Day 120") */
+export const P18 = { start: 42790, total: 2440 };
+export const W18 = {
+  light: 42877, mid: 42928, calls: 42984, chair: 43031, home: 43058, asks: 43087, time: 43147, n31: 43246, says: 43324, yes: 43336, lamp: 43396, comes: 43409, wall: 43478, holds: 43495, three: 43570, die: 43582,
+  writes: 43663, w: [43717, 43722, 43734, 43742, 43751, 43759, 43814, 43822, 43837, 43865, 43878, 43890], wEnd: 43920,
+  ledger: 43969, guards: 44017, back: 44033, holds2: 44105, half: 44180, shelter: 44207, collapses: 44284, crowd: 44348, six: 44402, crushed: 44416,
+  cinders: 44491, holds3: 44521, sixteen: 44574, die2: 44608, eight: 44665, bitten: 44692, all: 44743, cold: 44819, n7: 44906, humans: 44971, vote: 45002, dorran: 45024, out: 45048, wall2: 45113, holds4: 45128, night: 45188,
+} as const;
