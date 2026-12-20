@@ -49,8 +49,8 @@ export const KEYS: Key[] = [
   rm(51852, [0.0, 1.62, 5.1], [0.0, 1.25, 1.6], 50),
   rm(51980, [0.0, 1.58, 4.95], [0.0, 1.12, 2.6], 49),
   rm(52127, [0.02, 1.56, 4.85], [0.0, 1.2, 3.1], 48),
-  wo(52128, [-250, 24, 880], [-250, 78, 0], 45),
-  wo(52225, [-250, 34, 910], [-250, 82, 0], 45),
+  wo(52128, [-162, 24, 890], [-162, 78, 0], 45),
+  wo(52225, [-162, 34, 920], [-162, 82, 0], 45),
   // the last entry
   hl(52226, [hallX(13), 1.9, 4.4], [hallX(10), 1.6, -2], 48),
   hl(52360, [hallX(9.4), 1.8, 4.6], [hallX(8.6), 1.6, -2], 48),
@@ -85,7 +85,7 @@ export function createPart21(env: THREE.Texture) {
     // ── one gate ──
     if (gat) {
       stage.world(f, { open: false, night: 0.78, tide: 0, sky: true, stars: 0.6, time: 150000 }); one.root.visible = floor.visible = true; kerbs.forEach((o, i) => (o.visible = i > 0)); const build = clamp01((f - 51196) / 106), want = ss(f, W.who - 30, W.decide), open = 0.78 * ss(f, W.open - 2, W.gate + 24); one.update(f, build, want, 0.5 * ss(f, 51480, 51524) + 0.05 * Math.sin(f * 0.09) * want, open);
-      const ek = clamp01(sp(f, W.easy - 4, "HEAVY_SLAM")) * (1 - ss(f, 51344, 51360)), hk = clamp01(sp(f, W.who - 2, "SNAPPY_POP")) * (1 - ss(f, 51540, 51556)); easy.visible = ek > 0.01; easy.position.set(GATEWAY[0], GATEWAY[1] + 5.75, GATEWAY[2] + 1.1); easy.scale.setScalar(Math.max(0.001, ek)); hard.visible = hk > 0.01; hard.position.set(GATEWAY[0], GATEWAY[1] + 2.98, GATEWAY[2] + 0.9); hard.scale.setScalar(Math.max(0.001, hk) * 0.66);
+      const ek = clamp01(sp(f, W.easy - 4, "HEAVY_SLAM")) * (1 - ss(f, 51344, 51360)), hk = clamp01(sp(f, W.who - 2, "SNAPPY_POP")) * (1 - ss(f, 51512, 51530)); easy.visible = ek > 0.01; easy.position.set(GATEWAY[0], GATEWAY[1] + 5.75, GATEWAY[2] + 1.1); easy.scale.setScalar(Math.max(0.001, ek)); hard.visible = hk > 0.01; hard.position.set(GATEWAY[0], GATEWAY[1] + 2.98, GATEWAY[2] + 0.9); hard.scale.setScalar(Math.max(0.001, hk) * 0.66);
       const come = ss(f, 51330, 51410), back = ss(f, W.open - 4, W.gate + 10), S: [THREE.Object3D, number, number, number][] = [[J.root, -1.75, 1.7, 0.95], [C.root, 1.75, 1.7, -0.95], [L.root, -2.9, 2.3, 0.9], [person.root, 2.85, 2.3, -0.9]]; S.forEach(([o, x, z, yw]) => { o.visible = f > 51318; o.position.set(GATEWAY[0] + x * (1 + 1.1 * (1 - come)) + Math.sign(x) * 0.9 * back, GATEWAY[1] + 0.02, GATEWAY[2] + z + 5 * (1 - come) + 0.7 * back); o.rotation.set(0, Math.PI + (x < 0 ? -1 : 1) * 1.15 * come * (Math.abs(yw) / 0.95) * 0.9, 0); });
       const reach = ss(f, 51396, 51440) * (1 - back), tr = 0.03 * Math.sin(f * 0.35), walk = come > 0.01 && come < 0.99; ([[J, "R"], [C, "L"], [L, "R"]] as const).forEach(([b, side], i) => { const id = idle(f, i), base = walk ? stride(f * 0.28 + i) : id, arm = side === "R" ? { shR: [1.25 + tr, 0.1, -0.05] as V3, elR: 0.35, curlR: 0.2 } : { shL: [1.25 - tr, -0.1, 0.05] as V3, elL: 0.35, curlL: 0.2 }; b.pose(blendPose(base, { ...id, ...arm, head: [0.06, 0, 0] }, reach)); b.power(1); b.live(f, i === 1 ? { blink: false } : {}); }); person.pose({ spine: [0.06, 0, 0], head: [0.02, 0.1 * Math.sin(f * 0.04), 0], shL: [lerp(0.2, 1.3 + tr, reach), -0.1 * reach, 0.1], elL: lerp(0.4, 0.3, reach), shR: [0.2, 0, -0.1], elR: 0.4, legL: walk ? 0.45 * Math.sin(f * 0.28) : 0, legR: walk ? -0.45 * Math.sin(f * 0.28) : 0, knL: walk ? 0.4 * Math.max(0, Math.cos(f * 0.28)) : 0, knR: walk ? 0.4 * Math.max(0, -Math.cos(f * 0.28)) : 0 }); person.live(f);
       stage.key([GATEWAY[0], GATEWAY[1] + 2.5, GATEWAY[2]], 14, 1.1, "#FFE0C8", { open: false, dir: [-0.5, 0.75, 0.75], moon: 0.3, hemi: 0.46, env: 0.45 }); stage.rig([[GATEWAY[0] - 6, GATEWAY[1] + 4, GATEWAY[2] + 4], 16, PAL.azure], [[GATEWAY[0] + 6, GATEWAY[1] + 4, GATEWAY[2] + 4], 16, PAL.pink], [[GATEWAY[0], GATEWAY[1] + 8, GATEWAY[2] + 9], [GATEWAY[0], GATEWAY[1] + 1.6, GATEWAY[2]], 9 * want + 14, "#FFF0DC"]); stage.film({ ao: 0.6, cover, exposure: 1.04 }); return;
