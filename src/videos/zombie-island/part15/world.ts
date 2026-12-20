@@ -9,7 +9,7 @@ import * as THREE from "three";
 import { clamp01, lerp, pulse, rnd, sp, ss, type Key } from "../../mars-air/three/anim";
 import { EXTRAS } from "../../mars-air/three/colonist";
 import { Diary } from "../../mars-air/three/diary";
-import { halo, matte, mesh } from "../../mars-air/three/mats";
+import { halo } from "../../mars-air/three/mats";
 import { blendPose } from "../../mars-air/three/robot";
 import { W15 as W } from "../cues";
 import { PAL } from "../palette";
@@ -21,7 +21,7 @@ import { OddsDial } from "../three/oddsdial";
 import { idle, key as k, stride, type V3 } from "../three/stage";
 import { Turning } from "../three/paused";
 import { heightAt, ISLE_X } from "../three/terrain";
-import { beamCone, feverStick, HiddenCore, HidingPlaces, puff, RuleLine, ThawKit } from "../three/thaw";
+import { beamCone, feverStick, HiddenCore, HidingPlaces, NightStreet, puff, RuleLine, ThawKit } from "../three/thaw";
 
 export const CUTS = [35896, 36240, 37915];
 const CX = ISLE_X.cinder, LAST = KEYS14[KEYS14.length - 1], HOUSE: V3 = [0, -13500, 0], HUB: V3 = [-103, heightAt(-103, 106) + 27, 108.6], HT: V3 = [-96, heightAt(-96, 124), 124];
@@ -76,7 +76,7 @@ export function createPart15(env: THREE.Texture) {
   const first = new Turning(dock.man);
   // the house
   const who = (i: number): RoomSpec => ({ empty: true, bare: true, right: i !== 1, wall: ["#2A68B0", "#8A2A8A", "#4A34B8"][i], quilt: [[PAL.orange, "#FFE8B0"], [PAL.pink, "#FFD0E8"], ["#00A878", "#B8FFD8"]][i] as [string, string], drapes: ["#E8A010", "#1A8AFF", "#E81E7A"][i], lump: 0.12 }), house = new Rooms(HOUSE, 3, 1, who), hide = new HidingPlaces([-PX, 0, PX]); hide.root.position.set(...HOUSE); scene.add(house.root, hide.root);
-  const lawn = mesh(new THREE.CircleGeometry(70, 48), matte("#1C1890"), [HOUSE[0], HOUSE[1] - 0.16, HOUSE[2]], [-Math.PI / 2, 0, 0]); lawn.receiveShadow = true; scene.add(lawn);
+  const lawn = new NightStreet(PX * 3).root; lawn.position.set(...HOUSE); scene.add(lawn);
   const guard = [4, 8].map((l, i) => { const c = islander(EXTRAS[l], 360 + i, "#14307A", "#E88410", true); scene.add(c.root); return c; }), stick = feverStick(); scene.add(stick); const beam = beamCone(); beam.renderOrder = 8; scene.add(beam); const bulb = halo("#FFE8B0", 0.9, 0); bulb.renderOrder = 10; scene.add(bulb);
   const near = [0, 3, 7].map((l, i) => { const c = islander(EXTRAS[l], 370 + i, ["#E0701A", "#1A9AE0", "#8A3AE0"][i], ["#FFF0D0", "#FDD43B", "#FFB0E0"][i], i === 1); scene.add(c.root); return c; }), sick = [6, 1, 9].map((l, i) => { const c = islander(EXTRAS[l % EXTRAS.length], 380 + i, ["#FFE0C8", "#F4F0FF", "#D8FFE8"][i], "#FF8A5A", false), h = halo("#FF3A20", 1.2, 0); h.renderOrder = 10; scene.add(c.root, h); return { c, h }; });
   const fever = new OddsDial([{ on: 37996, odds: 60, oddsAt: 38012, spin: 38008, land: W.n90, n: 90, off: 38094, color: PAL.pink }], 0.5); fever.root.position.set(HOUSE[0] - 8.75, HOUSE[1] + 2.0, HOUSE[2] + 1.2); fever.root.scale.setScalar(0.92); scene.add(fever.root);

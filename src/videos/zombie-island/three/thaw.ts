@@ -4,7 +4,7 @@ import { rnd, ss } from "../../mars-air/three/anim";
 import { canvasTex, glow, halo, label, matte, mesh, metal, paint, rbox, setGlow, shadows, softTex } from "../../mars-air/three/mats";
 import { text3 } from "../../mars-air/three/text3d";
 import { PAL } from "../palette";
-import { Bag, cyl } from "./bag";
+import { Bag, cyl, gable, unitBox } from "./bag";
 import { GLASS_Z, podX, POD_W, POD_Z } from "./coldstore";
 import type { V3 } from "./stage";
 
@@ -41,7 +41,7 @@ export class ThawKit {
 /** Cinder's one rule, one line; broken(i) = frames since part i broke */
 export class RuleLine {
   root = new THREE.Group(); private w: { g: THREE.Group; x: number; half: number }[] = []; private face: THREE.MeshStandardMaterial[] = [];
-  constructor() { const side = paint("#2A0640", { roughness: 0.4 }), T: [string, number][] = [["NO HUMAN", -3.75], ["MAY EVER", -1.2], ["BECOME", 1.15], ["A ZOMBIE", 3.6]]; T.forEach(([t, x]) => { const m = matte(PAL.magenta, { emissive: PAL.magenta, emissiveIntensity: 0.7, roughness: 0.4 }); this.face.push(m); const o = text3(t, 0.4, m, side, 0.16), g = new THREE.Group(), half = 1.05; o.position.x = half; g.add(o); g.position.x = x - half; this.root.add(g); this.w.push({ g, x, half }); }); }
+  constructor() { const side = paint("#2A0640", { roughness: 0.4 }), T = ["NO HUMAN", "MAY EVER", "BECOME", "A ZOMBIE"], made: { g: THREE.Group; w: number }[] = []; T.forEach((t) => { const m = matte(PAL.magenta, { emissive: PAL.magenta, emissiveIntensity: 0.7, roughness: 0.4 }); this.face.push(m); const o = text3(t, 0.36, m, side, 0.16), g = new THREE.Group(), w = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).x; o.position.x = w / 2; g.add(o); this.root.add(g); made.push({ g, w }); }); const gap = 0.3; let x = -(made.reduce((a, q) => a + q.w, 0) + gap * 3) / 2; made.forEach(({ g, w }) => { g.position.x = x; this.w.push({ g, x, half: w / 2 }); x += w + gap; }); }
   /** on(i) 0–1 the word arrives · fall(i) frames since it broke (< 0 = whole) */
   update(f: number, on: (i: number) => number, fall: (i: number) => number) { this.w.forEach(({ g }, i) => { const k = on(i), t = fall(i); g.visible = k > 0.01; g.scale.setScalar(Math.max(0.001, k)); const a = t < 0 ? 0 : 1.28 * (1 - Math.exp(-t / 16) * Math.cos(t * 0.2)); g.rotation.z = -a; const m = this.face[i]; m.emissiveIntensity = t < 0 ? 0.7 : 0.7 * Math.max(0.06, (1 - ss(t, 0, 26)) * (0.5 + 0.5 * Math.sin(f * 1.9))); }); }
 }
@@ -64,3 +64,15 @@ export function feverStick() {
 }
 export const beamCone = () => new THREE.Mesh(new THREE.ConeGeometry(1.15, 4.6, 36, 1, true).translate(0, -2.3, 0).rotateZ(Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { k: { value: 0.5 } }, vertexShader: `varying vec3 n, e; varying float d; void main(){ d = length(position)/4.6; n = normalize(normalMatrix*normal); vec4 v = modelViewMatrix*vec4(position,1.); e = normalize(-v.xyz); gl_Position = projectionMatrix*v; }`, fragmentShader: `varying vec3 n, e; varying float d; uniform float k; void main(){ float a = pow(abs(dot(normalize(n),normalize(e))),1.6)*pow(1.-clamp(d,0.,1.),1.3); gl_FragColor = vec4(vec3(1.,.9,.62)*a*k,1.); }` }));
 export const puff = () => new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex(), color: "#A8D8FF", transparent: true, opacity: 0, depthWrite: false }));
+
+// ── the street round the cut-open house ─────────────────────────────────────
+/** cobbles, a kerb, a row of sleeping houses behind and two street lamps. The cut-open house stands at the origin, its open side towards +z */
+export class NightStreet {
+  root = new THREE.Group(); private halos: THREE.Sprite[] = [];
+  constructor(width: number) {
+    const { root } = this, cob = canvasTex(1024, 1024, (x) => { x.fillStyle = "#15106E"; x.fillRect(0, 0, 1024, 1024); for (let r = 0; r < 16; r++) for (let i = -1; i < 12; i++) { const n = rnd(r * 31 + ((i + 12) % 12) * 7), c = 38 + 30 * n; x.fillStyle = `rgb(${c},${c * 0.86},${130 + 60 * n})`; x.beginPath(); x.roundRect(i * 85.33 + (r % 2) * 42 + 5, r * 64 + 5, 75, 54, 14); x.fill(); } }); cob.wrapS = cob.wrapT = THREE.RepeatWrapping; cob.repeat.set(26, 26); cob.anisotropy = 8;
+    const gr = mesh(new THREE.PlaneGeometry(120, 120).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: cob, bumpMap: cob, bumpScale: 1.5, roughness: 0.62 }), [0, -0.16, 0]); gr.receiveShadow = true; root.add(gr); const kerb = mesh(rbox(width + 3, 0.12, 1.3, 0.04), matte("#5A4CC0"), [0, -0.1, 0.9]); kerb.receiveShadow = true; root.add(kerb);
+    const b = new Bag(), lit = new Bag(), C = ["#3A2A9A", "#5A2A8A", "#2A4AA8", "#6A2A78", "#443AB0"], R = ["#1C1470", "#3A1058", "#122A78"]; let x = -44, i = 0; while (x < 44) { const w = 5 + 2.6 * rnd(i * 3), h = 4.6 + 2.2 * rnd(i * 5), z = -13 - 5 * rnd(i * 7); b.add(unitBox(), C[i % 5], { p: [x + w / 2, h / 2 - 0.1, z], s: [w - 0.5, h, 5] }).add(gable(), R[i % 3], { p: [x + w / 2, h - 0.12, z], s: [w + 0.1, 2.3, 5.7] }).add(unitBox(), R[(i + 1) % 3], { p: [x + w * 0.74, h + 1.8, z], s: [0.6, 1.8, 0.6] }); for (const u of [0.28, 0.7]) for (const v of [0.3, 0.72]) (rnd(i * 11 + u * 17 + v * 31) > 0.45 ? lit : b).add(unitBox(), rnd(i * 11 + u * 17 + v * 31) > 0.45 ? "#FFC860" : "#181060", { p: [x + w * u, h * v, z + 2.52], s: [0.85, 1.05, 0.08] }); x += w; i++; }
+    const hs = new THREE.Mesh(b.geo(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 })); root.add(hs, new THREE.Mesh(lit.geo(), new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }))); for (const s of [-1, 1]) { const px = s * (width / 2 + 3.4), st = metal("#3A48B0"); root.add(mesh(cyl(0.06, 0.09, 4.2, 12), st, [px, 2.0, -1.2]), mesh(new THREE.SphereGeometry(0.22, 20, 14), glow("#FFD890", 2), [px, 4.2, -1.2])); const h = halo("#FFC060", 3.4, 0.6); h.position.set(px, 4.2, -1.1); h.renderOrder = 6; this.halos.push(h); root.add(h); }
+  }
+}

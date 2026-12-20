@@ -6,7 +6,7 @@
  *   → (wave) two lighthouses on one sea → (cold mist) the long gallery: thirteen doors lit, two dark; the last entry; the frost closes over the lens.
  */
 import * as THREE from "three";
-import { clamp01, lerp, pulse, rnd, sp, ss, type Key } from "../../mars-air/three/anim";
+import { clamp01, lerp, pulse, sp, ss, type Key } from "../../mars-air/three/anim";
 import { EXTRAS } from "../../mars-air/three/colonist";
 import { Diary } from "../../mars-air/three/diary";
 import { col, label, matte, paint, setGlow } from "../../mars-air/three/mats";
@@ -19,6 +19,7 @@ import { GATEWAY, OneGate, YourSeat } from "../three/finale";
 import { islander, ROOM } from "../three/lamproom";
 import { HALL, hallX } from "../three/lastnight";
 import { bedOf, BED_Y, BED_Z, Drone, Rooms, type RoomSpec } from "../three/nightwatch";
+import { NightStreet } from "../three/thaw";
 import { idle, key as k, stride, type V3 } from "../three/stage";
 import { LAB } from "../three/table";
 import { ISLE_X, LH } from "../three/terrain";
@@ -62,7 +63,7 @@ const HERO = 1, who = (i: number): RoomSpec => (i === HERO ? { empty: true, righ
 export function createPart21(env: THREE.Texture) {
   const p20 = createPart20(env), { scene, camera, lens, set } = p20, { stage, J, C, L, mist, tideV, cloth, table: T, day1, isles, cont, gap, room, hall, veil: frost } = set, all = [...scene.children], keep = stage.keep(); [J, C, L].forEach((b) => keep.add(b.root)); const navy = paint("#1A0E80", { roughness: 0.35 });
   const one = new OneGate(); scene.add(one.root); const floor = new THREE.Mesh(new THREE.CircleGeometry(60, 64).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#2A1C98", roughness: 0.7 })); floor.position.set(GATEWAY[0], GATEWAY[1], GATEWAY[2]); floor.receiveShadow = true; scene.add(floor); const person = islander(EXTRAS[4], 450, "#1A8AFF", "#FDD43B", true); scene.add(person.root); const word = (t: string, size: number, c: string) => { const m = text3(t, size, matte(c, { emissive: col(c, 0.5), roughness: 0.5 }), navy, 0.24); m.castShadow = true; scene.add(m); return m; }, easy = word("EASY", 0.95, PAL.cyan), hard = word("WHO DECIDES?", 0.62, PAL.sun);
-  const rooms = new Rooms(COSY, 3, 1, who); scene.add(rooms.root); const lawn = new THREE.Mesh(new THREE.CircleGeometry(70, 48).rotateX(-Math.PI / 2), matte("#1C1890")); lawn.position.set(COSY[0], COSY[1] - 0.16, COSY[2]); lawn.receiveShadow = true; scene.add(lawn); const sleeper = islander(EXTRAS[0], 455, "#FFE0F0", "#B0149A", false); scene.add(sleeper.root); const drone = new Drone(0.8, 1.0); scene.add(drone.root);
+  const rooms = new Rooms(COSY, 3, 1, who); scene.add(rooms.root); const lawn = new NightStreet(13).root; lawn.position.set(...COSY); scene.add(lawn); const sleeper = islander(EXTRAS[0], 455, "#FFE0F0", "#B0149A", false); scene.add(sleeper.root); const drone = new Drone(0.8, 1.0); scene.add(drone.root);
   const seat = new YourSeat(); seat.root.position.set(ROOM[0], ROOM[1] + 0.94, ROOM[2] + 3.62); scene.add(seat.root); const names = [label("CINDER", 26, PAL.pink, 1.5, 900, 4), label("JUNIPER", 26, PAL.lime, 1.5, 900, 4)]; names.forEach((n) => scene.add(n));
   const last = new Diary({ title: "CINDER · LAST ENTRY", day: "DAY 120", main: PAL.magenta, lite: PAL.pink, paper: [0.16, 0.0, 0.12], rows: [["Thirteen", "asleep", "in", "the", "cold."], ["Not", "dead.", "Not", "turned."], ["I", "am", "keeping", "my", "rule."], ["I", "do", "not", "know"], ["for", "how", "long."]], hot: ["Thirteen", "dead.", "turned.", "rule.", "long."], size: 0.1 }); scene.add(last.root);
   const mine = scene.children.filter((o) => !all.includes(o)), mk = mist.material.uniforms, HB = bedOf(HERO, who(HERO)), shut = (seed: number) => { const per = 170 + (seed % 5) * 23; return (((4 - seed * 67) % per) + per) % per; }, q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), e0 = new THREE.Euler();
