@@ -148,3 +148,16 @@ export const W19 = {
   day: 45274, n120: 45286, carriers: 45392, helis: 45422, pull: 45452, dead0: 45491, docks: 45526, every: 45636, holds: 45684, asks: 45767, council: 45804, station: 45923, light1: 45906, survivors: 45984, off: 46076, switch: 46090, forever: 46110, n5: 46234,
   ledger: 46295, buy: 46343, back: 46376, n92: 46464, offers: 46556, remove: 46592, tags: 46625, stay: 46673, n73: 46760, tags2: 46842, stay2: 46865, test: 46962, one: 46972, wall: 47032, every2: 47093, dead: 47209, inside: 47240, least: 47304, exception: 47384, cinder: 47435, two: 47496, outside: 47546, freezer: 47484, wall2: 47592, freezer2: 47639,
 } as const;
+/** Part 20: tests two and three (ends in the pause before "None of this is a prediction") */
+export const P20 = { start: 47670, total: 2940 };
+export const W20 = {
+  test2: 47714, lives: 47783, n364: 47879, n239: 48060, n153: 48197, n30: 48358, n13: 48421, asleep: 48516, test3: 48638, carrier: 48721, n381: 48875, n220: 49067, n208: 49202, rest: 49304, pay: 49386, contracts: 49496,
+  junipers: 49578, wall: 49704, town: 49751, p239: 49790, n122: 49968, n85: 50057, stay: 50123, more: 50184, cinder: 50306, alive: 50383, juniper: 50447, keep: 50588,
+} as const;
+/** Part 21: the end of the video (last frame 52836) */
+export const P21 = { start: 50610, total: 2226 };
+export const W21 = {
+  none: 50639, prediction: 50694, odds: 50760, each: 50860, run: 50934, dice: 50993, lot: 51058, surprised: 51142, building: 51218, easy: 51288, hard: 51361, who: 51420, decide: 51460, open: 51528, gate: 51556,
+  rather: 51665, cinders: 51718, safe: 51788, watched: 51817, junipers: 51899, get: 51985, vote: 52007, vote2: 52057, wrong: 52102, tell: 52154, comments: 52183, last: 52285, entry: 52297,
+  w: [52375, 52399, 52430, 52444, 52449, 52508, 52518, 52571, 52579, 52640, 52648, 52656, 52676, 52692, 52745, 52752, 52758, 52770, 52789, 52802, 52816], wEnd: 52830,
+} as const;
