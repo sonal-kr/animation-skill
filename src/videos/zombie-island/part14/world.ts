@@ -83,7 +83,7 @@ export function createPart14(env: THREE.Texture) {
   // the quay
   const cards = new TimeCards(); cards.root.position.set(...lw(14.8, 1.85, 8.86)); cards.root.rotation.y = CYAW; scene.add(cards.root);
   const helm = Array.from({ length: 7 }, (_, i) => { const m = mesh(new THREE.SphereGeometry(0.17, 24, 12, 0, 6.3, 0, 1.5), matte(i % 2 ? PAL.sun : "#F4F6FF"), lw(11.8 + i * 2.1 + rnd(i), 0.1 + 0.05 * (i % 2), 13.6 + 1.8 * rnd(i * 3)), [0.3 * (i % 2), i, 0.9 * ((i % 3) - 1)]); m.castShadow = true; scene.add(m); return m; });
-  const dL = new Diary({ title: "LEDGER · PRIVATE DIARY", day: "DAY 46", main: PAL.orange, lite: PAL.sun, paper: [0.16, 0.07, 0.0], rows: [["The", "contract", "required"], ["a", "night", "shift."], ["It", "did", "not"], ["mention", "the", "sea."]], hot: ["shift.", "sea."], size: 0.132 }); scene.add(dL.root);
+  const dL = new Diary({ title: "LEDGER · PRIVATE DIARY", day: "DAY 46", main: PAL.orange, lite: PAL.sun, paper: [0.16, 0.07, 0.0], rows: [["The", "contract", "required"], ["a", "night", "shift."], ["It", "did", "not"], ["mention", "the", "sea."]], hot: ["shift.", "sea."], size: 0.12 }); scene.add(dL.root);
   // the beach
   const fence = new BeachFence(Array.from({ length: 23 }, (_, i) => ns(-26 + i * 2.5, 0, 1.5 + 0.25 * Math.sin(i * 0.8))), 8); scene.add(fence.root);
   const sea4 = [0, 1].map((q) => new Crowd(34, true, q, DEAD_COATS)), post = [0, 1].map((q) => new Crowd(6, false, q * 3, ["#B0149A", "#D81E7A", "#8A1FD0"])); [...sea4, ...post].forEach((q) => scene.add(q.mesh)); sea4.forEach((q) => (q.u.uGlow.value = 18));
@@ -99,7 +99,7 @@ export function createPart14(env: THREE.Texture) {
   // the cable
   const cable = new PowerCable(PO, PA, (x, z) => { const p = pc(x, 0, z); return heightAt(p[0] - CX, p[2]) - PO[1] + 0.12; }); scene.add(cable.root);
   const team = [6, 2, 4, 0].map((l, i) => { const c = islander(EXTRAS[l], 350 + i, ["#3A2A7A", "#2A3A8A", "#4A2470", "#2A4A7A"][i], ["#14063A", "#E81E5A", "#14063A", "#FDD43B"][i], true); scene.add(c.root); return c; }), torch = halo("#FFE0A0", 1.5, 0); torch.renderOrder = 9; scene.add(torch); const bulb = mesh(new THREE.SphereGeometry(0.07, 14, 10), glow("#FFE8B8", 4)); scene.add(bulb);
-  const cut = new OddsDial([{ on: 35606, odds: 25, oddsAt: W.odds + 4, spin: 35672, land: W.n7, n: 7, off: 35790, color: PAL.lime }], 0.5); cut.root.position.set(...pc(0.02, 1.62, 5.45)); cut.root.scale.setScalar(0.78); scene.add(cut.root);
+  const cut = new OddsDial([{ on: 35606, odds: 25, oddsAt: W.odds + 4, spin: 35672, land: W.n7, n: 7, off: 35790, color: PAL.lime }], 0.5); cut.root.position.set(...pc(0.12, 1.6, 5.3)); cut.root.scale.setScalar(0.6); scene.add(cut.root);
   const mine = scene.children.filter((o) => !all.includes(o)), mk = mist.material.uniforms, v = new THREE.Vector3(), yAx = new THREE.Vector3(0, 1, 0), shutEye = (seed: number) => { const per = 170 + (seed % 5) * 23; return (((4 - seed * 67) % per) + per) % per; };
   const HB = bedOf(HERO, who(HERO)), CUTF = 35806;
 

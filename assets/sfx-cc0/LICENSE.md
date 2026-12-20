@@ -58,3 +58,11 @@ Orchestra: VSCO 2 Community Edition, CC0 1.0, https://github.com/sgossner/VSCO-2
 - 2207.mp3: https://bigsoundbank.com/cracking-ice-3-s2207.html
 - 1845.mp3: https://bigsoundbank.com/walk-on-pontoon-s1845.html
 - 1254.mp3: https://bigsoundbank.com/steps-in-the-grass-quick-s1254.html
+- 0812.mp3: https://bigsoundbank.com/applause-about-25-50-people-1-s0812.html
+- 0305.mp3: https://bigsoundbank.com/creaking-closet-door-s0305.html
+- 0312.mp3: https://bigsoundbank.com/crackling-radio-1-s0312.html
+- 2734.mp3: https://bigsoundbank.com/2-helicopters-landing-and-takeoff-1-s2734.html
+- 1384.mp3: https://bigsoundbank.com/drops-of-water-1-s1384.html
+- 0063.mp3: https://bigsoundbank.com/landline-ringtone-s0063.html
+- 0095.mp3: https://bigsoundbank.com/door-knock-s0095.html
+- 1776.mp3: https://bigsoundbank.com/fall-2-sheet-steel-bars-1-s1776.html
