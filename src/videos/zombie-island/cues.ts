@@ -91,3 +91,17 @@ export const W11 = {
   hundred: 27349, dead2: 27398, over: 27425, causeway: 27451, junipers: 27509, holds2: 27587, n4: 27691, ledgers: 27743, holds3: 27766, humans: 27820, holds4: 27847, n70: 27934, exactly: 27977,
   but: 28012, guards2: 28072, double: 28110, rations: 28132, eat: 28159, lot: 28198, cant: 28265, contract: 28315, fish: 28381, deal: 28397, navy: 28434, fails: 28448, n52: 28571, ledger: 28639, down: 28674, twenty: 28698, days: 28727, food: 28766,
 } as const;
+/** Part 12: the sea floor, every North Sands, the mortgage (ends in the pause before "Then 800 of the dead") */
+export const P12 = { start: 28798, total: 2168 };
+export const W12 = {
+  day: 28829, d46: 28837, remember: 28916, cant: 28994, swim: 29020, itsTrue: 29081, dont: 29128, swim2: 29149, walk: 29200, along: 29218, bottom: 29249, sea: 29285, dont2: 29336, breathe: 29368, forty: 29425, find: 29504, turn: 29550, n38: 29651,
+  every: 29727, island: 29747, once: 29783, dead: 29827, out: 29862, water: 29891, sands: 29936, including: 29990, cinders: 30020, blowing: 30084, road: 30120, matter: 30164,
+  ledger: 30220, solves: 30232, way: 30348, mortgages: 30397, whole: 30448, island2: 30460, navy: 30511, supplier: 30522, thirty: 30587, tons: 30602, food: 30636, dropped: 30649, air: 30700, n48: 30790, remember2: 30847, who: 30871, owns: 30886, island3: 30911, now: 30925,
+} as const;
+/** Part 13: the beam and the cliff, the strongest wall, the night shift (ends in the pause before "Ledger writes") */
+export const P13 = { start: 30966, total: 2758 };
+export const W13 = {
+  then: 30982, n800: 31011, dead: 31069, causeway: 31122, junipers: 31183, idea: 31229, follow: 31304, light: 31328, lights: 31416, house: 31442, fifty: 31500, n29: 31613, horde: 31690, turns: 31703, gate: 31753, follows: 31785, beam: 31816, cliffs: 31849, walks: 31896, off: 31937, edge: 31966,
+  writes: 32029, w: [32080, 32084, 32106, 32118, 32164, 32168, 32176, 32190, 32214, 32230, 32243, 32256], wEnd: 32285,
+  ledgers: 32317, strongest: 32384, ninety: 32502, holds: 32556, n93: 32650, breaks: 32734, n41: 32796, die: 32818, n41b: 32869, turn: 32887, cannery: 32960, night: 33056, shift: 33070, navy: 33125, outside: 33178, wall: 33228, water: 33301, n98: 33388, disaster: 33456, n188: 33547, lost: 33635, one: 33671, nightEnd: 33692,
+} as const;

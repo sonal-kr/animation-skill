@@ -19,7 +19,7 @@ const steel = (u: { bend: { value: number }; hit: { value: number } }) => {
 };
 
 export class SteelWall {
-  root = new THREE.Group(); private plates: THREE.Group[] = []; private u = { bend: { value: 0 }, hit: { value: 0 } }; private floods: { m: THREE.MeshBasicMaterial; h: THREE.Sprite; c: THREE.Mesh<THREE.CylinderGeometry, THREE.ShaderMaterial>; b: THREE.Mesh }[] = []; private lights: THREE.SpotLight[] = []; private lanterns: THREE.InstancedMesh; private people: THREE.InstancedMesh; readonly spots: V3[] = [];
+  root = new THREE.Group(); plates: THREE.Group[] = []; private u = { bend: { value: 0 }, hit: { value: 0 } }; private floods: { m: THREE.MeshBasicMaterial; h: THREE.Sprite; c: THREE.Mesh<THREE.CylinderGeometry, THREE.ShaderMaterial>; b: THREE.Mesh }[] = []; private lights: THREE.SpotLight[] = []; private lanterns: THREE.InstancedMesh; private people: THREE.InstancedMesh; readonly spots: V3[] = [];
   constructor(x0: number) {
     const { root } = this; root.position.set(x0 + GATE.at.x, GATE.at.y, GATE.at.z); root.rotation.y = Math.atan2(GATE.out.x, GATE.out.z); // local +z = outside
     const body = steel({ bend: { value: 0 }, hit: { value: 0 } }), gate = steel(this.u), c1 = "#5A68D8", c2 = "#3A46B0", dk = "#1A1A78", rv = "#A8B4FF", hz = "#FFB020";
