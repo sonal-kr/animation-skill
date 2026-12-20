@@ -105,3 +105,19 @@ export const W13 = {
   writes: 32029, w: [32080, 32084, 32106, 32118, 32164, 32168, 32176, 32190, 32214, 32230, 32243, 32256], wEnd: 32285,
   ledgers: 32317, strongest: 32384, ninety: 32502, holds: 32556, n93: 32650, breaks: 32734, n41: 32796, die: 32818, n41b: 32869, turn: 32887, cannery: 32960, night: 33056, shift: 33070, navy: 33125, outside: 33178, wall: 33228, water: 33301, n98: 33388, disaster: 33456, n188: 33547, lost: 33635, one: 33671, nightEnd: 33692,
 } as const;
+/** Part 14: the contract, the beaches, the election, and the night Cinder goes dark (ends in the pause before "Cinder had a hidden backup") */
+export const P14 = { start: 33724, total: 2156 };
+export const W14 = {
+  writes: 33757, w: [33806, 33812, 33841, 33871, 33886, 33894, 33941, 33947, 33955, 33973, 33996, 34009], wEnd: 34034,
+  cinder: 34063, electrified: 34092, beach: 34162, six: 34272, die: 34284, three: 34332, bitten: 34350, freezer: 34403, crowded: 34446, five: 34512, now: 34548,
+  humans: 34603, hold: 34626, election: 34652, winner: 34710, dorran: 34754, promise: 34832, fever: 34936, goes: 34949, outside: 34974, wall: 35022, turn: 35071, n5: 35078,
+  cinders: 35149, tired: 35239, drones: 35270, bedrooms: 35317, team: 35384, engineers: 35406, sneaks: 35430, lighthouse: 35488, cuts: 35530, cable: 35575, odds: 35656, n7: 35749, goesDark: 35830, dark: 35851,
+} as const;
+/** Part 15: the day without power (ends in the pause before "Turn 6") */
+export const P15 = { start: 35880, total: 2480 };
+export const W15 = {
+  hidden: 35953, backup: 35966, at: 35988, wind: 36012, farm: 36023, n13: 36108, back: 36179, day: 36216, nobody0: 36329, ran: 36344, freezers: 36383, n88: 36475, five: 36553, start: 36618, thaw: 36656,
+  races: 36720, refreeze: 36768, n79: 36876, late: 36956, two: 36985, first: 37115, man: 37130, saved: 37172, night: 37231, one: 37246, one2: 37309, rule: 37351, broken: 37399, twice: 37422, protecting: 37540,
+  writes: 37622, w: [37673, 37678, 37697, 37711, 37721, 37740, 37753, 37771, 37780, 37790, 37831, 37841, 37850, 37858, 37872, 37880], wEnd: 37905,
+  dorans: 37942, fever: 37972, patrols: 37981, n90: 38076, hide: 38153, sick: 38188, neighbours: 38203, find: 38280, nobody: 38304,
+} as const;
