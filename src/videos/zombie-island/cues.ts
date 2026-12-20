@@ -83,3 +83,11 @@ export const W10 = {
   diary: 24214, w: [24284, 24289, 24298, 24314, 24329, 24342, 24388, 24404, 24418, 24445, 24460, 24470], wEnd: 24500, turn: 24542, three: 24553, everyone: 24596, builds: 24624,
   ledger: 24684, pays: 24706, double: 24722, steel: 24788, ring: 24803, n5: 24947, huge: 24994, strongest: 25062, island: 25150, cinders: 25216, robots: 25240, pile: 25258, stone: 25318, n2: 25403, huge2: 25446, junipers: 25542, lets: 25586, ferry: 25640, itself: 25654, wall: 25732, n65: 25811, exactly: 25874, enough: 25910,
 } as const;
+/** Part 11: the ghost boats, the second frozen person, six hundred at three walls, Ledger's food (ends in the pause before "Day 46") */
+export const P11 = { start: 25948, total: 2850 };
+export const W11 = {
+  remember: 25969, boats: 26000, cove: 26063, squall: 26110, drags: 26132, beach: 26196, three: 26246, weeks: 26261, six: 26303, bites: 26328, board: 26364, forty: 26435, dead: 26466, climb: 26482, out: 26502, cinders: 26557, wall: 26580, holds: 26594,
+  two: 26665, guards: 26676, die: 26700, third: 26761, bitten: 26784, straight: 26831, freezer: 26882, two2: 26934, frozen: 26941, writes: 27043, w: [27097, 27101, 27110, 27121, 27169, 27182, 27241, 27251, 27264], wEnd: 27290,
+  hundred: 27349, dead2: 27398, over: 27425, causeway: 27451, junipers: 27509, holds2: 27587, n4: 27691, ledgers: 27743, holds3: 27766, humans: 27820, holds4: 27847, n70: 27934, exactly: 27977,
+  but: 28012, guards2: 28072, double: 28110, rations: 28132, eat: 28159, lot: 28198, cant: 28265, contract: 28315, fish: 28381, deal: 28397, navy: 28434, fails: 28448, n52: 28571, ledger: 28639, down: 28674, twenty: 28698, days: 28727, food: 28766,
+} as const;
