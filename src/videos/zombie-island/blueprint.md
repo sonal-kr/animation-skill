@@ -242,4 +242,47 @@ Score themes added: LINE (high strings, very still), FERRY (rolling low strings 
 | Council | 41298 to 42186 | 15 DAYS turns into PERMANENT; ring round the great lamp 70 and 71; a vision of what they fear |
 | The switch | 42186 to 42790 | the wall shakes; Juniper's hand, seven empty chairs, then only the switch |
 
-Planned cuts: P18 42790 to 45230 · P19 45230 to 47670 · P20 47670 to 50610 · P21 50610 to 52836.
+## Part 18 (42790 to 45230): the last night
+| Scene | Frames | Picture | Camera |
+|---|---|---|---|
+| Nobody says yes | 42790 to 42984 | Juniper alone at the lamp switch, the council chairs empty; a red wall phone lights up | in front of Juniper, back to the phone |
+| The call | 42984 to 43420 | a spark runs along the line over the town; the chair at home, the phone dial is the odds dial: 31 of 60 | across the room to the window with the dark lighthouse |
+| The light | 43420 to 43630 | through the window: the beam comes on, the dead turn and leave the ferry wall | high over the wall |
+| Juniper's diary | 43630 to 43952 | "I could have done it alone. I wanted someone to say yes." | slow push on switch and page |
+| Ledger's gate | 43952 to 44156 | the fallen gate is plugged with Ledger's crates; coins for every guard | low, from the dead |
+| The shelter | 44156 to 44478 | OPENING SOON, then it falls in on itself | Ledger's square |
+| Cinder's ring | 44478 to 44758 | nothing gets over the stone; drones over the roofs | along the ring, up over the town |
+| Eight into the cold | 44758 to 44946 | a hall of fifteen pods, eight new ones shut: 7 of 70 | along the hall |
+| Dorran | 44946 to 45104 | the ballots blow out of the box: VOTED OUT | the town square |
+| The humans' gate | 45104 to 45230 | doors and boats hold; scoreboard | over the heads of the dead |
+
+## Part 19 (45230 to 47670): day 120 and test one
+| Scene | Frames | Picture | Camera |
+|---|---|---|---|
+| Day 120 | 45230 to 45610 | the title flies past the lens; helicopters with search lights over the dock | one long flight over the water |
+| Four islands | 45610 to 45728 | the carrier lies in front, a ring of light round every island | high |
+| Juniper asks | 45728 to 46272 | Juniper shows the council LIGHTHOUSE STATION; they reach for the OFF lever: 5 of 55 | the lamp room, then the other side of the table |
+| Ledger buys | 46272 to 46518 | a scale: the island against all the coins; 92 of 35, the coins slide off | round the scale |
+| Cinder tags | 46518 to 46884 | a pink tag floats over every person in the square: 73 of 60 | pulling back |
+| Test one | 46884 to 47670 | the map table, badge THE WALL; model walls, three broken; the cold store that stands outside | over the table, down to Cinder's island |
+
+## Part 20 (47670 to 50610): tests two and three
+| Scene | Frames | Picture | Camera |
+|---|---|---|---|
+| Test two | 47684 to 47808 | badge LIVES | map room |
+| One lantern each | 47808 to 48618 | a night sea with exactly one lantern for every person lost: 364, 239, 153, 30, and thirteen blocks of ice; then they drift away | one slide to the right, then back and up |
+| Test three | 48618 to 48766 | badge THE CARRIER | map room |
+| Who leaves | 48766 to 50036 | the flight deck, one figure for every person: 381, 220, 208 behind a barrier CONTRACT NOT FINISHED, an empty lane for Juniper with what it lost crossed out, then 122 | along the four lanes |
+| 85 percent | 50036 to 50282 | Juniper's island from the water, people on the pier | drifting in |
+| Cinder kept the most | 50282 to 50424 | lanterns on the unbroken ring | along the ring |
+| The one they kept | 50424 to 50610 | the town closes in a ring round Juniper | in, then straight up |
+
+## Part 21 (50610 to 52836): the end
+| Scene | Frames | Picture | Camera |
+|---|---|---|---|
+| Not a prediction | 50626 to 51096 | the map table, four islands light up once each, the big die rolls in the pit | round the table, down to the die |
+| One gate | 51096 to 51590 | a brick wall builds itself in four seconds: EASY; three AIs and one person reach for one wheel: WHO DECIDES?; the gate opens a hand wide on light and silhouettes | straight in, through the gate |
+| Safe and watched | 51590 to 51852 | a warm bedroom in Cinder's town, a drone that never looks away | into the room |
+| Your seat | 51852 to 52128 | the council table from your chair: YES and NO; the lamp goes lime, then red | still, at eye height |
+| Two lights | 52128 to 52226 | CINDER and JUNIPER, two lighthouses over one sea | from the water |
+| Last entry | 52226 to 52836 | Cinder walks past thirteen lit pods and two dark ones; the page; frost closes over the lens | beside Cinder, then back, fade |

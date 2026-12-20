@@ -61,11 +61,14 @@ One on-screen figure = twenty people (fifty figures = 1,000). Deaths are lights 
 | `three/seabed.ts` | Seabed (under water, BED), AirGauge |
 | `three/pawn.ts` | Pawn (balance, island, parachutes, owner tag) |
 | `three/blackout.ts` | TimeCards, BeachFence (`update(f, power, hits)`), Election, PowerCable |
-| `three/thaw.ts` | HiddenCore, ThawKit (temperature, drips, pod plates), RuleLine, HidingPlaces, feverStick, beamCone |
+| `three/thaw.ts` | HiddenCore, ThawKit (temperature, drips, pod plates), RuleLine, HidingPlaces, NightStreet (cobbles, sleeping houses, lamps round a cut-open house), feverStick, beamCone |
 | `three/quarantine.ts` | SardineTin, Expiry, RadioRoom, ChartRoom (stamp, label, tags) |
 | `three/greattide.ts` | TwoThousand (2,000 eyes), Vision, PowersPlate, LampSwitch |
 | `part13/world.ts` fellGate | `fellGate(wall, 1)` after every `wall.update` from 32752 on |
 | `three/holyisland.ts` daySky, dayWater | blue real-world sky and sea for other real places |
+| `three/lastnight.ts` | CallLine (spark over the town), WallPhone, receiver, Shelter, gateCrates, PodHall (fifteen pods, HALL, hallX) |
+| `three/report.ts` | Heli, WallModels (test one on the table), SeaLanterns (one per person lost, SEA2), FlightDeck (four lines, DECK, LEAVE) |
+| `three/finale.ts` | OneGate (wall that builds itself, one wheel), YourSeat (YES / NO, vote lamp) |
 | `hud/IslandHUD.tsx` | scoreboard (windows, marks), place tags |
 | mars-air `three/*` | Robot + blendPose, Colonist, text3, label, Die, Referee, ShatterWord, makeCoin |
 Each `createPartN(env)` wraps the part before it and returns `set` with everything shared.
@@ -125,5 +128,8 @@ Every roll is real and must match the script. Never invent or change one.
 | 32752 | Ledger's gate lies flat inside (`fellGate(wall, 1)`) | Ledger, tide gate | end |
 | 33740 | Ledger's fish factory: dark, 188 time cards on the wall (`set.fishL.update(f, 0, 0)`) | Ledger, cannery | end |
 | 34133 | electric beach fences | Cinder | end |
+| 43952 | Ledger's gate plugged with crates (`gateCrates()`) | Ledger, tide gate | end |
+| 44800 | hall of fifteen pods (`PodHall`, `HALL`); pods 1 and 4 (index 0 and 3) dark and open | Cinder, cold store | end |
+| 44330 | the shelter is a heap of beams | Ledger, square | end |
 Zones: from 19067 on, places outside a wall use the zone OUTSIDE WALL, the towns INSIDE WALL.
 No walls exist on day one or two. The dead are inside a town only in the scripted breaches, never in Cinder's.

@@ -44,6 +44,9 @@ The original `hud-timeline.ts`, `continuity.ts` and `log.jsonl` were never found
 | P15 | 35880 to 38360 | second core 13 → thaw 88, 79, two turn → the rule breaks twice → fever patrol 90 |
 | P16 | 38360 to 40780 | sardine tin 99 → contracts run out → radio 99 → quarantine stamp, 32 |
 | P17 | 40780 to 42790 | the great tide, 2,000 → council, 71 of 70 → the switch |
-| P18 to P21 | 42790 to 52836 | she says yes, shelter, eight into the cold, Dorran out · day 120 and test one · tests two and three · outro |
+| P18 | 42790 to 45230 | the call, 31 of 60 → crates in Ledger's gate, the shelter falls → eight into the cold, 7 → Dorran voted out |
+| P19 | 45230 to 47670 | day 120 → 5, 92, 73 → test one, the wall |
+| P20 | 47670 to 50610 | one lantern for every person lost → the lines on the flight deck → 85 percent |
+| P21 | 50610 to 52836 | one gate, two islands, the last entry |
 
 Build notes: `createPartN` wraps the part before it (`createPart1(env).set` has the shared world). `three/cam.ts` glideCam(keys, f, CUTS): CUTS are frames where a full cover (frost, shutter, dark) hides a set change. Score from Part 2 on: `scripts/score/film.py` + `zombie_pN.py`. Draft: `out/draft.sh ZombieIsland-PN ZombieIsland-PN-draft1`.
