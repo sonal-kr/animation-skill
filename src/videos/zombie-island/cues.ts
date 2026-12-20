@@ -121,3 +121,16 @@ export const W15 = {
   writes: 37622, w: [37673, 37678, 37697, 37711, 37721, 37740, 37753, 37771, 37780, 37790, 37831, 37841, 37850, 37858, 37872, 37880], wEnd: 37905,
   dorans: 37942, fever: 37972, patrols: 37981, n90: 38076, hide: 38153, sick: 38188, neighbours: 38203, find: 38280, nobody: 38304,
 } as const;
+/** Part 16: the tin, the contracts, the radio, the label (ends in the pause before "Day 100") */
+export const P16 = { start: 38360, total: 2420 };
+export const W16 = {
+  turn: 38401, ledger: 38479, crews: 38542, back: 38564, cannery: 38608, n99: 38699, disaster: 38778, again: 38804, lost37: 38873, lost: 38926, guards: 39013, contracts: 39034, run: 39058, out: 39072, hundred: 39116, walk: 39157, off0: 39176, wall: 39204,
+  cinders: 39265, radio: 39336, carrier: 39373, beg: 39412, early: 39475, n99b: 39569, disaster2: 39647, carrier2: 39730, freezers: 39797, people: 39834, turning: 39851, stamps: 39899, island: 39941, quarantine: 39986, zone: 40012, nobody: 40067, board: 40127,
+  cinder: 40187, argues: 40199, person: 40316, tagged: 40338, bite: 40398, caught: 40418, odds: 40507, n32: 40613, label: 40693, off: 40726,
+} as const;
+/** Part 17: the great tide and one point (ends after "What would you do?") */
+export const P17 = { start: 40780, total: 2010 };
+export const W17 = {
+  day: 40813, n100: 40822, lowest: 40900, year: 40957, about: 41003, n2000: 41015, dead: 41083, once: 41120, causeway: 41186, sea0: 41255, morning: 41324, council: 41398, makes: 41408, powers: 41471, permanent: 41509, but: 41564, against: 41591, lighting: 41617, lamp: 41652, seventy: 41737, n71: 41849, point: 41938,
+  scared: 42010, pull: 42044, dead2: 42071, sea: 42110, question: 42244, night: 42308, wall: 42353, shaking: 42380, could: 42496, itself: 42559, council2: 42632, no: 42672, would: 42742, youDo: 42761,
+} as const;

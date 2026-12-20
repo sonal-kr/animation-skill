@@ -51,7 +51,7 @@ export const POD_Z = -2.2, POD_W = 1.5, GLASS_Z = POD_Z + 0.62;
 /** local x of pod i, the hero is in the middle */
 export const podX = (i: number) => (i - 2) * 1.86;
 export class ColdStore {
-  root = new THREE.Group(); folk: Colonist[] = []; /** the glass doors (y 1.42 = shut) */ panes: THREE.Mesh[] = []; private glass: THREE.ShaderMaterial[] = []; private strips: THREE.MeshBasicMaterial[] = []; private inner: THREE.PointLight[] = []; private mist: THREE.Sprite[] = []; key: THREE.PointLight; private back: THREE.PointLight; sign: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
+  root = new THREE.Group(); folk: Colonist[] = []; /** the glass doors (y 1.42 = shut) */ panes: THREE.Mesh[] = []; private glass: THREE.ShaderMaterial[] = []; private strips: THREE.MeshBasicMaterial[] = []; private inner: THREE.PointLight[] = []; private mist: THREE.Sprite[] = []; key: THREE.PointLight; back: THREE.PointLight; sign: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
   constructor() {
     const { root } = this; root.position.set(...COLD);
     const b = new Bag(), st = "#3C4CC0", dk = "#121A78", ice = "#CFF4FF";

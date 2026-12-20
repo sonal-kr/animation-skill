@@ -22,7 +22,12 @@ import { ZombieIslandPart9 } from "./videos/zombie-island/Part9";
 import { ZombieIslandPart10 } from "./videos/zombie-island/Part10";
 import { ZombieIslandPart11 } from "./videos/zombie-island/Part11";
 import { ZombieIslandPart12 } from "./videos/zombie-island/Part12";
-import { P1 as ZI_P1, P2 as ZI_P2, P3 as ZI_P3, P4 as ZI_P4, P5 as ZI_P5, P6 as ZI_P6, P7 as ZI_P7, P8 as ZI_P8, P9 as ZI_P9, P10 as ZI_P10, P11 as ZI_P11, P12 as ZI_P12 } from "./videos/zombie-island/cues";
+import { ZombieIslandPart13 } from "./videos/zombie-island/Part13";
+import { ZombieIslandPart14 } from "./videos/zombie-island/Part14";
+import { ZombieIslandPart15 } from "./videos/zombie-island/Part15";
+import { ZombieIslandPart16 } from "./videos/zombie-island/Part16";
+import { ZombieIslandPart17 } from "./videos/zombie-island/Part17";
+import { P1 as ZI_P1, P2 as ZI_P2, P3 as ZI_P3, P4 as ZI_P4, P5 as ZI_P5, P6 as ZI_P6, P7 as ZI_P7, P8 as ZI_P8, P9 as ZI_P9, P10 as ZI_P10, P11 as ZI_P11, P12 as ZI_P12, P13 as ZI_P13, P14 as ZI_P14, P15 as ZI_P15, P16 as ZI_P16, P17 as ZI_P17 } from "./videos/zombie-island/cues";
 import { MarsAirLookDev } from "./videos/mars-air/LookDev";
 import { MarsAirPart1 } from "./videos/mars-air/Part1";
 import { MarsAirPart2 } from "./videos/mars-air/Part2";
@@ -79,6 +84,11 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ZombieIsland-P10" component={ZombieIslandPart10} fps={60} width={1920} height={1080} durationInFrames={ZI_P10.total} />
     <Composition id="ZombieIsland-P11" component={ZombieIslandPart11} fps={60} width={1920} height={1080} durationInFrames={ZI_P11.total} />
     <Composition id="ZombieIsland-P12" component={ZombieIslandPart12} fps={60} width={1920} height={1080} durationInFrames={ZI_P12.total} />
+    <Composition id="ZombieIsland-P13" component={ZombieIslandPart13} fps={60} width={1920} height={1080} durationInFrames={ZI_P13.total} />
+    <Composition id="ZombieIsland-P14" component={ZombieIslandPart14} fps={60} width={1920} height={1080} durationInFrames={ZI_P14.total} />
+    <Composition id="ZombieIsland-P15" component={ZombieIslandPart15} fps={60} width={1920} height={1080} durationInFrames={ZI_P15.total} />
+    <Composition id="ZombieIsland-P16" component={ZombieIslandPart16} fps={60} width={1920} height={1080} durationInFrames={ZI_P16.total} />
+    <Composition id="ZombieIsland-P17" component={ZombieIslandPart17} fps={60} width={1920} height={1080} durationInFrames={ZI_P17.total} />
     <Composition
       id="MarsAir-P1"
       component={MarsAirPart1}
