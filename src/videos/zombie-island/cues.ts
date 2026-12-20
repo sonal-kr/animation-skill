@@ -142,3 +142,9 @@ export const W18 = {
   ledger: 43969, guards: 44017, back: 44033, holds2: 44105, half: 44180, shelter: 44207, collapses: 44284, crowd: 44348, six: 44402, crushed: 44416,
   cinders: 44491, holds3: 44521, sixteen: 44574, die2: 44608, eight: 44665, bitten: 44692, all: 44743, cold: 44819, n7: 44906, humans: 44971, vote: 45002, dorran: 45024, out: 45048, wall2: 45113, holds4: 45128, night: 45188,
 } as const;
+/** Part 19: day 120, three questions, test one (ends in the pause before "Test two") */
+export const P19 = { start: 45230, total: 2440 };
+export const W19 = {
+  day: 45274, n120: 45286, carriers: 45392, helis: 45422, pull: 45452, dead0: 45491, docks: 45526, every: 45636, holds: 45684, asks: 45767, council: 45804, station: 45923, light1: 45906, survivors: 45984, off: 46076, switch: 46090, forever: 46110, n5: 46234,
+  ledger: 46295, buy: 46343, back: 46376, n92: 46464, offers: 46556, remove: 46592, tags: 46625, stay: 46673, n73: 46760, tags2: 46842, stay2: 46865, test: 46962, one: 46972, wall: 47032, every2: 47093, dead: 47209, inside: 47240, least: 47304, exception: 47384, cinder: 47435, two: 47496, outside: 47546, freezer: 47484, wall2: 47592, freezer2: 47639,
+} as const;

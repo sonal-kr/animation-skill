@@ -29,15 +29,15 @@ import { idle, key as k, type V3 } from "../three/stage";
 import { GATE, outside } from "../three/steelwall";
 import { heightAt, ISLE_X, LH } from "../three/terrain";
 
-export const CUTS = [42984, 43054, 43420, 43630, 43952, 44156, 44478, 44758, 44946, 45082];
+export const CUTS = [42984, 43054, 43420, 43630, 43952, 44156, 44478, 44758, 44946, 45104];
 const JX = ISLE_X.juniper, LX = ISLE_X.ledger, CX = ISLE_X.cinder, HX = ISLE_X.humans, LAST = KEYS17[KEYS17.length - 1], HOME: V3 = [0, -17500, 0], SQL: V3 = [LX, 7.05, 4], SQ: V3 = [HX, 7.05, -9];
 const at0 = (o: V3) => (f: number, p: V3, l: V3, fov: number) => k(f, [o[0] + p[0], o[1] + p[1], o[2] + p[2]], [o[0] + l[0], o[1] + l[1], o[2] + l[2]], fov), rm = at0(ROOM), jk = at0([JX, 0, 0]), hm = at0(HOME), sh = at0(SQL), hl = at0(HALL), ek = at0(SQ), wj = (f: number, p: V3, l: V3, fov: number) => k(f, atWall(JX, ...p), atWall(JX, ...l), fov), gt = (x0: number) => (f: number, d: number, y: number, s: number, ld: number, ly: number, ls: number, fov: number) => k(f, outside(x0, d, y, s), outside(x0, ld, ly, ls), fov), gl = gt(LX), gh = gt(HX);
 /** Cinder's ring on its south side: s along the wall from its middle, d outwards */
 const ringP = (s: number, y: number, d: number): V3 => { const a = Math.PI / 2 + 0.085 - s / WALL_R; return [CX + Math.cos(a) * (WALL_R + d), y, Math.sin(a) * (WALL_R + d)]; }, cr = (f: number, p: V3, l: V3, fov: number) => k(f, ringP(...p), ringP(...l), fov);
 export const KEYS: Key[] = [
   ...KEYS17.filter((q) => q.f >= 42680), { f: 42800, v: LAST.v },
-  rm(42868, [0.35, 1.95, -3.9], [0.15, 1.36, -1.6], 45),
-  rm(42940, [0.2, 1.9, -3.8], [0.42, 1.42, -1.7], 45),
+  rm(42868, [0.35, 2.0, -4.5], [0.2, 1.5, -1.6], 45),
+  rm(42940, [0.2, 1.95, -4.3], [0.42, 1.5, -1.7], 45),
   rm(42983, [0.35, 2.0, -3.9], [0.5, 1.5, -1.7], 45),
   jk(42984, [150, 92, -158], [104, 44, -104], 48),
   jk(43053, [58, 34, -78], [24, 15, -32], 46),
@@ -49,21 +49,21 @@ export const KEYS: Key[] = [
   hm(43400, [1.15, 1.72, 0.4], [1.3, 1.78, -2], 42),
   hm(43419, [1.25, 1.75, -0.2], [1.34, 1.82, -2], 42),
   // the beam
-  wj(43420, [-21, 8.5, 20], [16, 17, -1], 52),
-  wj(43500, [-18, 9.5, 21], [14, 15, 0], 51),
-  wj(43629, [-13, 11.5, 24], [13, 12, 1], 50),
+  wj(43420, [-22, 14, 26], [12, 9, 3], 54),
+  wj(43500, [-19, 14, 26], [12, 9, 3], 53),
+  wj(43629, [-13, 13, 27], [12, 9, 2], 51),
   rm(43630, [0.5, 2.1, -5.2], [0.0, 1.55, -1.4], 46),
-  rm(43720, [0.1, 1.85, -4.5], [-0.05, 1.5, -1.5], 45),
-  rm(43951, [0.0, 1.8, -4.1], [-0.08, 1.5, -1.5], 45),
+  rm(43720, [0.04, 1.85, -4.75], [-0.05, 1.5, -1.5], 45),
+  rm(43951, [-0.05, 1.8, -4.45], [-0.08, 1.5, -1.5], 45),
   // the guards come back
   gl(43952, 23, 10.2, -9, 0, 12.2, 2, 49),
   gl(44040, 20, 10.4, -7, 0, 11.4, 3, 48),
   gl(44155, 24, 8.6, -8, 0, 9.6, 1, 49),
   // the shelter
-  sh(44156, [-9.5, 3.6, 17], [0, 2.4, 0], 48),
-  sh(44270, [-6.0, 3.0, 14.5], [0, 2.8, 0], 47),
-  sh(44330, [-5.4, 3.6, 15.5], [0, 2.2, 0], 48),
-  sh(44477, [-3.6, 5.6, 18], [0, 1.6, 0], 47),
+  sh(44156, [-7.6, 3.9, 12.6], [0, 2.5, 0], 54),
+  sh(44270, [-5.0, 3.3, 11.9], [0, 2.8, 0], 54),
+  sh(44330, [-4.4, 4.2, 12.2], [0, 2.2, 0], 54),
+  sh(44477, [-2.4, 7.0, 12.8], [0, 1.2, 0], 54),
   // Cinder's ring
   cr(44478, [-19, 16.0, 17], [0, 14.6, 0], 48),
   cr(44600, [-12, 16.2, 15], [0, 14.6, 0], 47),
@@ -76,11 +76,11 @@ export const KEYS: Key[] = [
   hl(44945, [hallX(7), 2.0, 8.4], [hallX(6.6), 1.7, -2], 50),
   // the humans
   ek(44946, [5.4, 4.6, 13.4], [0.4, 3.2, 0], 47),
-  ek(45010, [3.0, 3.7, 10.2], [0, 3.4, -0.6], 46),
-  ek(45044, [3.6, 4.4, 13.2], [0.7, 2.4, 3.4], 47),
-  ek(45081, [4.0, 4.8, 14.4], [0.9, 1.9, 5.2], 46),
-  gh(45082, 21, 6.4, 8, 0, 6.6, 0, 49),
-  gh(45150, 18.5, 6.8, 5, 0, 7.0, 0, 48),
+  ek(45006, [3.0, 3.7, 10.2], [0, 3.4, -0.6], 46),
+  ek(45040, [3.4, 4.0, 12.2], [0.5, 2.6, 2.6], 47),
+  ek(45103, [3.6, 4.4, 13.6], [1.0, 1.6, 6.2], 45),
+  gh(45104, 21, 6.4, 8, 0, 6.6, 0, 49),
+  gh(45160, 18.5, 6.8, 5, 0, 7.0, 0, 48),
   gh(45230, 19.5, 8.4, 2, 0, 8.2, -1, 48),
 ];
 
@@ -90,7 +90,7 @@ export function createPart18(env: THREE.Texture) {
   const post = new WallPhone(); post.root.position.set(ROOM[0] + 1.02, ROOM[1] + 1.36, ROOM[2] - 1.62); post.root.rotation.y = Math.PI - 0.12; post.root.scale.setScalar(0.5); scene.add(post.root); const pillar = mesh(new THREE.CylinderGeometry(0.09, 0.13, 1.1, 20), matte("#2A1A90"), [ROOM[0] + 1.02, ROOM[1] + 0.55, ROOM[2] - 1.55]); scene.add(pillar); const recJ = receiver(), recW = receiver(); scene.add(recJ, recW);
   const line = new CallLine([[JX + 118, 66, -120], [JX + 98, 32, -94], [JX + 78, 20, -72], [JX + 58, 18, -54], [JX + 40, 17, -42], [JX + 25, 14.5, -33]]); scene.add(line.root);
   const home = new THREE.Group(); home.position.set(...HOME); { const b = new Bag(); for (let i = 0; i < 9; i++) b.add(unitBox(), i % 2 ? "#5A2C8C" : "#66349A", { p: [0, -0.04, -2 + i * 0.8], s: [9, 0.08, 0.78] }); b.add(unitBox(), "#3A4CC0", { p: [0, 1.8, -2.2], s: [9, 3.7, 0.12] }).add(unitBox(), "#E4E0FF", { p: [0, 0.98, -2.11], s: [9, 0.06, 0.08] }).add(unitBox(), "#32349E", { p: [0, 0.5, -2.13], s: [9, 0.92, 0.05] }); for (let i = 0; i < 15; i++) b.add(unitBox(), "#3E40B0", { p: [-4.2 + i * 0.6, 0.52, -2.1], s: [0.46, 0.66, 0.03] }); for (const x of [0.62, 1.34, 2.06]) b.add(unitBox(), "#F0EEFF", { p: [x, 1.82, -2.08], s: [0.07, 1.5, 0.08] }); for (const y of [1.08, 1.82, 2.56]) b.add(unitBox(), "#F0EEFF", { p: [1.34, y, -2.08], s: [1.5, 0.07, 0.08] }); for (let i = 0; i < 8; i++) b.add(new THREE.CylinderGeometry(0.06, 0.08, 1.9, 8), i % 2 ? "#E8A010" : "#C8840A", { p: [i < 4 ? 0.2 + i * 0.1 : 2.18 + (i - 4) * 0.1, 1.78, -2.0] }); b.add(unitBox(), "#FDD43B", { p: [-1.9, 2.0, -2.12], s: [0.7, 0.9, 0.04] }).add(unitBox(), "#E81E7A", { p: [-1.9, 2.0, -2.09], s: [0.58, 0.78, 0.02] }).add(unitBox(), "#7A3A86", { p: [2.9, 0.4, -1.4], s: [0.7, 0.8, 0.7] }).add(new THREE.CylinderGeometry(0.12, 0.24, 0.3, 20), "#FFE0A0", { p: [2.9, 1.2, -1.4] }); const o = new THREE.Mesh(b.geo(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, envMapIntensity: 0.35 })); o.castShadow = o.receiveShadow = true; home.add(o); } scene.add(home);
-  const pane = mesh(new THREE.PlaneGeometry(1.44, 1.46), new THREE.ShaderMaterial({ uniforms: { k: { value: 0 } }, vertexShader: `varying vec2 q; void main(){ q = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`, fragmentShader: `varying vec2 q; uniform float k; void main(){ vec3 c = mix(vec3(.10,.02,.30), vec3(.01,.01,.14), smoothstep(.1,.9,q.y)); float h = .24+.05*sin(q.x*9.)+.03*sin(q.x*23.); if(q.y<h) c = vec3(.01,.02,.10); vec2 l = vec2(.58,.62); float tw = step(abs(q.x-l.x), .022+.02*(l.y-q.y))*step(.22,q.y)*step(q.y,l.y); c = mix(c, mix(vec3(.16,.18,.5), vec3(.35,.8,.6), k), tw); float d = length((q-l-vec2(0.,.03))*vec2(1.,1.)); c += vec3(.35,1.,.45)*k*(exp(-d*26.)*2.6+exp(-d*7.)*.7); float b = abs((q.y-l.y-.03)-(q.x-l.x)*.12); c += vec3(.2,.9,.45)*k*exp(-b*22.)*.5; gl_FragColor = vec4(c,1.);\n#include <colorspace_fragment>\n }` }), [1.34, 1.82, -2.12]) as THREE.Mesh; home.add(pane);
+  const pane = mesh(new THREE.PlaneGeometry(1.44, 1.46), new THREE.ShaderMaterial({ uniforms: { k: { value: 0 } }, vertexShader: `varying vec2 q; void main(){ q = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`, fragmentShader: `varying vec2 q; uniform float k; void main(){ vec3 c = mix(vec3(.10,.02,.30), vec3(.01,.01,.14), smoothstep(.1,.9,q.y)); float h = .24+.05*sin(q.x*9.)+.03*sin(q.x*23.); if(q.y<h) c = vec3(.01,.02,.10); vec2 l = vec2(.74,.66); float tw = step(abs(q.x-l.x), .035+.05*(l.y-q.y))*step(.22,q.y)*step(q.y,l.y); c = mix(c, mix(vec3(.16,.18,.5), vec3(.35,.8,.6), k), tw); float d = length((q-l-vec2(0.,.03))*vec2(1.,1.)); c += vec3(.35,1.,.45)*k*(exp(-d*18.)*3.4+exp(-d*5.)*1.1); float b = abs((q.y-l.y-.03)-(q.x-l.x)*.12); c += vec3(.2,.9,.45)*k*exp(-b*22.)*.5; gl_FragColor = vec4(c,1.);\n#include <colorspace_fragment>\n }` }), [1.34, 1.82, -2.12]) as THREE.Mesh; home.add(pane);
   const phone = new WallPhone(); phone.root.position.set(-0.35, 1.62, -1.98); home.add(phone.root); const chair = islander(COUNCIL[3], 440, "#FFE0F0", "#8A3AE0", false); chair.root.position.set(-1.15, 0.02, -1.2); home.add(chair.root); const ask = new OddsDial([{ on: 43140, odds: 60, oddsAt: 43158, spin: 43166, land: W.n31, n: 31, off: 43330, color: PAL.lime }], 0.5); ask.root.position.set(-0.35, 1.62, -1.7); ask.root.scale.setScalar(0.52); home.add(ask.root);
   const dJ = new Diary({ title: "JUNIPER · PRIVATE DIARY", day: "DAY 100", main: PAL.green, lite: PAL.lime, paper: [0.0, 0.1, 0.1], rows: [["I", "could", "have"], ["done", "it", "alone."], ["I", "wanted", "someone"], ["to", "say", "yes."]], hot: ["alone.", "yes."], size: 0.128 }); scene.add(dJ.root);
   // Ledger
@@ -104,12 +104,13 @@ export function createPart18(env: THREE.Texture) {
   const mine = scene.children.filter((o) => !all.includes(o)), mk = mist.material.uniforms, v = new THREE.Vector3(), FY = Math.max(siteY(0, 1.1), siteY(6, 1.1), siteY(-6, 1.1));
   const hold = (r: THREE.Group, bot: THREE.Object3D, x: number, y: number, z: number, rot: V3) => { v.set(x, y, z); bot.localToWorld(v); r.position.copy(v); bot.getWorldQuaternion(r.quaternion); r.rotateX(rot[0]); r.rotateY(rot[1]); r.rotateZ(rot[2]); };
 
+  const OUT = W.dorran + 4;
   const update = (f: number) => {
     const [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9] = CUTS, sit = f < c0, wire = f >= c0 && f < c1, hom = f >= c1 && f < c2, beam = f >= c2 && f < c3, dia = f >= c3 && f < c4, led = f >= c4 && f < c5, she = f >= c5 && f < c6, rin = f >= c6 && f < c7, pod = f >= c7 && f < c8, sqr = f >= c8 && f < c9, dawn = f >= c9;
     if (sit) p17.update(f); else all.forEach((o) => (o.visible = keep.has(o))); mine.forEach((o) => (o.visible = false)); if (!sit) { isles[0].site.visible = isles[2].site.visible = false; J.root.visible = C.root.visible = L.root.visible = false; } J.root.scale.setScalar(1); L.root.scale.setScalar(1); C.root.scale.setScalar(1);
-    const th = (a: number[]) => a.reduce((s, h) => s + pulse(f, h, 11), 0), hit = beam ? th([43430, 43452]) : led ? th([44052, 44076, 44100, 44126]) : rin ? th([44500, 44524, 44548, 44580]) : dawn ? th([45090, 45104, 45118, 45132]) : 0, crash = she ? pulse(f, 44290, 16) + pulse(f, 44306, 16) : 0;
-    stage.cam(KEYS, f, CUTS, { hand: wire ? 0.2 : hom || sit || dia || pod ? 0.013 : 0.05, shake: hit * 0.1 + crash * 0.26 + (sqr ? pulse(f, W.out, 9) * 0.07 : 0), near: wire ? 1 : 0.1 }); const px = camera.position;
-    const mi = (a: number, c: number, b: number) => (f > a && f < b ? (f < c ? ss(f, a, c - 1) : 1 - ss(f, c + 3, b)) : 0), M: [number, string, string][] = [[mi(42970, c0, 43010), "#B8FFB0", "#0A4A5A"], [mi(43038, c1, 43078), "#FFD890", "#6A2A7A"], [mi(43408, c2, 43452), "#E8FFE0", "#3AE87A"], [mi(43614, c3, 43660), "#B8FFB0", "#0A4A5A"], [mi(44138, c5, 44186), "#FFC88A", "#4A1E7A"], [mi(44742, c7, 44784), "#9AE4FF", "#1448C8"], [mi(44930, c8, 44974), "#7AC8FF", "#1A2AB0"], [mi(45066, c9, 45112), "#B0C8FF", "#2A1A8A"]], top = M.reduce((a, b) => (b[0] > a[0] ? b : a)); mist.visible = top[0] > 0.004; mk.k.value = top[0]; mk.t.value = f; mk.z.value = 0.9; (mk.a.value as THREE.Color).set(top[1]); (mk.b.value as THREE.Color).set(top[2]);
+    const th = (a: number[]) => a.reduce((s, h) => s + pulse(f, h, 11), 0), hit = beam ? th([43430, 43452]) : led ? th([44052, 44076, 44100, 44126]) : rin ? th([44500, 44524, 44548, 44580]) : dawn ? th([45112, 45126]) : 0, crash = she ? pulse(f, 44290, 16) + pulse(f, 44306, 16) : 0;
+    stage.cam(KEYS, f, CUTS, { hand: wire ? 0.2 : hom || sit || dia || pod ? 0.013 : 0.05, shake: hit * 0.1 + crash * 0.26 + (sqr ? pulse(f, OUT, 9) * 0.07 : 0), near: wire ? 1 : 0.1 }); const px = camera.position;
+    const mi = (a: number, c: number, b: number) => (f > a && f < b ? (f < c ? ss(f, a, c - 1) : 1 - ss(f, c + 3, b)) : 0), M: [number, string, string][] = [[mi(42970, c0, 43010), "#B8FFB0", "#0A4A5A"], [mi(43038, c1, 43078), "#FFD890", "#6A2A7A"], [mi(43408, c2, 43452), "#E8FFE0", "#3AE87A"], [mi(43614, c3, 43660), "#B8FFB0", "#0A4A5A"], [mi(44138, c5, 44186), "#FFC88A", "#4A1E7A"], [mi(44742, c7, 44784), "#9AE4FF", "#1448C8"], [mi(44930, c8, 44974), "#7AC8FF", "#1A2AB0"], [mi(45088, c9, 45132), "#B0C8FF", "#2A1A8A"]], top = M.reduce((a, b) => (b[0] > a[0] ? b : a)); mist.visible = top[0] > 0.004; mk.k.value = top[0]; mk.t.value = f; mk.z.value = 0.9; (mk.a.value as THREE.Color).set(top[1]); (mk.b.value as THREE.Color).set(top[2]);
     const wipe = f < c4 && f > c4 - 18 ? 1 - Math.pow(clamp01((f - c4 + 17) / 15), 2) : f >= c4 && f < c4 + 22 ? -ss(f, c4 + 2, c4 + 20) : 1; shutter.set(wipe); const cur = f > c6 - 20 && f < c6 + 26 ? (f < c6 ? ss(f, c6 - 18, c6 - 2) : 1 - ss(f, c6 + 3, c6 + 25)) : 0; cloth.set(cur, f, false, "#8A0E6A", "#1A0440", "#FF6AC8"); const cover = Math.max(top[0], shutter.mesh.visible ? 1 - Math.min(1, Math.abs(wipe)) : 0, cur);
 
     // ── Juniper does not light it ──
@@ -177,9 +178,9 @@ export function createPart18(env: THREE.Texture) {
 
     // ── voted out ──
     if (sqr) {
-      stage.world(f, { open: true, night: 0.86, tide: -2, lit: 0.85, show: (i) => i === 3, lamps: [0, 0, 0, 0.3], beam: 0.3, stars: 0.8, time: 124000 }); election.root.visible = true; const drop = ss(f, W.out - 2, W.out + 16), warm = ss(f, W.out + 12, W.out + 56); election.update(f, 44950, 45006, f < W.out + 14 ? 0 : 99999, f < W.out + 14 ? 0 : 99999); mayor.root.visible = drop < 0.99; mayor.root.position.set(0, lerp(1.8, -0.5, drop * drop), 0); mayor.root.rotation.set(0, 0.1 * Math.sin(f * 0.05), 0); const pan = ss(f, 44984, 45000); mayor.pose({ spine: [-0.02, 0.1 * Math.sin(f * 0.3) * pan, 0], head: [0.1 * pan, 0.3 * Math.sin(f * 0.2) * pan, 0], shL: [lerp(0.5, 2.7, Math.max(drop, pan * 0.6)), 0, 0.4], elL: 0.5, shR: [lerp(0.8, 2.7, Math.max(drop, pan * 0.6)), 0, -0.4], elR: 0.5 }); mayor.live(f);
-      town.forEach((q, n) => { q.mesh.visible = true; for (let i = 0; i < 44; i++) { const g = i * 3 + n, r = 4.6 + Math.sqrt(g / 132) * 12.5, a = ((g * 2.39996) % 2.5) - 1.25; let x = Math.sin(a) * r, z = Math.cos(a) * r * 0.95 + 0.4; const dx = x - 1.0, dz = z - 6.6, dd = Math.hypot(dx, dz) || 1, want = lerp(3.5, 0.75, warm); if (dd < want + 2.4) { const nd = want + (dd / (want + 2.4)) * 2.4; x = 1.0 + (dx / dd) * nd; z = 6.6 + (dz / dd) * nd; } if (z < 3.4) { q.hide(i); continue; } const near = dd < 6 ? 1 : 0; q.put(i, SQ[0] + x, heightAt(x, SQ[2] + z) + 0.05, SQ[2] + z, lerp(Math.atan2(-x, -z - 0.3), Math.atan2(1.0 - x, 6.6 - z), near * warm) + (rnd(g * 3) - 0.5) * 0.3, near && warm > 0.02 && warm < 0.98 ? 0.6 : 0, near ? 0.3 + 0.6 * warm : f > W.out ? 1.3 + 0.5 * Math.sin(f * 0.24 + g) : 0.2, 0.04); } q.done(f * 1.3); });
-      ill.root.visible = true; ill.root.rotation.set(0, 0.35, 0); ill.pose({ spine: [0.1 * (1 - warm), 0, 0], head: [0.14 * (1 - warm) - 0.06 * warm, 0.2 * Math.sin(f * 0.04), 0], shL: [0.9 - 0.2 * warm, -0.5, 0.1], elL: 1.5, shR: [0.8 - 0.1 * warm, 0.5, -0.1], elR: 1.4 }); ill.live(f); const nk = clamp01(sp(f, W.out + 4, "HEAVY_SLAM")) * (1 - ss(f, 45070, 45080)); note.visible = nk > 0.01; note.position.set(SQ[0], SQ[1] + 4.6, SQ[2] + 0.2); note.scale.setScalar(Math.max(0.001, nk)); note.lookAt(px.x, SQ[1] + 4.6, px.z);
+      stage.world(f, { open: true, night: 0.86, tide: -2, lit: 0.85, show: (i) => i === 3, lamps: [0, 0, 0, 0.3], beam: 0.3, stars: 0.8, time: 124000 }); election.root.visible = true; const drop = ss(f, OUT - 2, OUT + 16), warm = ss(f, OUT + 12, OUT + 56); election.update(f, 44950, 45006, f < OUT + 14 ? 0 : 99999, f < OUT + 14 ? 0 : 99999); mayor.root.visible = drop < 0.99; mayor.root.position.set(0, lerp(1.8, -0.5, drop * drop), 0); mayor.root.rotation.set(0, 0.1 * Math.sin(f * 0.05), 0); const pan = ss(f, 44984, 45000); mayor.pose({ spine: [-0.02, 0.1 * Math.sin(f * 0.3) * pan, 0], head: [0.1 * pan, 0.3 * Math.sin(f * 0.2) * pan, 0], shL: [lerp(0.5, 2.7, Math.max(drop, pan * 0.6)), 0, 0.4], elL: 0.5, shR: [lerp(0.8, 2.7, Math.max(drop, pan * 0.6)), 0, -0.4], elR: 0.5 }); mayor.live(f);
+      town.forEach((q, n) => { q.mesh.visible = true; for (let i = 0; i < 44; i++) { const g = i * 3 + n, r = 4.6 + Math.sqrt(g / 132) * 12.5, a = ((g * 2.39996) % 2.5) - 1.25; let x = Math.sin(a) * r, z = Math.cos(a) * r * 0.95 + 0.4; const dx = x - 1.0, dz = z - 6.6, dd = Math.hypot(dx, dz) || 1, want = lerp(3.5, 0.75, warm); if (dd < want + 2.4) { const nd = want + (dd / (want + 2.4)) * 2.4; x = 1.0 + (dx / dd) * nd; z = 6.6 + (dz / dd) * nd; } if (z < 3.4) { q.hide(i); continue; } const near = dd < 6 ? 1 : 0; q.put(i, SQ[0] + x, heightAt(x, SQ[2] + z) + 0.05, SQ[2] + z, lerp(Math.atan2(-x, -z - 0.3), Math.atan2(1.0 - x, 6.6 - z), near * warm) + (rnd(g * 3) - 0.5) * 0.3, near && warm > 0.02 && warm < 0.98 ? 0.6 : 0, near ? 0.3 + 0.6 * warm : f > OUT ? 1.3 + 0.5 * Math.sin(f * 0.24 + g) : 0.2, 0.04); } q.done(f * 1.3); });
+      ill.root.visible = true; ill.root.rotation.set(0, 0.35, 0); ill.pose({ spine: [0.1 * (1 - warm), 0, 0], head: [0.14 * (1 - warm) - 0.06 * warm, 0.2 * Math.sin(f * 0.04), 0], shL: [0.9 - 0.2 * warm, -0.5, 0.1], elL: 1.5, shR: [0.8 - 0.1 * warm, 0.5, -0.1], elR: 1.4 }); ill.live(f); const nk = clamp01(sp(f, OUT + 4, "HEAVY_SLAM")) * (1 - ss(f, 45084, 45098)); note.visible = nk > 0.01; note.position.set(SQ[0], SQ[1] + 4.6, SQ[2] + 0.2); note.scale.setScalar(Math.max(0.001, nk)); note.lookAt(px.x, SQ[1] + 4.6, px.z);
       stage.key([SQ[0], SQ[1] + 1, SQ[2] + 6], 20, 0.75, "#8A9CFF", { dir: [-0.4, 0.62, 0.5], moon: 0.55, hemi: 0.5 }); stage.rig([[SQ[0] - 4, SQ[1] + 6, SQ[2] + 3], 22, PAL.azure], [[SQ[0] + 1, SQ[1] + 3.2, SQ[2] + 7.4], 12 * warm, "#FFD090"], [[SQ[0] - 1, SQ[1] + 10, SQ[2] + 13], [SQ[0], SQ[1] + 2, SQ[2] + 1.5], 70, "#FFF0D8"]); stage.film({ ao: 0.8, cover }); return;
     }
 
