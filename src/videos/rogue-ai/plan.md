@@ -26,6 +26,7 @@ Title: "I Gave a Rogue AI $10,000 and One Goal: Take Over the World." Voiceover 
 
 ## Status (2026-12-21)
 All 13 parts built with score. Drafts: `out/cloud/RogueAI-PN-draft1.mp4`. Full film: comp `RogueAI-Full` (30,300 frames, needs `public/rogue-ai/final-mix.m4a`).
-Left: 1) `python scripts/rogue/join.py` when all mixes exist, send `out/cloud/RogueAI-Full-Audio.mp3`, wait for approval. 2) After approval commit final-mix.m4a and run
+Sound: `bash scripts/rogue/mix-all.sh <tag> <parts...>` remakes parts in parallel, checks every word against the effects (`scripts/rogue/words.py`) and joins the film. Tag v3 = the full audio sent 2026-12-21; the part drafts still carry the older sound.
+Left: 1) user approval of `out/cloud/RogueAI-Full-Audio.mp3`. 2) After approval commit final-mix.m4a and run
 `gh workflow run final.yml -f composition=RogueAI-Full -f cues=src/videos/rogue-ai/cues.ts -f audio=public/rogue-ai/final-mix.m4a -f output-name=RogueAI-Full-4K60` (133 pieces), then wait and download like out/final.sh.
 Preview extra: `["turns", from, to, 9]` lists camera turns above 1.6 degrees per frame.
