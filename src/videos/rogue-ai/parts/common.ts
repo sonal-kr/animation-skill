@@ -40,7 +40,7 @@ export class PuppetPodcast extends Podcast {
 }
 /** VANTA on a lit stage in the middle of 2,600 people; one figure stands for about three million */
 export class Humanity extends Place {
-  v = new Vanta(); near = new Crowd(260); far = new Crowd(2340, undefined, false, 260); lights = boxes(2600, new THREE.MeshBasicMaterial({ toneMapped: false }), new THREE.SphereGeometry(0.075, 8, 6)); floor = new Mirror(180, { base: "#03002A", k: 0.8, soft: 0.8 }); stage = new THREE.Group(); ringM = glow(PAL.purple, 2); beam = shaft(0.7, 2.6, 14, PAL.purple, 0.35); dust = new Dust(900, [30, 9, 30], PAL.pink, 0.03, 0.9); at: V3[] = [];
+  v = new Vanta(); near = new Crowd(260); far = new Crowd(2340, undefined, false, 260); lights = boxes(2600, new THREE.MeshBasicMaterial({ toneMapped: false }), new THREE.SphereGeometry(0.075, 8, 6)); floor = new Mirror(180, { base: "#03002A", k: 0.8, soft: 0.8 }); stage = new THREE.Group(); ringM = glow(PAL.purple, 2); beam = shaft(0.7, 2.6, 14, PAL.purple, 0.35); dust = new Dust(900, [30, 9, 30], PAL.pink, 0.03, 0.9); at: V3[] = []; big = 1;
   constructor(e: THREE.Texture) {
     super(e, { fog: "#05003A", fogK: 0.022, env: 0.45, shadow: 2048 }); const { stage } = this;
     stage.add(mesh(new THREE.CylinderGeometry(2.5, 2.8, 0.5, 80), paint("#1A0E80", { roughness: 0.25 }), [0, 0.25, 0]), mesh(new THREE.TorusGeometry(2.5, 0.035, 10, 120), this.ringM, [0, 0.5, 0], [Math.PI / 2, 0, 0]), mesh(new THREE.TorusGeometry(2.8, 0.02, 10, 120), this.ringM, [0, 0.03, 0], [Math.PI / 2, 0, 0])); this.v.root.position.y = 0.5; this.beam.position.set(0, 14, 0);
@@ -49,7 +49,7 @@ export class Humanity extends Place {
   /** lit = is this person's light on, up = arm raised, keep = which way they lean (1 violet, 0 cyan) */
   people(f: number, lit: (i: number, r: number) => number, up: (i: number, r: number) => number, keep: (i: number) => number) {
     const c = new THREE.Color(), kc = col(PAL.purple, 2.6), oc = col(PAL.cyan, 1.7);
-    this.at.forEach(([x, , z], i) => { const r = Math.hypot(x, z), yaw = Math.atan2(-x, -z), L = lit(i, r), U = up(i, r), b = 0.02 * Math.sin(f / 30 + i); (i < 260 ? this.near : this.far).set(i < 260 ? i : i - 260, x, b * 0.4, z, yaw + b * 2, 1, U, L); const h = lerp(1.18, 2.1, U), w = 0.24; put(this.lights, i, [x - Math.cos(yaw) * w + Math.sin(yaw) * 0.16, h, z + Math.sin(yaw) * w + Math.cos(yaw) * 0.16], L > 0.01 ? 0.7 + 0.5 * L : 0.0001); this.lights.setColorAt(i, c.copy(oc).lerp(kc, keep(i)).multiplyScalar(L)); });
+    this.at.forEach(([x, , z], i) => { const r = Math.hypot(x, z), yaw = Math.atan2(-x, -z), L = lit(i, r), U = up(i, r), b = 0.02 * Math.sin(f / 30 + i); (i < 260 ? this.near : this.far).set(i < 260 ? i : i - 260, x, b * 0.4, z, yaw + b * 2, 1, U, L); const h = lerp(1.18, 2.1, U), w = 0.24; put(this.lights, i, [x - Math.cos(yaw) * w + Math.sin(yaw) * 0.16, h, z + Math.sin(yaw) * w + Math.cos(yaw) * 0.16], L > 0.01 ? (0.7 + 0.5 * L) * this.big : 0.0001); this.lights.setColorAt(i, c.copy(oc).lerp(kc, keep(i)).multiplyScalar(L)); });
     this.near.commit(); this.far.commit(); done(this.lights);
   }
 }

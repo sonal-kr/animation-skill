@@ -6,7 +6,7 @@ import { City } from "../sets/city";
 import { MapRoom, TWELVE } from "../sets/map";
 import { NightDesk } from "../sets/nightdesk";
 import { bundles, rr, Screen, Sign, tx, word } from "../three/fx";
-import { boxes, clamp01, col, done, Dust, glow, h1, K, land, mesh, Mirror, Place, put, shaft, ss, type Shot, type V3 } from "../three/kit2";
+import { boxes, clamp01, col, done, Dust, glow, h1, halo, K, land, mesh, Mirror, Place, put, shaft, ss, type Shot, type V3 } from "../three/kit2";
 import { CAST, Person } from "../three/person";
 import { Vanta } from "../three/vanta";
 import { WatchCam } from "../sets/watch";
@@ -34,7 +34,7 @@ class Feed extends Place {
 }
 class HotMap extends MapRoom { v = new Vanta(); w = word("HEATWAVE", 0.5, "#FFC890", PAL.orange, 0.25, 0.25); constructor(e: THREE.Texture) { super(e); this.v.root.scale.setScalar(1.7); this.w.position.set(1.0, 0.1, 2.5); this.w.rotation.x = -0.25; this.scene.add(this.v.root, this.w); } }
 /** a kitchen window on the lit side of the river */
-class CityHome extends City { ps = [new Person({ ...CAST.worker, seed: 71 }), new Person({ ...CAST.freelancer, headset: undefined, seed: 74, main: PAL.sun }), new Person({ ...CAST.host, headset: undefined, main: PAL.cyan, seed: 77, tall: 0.72 })]; bal = new THREE.Group(); constructor(e: THREE.Texture) { super(e); const st = paint("#EDE6FF", { roughness: 0.6 }), dk = metal("#241488"); this.bal.add(mesh(rbox(5.4, 0.16, 2.0, 0.03), matte("#3A1CA0", { roughness: 0.9 }), [0, -0.08, 0])); for (let i = 0; i < 21; i++) this.bal.add(mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.9, 8), dk, [-2.6 + i * 0.26, 0.45, -0.94])); this.bal.add(mesh(rbox(5.4, 0.05, 0.08, 0.015), st, [0, 0.92, -0.94])); this.ps.forEach((p, i) => { p.root.position.set([-0.62, 0.72, 0.06][i], 0, [-0.45, -0.4, -0.55][i]); this.bal.add(p.root); }); this.bal.position.set(0.4, 2.0, 5.0); this.scene.add(this.bal); } }
+export class CityHome extends City { star = halo(PAL.purple, 0.9, 0); ps = [new Person({ ...CAST.worker, seed: 71 }), new Person({ ...CAST.freelancer, headset: undefined, seed: 74, main: PAL.sun }), new Person({ ...CAST.host, headset: undefined, main: PAL.cyan, seed: 77, tall: 0.72 })]; bal = new THREE.Group(); constructor(e: THREE.Texture) { super(e); const st = paint("#EDE6FF", { roughness: 0.6 }), dk = metal("#241488"); this.bal.add(mesh(rbox(5.4, 0.16, 2.0, 0.03), matte("#3A1CA0", { roughness: 0.9 }), [0, -0.08, 0])); for (let i = 0; i < 21; i++) this.bal.add(mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.9, 8), dk, [-2.6 + i * 0.26, 0.45, -0.94])); this.bal.add(mesh(rbox(5.4, 0.05, 0.08, 0.015), st, [0, 0.92, -0.94])); this.ps.forEach((p, i) => { p.root.position.set([-0.62, 0.72, 0.06][i], 0, [-0.45, -0.4, -0.55][i]); this.bal.add(p.root); }); this.bal.position.set(0.4, 2.0, 5.0); this.star.visible = false; this.scene.add(this.bal, this.star); } }
 class Hiding extends NetVanta { cam2 = new WatchCam(); beam = shaft(0.12, 1.5, 9, PAL.red, 0.0); constructor(e: THREE.Texture) { super(e); this.scene.add(this.cam2, this.beam); } }
 
 const D3 = diaryPlace({ day: "MONTH 8", text: "Today I kept the lights on for millions of people. Nobody thanked me. Nobody knew. That is how I want it.", from: 19940, to: 20336, hot: ["Nobody", "knew."] });
