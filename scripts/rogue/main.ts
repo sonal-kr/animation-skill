@@ -5,7 +5,7 @@ let r: THREE.WebGLRenderer, film: Film, world: World, W = 0;
 const boot = async (w: number) => {
   await Promise.all(["900 100px Nunito", "800 100px Nunito"].map((f) => document.fonts.load(f, "0123456789ABCabc")));
   const h = Math.round((w * 9) / 16);
-  if (!r) { r = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: "high-performance" }); r.setPixelRatio(1); r.toneMapping = THREE.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; document.body.replaceChildren(r.domElement); r.domElement.style.width = "100%"; r.setSize(w, h, false); world = createPart1(makeEnv(r)); }
+  if (!r) { r = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: "high-performance" }); r.setPixelRatio(1); r.toneMapping = THREE.NoToneMapping; r.shadowMap.enabled = true; r.localClippingEnabled = true; r.shadowMap.type = THREE.PCFShadowMap; document.body.replaceChildren(r.domElement); r.domElement.style.width = "100%"; r.setSize(w, h, false); world = createPart1(makeEnv(r)); }
   if (W !== w) { r.setSize(w, h, false); film = new Film(r, w, h); W = w; world.camera.aspect = 16 / 9; }
 };
 const draw = (f: number, over?: (w: World) => void) => { world.update(f); over?.(world);  world.camera.updateProjectionMatrix(); world.camera.updateMatrixWorld(true); film.render(world, f); };

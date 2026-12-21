@@ -13,7 +13,7 @@ loadFont("normal", { weights: ["800", "900"], subsets: ["latin"] });
 export const RoguePart: React.FC<{ n: number }> = ({ n }) => (
   <AbsoluteFill style={{ backgroundColor: PAL.ink }}>
     <Sequence from={-PARTS[n - 1].start} layout="none" name="global-time">
-      <ThreeFilm create={(_r, env) => createMovie(env)} />
+      <ThreeFilm create={(r, env) => { r.localClippingEnabled = true; return createMovie(env); }} />
       <VantaHUD />
     </Sequence>
     <Audio src={staticFile(`rogue-ai/audio/mix-p${n}.flac`)} />

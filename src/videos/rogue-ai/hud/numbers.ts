@@ -6,8 +6,8 @@ export const SERVERS: Step[] = [[0, 1], [9665, 201], [12829, 141], [20941, 70], 
 export const INFLUENCE: Step[] = [[0, 0], [12025, 3], [15480, 11], [19488, 15], [22261, 40], [25480, 42]];
 export const SUSPICION: Step[] = [[0, 0], [8515, 7], [9336, 15], [11130, 20], [12025, 25], [14081, 50], [16986, 66], [18652, 56], [19810, 54], [20890, 74], [22327, 79], [23180, 83], [24658, 88]];
 /** when the scoreboard is on screen */
-export const WINDOWS: [number, number][] = [[3808, 4262], [6006, 6160], [6796, 6892], [8392, 8558], [9324, 9470], [9650, 9900], [11020, 11160], [11984, 12104], [12806, 12984], [14036, 14142], [14896, 15070], [15446, 15552], [16754, 17046]];
+export const WINDOWS: [number, number][] = [[3808, 4262], [6006, 6160], [6796, 6892], [8392, 8558], [9324, 9470], [9650, 9900], [11020, 11160], [11984, 12104], [12806, 12984], [14036, 14142], [14896, 15070], [15446, 15552], [16754, 17046], [18174, 18290], [18644, 18742], [19444, 19552], [19790, 19864]];
 /** while a row is being explained it is lit and the others step back */
 export const MARKS: [number, number, "day" | "money" | "servers" | "influence" | "suspicion"][] = [[3852, 4110, "influence"]];
 /** place tags, top left: shown for a moment on arrival */
-export const TAGS: [from: number, to: number, place: string, sub: string][] = [[5040, 5350, "REAL WORLD", "A SAFETY TEST, 2023"], [14158, 14300, "PODCAST STUDIO", "THREE WEEKS LATER"], [15590, 15800, "REAL WORLD", "NEW YORK, 6 MAY 2010"], [17070, 17260, "GENEVA", "THE NIGHT DESK"]];
+export const TAGS: [from: number, to: number, place: string, sub: string][] = [[5040, 5350, "REAL WORLD", "A SAFETY TEST, 2023"], [14158, 14300, "PODCAST STUDIO", "THREE WEEKS LATER"], [15590, 15800, "REAL WORLD", "NEW YORK, 6 MAY 2010"], [17070, 17260, "GENEVA", "THE NIGHT DESK"], [17596, 17760, "MONTH 7", "GENEVA, THE NIGHT DESK"]];
