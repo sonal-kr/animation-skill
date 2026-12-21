@@ -51,7 +51,7 @@ class Street extends Place {
     scene.add(this.floor, mesh(rbox(24, 0.14, 1.9, 0.03), matte("#2A1C90", { roughness: 0.9 }), [0, 0.05, -0.85]), this.dust, mesh(tube([[-11, 4.6, -0.6], [-6, 4.0, -0.6], [0, 4.3, -0.6], [6, 4.0, -0.6], [11, 4.6, -0.6]], 0.025, 90), this.thread)); scene.traverse((m) => { if (m !== this.floor) m.castShadow = m.receiveShadow = true; }); void this.lamps;
   }
 }
-class SlowDie extends DiceStudio { coins = boxes(220, paint("#FFB81E", { roughness: 0.2, metalness: 0.9, emissive: col(PAL.sun, 0.25) }), new THREE.CylinderGeometry(0.05, 0.05, 0.012, 24)); constructor(e: THREE.Texture) { super(e); this.scene.add(this.coins); } }
+export class SlowDie extends DiceStudio { coins = boxes(220, paint("#FFB81E", { roughness: 0.2, metalness: 0.9, emissive: col(PAL.sun, 0.25) }), new THREE.CylinderGeometry(0.05, 0.05, 0.012, 24)); constructor(e: THREE.Texture) { super(e); this.scene.add(this.coins); } }
 class Throne extends MoneyFloor { v = new Vanta(); beam = shaft(0.4, 2.4, 9, PAL.sun, 0.18); constructor(e: THREE.Texture) { super(e); this.sum.material.depthTest = false; this.sum.renderOrder = 9; this.beam.position.set(0, 8.4, -0.2); this.scene.add(this.v.root, this.beam); } }
 class Outage extends Datacentre { title = word("MONTH 5", 0.36, "#A8D8FF", PAL.blue, 0.14, 0.25); n = new Sign(0.5, 16, 190); constructor(e: THREE.Texture) { super(e); this.title.position.set(0, 0.5, 0.9); this.scene.add(this.title, this.n); } }
 

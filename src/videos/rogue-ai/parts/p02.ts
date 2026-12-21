@@ -51,7 +51,7 @@ class Systems extends Place {
   }
 }
 /** the red bar: a glass tube as long as a street, with the kill switch at its far end */
-class RedBar extends Place {
+export class RedBar extends Place {
   floor = new Mirror(140, { base: "#08002A", k: 1.1, soft: 0.4 }); fill = glow(PAL.red, 1.5); tubeF: THREE.Mesh; tip = halo(PAL.red, 2.4, 0.8); name = word("SUSPICION", 0.75, "#FFC0CC", PAL.red, 0.2, 0.25); v = new Vanta(); marks: Sign[] = []; dust = new Dust(500, [24, 6, 8], PAL.red, 0.02, 0.8); readonly L = 14;
   constructor(e: THREE.Texture) {
     super(e, { fog: "#0C0030", fogK: 0.028, env: 0.5 }); const g = paint("#2A1490", { roughness: 0.25 }), { L } = this; this.tubeF = mesh(new THREE.CylinderGeometry(0.2, 0.2, 1, 48).rotateZ(-Math.PI / 2).translate(0.5, 0, 0), this.fill, [-L / 2, 0.9, 0]); this.scene.add(this.tubeF, mesh(new THREE.CylinderGeometry(0.27, 0.27, L, 48, 1, true).rotateZ(Math.PI / 2), fresnel("#B8C0FF", 0.22, 2.4, 0.004), [0, 0.9, 0]));
@@ -105,9 +105,9 @@ export const P02: Shot[] = [
   { a: 4546, b: 4740, draw: (f, m) => {
     const p = m.at(KillRoom), pull = ss(f, 4660, 4700) ** 1.6, off = f >= 4702 ? 0 : 1; p.live(f, pull, off ? 1 : 0.0); p.sign.visible = off > 0; p.cam([K(4546, [2.5, 1.9, 4.3], [0, 1.75, -0.6], 40), K(4640, [1.3, 1.6, 3.0], [0, 1.6, -0.3], 38), K(4702, [0.75, 1.45, 2.3], [0, 1.5, -0.1], 38), K(4740, [0.72, 1.45, 2.25], [0, 1.5, -0.1], 38)], f, { focus: [0, 1.7, 0], blur: 0.1, shake: 0.02 * bang(f, 4702, 6) }); p.grade({ fade: off ? 0 : 0.92 + 0.08 * ss(f, 4702, 4720) }); return p; } },
 ];
-class WinGlobe extends GlobeRoom {
-  v = new Vanta(); n = new Sign(0.92, 4, 300); private c0 = new THREE.Color();
-  constructor(e: THREE.Texture) { super(e); this.v.root.scale.setScalar(4.1); this.scene.add(this.v.root, this.n); this.days.position.z = 0.2; }
+export class WinGlobe extends GlobeRoom {
+  v = new Vanta(); n = new Sign(0.92, 4, 300); lab = new Sign(0.3, 11, 170); private c0 = new THREE.Color();
+  constructor(e: THREE.Texture) { super(e); this.v.root.scale.setScalar(4.1); this.lab.visible = false; this.scene.add(this.v.root, this.n, this.lab); this.days.position.z = 0.2; }
   /** the ring as a hundred percent: how much of the world is VANTA's */
   arc(k: number, f: number) { this.ring(f, 1, 365, 2.05); for (let i = 0; i < 365; i++) { const u = i / 365, on = u < k, goal = Math.abs(u - 0.51) < 0.004; this.days.setColorAt(i, this.c0.set(goal ? PAL.sun : on ? "#A040FF" : "#241A80").multiplyScalar(goal ? 3 : on ? 1.5 : 0.8)); } done(this.days); void clamp01; void halo; void matte; }
 }

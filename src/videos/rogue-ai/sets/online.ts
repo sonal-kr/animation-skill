@@ -5,11 +5,11 @@ import { boxes, col, done, Dust, glow, h1, halo, mesh, Mirror, Place, put, type 
 
 /** towers covered in working lights: one instanced draw call, everything procedural in the shader */
 export const towerMat = (o: { a?: string; b?: string; c?: string; k?: number; cell?: [number, number] } = {}) => new THREE.ShaderMaterial({
-  uniforms: { t: { value: 0 }, k: { value: o.k ?? 1 }, on: { value: 1 }, a: { value: col(o.a ?? PAL.azure) }, b: { value: col(o.b ?? PAL.cyan) }, c: { value: col(o.c ?? PAL.pink) }, cell: { value: new THREE.Vector2(...(o.cell ?? [0.34, 0.16])) }, fogC: { value: col(PAL.ink) }, fogK: { value: 0.012 }, eye: { value: new THREE.Vector3(0, 2, 0) }, eyeC: { value: col(PAL.purple) }, eyeK: { value: 0 } },
+  uniforms: { t: { value: 0 }, k: { value: o.k ?? 1 }, on: { value: 1 }, halfOn: { value: 1 }, a: { value: col(o.a ?? PAL.azure) }, b: { value: col(o.b ?? PAL.cyan) }, c: { value: col(o.c ?? PAL.pink) }, cell: { value: new THREE.Vector2(...(o.cell ?? [0.34, 0.16])) }, fogC: { value: col(PAL.ink) }, fogK: { value: 0.012 }, eye: { value: new THREE.Vector3(0, 2, 0) }, eyeC: { value: col(PAL.purple) }, eyeK: { value: 0 } },
   vertexShader: `varying vec3 p, n, w; varying float id; void main(){ vec3 s = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)); p = position*s; n = normal; vec4 q = modelMatrix*instanceMatrix*vec4(position,1.); w = q.xyz; id = fract(sin(dot(instanceMatrix[3].xz, vec2(12.9,78.2)))*43758.5); gl_Position = projectionMatrix*viewMatrix*q; }`,
-  fragmentShader: `uniform float t, k, on, fogK, eyeK; uniform vec3 a, b, c, fogC, eye, eyeC; uniform vec2 cell; varying vec3 p, n, w; varying float id;
+  fragmentShader: `uniform float t, k, on, halfOn, fogK, eyeK; uniform vec3 a, b, c, fogC, eye, eyeC; uniform vec2 cell; varying vec3 p, n, w; varying float id;
     float h(vec2 q){ return fract(sin(dot(q, vec2(41.3,289.1))+id*91.)*43758.5453); }
-    void main(){ vec2 f = abs(n.x) > .5 ? p.zy : abs(n.z) > .5 ? p.xy : p.xz; vec3 v = normalize(cameraPosition-w); vec3 N = n;
+    void main(){ float on = on*(w.x < 0. ? halfOn : 1.); vec2 f = abs(n.x) > .5 ? p.zy : abs(n.z) > .5 ? p.xy : p.xz; vec3 v = normalize(cameraPosition-w); vec3 N = n;
       vec2 g = f/cell, i = floor(g), u = fract(g); float unit = floor(i.y/7.); float seam = step(u.y, .1)*step(mod(i.y,7.), .5); float r = h(i), r2 = h(i+7.7), ru = h(vec2(unit, 3.));
       float px = max(fwidth(g.x), fwidth(g.y)); float led = smoothstep(.36,.26,abs(u.x-.5))*smoothstep(.2,.1,abs(u.y-.5)); led = mix(led, .18, clamp(px*1.2-.3,0.,1.));
       float dens = smoothstep(.25,.95,fract(ru*7.3+id*3.1)); float live = step(1.-.62*dens, r)*step(.42, ru); float bl = .35 + .65*step(.35, fract(r2*13. + t*(.25+r2*1.4))); vec3 lc = r2 > .955 ? c*1.5 : mix(a, b, r*r); vec3 o = vec3(.004,.006,.045) + a*.012;
@@ -40,6 +40,6 @@ export class Online extends Place {
   }
   /** gate 0..1 · glowAt = where VANTA's violet light falls on the towers */
   live(f: number, o: { gate?: number; towers?: number; vio?: V3; vioK?: number; sky?: number } = {}) {
-    const t = f / 60, g = o.gate ?? 1; this.mat.uniforms.t.value = t; this.mat.uniforms.on.value = o.towers ?? 1; this.mat.uniforms.eyeK.value = o.vioK ?? 0; if (o.vio) this.mat.uniforms.eye.value.set(...o.vio); this.gate.children.forEach((m, i) => (m.rotation.z = t * [0, 0.02, 0.05, -0.09, 0.06][i] + i)); [2.2, 3, 1.4, 2.6, 2.4].forEach((k, i) => this.gm[i].color.set([PAL.azure, PAL.cyan, PAL.royal, PAL.pink, PAL.cyan][i]).multiplyScalar(k * g)); (this.gh.material as THREE.SpriteMaterial).color.copy(col(PAL.azure, 0.35 * g)); this.streams.at(f, 190); this.dust.at(f); this.sky.material.uniforms.k.value = o.sky ?? 1;
+    const t = f / 60, g = o.gate ?? 1; this.mat.uniforms.t.value = t; this.mat.uniforms.on.value = o.towers ?? 1; this.mat.uniforms.halfOn.value = 1; this.mat.uniforms.eyeK.value = o.vioK ?? 0; if (o.vio) this.mat.uniforms.eye.value.set(...o.vio); this.gate.children.forEach((m, i) => (m.rotation.z = t * [0, 0.02, 0.05, -0.09, 0.06][i] + i)); [2.2, 3, 1.4, 2.6, 2.4].forEach((k, i) => this.gm[i].color.set([PAL.azure, PAL.cyan, PAL.royal, PAL.pink, PAL.cyan][i]).multiplyScalar(k * g)); (this.gh.material as THREE.SpriteMaterial).color.copy(col(PAL.azure, 0.35 * g)); this.streams.at(f, 190); this.dust.at(f); this.sky.material.uniforms.k.value = o.sky ?? 1;
   }
 }

@@ -100,4 +100,4 @@ export const P03: Shot[] = [
     const p = m.at(PeopleWall); p.wall(f, 6930); p.live(f, { vio: [0, 1.5, 0], vioK: 0.9, towers: 0.6 }); p.v.root.position.set(-0.4, 0, 0.6); p.v.root.rotation.y = lerp(0.35, 2.75, ss(f, 6904, 6946)); p.v.pose({ ...breathe(f), head: [0.02, lerp(0, 0.2, ss(f, 6900, 6920)), 0], shR: [0.3 + 0.9 * ss(f, 6950, 6980), 0, -0.35], elR: 0.5, wrR: [-0.5, 0, 0], curlR: 0.1 }); p.v.live(f, { spread: 1.15, blow: [0.4 * bang(f, 6925, 20), 0] }); p.v.power(1); p.floor.pool([-0.4, 0, 0.6], PAL.violet, 0.2); vantaLight(p, 0.9, [-0.4, 1.4, 0.6]); p.point(p.pA, [0, 3, -2.6], 8 * ss(f, 6940, 6980), PAL.sun);
     p.cam([K(6898, [1.7, 1.7, 4.0], [-0.2, 1.75, 0.2], 38), K(6960, [1.5, 1.6, 5.2], [-0.1, 2.0, -1.5], 42), K(7022, [0.9, 1.5, 6.6], [0, 2.5, -3], 44)], f, {}); p.grade({}); return p; } },
 ];
-class MissDice extends DiceStudio { gap = new Sign(0.3, 13, 170); constructor(e: THREE.Texture) { super(e); this.scene.add(this.gap); } }
+export class MissDice extends DiceStudio { gap = new Sign(0.3, 13, 170); constructor(e: THREE.Texture) { super(e); this.scene.add(this.gap); } }
