@@ -69,4 +69,4 @@ F.whoosh(6912, -15, "1796", 0, 0.8)
 for i in range(8):
     F.shot("0011", s(6932 + i * 9), -22, d=0.25, lp=4600, pan=0.5 * (-1) ** i, hall=0.35)
 
-F.finish("p3", check=[(s(5060), s(5230), "Dm"), (s(6030), s(6140), "Fm")], level=-7.6, fxlevel=6.0)
+F.finish("p3", check=[(s(5060), s(5230), "Dm"), (s(6030), s(6140), "Fm")], level=-7.6, fxlevel=6.0, fxunder=7.0)

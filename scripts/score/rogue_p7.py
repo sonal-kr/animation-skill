@@ -73,4 +73,4 @@ for g in (15008, 15034, 15060):
 F.shot("0581", s(15236), -13, d=1.0, lp=4600, hall=0.3, peak=False)
 F.bed("0467", s(15384), s(15558), -20, off=0.5, lp=1600, fi=0.6, fo=0.4, hall=0.35)
 
-F.finish("p7", check=[(s(13450), s(13540), "Ab"), (s(14810), s(14920), "Fm")], level=-7.6, fxlevel=6.0)
+F.finish("p7", check=[(s(13450), s(13540), "Ab"), (s(14810), s(14920), "Fm")], level=-7.6, fxlevel=6.0, fxunder=7.0)

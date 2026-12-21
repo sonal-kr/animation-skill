@@ -107,7 +107,7 @@ class Film:
         self.x.put(y / (np.abs(y).max() + 1e-9), t, db(g), pan, hall)
 
     # ── the mix ──
-    def finish(self, name, check=(), level=-7.6, fxlevel=2.5):
+    def finish(self, name, check=(), level=-7.6, fxlevel=2.5, fxunder=0.0):
         n = int(round(self.end * SR))
         N = int(self.dur * SR)
         music = highpass(self.m.out(), 30)
@@ -137,6 +137,7 @@ class Film:
         mid = band(mus, 900, 5200).astype(np.float32)
         mus = (mus - mid * d * 0.55) * db(-7.0 * d)
         eff = compress(fx * db(fxlevel) * db(-7.0 * d), -24, 3, 0.002, 0.15)
+        eff = eff * db(-fxunder * d)  # after the compressor, which would otherwise lift a loud effect back over the word
         bus = limit(np.stack([v, v], axis=1) * 0.98 + mus + eff, -1.2)
         fade = np.ones(n, np.float32)
         fade[: int(0.03 * SR)] = np.linspace(0, 1, int(0.03 * SR))

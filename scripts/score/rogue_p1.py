@@ -107,4 +107,4 @@ for i, f in enumerate((1842, 1862, 1882)):
 F.shot("3061", s(1916), -11, d=0.5, lp=3000, hall=0.5, speed=0.8)
 F.boom(1998, -11)
 
-F.finish("p1", check=[(s(330), s(380), "Fm"), (s(1530), s(1640), "F")], level=-7.6, fxlevel=6.0)
+F.finish("p1", check=[(s(330), s(380), "Fm"), (s(1530), s(1640), "F")], level=-7.6, fxlevel=6.0, fxunder=7.0)

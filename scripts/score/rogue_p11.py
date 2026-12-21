@@ -75,4 +75,4 @@ F.shot("0581", s(25165), -12, d=1.0, lp=4600, hall=0.3, peak=False)
 for k, f in enumerate((25264, 25273, 25282)):
     F.shot("0103", s(f), -11, d=0.6, lp=2200, pan=(k - 1) * 0.4, hall=0.55)
 
-F.finish("p11", check=[(s(23580), s(23700), "Fm"), (s(24820), s(24940), "Fm")], level=-7.6, fxlevel=6.0)
+F.finish("p11", check=[(s(23580), s(23700), "Fm"), (s(24820), s(24940), "Fm")], level=-7.6, fxlevel=6.0, fxunder=7.0)

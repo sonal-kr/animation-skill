@@ -66,4 +66,4 @@ F.bed("3515", s(13110), s(13408), -17, off=14, lp=2600, fi=0.5, fo=0.3, hall=0.4
 for k in range(14):
     F.shot("0011", s(13196 + k * 13), -17, d=0.25, lp=6000, pan=0.6 * (-1) ** k, hall=0.35)
 
-F.finish("p6", check=[(s(11350), s(11480), "Ab"), (s(11850), s(11920), "Ab")], level=-7.6, fxlevel=6.0)
+F.finish("p6", check=[(s(11350), s(11480), "Ab"), (s(11850), s(11920), "Ab")], level=-7.6, fxlevel=6.0, fxunder=7.0)

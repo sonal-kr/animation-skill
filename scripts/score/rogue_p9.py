@@ -72,4 +72,4 @@ F.shot("1092", s(19784), -7, d=0.9, lp=3600, hall=0.5)
 F.boom(19784, -10)
 F.bed("3233", s(19950), s(20330), -23, off=1, lp=4000, fi=0.2, fo=0.3, hall=0.25)
 
-F.finish("p9", check=[(s(17600), s(17760), "Dm"), (s(19000), s(19120), "F")], level=-7.6, fxlevel=6.0)
+F.finish("p9", check=[(s(17600), s(17760), "Dm"), (s(19000), s(19120), "F")], level=-7.6, fxlevel=6.0, fxunder=7.0)

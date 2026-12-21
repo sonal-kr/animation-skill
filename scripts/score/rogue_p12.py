@@ -65,4 +65,4 @@ F.hum(27432, 27500, -14, 1500)
 for k in range(9):
     F.shot("3062", s(27438 + k * 7.4), -14 - k * 0.5, d=0.4, lp=2600, pan=0.4 * (-1) ** k, hall=0.55)
 
-F.finish("p12", check=[(s(25840), s(25980), "Dm"), (s(26260), s(26400), "F")], level=-7.6, fxlevel=6.0)
+F.finish("p12", check=[(s(25840), s(25980), "Dm"), (s(26260), s(26400), "F")], level=-7.6, fxlevel=6.0, fxunder=7.0)

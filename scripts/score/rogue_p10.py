@@ -72,4 +72,4 @@ F.bed("0193", s(22030), s(22130), -14, off=0.2, lp=6000, fi=0.02, fo=0.6, hall=0
 F.boom(22025, -7)
 F.boom(22262, -10)
 
-F.finish("p10", check=[(s(20370), s(20500), "Dm"), (s(21450), s(21580), "Fm")], level=-7.6, fxlevel=6.0)
+F.finish("p10", check=[(s(20370), s(20500), "Dm"), (s(21450), s(21580), "Fm")], level=-7.6, fxlevel=6.0, fxunder=7.0)

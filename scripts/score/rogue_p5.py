@@ -64,7 +64,7 @@ for k in range(10):
 F.shot("0446", s(9266), -9, d=0.8, lp=2600, hall=0.45)
 for k in range(7):
     F.shot("3061", s(9276 + k * 13), -16, d=0.35, lp=3000, pan=0.5 * (-1) ** k, hall=0.4)
-F.boom(9330, -14)
+F.boom(9352, -16)
 F.shot("1092", s(9648), -11, d=0.8, lp=3000, hall=0.5)
 F.hum(9640, 9736, -15, 1400)
 F.whoosh(9742, -14, "1802", 0, 0.8)
@@ -79,4 +79,4 @@ for f in (10948, 10962, 10976):
     F.whoosh(f + 4, -14, "0572", 0, 1.1)
 F.shot("0095", s(10993), -12, d=0.5, lp=1400, hall=0.35, peak=False)
 
-F.finish("p5", check=[(s(9590), s(9700), "Fm"), (s(10320), s(10420), "Fm/Db")], level=-7.6, fxlevel=6.0)
+F.finish("p5", check=[(s(9590), s(9700), "Fm"), (s(10320), s(10420), "Fm/Db")], level=-7.6, fxlevel=6.0, fxunder=7.0)

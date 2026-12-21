@@ -50,4 +50,4 @@ F.shot("0581", s(8306), -13, d=1.0, lp=4600, hall=0.3, peak=False)
 F.bed("1251", s(8400), s(8462), -13, off=1.2, lp=3400, fi=0.05, fo=0.2, hall=0.3, speed=1.2)
 F.bed("3233", s(8646), s(8850), -23, off=1, lp=4000, fi=0.2, fo=0.3, hall=0.25)
 
-F.finish("p4", check=[(s(7060), s(7200), "Ab"), (s(7760), s(7890), "Ab")], level=-7.6, fxlevel=6.0)
+F.finish("p4", check=[(s(7060), s(7200), "Ab"), (s(7760), s(7890), "Ab")], level=-7.6, fxlevel=6.0, fxunder=7.0)
