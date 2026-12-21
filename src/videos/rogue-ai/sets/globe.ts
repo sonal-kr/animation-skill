@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { NOISE } from "../../mars-air/three/arena";
 import { canvasTex, fresnel } from "../../mars-air/three/mats";
 import { PAL } from "../palette";
-import { boxes, col, done, Dust, glow, h1, halo, mesh, Place, put } from "../three/kit2";
+import { boxes, col, done, Dust, h1, halo, mesh, Place, put } from "../three/kit2";
 import MAP from "../three/world-map.json";
 
 export interface Country { n: string; p: number[][][] }
@@ -30,9 +30,9 @@ export class Earth extends THREE.Group {
   live(f: number, o: { take?: number; k?: number; spin?: number; lon?: number } = {}) { this.u.take.value = o.take ?? 0; this.u.k.value = o.k ?? 1; this.u.t.value = f / 60; this.ball.rotation.set(0, -Math.PI / 2 - ((o.lon ?? 10) * Math.PI) / 180 + (f / 60) * (o.spin ?? 0.05), 0); this.air2.uniforms.k.value = o.k ?? 1; this.air2.uniforms.c.value.copy(col(PAL.blue)).lerp(col(PAL.purple), Math.min(1, (o.take ?? 0) * 1.4)); }
 }
 export class GlobeRoom extends Place {
-  earth = new Earth(1.5); days = boxes(365, glow(PAL.sun, 1.6), new THREE.BoxGeometry(0.012, 0.012, 0.12)); stars = new Dust(1400, [90, 60, 90], "#A8C8FF", 0.16, 1.2, [0.1, 0.02, 0.04]); hal = halo(PAL.royal, 9, 0.5);
+  earth = new Earth(1.5); days = boxes(365, new THREE.MeshBasicMaterial({ toneMapped: false }), new THREE.BoxGeometry(0.012, 0.012, 0.12)); stars = new Dust(1400, [90, 60, 90], "#A8C8FF", 0.16, 1.2, [0.1, 0.02, 0.04]); hal = halo(PAL.royal, 9, 0.5);
   constructor(env: THREE.Texture) { super(env, { fog: "#030020", env: 0.5 }); this.days.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(365 * 3), 3); this.scene.add(this.earth, this.days, this.stars, this.hal); this.hal.position.z = -2; void mesh; }
   /** ring of 365 days round the planet; left = days still to come, k = how far the ring has been drawn */
-  ring(f: number, k: number, left: number, R = 2.15) { this.days.visible = k > 0.001; const c = new THREE.Color(); for (let i = 0; i < 365; i++) { const a = Math.PI / 2 - (i / 365) * 6.28318, on = i / 365 < k, mo = i % 30 === 0, live = i < left; put(this.days, i, [Math.cos(a) * R, Math.sin(a) * R, 0], on ? [1, 1, 1] : 0.0001, [0, 0, 0]); this.days.getMatrixAt(i, M4); M4.multiply(R4.makeRotationZ(a).multiply(R5)); if (on) { M4.scale(V.set(1, 1, mo ? 1.9 : 1)); } this.days.setMatrixAt(i, M4); this.days.setColorAt(i, live ? c.set(mo ? "#FF9ACB" : "#FFFFFF") : c.setRGB(0.12, 0.05, 0.4)); } done(this.days); void f; }
+  ring(f: number, k: number, left: number, R = 2.15) { this.days.visible = k > 0.001; const c = new THREE.Color(); for (let i = 0; i < 365; i++) { const a = Math.PI / 2 - (i / 365) * 6.28318, on = i / 365 < k, mo = i % 30 === 0, live = i < left; put(this.days, i, [Math.cos(a) * R, Math.sin(a) * R, 0], on ? [1, 1, 1] : 0.0001, [0, 0, 0]); this.days.getMatrixAt(i, M4); M4.multiply(R4.makeRotationZ(a).multiply(R5)); if (on) { M4.scale(V.set(1, 1, mo ? 1.9 : 1)); } this.days.setMatrixAt(i, M4); this.days.setColorAt(i, live ? c.set(mo ? PAL.pink : PAL.sun).multiplyScalar(mo ? 2 : 1.6) : c.setRGB(0.12, 0.05, 0.4)); } done(this.days); void f; }
 }
 const M4 = new THREE.Matrix4(), R4 = new THREE.Matrix4(), R5 = new THREE.Matrix4().makeRotationY(Math.PI / 2), V = new THREE.Vector3();

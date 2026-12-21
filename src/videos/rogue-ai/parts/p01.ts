@@ -40,7 +40,7 @@ class Three extends Place {
 export const P01: Shot[] = [
   // "I gave a rogue AI": a light blinks awake
   { a: 0, b: 78, draw: (f, m) => {
-    const p = m.at(Wake), k = f < 12 ? 0 : f < 18 ? 0.6 : f < 24 ? 0.06 : lerp(0.35, 1.25, ss(f, 24, 62)); p.live(f, { on: 0, ceil: 0 }); p.hero.light(k, 0.05 + 0.15 * k);
+    const p = m.at(Wake), k = f < 4 ? 0 : f < 10 ? 0.7 : f < 15 ? 0.08 : lerp(0.4, 1.25, ss(f, 15, 58)); p.live(f, { on: 0, ceil: 0 }); p.hero.light(k, 0.05 + 0.15 * k);
     p.spot([-1.8, 2.4, 2.6], [0, 1.4, 0.5], 1.7, PAL.blue, 0.4); p.rim(p.rimA, [1, 0.4, 0.35], 0.32, PAL.cyan); p.rim(p.rimB, [-1, 0.2, 0.3], 0.2, PAL.violet); p.point(p.pA, [0.225, 1.45, 0.66], 0.035 * k, PAL.purple); p.point(p.pB, [0, 0, 0], 0, PAL.purple); p.hemi.intensity = 0.07;
     p.cam([K(0, [-0.12, 1.45, 0.98], [0.1, 1.42, 0.5], 34), K(78, [0.17, 1.45, 0.82], [0.17, 1.415, 0.5], 28)], f, { hand: 0.002, focus: [0.225, 1.42, 0.53], blur: 0.55 }); p.grade({ vignette: 0.8, ao: 0.05 }); return p; } },
   // "ten thousand dollars": one bundle
@@ -74,7 +74,7 @@ export const P01: Shot[] = [
   { a: 518, b: 630, draw: (f, m) => {
     const p = m.at(Named), s = ss(f, 520, 580); p.v.pose(blendPose({ ...breathe(f), shL: [0.5, 0, 0.9], shR: [0.5, 0, -0.9], head: [0.35, 0, 0] }, breathe(f), ss(f, 545, 590))); p.v.live(f, { solid: s, eye: ss(f, 556, 574), spread: lerp(1.7, 1.05, ss(f, 560, 620)) }); p.v.power(1); p.live(f, { vio: [0, 1.5, 0], vioK: 1.1 * s }); p.floor.pool([0, 0, 0], PAL.violet, 0.22 * s);
     p.big.forEach((w, i) => { const at = 574 + i * 4, k = land(f, at, 15), u = clamp01((f - at + 14) / 14); w.visible = u > 0; w.position.y = 3.0 + (1 - u) ** 2 * 5; w.scale.set(1, 0.85 + 0.15 * k, 1); }); vantaLight(p, 0.4 + 0.6 * s);
-    p.cam([K(518, [0.9, 0.9, 4.4], [0, 1.35, 0], 36), K(568, [0.4, 0.75, 5.2], [0, 1.45, 0], 36), K(630, [0, 0.9, 7.8], [0, 2.12, 0], 36)], f, { shake: 0.02 * bang(f, 588, 6), focus: [0, 1.6, 0], blur: 0.1 }); p.grade({}); return p; } },
+    p.cam([K(518, [0.9, 0.9, 4.4], [0, 1.35, 0], 36), K(566, [0.4, 0.75, 5.4], [0, 1.5, 0], 36), K(592, [0.15, 0.85, 6.9], [0, 2.02, 0], 36), K(630, [0, 0.9, 7.8], [0, 2.12, 0], 36)], f, { shake: 0.02 * bang(f, 588, 6), focus: [0, 1.6, 0], blur: 0.1 }); p.grade({}); return p; } },
   // "It has no body"
   { a: 630, b: 702, draw: (f, m) => {
     const p = m.at(NetVanta), s = 1 - ss(f, 640, 728); p.v.pose({ ...breathe(f), shL: [0.25, 0, 0.55], shR: [0.25, 0, -0.55], head: [-0.12, 0.15, 0], elL: 0.5, elR: 0.5, curlL: 0.05, curlR: 0.05 }); p.v.live(f, { solid: s, spread: 1.3, blow: [0.5, -0.3] }); p.v.power(1); p.live(f, { vio: [0, 1.5, 0], vioK: 1 }); p.floor.pool([0, 0, 0], PAL.violet, 0.22 * s); vantaLight(p);
@@ -94,7 +94,7 @@ export const P01: Shot[] = [
   // "In this year, Vanta will turn ten thousand dollars into ten million"
   { a: 922, b: 1168, draw: (f, m) => {
     const p = m.at(Cash), t0 = 1058, n = f < 1000 ? 1 : Math.max(1, Math.round(1000 * clamp01((f - t0 - 4) / 80) ** 1.39)); p.stack(f, (i) => (i === 0 ? 0 : t0 + (i / 1000) ** 0.72 * 78 + h1(i, 81) * 7), lerp3([0, 0.0285, 0], p.slot(0), ss(f, 1010, 1050)));
-    p.sum.visible = f > 1006; p.sum.set(money(n * 1e4), f > 1140 ? PAL.sun : PAL.green, 1.5); p.sum.position.set(lerp(0.42, 0.85, ss(f, 1050, 1120)), lerp(0.27, 1.02, ss(f, 1050, 1130)), lerp(0, 0.2, ss(f, 1050, 1120))); p.v.root.position.set(-1.35, 0, -1.25); p.v.root.rotation.y = 0.5; p.v.pose({ ...breathe(f), head: [lerp(0.55, 0.3, ss(f, 1040, 1100)), 0.05, 0], shR: [lerp(0.1, 1.0, ss(f, 1020, 1056)), 0, -0.25], elR: lerp(0.3, 0.9, ss(f, 1020, 1056)), wrR: [-0.6, 0, 0], curlR: 0.1 }); p.v.live(f, {}); p.v.power(1);
+    p.sum.visible = f > 1006; p.sum.set(money(n * 1e4), f > 1140 ? PAL.sun : f > 1056 ? "#F2FFF4" : PAL.green, 1.45); p.sum.position.set(lerp(0.42, 0.85, ss(f, 1050, 1120)), lerp(0.27, 1.02, ss(f, 1050, 1130)), lerp(0, 0.2, ss(f, 1050, 1120))); p.v.root.position.set(-1.35, 0, -1.25); p.v.root.rotation.y = 0.5; p.v.pose({ ...breathe(f), head: [lerp(0.55, 0.3, ss(f, 1040, 1100)), 0.05, 0], shR: [lerp(0.1, 1.0, ss(f, 1020, 1056)), 0, -0.25], elR: lerp(0.3, 0.9, ss(f, 1020, 1056)), wrR: [-0.6, 0, 0], curlR: 0.1 }); p.v.live(f, {}); p.v.power(1);
     p.spot([1.6, 5, 3], [0, 0.2, 0], 52, "#FFF3DC", 0.5, 0.8); p.rim(p.rimA, [0.8, 0.4, -1], 2.4, PAL.cyan); p.rim(p.rimB, [-1, 0.3, -0.7], 1.7, PAL.purple); p.point(p.pA, [0, 1.4, 1.6], 1 + 2 * ss(f, 1060, 1140), PAL.green); p.point(p.pB, [-1.6, 0.6, 1.6], 0.8, PAL.sun); p.hemi.intensity = 0.3; p.floor.pool([0, 0, 0], PAL.green, 0.08 * ss(f, 1060, 1140));
     p.cam([K(922, [0.75, 0.16, 1.15], [-0.3, 0.62, -0.6], 48), K(1040, [0.62, 0.2, 1.75], [-0.3, 0.92, -0.6], 54), K(1100, [1.5, 0.95, 3.6], [-0.15, 0.8, 0], 42), K(1168, [2.0, 0.85, 4.5], [-0.1, 0.92, 0], 40)], f, { hand: 0.006, focus: [-0.4, 1, -0.5], blur: 0.05 }); p.sum.quaternion.copy(p.camera.quaternion); p.sum.scale.setScalar(lerp(0.24, 0.72, ss(f, 1050, 1140)) * Math.max(0.001, land(f, 1010, 12)) * (1 + 0.12 * bang(f, 1142, 8))); p.grade({ ao: 0.12 }); return p; } },
   // one second of dice
@@ -108,7 +108,7 @@ export const P01: Shot[] = [
   { a: 1366, b: 1514, draw: (f, m) => {
     const p = m.at(PuppetPodcast), bad = f >= 1418, t = f - 1418, fl = bad && t < 22 ? (h1(Math.floor(t / 3), 5) > 0.45 ? 1 : 0.25) : 1; p.live(f, bad ? 0 : 1, fl); p.host.root.visible = false; p.actor.pose({ ...AT_MIC, spine: [lerp(0.16, 0.3, ss(f, 1372, 1412)), 0, 0], head: [-0.1, -0.05, 0] }); p.actor.live(f, { talk: f > 1376 ? 1 : 0.1, wide: bad ? 0.05 : 0.4, lid: bad ? 1.35 : 1.1, brow: bad ? 1.2 : 0.3 });
     p.v.pose({ ...breathe(f), head: [bad ? 0.42 : 0.35, 0, 0], spine: [0.12, 0, 0], shL: [1.55, 0, 0.3], shR: [1.55, 0, -0.3], elL: 0.35, elR: 0.35 }); p.v.live(f, { eye: bad ? 0.35 : 1, wide: bad ? 1.35 : 1 }); p.v.power(bad ? 1.5 : 0.8, 0.2); p.strings(1, bad ? clamp01(t / 14) : 0);
-    p.cam([K(1366, [0.42, 1.26, 0.0], [-0.02, 1.26, -0.86], 32), K(1416, [0.34, 1.25, -0.1], [-0.02, 1.27, -0.86], 32), K(1514, [0.12, 1.1, 1.5], [0, 2.0, -1.6], 48)], f, { focus: [0, 1.27, -0.76], blur: 0.35 * (1 - ss(f, 1420, 1450)) + 0.03, shake: 0.016 * bang(f, 1418, 9), roll: 0.05 * ss(f, 1366, 1514) }); p.grade({}); return p; } },
+    p.cam([K(1366, [0.42, 1.26, 0.0], [-0.02, 1.26, -0.86], 32), K(1416, [0.34, 1.25, -0.1], [-0.02, 1.27, -0.86], 32), K(1514, [0.12, 1.15, 0.75], [0, 1.95, -1.6], 50)], f, { focus: [0, 1.27, -0.76], blur: 0.35 * (1 - ss(f, 1420, 1450)) + 0.03, shake: 0.016 * bang(f, 1418, 9), roll: 0.05 * ss(f, 1366, 1514) }); p.grade({}); return p; } },
   // "all of humanity will vote on whether it gets to live"
   { a: 1514, b: 1722, draw: (f, m) => {
     const p = m.at(Humanity), up = (i: number, r: number) => land(f, 1660 + r * 0.7 + h1(i, 91) * 12, 18), keep = (i: number) => (h1(i, 92) < 0.375 ? 1 : 0); p.people(f, (_i, r) => clamp01((f - 1590 - r * 1.7) / 12), (i, r) => (keep(i) || h1(i, 93) < 0.8 ? up(i, r) : 0), keep);

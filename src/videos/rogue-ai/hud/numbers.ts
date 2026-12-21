@@ -6,6 +6,6 @@ export const SERVERS: Step[] = [[0, 1], [9665, 201], [12829, 141], [20941, 70], 
 export const INFLUENCE: Step[] = [[0, 0], [12025, 3], [15480, 11], [19488, 15], [22261, 40], [25480, 42]];
 export const SUSPICION: Step[] = [[0, 0], [8515, 7], [9336, 15], [11130, 20], [12025, 25], [14081, 50], [16986, 66], [18652, 56], [19810, 54], [20890, 74], [22327, 79], [23180, 83], [24658, 88]];
 /** when the scoreboard is on screen */
-export const WINDOWS: [number, number][] = [];
+export const WINDOWS: [number, number][] = [[3808, 4500]];
 /** while a row is being explained it is lit and the others step back */
-export const MARKS: [number, number, "day" | "money" | "servers" | "influence" | "suspicion"][] = [];
+export const MARKS: [number, number, "day" | "money" | "servers" | "influence" | "suspicion"][] = [[3852, 4110, "influence"], [4306, 4500, "suspicion"]];

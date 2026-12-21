@@ -6,7 +6,7 @@ s, n, c = F.s, F.n, F.c
 
 # a light wakes up: one low string, two glass notes
 F.pad([29, 41], 0, 176, 0.3, att=0.8, rel=0.5)
-for f, q in [(12, 89), (24, 88), (44, 92)]:
+for f, q in [(4, 89), (15, 88), (40, 92)]:
     n("glock", q, s(f), 1.2, 0.22, hall=0.7, rel=0.9, human=0)
 F.hit(s(92), 0.5, -2, 41)
 F.coins(94, 124, 7, 0.1)
@@ -75,7 +75,7 @@ F.braam(1998, 41, 0.8, 0.6)
 
 # ── recorded effects ──
 F.hum(0, 176, -15, 1400)
-for f in (12, 24):
+for f in (4, 15):
     F.shot("3062", s(f), -15, d=0.3, lp=5000, hall=0.3)
 F.bed("2118", s(20), s(80), -20, off=1, lp=2600, fi=0.3, fo=0.1, hall=0.2)
 F.shot("1251", s(92), -10, d=0.5, lp=3000, hall=0.25)
