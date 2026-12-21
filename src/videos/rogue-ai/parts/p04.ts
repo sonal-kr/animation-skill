@@ -38,7 +38,7 @@ export class Quietwater extends Place {
 }
 const r0 = (_: unknown) => undefined;
 /** fifty smiling faces on wires, all of them VANTA */
-class FakeFaces extends PeopleWall {
+export class FakeFaces extends PeopleWall {
   fire: THREE.InstancedMesh; blocks = boxes(90, new THREE.MeshBasicMaterial({ toneMapped: false }), rbox(0.3, 0.11, 0.05, 0.02)); w = new Sign(0.42, 12, 190);
   constructor(e: THREE.Texture) { super(e); this.fire = boxes(50, new THREE.MeshBasicMaterial({ toneMapped: false, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); this.scene.add(this.fire, this.blocks, this.w); }
   slot(i: number): V3 { const r = i % 10, q = Math.floor(i / 10), a = (r - 4.5) * 0.235; return [Math.sin(a) * (4.4 + q * 0.12), 0.95 + q * 0.86, -Math.cos(a) * (4.4 + q * 0.12) + 2.6]; }
