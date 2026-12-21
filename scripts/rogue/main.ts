@@ -23,6 +23,8 @@ const save = async (c: HTMLCanvasElement, n: string) => { const b: Blob = await 
 };
 (window as any).speed = async (a: number, b: number, st = 8) => { await boot(960); const o: string[] = []; let p0 = new THREE.Vector3(), d0 = new THREE.Vector3(); const at = (f: number) => { world.update(f); world.camera.updateMatrixWorld(true); return [world.camera.position.clone(), world.camera.getWorldDirection(new THREE.Vector3())]; };
   for (let f = a; f < b; f += st) { const [p, d] = at(f), [q, e] = at(f + 1); o.push(`${f}:${p.distanceTo(q).toFixed(2)}m ${(d.angleTo(e) * 57.3).toFixed(2)}d`); } void p0; void d0; return o.join("  "); };
+/** camera turns faster than lim degrees per frame, skipping cuts */
+(window as any).turns = async (a: number, b: number, st = 9, lim = 1.6) => { await boot(480); const o: string[] = []; const at = (f: number) => { world.update(f); world.camera.updateMatrixWorld(true); return [world.camera, world.camera.position.clone(), world.camera.getWorldDirection(new THREE.Vector3())] as const; }; for (let f = a; f < b; f += st) { const [c0, p, d] = at(f), [c1, q, e] = at(f + 1); if (c0 !== c1) continue; const g = d.angleTo(e) * 57.3; if (g > lim) o.push(`${f}:${g.toFixed(1)}d/${p.distanceTo(q).toFixed(2)}m`); } return o.join("  ") || "all calm"; };
 (window as any).info = () => ({ err: r?.getContext().getError() });
 document.title = "ready";
 

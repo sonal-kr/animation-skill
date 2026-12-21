@@ -11,7 +11,8 @@ import { loadTimeline, type Timeline } from "./components/hybrid-kit";
 import { AskAiPart1, AskAiPart2, AskAiPart3, AskAiPart4, AskAiPart5, AskAiPart6, AskAiPart7, AskAiFull, ASK_AI_TOTAL } from "./videos/ask-ai/Video";
 import { P1 as AA_P1, P2 as AA_P2, P3 as AA_P3, P4 as AA_P4, P5 as AA_P5, P6 as AA_P6, P7 as AA_P7 } from "./videos/ask-ai/cues";
 import { RoguePart } from "./videos/rogue-ai/Part";
-import { PARTS as RA_PARTS } from "./videos/rogue-ai/cues";
+import { RogueAIFull } from "./videos/rogue-ai/Full";
+import { FILM_END as RA_END, PARTS as RA_PARTS } from "./videos/rogue-ai/cues";
 import { ZombieIslandPart1 } from "./videos/zombie-island/Part1";
 import { ZombieIslandPart2 } from "./videos/zombie-island/Part2";
 import { ZombieIslandPart3 } from "./videos/zombie-island/Part3";
@@ -102,6 +103,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ZombieIsland-P21" component={ZombieIslandPart21} fps={60} width={1920} height={1080} durationInFrames={ZI_P21.total} />
     <Composition id="ZombieIsland-Full" component={ZombieIslandFull} fps={60} width={1920} height={1080} durationInFrames={ZOMBIE_ISLAND_TOTAL} />
     {RA_PARTS.map((p, i) => <Composition key={i} id={`RogueAI-P${i + 1}`} component={RoguePart} defaultProps={{ n: i + 1 }} fps={60} width={1920} height={1080} durationInFrames={p.end - p.start} />)}
+    <Composition id="RogueAI-Full" component={RogueAIFull} fps={60} width={1920} height={1080} durationInFrames={RA_END} />
     <Composition
       id="MarsAir-P1"
       component={MarsAirPart1}
