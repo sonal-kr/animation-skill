@@ -66,3 +66,10 @@ Orchestra: VSCO 2 Community Edition, CC0 1.0, https://github.com/sgossner/VSCO-2
 - 0063.mp3: https://bigsoundbank.com/landline-ringtone-s0063.html
 - 0095.mp3: https://bigsoundbank.com/door-knock-s0095.html
 - 1776.mp3: https://bigsoundbank.com/fall-2-sheet-steel-bars-1-s1776.html
+- 0126.mp3: https://bigsoundbank.com/computer-2-ventilation-s0126.html
+- 0229.mp3: https://bigsoundbank.com/computer-keyboard-s0229.html
+- 0771.mp3: https://bigsoundbank.com/broken-glass-s0771.html
+- 0007.mp3: https://bigsoundbank.com/clock-s0007.html
+- 3515.mp3: https://bigsoundbank.com/crowd-of-50-60-people-1-s3515.html
+- 0011.mp3: https://bigsoundbank.com/camera-s0011.html
+- 0193.mp3: https://bigsoundbank.com/coins-1-s0193.html

@@ -1,0 +1,11 @@
+/** Every number on the scoreboard, taken from the "# HUD" and "# DICE" notes of the annotated script and tied to the spoken word. Never invent or change one. */
+export type Step = [frame: number, value: number];
+export const DAY: Step[] = [[0, 1], [8450, 60], [8926, 61], [12100, 120], [12650, 121], [17060, 180], [17556, 181], [19900, 240], [20377, 241], [23230, 300], [23585, 301], [25354, 365]];
+export const MONEY: Step[] = [[0, 10000], [6820, 5000], [8400, 85000], [9665, 25000], [10464, 5000], [11981, 10005000], [14920, 4005000], [16788, 1005000], [18181, 505000]];
+export const SERVERS: Step[] = [[0, 1], [9665, 201], [12829, 141], [20941, 70], [27464, 0], [27851, 7]];
+export const INFLUENCE: Step[] = [[0, 0], [12025, 3], [15480, 11], [19488, 15], [22261, 40], [25480, 42]];
+export const SUSPICION: Step[] = [[0, 0], [8515, 7], [9336, 15], [11130, 20], [12025, 25], [14081, 50], [16986, 66], [18652, 56], [19810, 54], [20890, 74], [22327, 79], [23180, 83], [24658, 88]];
+/** when the scoreboard is on screen */
+export const WINDOWS: [number, number][] = [];
+/** while a row is being explained it is lit and the others step back */
+export const MARKS: [number, number, "day" | "money" | "servers" | "influence" | "suspicion"][] = [];

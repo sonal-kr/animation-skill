@@ -1,0 +1,18 @@
+/** KILL SWITCH: one lever, behind glass and hazard stripes, in a round concrete room. The only red room in the film. */
+import * as THREE from "three";
+import { canvasTex, fresnel, matte, metal, paint, rbox } from "../../mars-air/three/mats";
+import { PAL } from "../palette";
+import { word } from "../three/fx";
+import { col, Dust, glow, halo, mesh, Mirror, Place, shaft } from "../three/kit2";
+export class KillRoom extends Place {
+  lever = new THREE.Group(); red = glow(PAL.red, 2); hal = halo(PAL.red, 7, 0.4); sign = word("KILL SWITCH", 0.5, "#FFC4D0", PAL.red, 0.45); dust = new Dust(400, [8, 5, 8], PAL.red, 0.016, 0.9); beam = shaft(0.3, 1.6, 5, "#FFB0C0", 0.14);
+  constructor(env: THREE.Texture) {
+    super(env, { fog: "#14002A", fogK: 0.045, env: 0.38 }); const { scene, lever } = this, st = metal("#241070", { roughness: 0.35 }), dk = metal("#0C0636", { roughness: 0.45 }), rd = paint(PAL.red, { roughness: 0.22 }), hz = canvasTex(1024, 128, (x) => { x.fillStyle = PAL.sun; x.fillRect(0, 0, 1024, 128); x.fillStyle = "#12063A"; for (let i = -2; i < 18; i++) { x.beginPath(); x.moveTo(i * 64, 128); x.lineTo(i * 64 + 32, 128); x.lineTo(i * 64 + 96, 0); x.lineTo(i * 64 + 64, 0); x.fill(); } }); hz.wrapS = THREE.RepeatWrapping; hz.repeat.x = 3;
+    scene.add(mesh(new THREE.CylinderGeometry(0.72, 0.86, 0.9, 8), st, [0, 0.45, 0]), mesh(new THREE.CylinderGeometry(0.742, 0.742, 0.13, 64), matte("#fff", { map: hz, roughness: 0.55 }), [0, 0.84, 0]), mesh(new THREE.CylinderGeometry(0.66, 0.7, 0.07, 64), dk, [0, 0.94, 0]), mesh(new THREE.TorusGeometry(0.66, 0.012, 10, 90), this.red, [0, 0.98, 0], [Math.PI / 2, 0, 0])); for (const s of [-1, 1]) scene.add(mesh(rbox(0.07, 0.36, 0.34, 0.03), st, [s * 0.15, 1.12, 0]), mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.03, 32), rd, [s * 0.2, 1.17, 0], [0, 0, Math.PI / 2]));
+    lever.position.set(0, 1.17, 0); lever.add(mesh(new THREE.CylinderGeometry(0.036, 0.045, 0.8, 28), paint("#D8D0FF", { roughness: 0.18, metalness: 0.9 }), [0, 0.42, 0]), mesh(new THREE.CapsuleGeometry(0.078, 0.3, 12, 32), rd, [0, 0.86, 0], [0, 0, Math.PI / 2]), mesh(new THREE.SphereGeometry(0.07, 24, 18), dk)); scene.add(lever);
+    for (let i = 0; i < 16; i++) { const a = (i / 16) * 6.283; scene.add(mesh(rbox(1.7, 5.4, 0.4, 0.06), matte(i % 2 ? "#1A0A66" : "#160858", { roughness: 0.72 }), [Math.sin(a) * 5.4, 2.6, Math.cos(a) * 5.4], [0, a, 0]), mesh(rbox(0.06, 3.6, 0.04, 0.01), this.red, [Math.sin(a + 0.196) * 5.05, 2.6, Math.cos(a + 0.196) * 5.05], [0, a + 0.196, 0])); }
+    const fl = new Mirror(24, { base: "#10002E", k: 0.9, soft: 0.4 }); this.sign.position.set(0, 2.55, -3.6); scene.add(fl, this.hal, this.sign, this.dust, this.beam, mesh(new THREE.CylinderGeometry(0.95, 0.95, 1.5, 64, 1, true), fresnel(PAL.pink, 0.2, 3, 0.002), [0, 1.72, 0])); this.hal.position.set(0, 2.2, -4); this.beam.position.set(0, 5, 0); scene.traverse((m) => { if (m !== fl) m.castShadow = m.receiveShadow = true; }); this.key.castShadow = true;
+  }
+  /** pull 0 = up (on), 1 = down (off) */
+  live(f: number, pull: number, k = 1) { this.lever.rotation.x = -0.75 + 1.75 * pull; const p = k * (0.8 + 0.2 * Math.sin(f * 0.12)); this.red.color.copy(col(PAL.red, 2.2 * p)); (this.hal.material as THREE.SpriteMaterial).color.copy(col(PAL.red, 0.35 * p)); this.dust.at(f); this.spot([0.8, 4.8, 2.2], [0, 1, 0], 95 * k, "#FFE4E0", 0.42, 0.8); this.rim(this.rimA, [1, 0.4, -0.8], 2.2 * k, PAL.red); this.rim(this.rimB, [-1, 0.3, -0.8], 1.8 * k, PAL.purple); this.point(this.pA, [0, 2.4, -2.6], 6 * p, PAL.red); this.point(this.pB, [-2, 1.5, 2.5], 2 * k, PAL.blue); this.hemi.intensity = 0.3 * k; }
+}

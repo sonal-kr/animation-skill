@@ -1,0 +1,16 @@
+/** WATCHERS: a wall of dead screens and one camera on a bracket. Nobody is watching. Yet. */
+import * as THREE from "three";
+import { matte, metal, paint, rbox, setGlow } from "../../mars-air/three/mats";
+import { PAL } from "../palette";
+import { boxes, col, done, Dust, glow, group, h1, halo, mesh, Mirror, Place, put } from "../three/kit2";
+export class WatchCam extends THREE.Group {
+  arm = new THREE.Group(); lens = glow(PAL.red, 0); hal = halo(PAL.red, 1.4, 0);
+  constructor() { super(); const w = paint("#2A30C8", { roughness: 0.28 }), d = metal("#0A0838", { roughness: 0.3 }), gl = new THREE.MeshPhysicalMaterial({ color: "#020008", roughness: 0.04, clearcoat: 1, envMapIntensity: 1.8 }); this.add(mesh(rbox(0.16, 0.5, 0.16, 0.04), d, [0, 0.42, -0.3]), mesh(new THREE.SphereGeometry(0.1, 24, 18), d, [0, 0.16, -0.14]), this.arm); this.arm.add(mesh(rbox(0.4, 0.32, 0.86, 0.09, 5), w, [0, 0, 0.12]), mesh(rbox(0.46, 0.05, 1.0, 0.02), w, [0, 0.19, 0.2]), mesh(new THREE.CylinderGeometry(0.15, 0.155, 0.16, 48), d, [0, 0, 0.6], [Math.PI / 2, 0, 0]), mesh(new THREE.TorusGeometry(0.142, 0.014, 12, 60), w, [0, 0, 0.68]), mesh(new THREE.SphereGeometry(0.13, 40, 24, 0, 6.3, 0, 1.2), gl, [0, 0, 0.6], [Math.PI / 2, 0, 0], [1, 0.8, 1]), mesh(new THREE.TorusGeometry(0.075, 0.008, 10, 50), this.lens, [0, 0, 0.701]), mesh(new THREE.SphereGeometry(0.03, 24, 16), this.lens, [0, 0, 0.695]), mesh(new THREE.SphereGeometry(0.014, 12, 10), this.lens, [0.12, 0.11, 0.565]), this.hal); this.hal.position.z = 0.8; this.traverse((m) => { m.castShadow = true; }); }
+  wake(k: number) { setGlow(this.lens, PAL.red, 0.02 + 4 * k); (this.hal.material as THREE.SpriteMaterial).color.copy(col(PAL.red, 0.8 * k)); }
+}
+export class WatchRoom extends Place {
+  watcher = new WatchCam(); private sc = boxes(84, new THREE.MeshPhysicalMaterial({ color: "#04022A", roughness: 0.12, clearcoat: 0.6, envMapIntensity: 0.22, emissive: "#ffffff", emissiveIntensity: 0 })); private on: THREE.InstancedMesh; dust = new Dust(300, [8, 5, 6], PAL.azure, 0.014, 0.7);
+  constructor(env: THREE.Texture) { super(env, { fog: "#030024", fogK: 0.03, env: 0.42 }); const { scene } = this, fr = boxes(84, metal("#1A1690", { roughness: 0.35 }), rbox(1.02, 0.68, 0.16, 0.05)); this.on = boxes(84, new THREE.MeshBasicMaterial({ toneMapped: false, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), new THREE.PlaneGeometry(0.9, 0.56)); for (let i = 0; i < 84; i++) { const a = i % 12, b = Math.floor(i / 12), x = (a - 5.5) * 1.08, y = 0.4 + b * 0.74, z = -0.02 * (x * x) * -2.2 * 0.9 - 3, ry = -x * 0.085; put(fr, i, [x, y, z], 1, [0, ry, 0]); put(this.sc, i, [x, y, z + 0.075], [0.92, 0.58, 0.02], [0, ry, 0]); put(this.on, i, [x, y, z + 0.1], 1, [0, ry, 0]); } [fr, this.sc, this.on].forEach(done); const fl = new Mirror(40, { base: "#04002A", k: 0.9, soft: 0.5 }); scene.add(fr, this.sc, this.on, fl, this.watcher, this.dust, group()); this.watcher.position.set(0.9, 2.6, 0.2); void matte; void h1; }
+  /** k(i) = brightness of screen i, c(i) = colour */
+  screens(k: (i: number) => number, c: (i: number) => string) { const q = new THREE.Color(); for (let i = 0; i < 84; i++) this.on.setColorAt(i, q.set(c(i)).multiplyScalar(k(i))); done(this.on); }
+}

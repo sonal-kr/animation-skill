@@ -1,0 +1,9 @@
+/** The whole film as one list of shots on the global clock. */
+import type * as THREE from "three";
+import { P01 } from "./parts/p01";
+import { DEV } from "./three/dev";
+import { Movie, type Shot } from "./three/kit";
+
+export const SHOTS: Shot[] = [...P01];
+export const createMovie = (env: THREE.Texture) => new Movie(env, SHOTS);
+export const createDev = (env: THREE.Texture) => new Movie(env, [...SHOTS, ...DEV]);
