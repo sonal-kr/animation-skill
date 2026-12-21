@@ -12,7 +12,7 @@ export const mic = () => {
 export class Podcast extends Place {
   actor = new Person(CAST.actor); host = new Person(CAST.host); air = glow(PAL.red, 2); airH = halo(PAL.red, 2.6, 0.4); bulbs = glow("#FFC860", 2); neon = glow(PAL.pink, 2.2); dust = new Dust(260, [5, 3, 5], PAL.sun, 0.01, 0.7); mics: THREE.Group[] = []; private foam: THREE.InstancedMesh; back = new THREE.Group(); front = new THREE.Group(); onair: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
   constructor(env: THREE.Texture) {
-    super(env, { fog: "#0A0030", env: 0.42, shadow: 2048 }); const { scene } = this, wood = paint("#5A1E8C", { roughness: 0.3, metalness: 0.15 }), dk = metal("#160E5C", { roughness: 0.35 }), fab = matte("#0B2A9A", { roughness: 0.95 });
+    super(env, { fog: "#0A0030", env: 0.42, shadow: 2048 }); const { scene } = this, wood = paint("#5A1E8C", { roughness: 0.55, metalness: 0.05, clearcoat: 0.08, clearcoatRoughness: 0.5 }), dk = metal("#160E5C", { roughness: 0.35 }), fab = matte("#0B2A9A", { roughness: 0.95 });
     scene.add(mesh(new THREE.PlaneGeometry(14, 14), matte("#12084A", { roughness: 0.55 }), [0, 0, 0], [-Math.PI / 2, 0, 0]), mesh(new THREE.CylinderGeometry(1.9, 1.9, 0.02, 80), matte("#2A0E8C", { roughness: 0.95 }), [0, 0.01, 0]));
     scene.add(mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.05, 80), wood, [0, 0.74, 0]), mesh(new THREE.TorusGeometry(0.72, 0.012, 10, 100), paint("#FFB81E", { metalness: 0.8 }), [0, 0.74, 0], [Math.PI / 2, 0, 0]), mesh(new THREE.CylinderGeometry(0.06, 0.09, 0.7, 24), dk, [0, 0.36, 0]), mesh(new THREE.CylinderGeometry(0.4, 0.44, 0.03, 48), dk, [0, 0.03, 0]));
     // foam wedges behind the actor
