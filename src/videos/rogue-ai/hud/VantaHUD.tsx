@@ -6,7 +6,7 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { clamp01, lerp, ss } from "../../mars-air/three/anim";
 import { PAL } from "../palette";
-import { DAY, INFLUENCE, MARKS, MONEY, SERVERS, SUSPICION, WINDOWS, type Step } from "./numbers";
+import { DAY, INFLUENCE, MARKS, MONEY, SERVERS, SUSPICION, TAGS, WINDOWS, type Step } from "./numbers";
 
 const FONT = "Nunito, sans-serif", N = 44;
 /** value at frame f: each step eases from the value before it */
@@ -19,7 +19,18 @@ const Cell: React.FC<{ w: number; name: string; hot: number; c: string; children
     <div style={{ position: "relative" }}>{children}</div>
   </div>
 );
-export const VantaHUD: React.FC = () => {
+/** place tag, top left */
+const Tag: React.FC = () => {
+  const f = useCurrentFrame(), t = TAGS.find(([a, b]) => f >= a && f <= b + 20); if (!t) return null; const k = Math.min(1 - Math.pow(1 - clamp01((f - t[0]) / 24), 4), 1 - ss(f, t[1], t[1] + 18));
+  return (
+    <div style={{ position: "absolute", left: 64, top: 56, transform: `translateX(${(1 - k) * -60}px)`, opacity: k, display: "flex", alignItems: "stretch", gap: 18, fontFamily: FONT }}>
+      <div style={{ width: 8, borderRadius: 4, background: PAL.sun, boxShadow: `0 0 16px ${PAL.sun}` }} />
+      <div><div style={{ font: `900 40px/44px ${FONT}`, color: PAL.white, letterSpacing: 2 }}>{t[2]}</div><div style={{ font: `900 24px/32px ${FONT}`, color: PAL.cyan, letterSpacing: 2 }}>{t[3]}</div></div>
+    </div>
+  );
+};
+export const VantaHUD: React.FC = () => <><Tag /><Board /></>;
+const Board: React.FC = () => {
   const f = useCurrentFrame(), w = WINDOWS.find(([a, b]) => f >= a && f <= b + 24); if (!w) return null;
   const k = Math.min(1 - Math.pow(1 - clamp01((f - w[0]) / 26), 4), 1 - ss(f, w[1], w[1] + 22)); if (k <= 0.002) return null;
   const mark = MARKS.find((m) => f >= m[0] && f < m[1]), dim = (id: string) => (mark && mark[2] !== id ? Math.min(1, (f - mark[0]) / 14) * Math.min(1, (mark[1] - f) / 10 + 0.001) : 0);

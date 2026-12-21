@@ -38,7 +38,7 @@ export class HomeDesk extends Place {
     scene.add(this.who.root, this.dust); scene.traverse((q) => { const me = q as THREE.Mesh; if (me.isMesh && !(me.material as THREE.MeshBasicMaterial).isMeshBasicMaterial) me.castShadow = me.receiveShadow = true; });
   }
   /** cool = colour of the light the screen throws on the face */
-  live(f: number, o: { cool?: string; coolK?: number; k?: number } = {}) { const k = o.k ?? 1; this.dust.at(f); this.spot([-1.5, 2.9, 2.6], [0, 1.15, 0.1], 15 * k, "#FFD9A8", 0.55, 0.9); this.rim(this.rimA, [0.9, 0.5, -0.9], 1.5 * k, PAL.azure); this.rim(this.rimB, [-0.9, 0.5, -0.8], 1.5 * k, PAL.pink); this.point(this.pA, [0, 1.2, 0.62], (o.coolK ?? 0.55) * k, o.cool ?? PAL.cyan); this.point(this.pB, [-0.6, 1.25, 0.6], 0.55 * k, "#FFB040"); this.hemi.intensity = 0.42 * k; }
+  live(f: number, o: { cool?: string; coolK?: number; k?: number } = {}) { const k = o.k ?? 1; this.dust.at(f); this.spot([-1.5, 2.9, 2.6], [0, 1.15, 0.1], 15 * k, "#FFD9A8", 0.55, 0.9); this.rim(this.rimA, [0.9, 0.5, -0.9], 1.5 * k, PAL.azure); this.rim(this.rimB, [-0.9, 0.5, -0.8], 1.5 * k, PAL.pink); this.point(this.pA, [0, 1.2, 0.62], (o.coolK ?? 0.55) * k, o.cool ?? "#A8C4FF"); this.point(this.pB, [-0.6, 1.25, 0.6], 0.55 * k, "#FFB040"); this.hemi.intensity = 0.42 * k; }
 }
 /** hands on the keyboard */
 export const TYPING = (f: number, k = 1) => ({ sit: 1, spine: [0.1, 0, 0] as V3, shL: [0.42, 0.1, 0.1] as V3, elL: 1.2 + 0.05 * k * Math.sin(f * 0.55), shR: [0.42, -0.1, -0.1] as V3, elR: 1.2 + 0.05 * k * Math.sin(f * 0.47 + 2), wrL: [0.12 * k * Math.sin(f * 0.9), 0, 0.5] as V3, wrR: [0.12 * k * Math.sin(f * 0.8 + 1), 0, -0.5] as V3, curlL: 0.35, curlR: 0.35, legL: 0.05, legR: 0.05 });
