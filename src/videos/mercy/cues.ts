@@ -1,8 +1,12 @@
 /** Part boundaries on the global clock (60 fps). Every cut sits in a pause of the voiceover. */
-export const PARTS = [{ start: 0, end: 4676 }, { start: 4676, end: 10334 }] as const;
+export const PARTS = [{ start: 0, end: 4676 }, { start: 4676, end: 10334 }, { start: 10334, end: 15090 }, { start: 15090, end: 18690 }, { start: 18690, end: 22940 }] as const;
 export const total = (n: number) => PARTS[n - 1].end - PARTS[n - 1].start;
 export const P1 = { start: 0, total: 4676 } as const;
 export const P2 = { start: 4676, total: 5658 } as const;
 /** first frame of every shot, taken from the voice */
 export const SHOT = { s1: 0, s2: 284, s3: 614, s4: 986, s5: 1113, s6: 1503, s7: 1818, s8: 2052, s9: 2502, s10: 2834, s11: 2994, s12: 3297, s13: 3737, s14: 4210, end: 4676 } as const;
 export const SHOT2 = { s15: 4676, s16: 5142, s16b: 5505, s17: 5620, s18: 5966, s18b: 6135, s18c: 6310, s19: 6572, s20: 6808, s20b: 7086, s21: 7166, s21b: 7250, s21c: 7386, s22: 7440, s23: 7835, s23b: 7975, s24: 8170, s25: 8455, s25b: 8598, s26: 8708, s27: 9120, s27b: 9395, s27c: 9530, s28: 9655, s29: 9828, s29b: 9990, end: 10334 } as const;
+/** Part 3 = S04 Nell, Part 4 = S05 Theo, Part 5 = S06 Mara */
+export const SHOT3 = { s30: 10334, s30b: 10556, s30c: 10772, s31: 11000, s31b: 11190, s31c: 11425, s32: 11520, s33: 11792, s34: 12142, s35: 12514, s36: 12800, s37: 13208, s38: 13535, s38b: 13716, s39: 13862, s39b: 14100, s40: 14345, s41: 14662, s41b: 14868, end: 15090 } as const;
+export const SHOT4 = { s42: 15090, s42b: 15352, s43: 15545, s43b: 15746, s44: 15850, s44b: 15914, s44c: 16018, s45: 16166, s45b: 16452, s45c: 16664, s46: 16886, s46b: 17000, s47: 17384, s48: 17500, s48b: 17744, s48c: 17906, s49: 18034, s49b: 18262, s49c: 18376, end: 18690 } as const;
+export const SHOT5 = { s50: 18690, s51: 19058, s51b: 19176, s52: 19340, s52b: 19502, s52c: 19736, s53: 20004, s54: 20534, s55: 20954, s55b: 21172, s55c: 21398, s56: 21512, s56b: 21640, s57: 21710, s57b: 21872, s57c: 22116, s58: 22172, s58b: 22420, s59: 22600, end: 22940 } as const;

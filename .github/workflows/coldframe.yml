@@ -1,4 +1,4 @@
-# Cloud render on up to 20 free GitHub machines (powered by coldframe).
+# Cloud render in up to 60 pieces on free GitHub machines (powered by coldframe).
 #
 # Start it:  • Claude Code / terminal:  npx github:Razee4315/coldframe render <CompositionId> --chunks 20
 #            • or GitHub website: Actions tab → "coldframe" → "Run workflow"
@@ -14,7 +14,7 @@ on:
         description: Composition id (e.g. WarmStars-P1)
         required: true
       chunks:
-        description: Parallel machines (1-20)
+        description: Pieces, one machine each (1-60). GitHub runs as many at once as the account allows; the rest start as soon as one is free
         default: "20"
       quality:
         description: "4k = final 3840x2160 60fps · 1080p = faster review render"

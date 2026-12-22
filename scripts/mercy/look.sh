@@ -2,7 +2,7 @@
 # scripts/mercy/look.sh <tag> '<sets json>': commit, push, draw look tests in the cloud, download to out/look/<tag>
 cd "/c/Users/Admin/Documents/animation skill"; tag=$1
 python scripts/mercy/check-assets.py || exit 1
-git add .gitignore src/videos/mercy scripts/mercy scripts/mercy-timeline.py .github/workflows public/mercy src/Root.tsx 2>/dev/null; git diff --cached --quiet || git commit -q -m "Mercy: work on Part 1
+git add .gitignore src/videos/mercy scripts/mercy scripts/mercy-timeline.py .github/workflows public/mercy src/Root.tsx 2>/dev/null; git diff --cached --quiet || git commit -q -m "Mercy: work on Parts 3 to 5
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 for t in 1 2 3 4; do git push -q origin main && break; sleep 5; done

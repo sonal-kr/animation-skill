@@ -15,43 +15,19 @@ jobs:
     timeout-minutes: 30
     strategy:
       matrix:
-        what: [mesh, hall, lab, tower, yard]
+        what: [mesh, mesh2, hall, lab, tower, yard, class, loom, village, vault]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: "22", cache: npm }
-      - if: matrix.what == 'mesh'
-        uses: actions/cache@v5
-        with:
-          path: public/mercy/mesh
-          key: "mesh-${{ hashFiles('scripts/mercy/sculpt/**', 'src/videos/mercy/three/geo.ts') }}"
-      - if: matrix.what == 'hall'
-        uses: actions/cache@v5
-        with:
-          path: public/mercy/bake/hall.bin
-          key: "bake64-hall-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts') }}"
-      - if: matrix.what == 'lab'
-        uses: actions/cache@v5
-        with:
-          path: public/mercy/bake/lab.bin
-          key: "bake64-lab-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/sets/lab-geo.ts') }}"
-      - if: matrix.what == 'tower'
-        uses: actions/cache@v5
-        with:
-          path: public/mercy/bake/tower.bin
-          key: "bake64-tower-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/sets/tower-geo.ts') }}"
-      - if: matrix.what == 'yard'
-        uses: actions/cache@v5
-        with:
-          path: public/mercy/bake/yard.bin
-          key: "bake64-yard-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/sets/yard-geo.ts') }}"
       - run: npm ci --no-audit --no-fund
-      - run: bash scripts/mercy/prep.sh ${{ matrix.what }}
+      - uses: ./.github/actions/mercy
+        with: { what: "${{ matrix.what }}" }
       - uses: actions/upload-artifact@v7
         with:
-          name: made-${{ matrix.what }}
+          name: ${{ startsWith(matrix.what, 'mesh') && matrix.what || format('bake-{0}', matrix.what) }}
           retention-days: 3
-          path: ${{ matrix.what == 'mesh' && 'public/mercy/mesh' || format('public/mercy/bake/{0}.bin', matrix.what) }}
+          path: ${{ startsWith(matrix.what, 'mesh') && format('public/mercy/{0}', matrix.what) || format('public/mercy/bake/{0}.bin', matrix.what) }}
   look:
     needs: prep
     runs-on: ubuntu-24.04
@@ -66,9 +42,11 @@ jobs:
         with: { node-version: "22", cache: npm }
       - run: npm ci --no-audit --no-fund
       - uses: actions/download-artifact@v8
-        with: { name: made-mesh, path: public/mercy/mesh }
+        with: { name: mesh, path: public/mercy/mesh }
       - uses: actions/download-artifact@v8
-        with: { pattern: "made-[hlty]*", path: public/mercy/bake, merge-multiple: true }
+        with: { name: mesh2, path: public/mercy/mesh2 }
+      - uses: actions/download-artifact@v8
+        with: { pattern: "bake-*", path: public/mercy/bake, merge-multiple: true }
       - name: Draw
         env:
           SET: ${{ toJSON(matrix.set) }}

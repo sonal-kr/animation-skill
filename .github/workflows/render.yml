@@ -25,7 +25,7 @@ on:
         type: string
         required: true
       chunks:
-        description: Number of parallel render machines (1-20)
+        description: Number of pieces, one machine each (1-60)
         type: number
         default: 8
       project-dir:
@@ -127,32 +127,7 @@ jobs:
           fix @remotion/renderer @remotion/compositor-linux-x64-gnu
       # Mercy: sculptures and baked light are made here, not stored in git
       - if: startsWith(inputs.composition, 'Mercy')
-        uses: actions/cache@v5
-        with:
-          path: public/mercy/mesh
-          key: "mesh-${{ hashFiles('scripts/mercy/sculpt/**', 'src/videos/mercy/three/geo.ts') }}"
-      - if: startsWith(inputs.composition, 'Mercy')
-        uses: actions/cache@v5
-        with:
-          path: public/mercy/bake/hall.bin
-          key: "bake64-hall-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts') }}"
-      - if: startsWith(inputs.composition, 'Mercy')
-        uses: actions/cache@v5
-        with:
-          path: public/mercy/bake/lab.bin
-          key: "bake64-lab-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/sets/lab-geo.ts') }}"
-      - if: startsWith(inputs.composition, 'Mercy')
-        uses: actions/cache@v5
-        with:
-          path: public/mercy/bake/tower.bin
-          key: "bake64-tower-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/sets/tower-geo.ts') }}"
-      - if: startsWith(inputs.composition, 'Mercy')
-        uses: actions/cache@v5
-        with:
-          path: public/mercy/bake/yard.bin
-          key: "bake64-yard-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/sets/yard-geo.ts') }}"
-      - if: startsWith(inputs.composition, 'Mercy')
-        run: bash scripts/mercy/prep.sh
+        uses: ./.github/actions/mercy
       - name: Bundle
         working-directory: ${{ inputs.project-dir }}
         env:
@@ -182,7 +157,7 @@ jobs:
               chromiumOptions: { gl: process.env.GL || null },
             });
             const total = comp.durationInFrames;
-            const want = Math.max(1, Math.min(20, Number(process.env.CHUNKS) || 1));
+            const want = Math.max(1, Math.min(60, Number(process.env.CHUNKS) || 1));
             const n = Math.max(1, Math.min(want, Math.floor(total / Math.max(1, Number(process.env.MIN_FRAMES) || 1))));
             const per = Math.ceil(total / n);
             const include = [];
