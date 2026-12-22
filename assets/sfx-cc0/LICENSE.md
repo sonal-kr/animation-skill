@@ -78,3 +78,13 @@ Orchestra: VSCO 2 Community Edition, CC0 1.0, https://github.com/sgossner/VSCO-2
 - 2762.mp3: https://bigsoundbank.com/city-center-1-s2762.html
 - 0887.mp3: https://bigsoundbank.com/siren-french-gendarmerie-s0887.html
 - 0103.mp3: https://bigsoundbank.com/door-slamming-s0103.html
+- 2113.mp3: https://bigsoundbank.com/bell-1-s2113.html
+- 2116.mp3: https://bigsoundbank.com/bell-4-s2116.html
+- 3483.mp3: https://bigsoundbank.com/common-blackbird-10-s3483.html
+- 0370.mp3: https://bigsoundbank.com/children-in-the-street-s0370.html
+- 1660.mp3: https://bigsoundbank.com/laughter-of-children-s1660.html
+- 1019.mp3: https://bigsoundbank.com/summer-rain-on-terrace-s1019.html (70 s taken from it)
+- 1423.mp3: https://bigsoundbank.com/cough-4-year-old-girl-1-s1423.html
+- 1425.mp3: https://bigsoundbank.com/cough-4-year-old-girl-3-s1425.html
+- 1072.mp3: https://bigsoundbank.com/school-playground-football-s1072.html (70 s taken from it)
+- 0150.mp3: https://bigsoundbank.com/water-bubbles-s0150.html
