@@ -128,4 +128,4 @@ F.shot("3062", s(4298), -14, d=0.3, lp=3000, hall=0.25)
 F.shot("3062", s(4450), -14, d=0.3, lp=3000, hall=0.25)
 F.shot("1771", s(4560), -7, d=2.0, lp=420, hall=0.6, speed=0.4)
 
-F.finish("p1", check=[(s(1800), s(1900), "F"), (s(2850), s(2950), "F"), (s(480), s(590), "Dm7")], level=-7.6, fxlevel=6.0, fxunder=7.0)
+F.finish("p1", check=[(s(1800), s(1900), "F"), (s(2850), s(2950), "F"), (s(480), s(590), "Dm7")], level=-7.6, fxlevel=6.0, fxunder=2.0)
