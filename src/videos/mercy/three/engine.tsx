@@ -42,10 +42,10 @@ export class Film {
         gl_FragColor = vec4(sum/w, 1.); }`, { tMap: null, tDepth: null, texel: new THREE.Vector2(), near: 0.1, far: 1000, focus: 0, aperture: 0 });
     this.mAo = pass(`varying vec2 vUv; uniform sampler2D tDepth; uniform float near, far, radius; uniform vec2 tanHalf, px;
       float linZ(vec2 uv){ float d = texture2D(tDepth, uv).x; return near*far/(far - d*(far-near)); }
-      vec3 pos(vec2 uv){ float z = linZ(uv); return vec3((uv*2.-1.)*tanHalf*z, -z); }
+      vec3 pos(vec2 uv){ vec2 g = (floor(uv/px-.25)+.5)*px; float z = linZ(g); return vec3((g*2.-1.)*tanHalf*z, -z); }
       void main(){ vec3 p = pos(vUv); if(-p.z > radius*220.){ gl_FragColor = vec4(1.); return; }
         vec3 l = p-pos(vUv-vec2(px.x,0.)), r = pos(vUv+vec2(px.x,0.))-p, b = p-pos(vUv-vec2(0.,px.y)), t = pos(vUv+vec2(0.,px.y))-p;
-        vec3 n = normalize(cross(abs(l.z)<abs(r.z)?l:r, abs(b.z)<abs(t.z)?b:t)); float ang = fract(52.9829189*fract(dot(gl_FragCoord.xy, vec2(.06711056,.00583715))))*6.2831;
+        vec3 n = normalize(cross(abs(l.z)<abs(r.z)?l:r, abs(b.z)<abs(t.z)?b:t)); vec2 tl = mod(floor(gl_FragCoord.xy), 4.); float ti = mod(tl.x*5.+tl.y*7.+floor(tl.y*.5)*2., 16.), ang = ti/16.*6.2831;
         float rr = min(radius/(-p.z)/tanHalf.y*.5, .16), occ = 0.;
         for(int i=0;i<14;i++){ float fi = (float(i)+.5)/14., a = ang + float(i)*2.39996; vec2 o = vec2(cos(a)*tanHalf.y/tanHalf.x, sin(a))*rr*fi; vec3 v = pos(vUv+o)-p; float d = length(v); occ += max(dot(n, v/max(d,1e-4))-.10, 0.)*smoothstep(radius*1.4, radius*.3, d); }
         gl_FragColor = vec4(vec3(clamp(1.-occ/14.*2.7, 0., 1.)), 1.); }`, { tDepth: null, near: 0.1, far: 1000, radius: 1, tanHalf: new THREE.Vector2(), px: new THREE.Vector2(1 / w, 1 / h) });
@@ -62,7 +62,7 @@ export class Film {
       vec3 toS(vec3 c){ return mix(12.92*c, 1.055*pow(max(c, vec3(1e-5)), vec3(1./2.4))-.055, step(.0031308, c)); }
       void main(){ vec2 q = vUv-.5; float c = coc(vUv); vec2 ca = q*dot(q,q)*.0045;
         vec3 sh = vec3(texture2D(tMap, vUv+ca).r, texture2D(tMap, vUv).g, texture2D(tMap, vUv-ca).b), col = mix(ok(sh), texture2D(tDof, vUv).rgb, smoothstep(.03, .2, c));
-        float ao = 0.; for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) ao += texture2D(tAo, vUv+vec2(float(i), float(j))*aoTexel).r; ao /= 9.;
+        float ao = 0.; for(int i=0;i<4;i++) for(int j=0;j<4;j++) ao += texture2D(tAo, vUv+(vec2(float(i), float(j))-1.5)*aoTexel).r; ao /= 16.;
         float l0 = dot(col, vec3(.3,.55,.15)); col *= mix(vec3(1.), mix(vec3(.05,.07,.16), vec3(1.), ao), aoK*(1.-smoothstep(.6, 1.6, l0)));
         col += texture2D(tBloom, vUv).rgb*bloom; vec3 wd = texture2D(tWide, vUv).rgb; col += wd*vec3(1.05,.9,.95)*bloom*.22;
         col *= exposure; float l = dot(col, vec3(.3,.55,.15)); col = max(mix(vec3(l), col, sat), vec3(0.)); col += lift*(1.-smoothstep(0., .3, l));
