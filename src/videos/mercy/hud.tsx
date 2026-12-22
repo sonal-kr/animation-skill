@@ -5,10 +5,10 @@ import { PAL } from "./palette";
 import { ss } from "./three/ease";
 
 /** frame, year, lanterns; numbers glide between keys */
-export const HUD_KEYS: [number, number, number][] = [[1540, 2526, 1], [1760, 2027, 10000]];
+export const HUD_KEYS: [number, number, number][] = [[1540, 2526, 1], [1760, 2027, 10000], [7040, 2027, 10000], [7110, 2027, 9800], [7834, 2027, 9800], [7835, 2030, 9800], [8455, 2030, 9800], [8456, 2041, 9800], [8602, 2041, 9800], [8696, 2041, 8000], [9846, 2041, 8000], [9962, 2041, 8700]];
 /** when it is on screen */
-export const HUD_WINDOWS: [number, number][] = [[1512, 2030]];
-export const hudAt = (f: number) => { const k = HUD_KEYS; if (f <= k[0][0]) return k[0].slice(1); for (let i = 0; i + 1 < k.length; i++) if (f < k[i + 1][0]) { const t = ss(f, k[i][0], k[i + 1][0]); return [k[i][1] + (k[i + 1][1] - k[i][1]) * t, k[i][2] + (k[i + 1][2] - k[i][2]) * Math.pow(t, 1.5)]; } return k[k.length - 1].slice(1); };
+export const HUD_WINDOWS: [number, number][] = [[1512, 2030], [7030, 7178], [7848, 8150], [8462, 8720], [9836, 10040]];
+export const hudAt = (f: number) => { const k = HUD_KEYS; if (f <= k[0][0]) return k[0].slice(1); for (let i = 0; i + 1 < k.length; i++) if (f < k[i + 1][0]) { const t = ss(f, k[i][0], k[i + 1][0]); return [k[i][1] + (k[i + 1][1] - k[i][1]) * t, k[i][2] + (k[i + 1][2] - k[i][2]) * (i ? t : Math.pow(t, 1.5))]; } return k[k.length - 1].slice(1); };
 export const HUD: React.FC = () => {
   const f = useCurrentFrame(), k = Math.max(...HUD_WINDOWS.map(([a, b]) => ss(f, a, a + 26) * (1 - ss(f, b - 22, b)))); if (k < 0.004) return null; const [y, n] = hudAt(f), lit = Math.min(1, n / 10000), num = Math.round(n).toLocaleString("en-US");
   const shadow = "0 2px 14px rgba(2,6,23,.75), 0 0 2px rgba(2,6,23,.9)";

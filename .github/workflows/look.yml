@@ -20,7 +20,7 @@ jobs:
       - uses: actions/cache@v5
         with: { path: public/mercy/mesh, key: "mesh-${{ hashFiles('scripts/mercy/sculpt/**', 'src/videos/mercy/three/geo.ts') }}" }
       - uses: actions/cache@v5
-        with: { path: public/mercy/bake, key: "bake-${{ inputs.rays }}-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/three/geo.ts') }}" }
+        with: { path: public/mercy/bake, key: "bake-${{ inputs.rays }}-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/*-geo.ts', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts') }}" }
       - run: npm ci --no-audit --no-fund
       - run: bash scripts/mercy/prep.sh ${{ inputs.rays }}
       - uses: actions/upload-artifact@v7

@@ -18,15 +18,15 @@ export function lancet(a: number, y0: number, spring: number, sharp = 1.25) {
   for (let i = n - 1; i >= 1; i--) { const t = (Math.asin(top / R) * i) / n; p.push([-(cx + R * Math.cos(t)), spring + R * Math.sin(t)]); }
   p.push([-a, spring]); return { pts: p, apex: spring + top };
 }
-const path = (p: [number, number][]) => { const h = new THREE.Path(); p.forEach(([x, y], i) => (i ? h.lineTo(x, y) : h.moveTo(x, y))); h.closePath(); return h; };
-const shape = (p: [number, number][]) => { const h = new THREE.Shape(); p.forEach(([x, y], i) => (i ? h.lineTo(x, y) : h.moveTo(x, y))); return h; };
+export const path = (p: [number, number][]) => { const h = new THREE.Path(); p.forEach(([x, y], i) => (i ? h.lineTo(x, y) : h.moveTo(x, y))); h.closePath(); return h; };
+export const shape = (p: [number, number][]) => { const h = new THREE.Shape(); p.forEach(([x, y], i) => (i ? h.lineTo(x, y) : h.moveTo(x, y))); return h; };
 /** wall panel with an arched opening; front face at z = 0 */
-function panel(w: number, y0: number, y1: number, hole: [number, number][] | null, depth: number) {
+export function panel(w: number, y0: number, y1: number, hole: [number, number][] | null, depth: number) {
   const s = shape([[-w / 2, y0], [w / 2, y0], [w / 2, y1], [-w / 2, y1]]); if (hole) s.holes.push(path(hole));
   const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: !!hole, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 2, bevelOffset: -0.05 }); g.translate(0, 0, -depth - (hole ? 0.05 : 0)); return g;
 }
 /** ring of cut stones round an arch */
-function stones(a: number, y0: number, spring: number, seed: number, size = 0.42, out = 0.12): THREE.BufferGeometry[] {
+export function stones(a: number, y0: number, spring: number, seed: number, size = 0.42, out = 0.12): THREE.BufferGeometry[] {
   const { pts } = lancet(a + size / 2 - 0.02, y0, spring), o: THREE.BufferGeometry[] = [], c = new THREE.CatmullRomCurve3(pts.slice(1).map(([x, y]) => new THREE.Vector3(x, y, 0)).concat(new THREE.Vector3(-a - size / 2 + 0.02, y0, 0)), false, "catmullrom", 0), L = c.getLength(), n = Math.round(L / 0.5);
   for (let i = 0; i < n; i++) { const p = c.getPointAt((i + 0.5) / n), t = c.getTangentAt((i + 0.5) / n), k = (i % 2 ? 1.16 : 1) * size; o.push(xf(block(k, L / n - 0.018, 0.34, 0.025, seed + i, 0.009), [p.x + Math.sign(p.x || 1) * (k - size) * 0.35 * Math.abs(t.y), p.y, -0.17 + out + 0.02 * rnd(seed, i)], [0, 0, Math.atan2(-t.x, t.y)])); }
   return o;

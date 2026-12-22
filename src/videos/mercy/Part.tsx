@@ -13,7 +13,7 @@ setBase((p) => staticFile("mercy/" + p));
 export const MercyPart: React.FC<{ n: number; mute?: boolean }> = ({ n, mute }) => (
   <AbsoluteFill style={{ backgroundColor: "#020617" }}>
     <Sequence from={-PARTS[n - 1].start} layout="none" name="global-time">
-      <ThreeFilm create={async (r, env) => { await Promise.all([nunito.waitUntilDone(), caveat.waitUntilDone()]); return createFilm(r, env); }} />
+      <ThreeFilm create={async (r, env) => { await Promise.all([nunito.waitUntilDone(), caveat.waitUntilDone()]); return createFilm(r, env, n); }} />
       <HUD />
     </Sequence>
     {mute ? null : <Audio src={staticFile(`mercy/audio/mix-p${n}.flac`)} />}

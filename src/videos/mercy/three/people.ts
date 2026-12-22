@@ -4,7 +4,9 @@ import { PAL } from "../palette";
 import { bin, canvasTex, clamp01, curve, grainTex, mergeRaw, mesh, pbr, rnd, setLight, taper, tex, type V3 } from "./kit";
 
 /** reads one sculpture */
-export async function sculpt(name: string) {
+const made = new Map<string, Promise<THREE.BufferGeometry>>();
+export const sculpt = (name: string) => { let p = made.get(name); if (!p) made.set(name, (p = read(name))); return p; };
+async function read(name: string) {
   const b = await bin(`mesh/${name}.bin`), h = new DataView(b).getUint32(0, true), d = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, h))) as Record<string, number>, o = 4 + h, g = new THREE.BufferGeometry(), n = d.n, q = new Int16Array(b, o + d.pos, n * 4), p = new Float32Array(n * 3); for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) p[i * 3 + k] = (q[i * 4 + k] / 32767) * d.R;
   g.setAttribute("position", new THREE.BufferAttribute(p, 3)); g.setAttribute("normal", new THREE.BufferAttribute(new Int16Array(b, o + d.nor, n * 4), 4, true)); g.setAttribute("tone", new THREE.BufferAttribute(new Uint8Array(b, o + d.col, n * 4), 4, true)); g.setAttribute("wt", new THREE.BufferAttribute(new Uint8Array(b, o + d.w, n * 4), 4, true)); g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(b, o + d.uv, n * 2), 2)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(b, o + d.idx, d.tris * 3), 1)); return g;
 }
@@ -97,4 +99,25 @@ export class Doctor {
   /** feet on the floor */
   stand(x: number, z: number, yaw: number) { const k = { A: 0.93, B: 1.05, C: 0.97 }[this.id]; this.root.scale.setScalar(k); this.root.position.set(x, 15.18 * this.S * k, z); this.root.rotation.y = yaw; }
   pose(f: number, seed: number, o: { yaw?: number; pitch?: number; roll?: number }) { const b = Math.sin(f * 0.045 + seed * 2); this.root.children[0].scale.set(1, 1, 1 + b * 0.004); this.neck.rotation.set((o.pitch ?? 0) + b * 0.004, o.yaw ?? 0, o.roll ?? 0); }
+}
+
+// ── CHILDREN: a posed body and a living head ────────────────────────────────────
+/** head centre = origin of the body sculpture; soles 10.75 units below it */
+export class Child {
+  root = new THREE.Group(); lean = new THREE.Group(); neck = new THREE.Group(); face: Face; readonly S: number; private body!: THREE.Mesh;
+  constructor(private mesh_: string, head: string, iris: string, readonly k = 1, o: { S?: number; hair?: string; ida?: boolean; brow?: string } = {}) { this.S = o.S ?? 0.1; this.face = new Face({ head: `${head}-head`, hair: o.hair ?? `${head}-hair`, scale: this.S, eye: [0.345, -0.05, 0.60], er: 0.262, open: 0.155, tilt: 0.05, iris, brow: { c: o.brow ?? ({ kida: "#17110E", kidb: "#B98A3E", kidc: "#1E1512", kidd: "#5A2E16", kide: "#100C0A" } as Record<string, string>)[head] ?? "#8A4222", w: 1, n: 30, y: 0.315 }, lash: 20 }); }
+  async load() { const S = this.S, [b] = await Promise.all([sculpt(this.mesh_), this.face.load()]); this.body = mesh(b, clothMat("rough_linen", 0.12, { normal: 0.6, id2: "knitted_fleece" })); const p = new THREE.Vector3(0, -1.25 * S, -0.22 * S); this.neck.position.copy(p); this.face.root.position.copy(p).negate(); this.neck.add(this.face.root); this.lean.add(this.body, this.neck); this.lean.position.y = 10.75 * S; const pv = new THREE.Group(); pv.add(this.lean); this.root.add(pv); this.root.scale.setScalar(this.k); return this; }
+  /** feet at (x, y, z); head angles in radians; bob lifts, sway leans about the feet; neckAt moves the head for bodies that lean */
+  pose(o: { x: number; z: number; y?: number; yaw: number; head?: V3; sway?: V3; neckAt?: V3; stretch?: number }) { this.root.position.set(o.x, o.y ?? 0, o.z); this.root.rotation.set(0, o.yaw, 0); (this.root.children[0] as THREE.Group).rotation.set(...(o.sway ?? [0, 0, 0])); const S = this.S, n = o.neckAt ?? [0, 0, 0]; this.neck.position.set(n[0] * S, (-1.25 + n[1]) * S, (-0.22 + n[2]) * S); this.neck.rotation.set(...(o.head ?? [0, 0, 0])); this.root.children[0].scale.set(1 / Math.sqrt(o.stretch ?? 1), o.stretch ?? 1, 1 / Math.sqrt(o.stretch ?? 1)); }
+  /** a point of the body sculpture in the world */
+  at(p: V3) { this.root.updateWorldMatrix(true, true); return this.body.localToWorld(new THREE.Vector3(...p).multiplyScalar(this.S)); }
+}
+
+// ── THE FIRST IDA: seven, ill, in a blue nightdress ───────────────────────────────
+export class IdaOne {
+  root = new THREE.Group(); torso = new THREE.Group(); neck = new THREE.Group(); face: Face; readonly S = 0.108; hold = new THREE.Group(); easy = new THREE.Group(); left = new THREE.Group(); private body = new THREE.Group(); ring: Child; carve: Child;
+  constructor() { const spec = { head: "ida-head", hair: "ida-hair", scale: this.S, eye: [0.345, -0.05, 0.60] as V3, er: 0.262, open: 0.155, tilt: 0.05, iris: "#2E8F8B", brow: { c: "#8A4222", w: 0.9, n: 44, y: 0.315 }, lash: 30 }; this.face = new Face(spec); this.ring = new Child("ida1-ring", "ida", "#2E8F8B", 0.94, { S: 0.108, hair: "ida-hair", brow: "#8A4222" }); this.carve = new Child("ida10-coat", "ida", "#2E8F8B", 1.10, { S: 0.108, hair: "ida-hair", brow: "#8A4222" }); }
+  async load() { const S = this.S, [d, h, e] = await Promise.all(["ida1-dress", "ida-hold", "ida-easy"].map(sculpt)); await Promise.all([this.face.load(), this.ring.load(), this.carve.load()]); const sk = skinMat(noFace(), 0.135); this.body.add(mesh(d, clothMat("rough_linen", 0.09, { normal: 0.7 }))); this.hold.add(mesh(h, sk)); this.easy.add(mesh(e, sk)); const l = mesh(e, sk); l.scale.x = -1; this.left.add(l); for (const g of [this.hold, this.easy]) g.position.set(1.62 * S, -4.02 * S, 2.05 * S); this.left.position.set(-0.92 * S, -4.05 * S, 1.62 * S); this.body.add(this.hold, this.easy, this.left); const p = new THREE.Vector3(0, -1.2 * S, -0.22 * S); this.neck.position.copy(p); this.face.root.position.copy(p).negate(); this.neck.add(this.face.root); this.body.add(this.neck); this.body.position.set(0, 4.3 * S, 0.25 * S); this.torso.add(this.body); this.root.add(this.torso); this.root.position.set(0, 0.80, -15.72); return this; }
+  /** lying against the pillows; breath 1 = calm, 3 = fast and shallow */
+  pose(f: number, o: { yaw?: number; pitch?: number; roll?: number; breath?: number; grip?: boolean; lift?: number; sit?: number }) { const r = o.breath ?? 1, b = Math.sin(f * 0.055 * r); this.torso.rotation.set(-0.36 + 0.30 * (o.sit ?? 0) + b * 0.006, 0, 0); this.torso.scale.set(1, 1, 1 + 0.012 * b + 0.05 * (o.lift ?? 0)); this.torso.position.y = b * 0.0016 + 0.014 * (o.lift ?? 0); this.neck.rotation.set((o.pitch ?? 0) + 0.22 + b * 0.006, o.yaw ?? 0, o.roll ?? 0); this.hold.visible = !!o.grip; this.easy.visible = !o.grip; this.hold.rotation.set(1.25, 0.25, 0.30); this.easy.rotation.set(1.60, 0.10, 0.12); this.left.rotation.set(1.62, 0.25, -0.35); }
 }

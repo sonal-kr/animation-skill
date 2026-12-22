@@ -1,7 +1,7 @@
 /** The lantern field (9,999 in rising rings) and the hero lantern (the 10,000th, without a name). Lit state is a pure function of the frame. */
 import * as THREE from "three";
 import { GLASS, PAL } from "../palette";
-import { BAKE, LIT, brass, tame, canvasTex, clamp01, col, cyl, flat, flicker, group, halo, lathe, litDirty, merge, mesh, paint, rnd, rod, smooth, softTex, tube, xf, type V3 } from "../three/kit";
+import { BAKE, LIT, brass, noise3, tame, canvasTex, clamp01, col, cyl, flat, flicker, group, halo, lathe, litDirty, merge, mesh, paint, rnd, rod, smooth, softTex, tube, xf, type V3 } from "../three/kit";
 
 const TAU = Math.PI * 2;
 /** glass outlines, hung from y = 0 (top of the cap) downwards; hand-blown, none quite the same */
@@ -37,14 +37,14 @@ export const FIELD = 9999;
 const RADII = [4.2, 5.6, 7, 8.4, 9.8, 11.2, 12.6], LEVELS = 32;
 interface Tier { max: number; glass: THREE.InstancedMesh[]; col: THREE.InstancedBufferAttribute[]; lit: THREE.InstancedBufferAttribute[]; n: number[]; shapes: number }
 export class LanternField {
-  root = new THREE.Group(); pos = new Float32Array(FIELD * 3); private hang = new Float32Array(FIELD); private color: THREE.Color[] = []; lit = new Float32Array(FIELD); /** 0 to 1: place in the rising wave */ rise = new Float32Array(FIELD);
+  root = new THREE.Group(); pos = new Float32Array(FIELD * 3); private hang = new Float32Array(FIELD); private color: THREE.Color[] = []; lit = new Float32Array(FIELD); /** 0 to 1: place in the rising wave */ rise = new Float32Array(FIELD); /** 0 to 1: place in the patches that go dark when infections end (low = first) */ patch = new Float32Array(FIELD);
   uni = { uMoon: BAKE.uMoon, uGlow: { value: new THREE.Color() }, fogC: { value: new THREE.Color(PAL.ink) }, fogK: { value: 0.012 }, gain: { value: 1 } };
   private tiers: Tier[] = []; private halos: THREE.Points; private cords: THREE.InstancedMesh; private tags: THREE.InstancedMesh; private flames: THREE.InstancedMesh; private tagM: THREE.MeshStandardMaterial; /** lanterns moved aside for a hero object */ hide = new Set<number>();
   constructor() {
     const { root } = this, total = RADII.reduce((s, r) => s + TAU * r, 0) * LEVELS; let i = 0, acc = 0; const step = total / FIELD, seen: number[] = [];
     for (let k = 0; k < LEVELS; k++) for (let j = 0; j < RADII.length; j++) { const r = RADII[j], c = TAU * r; const n = Math.min(FIELD - i, Math.round((acc + c) / step) - Math.round(acc / step)); acc += c;
       for (let q = 0; q < n; q++, i++) { const a = ((q + rnd(k, j) + (rnd(i, 1) - 0.5) * 0.35) / n) * TAU, y = 7.2 + k * 1.55 + (j % 2) * 0.7, h = 0.18 + 0.75 * rnd(i, 2), rr = r + (rnd(i, 3) - 0.5) * 0.12; this.pos.set([Math.cos(a) * rr, y - h, Math.sin(a) * rr], i * 3); this.hang[i] = h; let t = rnd(i, 4), g = 0; while (g < GLASS.length - 1 && (t -= GLASS[g][1]) > 0) g++; this.color.push(new THREE.Color(GLASS[g][0])); this.rise[i] = clamp01(((y - h - 6) / 51) * 0.86 + 0.14 * rnd(i, 5) + 0.05 * Math.sin(a * 2)); seen.push(i); } }
-    if (i !== FIELD) throw new Error("lantern count " + i);
+    { const v = Array.from({ length: FIELD }, (_, k) => { const x = this.pos[k * 3], y = this.pos[k * 3 + 1], z = this.pos[k * 3 + 2]; return { k, v: noise3(x * 0.13 + 3, y * 0.10, z * 0.13 + 7) + 0.35 * noise3(x * 0.4, y * 0.4, z * 0.4) - 0.012 * (x + 0.5 * z) + 0.0045 * y + 0.05 * rnd(k, 71) }; }).sort((a, b) => a.v - b.v); v.forEach((q, r) => (this.patch[q.k] = r / FIELD)); } if (i !== FIELD) throw new Error("lantern count " + i);
     // hoops, hangers and the ring cables
     const iron = paint(PAL.iron, { metalness: 0.7, roughness: 0.5 }), hoop = new THREE.InstancedMesh(new THREE.TorusGeometry(1, 0.0011, 4, 72), iron, LEVELS * RADII.length), m = new THREE.Matrix4(); let q = 0; for (let k = 0; k < LEVELS; k++) for (let j = 0; j < RADII.length; j++) { const r = RADII[j]; m.makeRotationX(Math.PI / 2).scale(new THREE.Vector3(r, r, 10)).setPosition(0, 7.2 + k * 1.55 + (j % 2) * 0.7, 0); hoop.setMatrixAt(q++, m); }
     const cab: THREE.BufferGeometry[] = []; RADII.forEach((r, j) => { for (let a = 0; a < 8; a++) { const t = (a / 8) * TAU + j * 0.4; cab.push(rod([Math.cos(t) * r, 7.2, Math.sin(t) * r], [Math.cos(t) * r, 61, Math.sin(t) * r], 0.0028, 4)); } }); root.add(hoop, mesh(merge(cab), iron)); hoop.frustumCulled = false;

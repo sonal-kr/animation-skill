@@ -4,13 +4,13 @@ import { PAL } from "../palette";
 import { BAKE, GLSL_NOISE, clamp01, col, fbm3, lerp, mergeRaw, mesh, pbr, rnd, softTex, taper, type V3 } from "../three/kit";
 
 export const MOON_DIR = new THREE.Vector3(-0.66, 0.42, -0.5).normalize();
-const SKY = `uniform vec3 top, mid, hor, moonC; uniform float stars, cloud, t; uniform vec3 md;
+const SKY = `uniform vec3 top, mid, hor, moonC; uniform float stars, cloud, t, day; uniform vec3 md;
   vec3 skyAt(vec3 d){ float h = d.y; vec3 c = mix(hor, mix(mid, top, smoothstep(.12,.7,h)), smoothstep(-.02,.26,h)); float m = max(0., dot(d, md)); c += moonC*(pow(m, 900.)*0. + pow(m, 60.)*.30 + pow(m, 7.)*.14);
-    vec2 q = d.xz/(abs(h)+.16)*1.3; float n = nN(vec3(q*1.1+t*.004, 2.))*.55 + nN(vec3(q*2.7+t*.007, 5.))*.3 + nN(vec3(q*6.1, 9.))*.15; float cl = smoothstep(.50,.74,n)*smoothstep(.01,.14,h)*cloud; vec3 cc = mix(hor*1.05, moonC*.55, pow(m,3.)) + moonC*.05; c = mix(c, cc, cl*.8);
+    vec2 q = d.xz/(abs(h)+.16)*1.3; float n = nN(vec3(q*1.1+t*.004, 2.))*.55 + nN(vec3(q*2.7+t*.007, 5.))*.3 + nN(vec3(q*6.1, 9.))*.15; float cl = smoothstep(.50,.74,n)*smoothstep(.01,.14,h)*cloud; vec3 cc = mix(mix(hor*1.05, moonC*.55, pow(m,3.)) + moonC*.05, mix(vec3(.62,.74,.90), vec3(1.05,1.02,.98), smoothstep(.55,.85,n)), day); c = mix(c, cc, cl*.8);
     return c; }`;
 
 export class Sky {
-  uni = { top: { value: new THREE.Color() }, mid: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, moonC: { value: new THREE.Color() }, stars: { value: 1 }, cloud: { value: 1 }, t: { value: 0 }, md: { value: MOON_DIR }, disc: { value: 1 } };
+  uni = { top: { value: new THREE.Color() }, mid: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, moonC: { value: new THREE.Color() }, stars: { value: 1 }, cloud: { value: 1 }, t: { value: 0 }, md: { value: MOON_DIR.clone() }, disc: { value: 1 }, day: { value: 0 } };
   root = new THREE.Group(); sea: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
   constructor() {
     const dome = mesh(new THREE.SphereGeometry(700, 40, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: this.uni, vertexShader: `varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
@@ -22,7 +22,7 @@ export class Sky {
         void main(){ vec3 v = normalize(w-cameraPosition); float d = length(w.xz-cameraPosition.xz), e = .35+d*.004; float h0 = hgt(w.xz); vec3 n = normalize(vec3(h0-hgt(w.xz+vec2(e,0.)), e*(1.6+d*.02), h0-hgt(w.xz+vec2(0.,e)))); vec3 r = reflect(v,n); r.y = abs(r.y)+.02; float f = .04+.96*pow(1.-max(dot(-v,n),0.),5.); vec3 c = mix(mid*.22+vec3(0.,.012,.02), skyAt(normalize(r)), f*.9); float sp = pow(max(dot(normalize(r),md),0.), 220.); c += moonC*sp*5.; float foam = smoothstep(1.22,1.42,h0+.12*nN(vec3(w.xz*2.,t))); c += foam*(hor*.5+moonC*.12); c = mix(c, hor, smoothstep(180.,620.,d)); gl_FragColor = vec4(c,1.); }` }), [0, -46, 0]) as unknown as Sky["sea"]; this.sea.castShadow = this.sea.receiveShadow = false; this.root.add(this.sea);
   }
   /** night 1 = moonlit night, 0 = warm dusk */
-  set(f: number, night: number) { const u = this.uni, m = (a: string, b: string, ka: number, kb: number, o: THREE.Color) => o.copy(col(a, ka)).lerp(col(b, kb), night); m("#0021BC", "#020C46", 0.5, 0.55, u.top.value); m("#0089F5", "#03208A", 0.5, 0.42, u.mid.value); m("#FF7A3A", "#0A5CC0", 0.7, 0.34, u.hor.value); m("#FFC070", "#BFE4FF", 0.9, 1.25, u.moonC.value); u.stars.value = night; u.t.value = f / 60; u.disc.value = night; }
+  set(f: number, night: number, day = 0, rain = 0) { const u = this.uni, m = (a: string, b: string, ka: number, kb: number, o: THREE.Color) => o.copy(col(a, ka)).lerp(col(b, kb), night); m("#0021BC", "#020C46", 0.5, 0.55, u.top.value); m("#0089F5", "#03208A", 0.5, 0.42, u.mid.value); m("#FF7A3A", "#0A5CC0", 0.7, 0.34, u.hor.value); m("#FFC070", "#BFE4FF", 0.9, 1.25, u.moonC.value); u.stars.value = night; u.t.value = f / 60; u.disc.value = Math.max(night, day * (1 - rain)); if (day > 0) { const mix = (o: THREE.Color, c: string, k: number, a: number) => o.lerp(col(c, k), a); mix(u.top.value, "#0A5CE0", 0.62, day); mix(u.mid.value, "#2F9BFF", 0.80, day); mix(u.hor.value, "#BFE6FF", 0.92, day); mix(u.moonC.value, "#FFF0CC", 1.5, day); u.stars.value *= 1 - day; } u.day.value = day * (1 - rain); u.cloud.value = 1; if (rain > 0) { u.top.value.lerp(col("#1C3A66", 0.55), rain); u.mid.value.lerp(col("#3C6496", 0.55), rain); u.hor.value.lerp(col("#7FA6CC", 0.55), rain); u.moonC.value.lerp(col("#9FC0E0", 0.35), rain); u.stars.value *= 1 - rain; } }
 }
 
 /** anything that grows: every corner knows when it was born; before that it has no thickness */
@@ -80,5 +80,11 @@ export class Snowfall extends THREE.Points<THREE.BufferGeometry, THREE.ShaderMat
   }
   /** d = metres fallen so far (may run backwards) */
   at(f: number, d: number, k: number, lamp = 1, h = 1080) { const u = this.material.uniforms; u.t.value = f / 60; u.d.value = d; u.k.value = k; u.lamp.value.w = lamp; u.h.value = h; this.visible = k > 0.004; }
+}
+/** falling rain: thin slanted streaks, one draw call */
+export class Rain extends THREE.LineSegments<THREE.BufferGeometry, THREE.ShaderMaterial> {
+  constructor(n: number, size: V3, at: V3) { const g = new THREE.BufferGeometry(), p = new Float32Array(n * 6), e = new Float32Array(n * 2); for (let i = 0; i < n; i++) { const q = [rnd(i, 41), rnd(i, 42), rnd(i, 43)]; p.set(q, i * 6); p.set(q, i * 6 + 3); e[i * 2 + 1] = 1; } g.setAttribute("position", new THREE.BufferAttribute(p, 3)); g.setAttribute("e", new THREE.BufferAttribute(e, 1));
+    super(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { box: { value: new THREE.Vector3(...size) }, at: { value: new THREE.Vector3(...at) }, t: { value: 0 }, k: { value: 0 } }, vertexShader: `attribute float e; uniform vec3 box, at; uniform float t; varying float a; void main(){ vec3 q = position; q.y = fract(q.y - t*(.75+.35*q.x)); a = .5+.5*e; vec3 w = at+(q-.5)*box + vec3(.05,.42,.02)*e; gl_Position = projectionMatrix*viewMatrix*vec4(w,1.); }`, fragmentShader: `uniform float k; varying float a; void main(){ gl_FragColor = vec4(.62,.78,.95, .34*a*k); }` })); this.frustumCulled = false; this.renderOrder = 1; }
+  at(f: number, k: number) { this.visible = k > 0.01; this.material.uniforms.t.value = f / 60; this.material.uniforms.k.value = k; }
 }
 export { PAL };
