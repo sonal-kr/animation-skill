@@ -1,3 +1,5 @@
+import { MercyPart } from "./videos/mercy/Part";
+import { PARTS as MERCY_PARTS, total as mercyTotal } from "./videos/mercy/cues";
 import React from "react";
 import { Composition } from "remotion";
 import { KitShowcase } from "./showcase/KitShowcase";
@@ -957,5 +959,9 @@ export const RemotionRoot: React.FC = () => (
         return { durationInFrames: WARM_STARS_TOTAL, props: { timeline } };
       }}
     />
+    {/* Video 8: "I Gave an AI 500 Years to Cure Every Disease on Earth" */}
+    {MERCY_PARTS.map((_, i) => (
+      <Composition key={i} id={`Mercy-P${i + 1}`} component={MercyPart} fps={60} width={1920} height={1080} durationInFrames={mercyTotal(i + 1)} defaultProps={{ n: i + 1 }} />
+    ))}
   </>
 );
