@@ -85,3 +85,5 @@ export function buildHall(): Piece[] {
 }
 /** solid stand-ins that only block or bounce light while baking (never drawn) */
 export function buildBlockers(): THREE.BufferGeometry { return merge([xf(new THREE.BoxGeometry(0.92, 0.3, 1.95), [0, 0.52, -15.1]), xf(new THREE.BoxGeometry(0.5, 0.6, 0.45), [0.98, 0.31, -15.75])]); }
+/** the stone bars of the window alone: the only small thing whose moon shadow matters */
+export function windowBars() { const g: THREE.BufferGeometry[] = []; for (const x of [-WINDOW.w / 6, WINDOW.w / 6]) g.push(xf(new THREE.BoxGeometry(0.13, 11.6, 0.2), [x, WINDOW.sill + 5.8, -0.86])); for (let k = 1; k < 6; k++) g.push(xf(new THREE.BoxGeometry(WINDOW.w, 0.12, 0.17), [0, WINDOW.sill + k * 2.05, -0.86])); return merge(g).applyMatrix4(bay(WINDOW.bay)); }

@@ -9,17 +9,22 @@ export const RAIL = curve([[10.5, 5.35, 4], [7.2, 5.35, -4.5], [3.9, 5.35, -10.6
 /** how much of the porcelain has been broken and sewn again, by year */
 export const REPAIR: Record<number, number> = { 2027: 0.03, 2094: 0.2, 2181: 0.34, 2268: 0.48, 2359: 0.62, 2526: 0.84, 2566: 1 };
 
-export interface FingerPose { /** index, middle, ring, little: bend of three joints */ f: number[][]; spread: number; /** out, bend, across */ thumb: [number, number, number] }
+export interface FingerPose { /** index, middle, ring, little: bend of three joints */ f: number[][]; spread: number; /** root joint x y z, end joint x z */ thumb: number[]; /** where a held thing sits, in hand units */ hold?: V3 }
+const T = (a: number, b: number, c: number) => [a * 0.55 + 0.12, -0.5 * c, -0.72 + b * 0.62, c * 0.42, 0.3 * c + 0.16];
 export const POSE: Record<string, FingerPose> = {
-  rest: { f: [[0.22, 0.32, 0.22], [0.30, 0.38, 0.26], [0.38, 0.44, 0.30], [0.44, 0.50, 0.34]], spread: 0.6, thumb: [0.25, 0.25, 0.35] },
-  open: { f: [[0.04, 0.10, 0.08], [0.0, 0.10, 0.08], [0.06, 0.14, 0.10], [0.14, 0.20, 0.12]], spread: 1.1, thumb: [0.05, 0.05, 0.1] },
+  rest: { f: [[0.22, 0.32, 0.22], [0.30, 0.38, 0.26], [0.38, 0.44, 0.30], [0.44, 0.50, 0.34]], spread: 0.6, thumb: T(0.25, 0.25, 0.35) },
+  open: { f: [[0.04, 0.10, 0.08], [0.0, 0.10, 0.08], [0.06, 0.14, 0.10], [0.14, 0.20, 0.12]], spread: 1.1, thumb: T(0.05, 0.05, 0.1) },
   /** a small thing held between thumb and first two fingers, the others lifted */
-  pinch: { f: [[0.86, 0.72, 0.42], [0.98, 0.70, 0.40], [0.62, 0.62, 0.40], [0.40, 0.55, 0.36]], spread: 0.35, thumb: [0.62, 0.34, 0.92] },
-  pinchWide: { f: [[0.58, 0.55, 0.32], [0.70, 0.56, 0.32], [0.46, 0.52, 0.34], [0.32, 0.46, 0.30]], spread: 0.5, thumb: [0.35, 0.22, 0.66] },
-  cup: { f: [[0.48, 0.58, 0.42], [0.50, 0.62, 0.44], [0.52, 0.64, 0.44], [0.54, 0.62, 0.44]], spread: 0.55, thumb: [0.55, 0.3, 0.55] },
-  point: { f: [[0.08, 0.12, 0.08], [0.75, 0.95, 0.55], [0.92, 1.05, 0.6], [1.0, 1.1, 0.62]], spread: 0.3, thumb: [0.5, 0.5, 0.7] },
+  pinch: { f: [[0.97, 1.12, 0.51], [1.02, 1.17, 0.51], [0.80, 0.85, 0.42], [0.55, 0.65, 0.36]], spread: 0.3, thumb: [0.989, -0.184, 0.207, 0.368, 0.041], hold: [0.106, 0.442, 0.341] },
+  /** round the glass die */
+  ball: { f: [[0.83, 0.98, 0.44], [0.88, 1.02, 0.44], [0.86, 0.95, 0.42], [0.66, 0.72, 0.38]], spread: 0.3, thumb: [1.093, -0.189, 0.205, 0.37, 0.038], hold: [0.107, 0.472, 0.361] },
+  /** first finger reaching, the rest at ease */
+  touch: { f: [[0.22, 0.30, 0.20], [0.52, 0.55, 0.34], [0.66, 0.66, 0.40], [0.74, 0.70, 0.42]], spread: 0.5, thumb: T(0.4, 0.3, 0.45), hold: [0.135, 0.92, 0.19] },
+  pinchWide: { f: [[0.58, 0.55, 0.32], [0.70, 0.56, 0.32], [0.46, 0.52, 0.34], [0.32, 0.46, 0.30]], spread: 0.5, thumb: T(0.35, 0.22, 0.66) },
+  cup: { f: [[0.48, 0.58, 0.42], [0.50, 0.62, 0.44], [0.52, 0.64, 0.44], [0.54, 0.62, 0.44]], spread: 0.55, thumb: T(0.55, 0.3, 0.55) },
+  point: { f: [[0.08, 0.12, 0.08], [0.75, 0.95, 0.55], [0.92, 1.05, 0.6], [1.0, 1.1, 0.62]], spread: 0.3, thumb: T(0.5, 0.5, 0.7) },
 };
-export const mixPose = (a: FingerPose, b: FingerPose, k: number): FingerPose => ({ f: a.f.map((r, i) => r.map((x, j) => lerp(x, b.f[i][j], k))), spread: lerp(a.spread, b.spread, k), thumb: a.thumb.map((x, i) => lerp(x, b.thumb[i], k)) as [number, number, number] });
+export const mixPose = (a: FingerPose, b: FingerPose, k: number): FingerPose => ({ f: a.f.map((r, i) => r.map((x, j) => lerp(x, b.f[i][j], k))), spread: lerp(a.spread, b.spread, k), thumb: a.thumb.map((x, i) => lerp(x, b.thumb[i], k)) });
 
 /** glazed porcelain: fine crackle everywhere, wide breaks sewn with red thread as the years pass */
 function porcelain(u: { uRep: { value: number } }, k: number, off: number) {
@@ -43,10 +48,10 @@ export class Hand {
     const B = brass({ rough: 0.5 }), P = (k: number, o: number) => porcelain(u, k, o), inner = new THREE.Group(); inner.scale.set(left ? -H : H, H, H); this.root.add(inner); inner.add(mesh(p.palm, P(15, left ? 3 : 0)));
     const ball = new THREE.SphereGeometry(1, 20, 14), chainF = (root: THREE.Group, L: number[], r: number, seed: number) => { const out: THREE.Group[] = []; let at = root; L.forEach((l, k) => { const g = new THREE.Group(); if (k) g.position.y = L[k - 1]; at.add(g); const last = k === L.length - 1, m = mesh(last ? p.tip : p.seg, seed === 3 && k === 1 && !left ? this.fix(P(17, seed + k), B) : P(17, seed * 1.7 + k)); m.scale.set((r / 0.15) * (1 - 0.06 * k), l, (r / 0.15) * (1 - 0.06 * k)); g.add(mesh(ball, B, [0, 0, 0], [0, 0, 0], r * (1.0 - 0.06 * k)), m); out.push(g); at = g; }); return out; };
     ROOT.forEach((r, i) => { const g = new THREE.Group(); g.position.set(...r); inner.add(g); this.fingers.push(chainF(g, LEN[i], RADI[i], i + (left ? 5 : 0))); }); const t = new THREE.Group(); t.position.set(0.185, 0.275, 0.05); inner.add(t); this.thumb = chainF(t, [0.18, 0.135], 0.046, 4 + (left ? 5 : 0));
-    this.hold.position.set(0.10, 0.70, 0.235); inner.add(this.hold);
+    this.hold.position.set(0.106, 0.442, 0.341); inner.add(this.hold);
   }
   private swaps: { m: THREE.MeshStandardMaterial }[] = []; private fix(m: THREE.MeshStandardMaterial, _b: THREE.Material) { this.swaps.push({ m }); return m; }
-  pose(q: FingerPose, f = 0, life = 1) { const w = (i: number, k: number) => Math.sin(f * 0.031 + i * 1.3 + k) * 0.018 * life; q.f.forEach((r, i) => this.fingers[i].forEach((g, k) => g.rotation.set(r[k] + w(i, k), 0, k ? 0 : -(1.1 - i * 0.78) * 0.15 * q.spread))); const [a, b, c] = q.thumb; this.thumb[0].rotation.set(a * 0.55 + 0.12 + w(5, 0) * 0.5, -0.5 * c, -0.72 + b * 0.62); this.thumb[1].rotation.set(c * 0.42, 0, 0.30 * c + 0.16); }
+  pose(q: FingerPose, f = 0, life = 1) { const w = (i: number, k: number) => Math.sin(f * 0.031 + i * 1.3 + k) * 0.018 * life; q.f.forEach((r, i) => this.fingers[i].forEach((g, k) => g.rotation.set(r[k] + w(i, k), 0, k ? 0 : -(1.1 - i * 0.78) * 0.15 * q.spread))); const t = q.thumb; this.thumb[0].rotation.set(t[0] + w(5, 0) * 0.3, t[1], t[2]); this.thumb[1].rotation.set(t[3], 0, t[4]); }
 }
 
 export interface MercyPose { /** place on the rail 0 to 1 */ t?: number; /** or a fixed place for the carriage */ at?: V3; drop?: number; L?: { p: V3; r: V3; pose: FingerPose; elbow?: V3 }; R?: { p: V3; r: V3; pose: FingerPose; elbow?: V3 }; lamp: number; tilt?: V3; warm?: number; life?: number }
@@ -68,7 +73,7 @@ export class Mercy {
       // the one red stitch at the wrist: Mercy's own thread, a ring of small crosses
       const th = new THREE.Group(), tm = paint(PAL.thread, { roughness: 0.7, sheen: 1, sheenColor: new THREE.Color("#FF6A7A") }), ts: THREE.BufferGeometry[] = [], y = 0.335, R = 0.0268; for (let i = 0; i < 13; i++) { const a = (i / 13) * 6.283, b = ((i + 0.72) / 13) * 6.283, P0 = (q: number, dy: number, r = R): V3 => [Math.cos(q) * r, y + dy, Math.sin(q) * r]; ts.push(tube([P0(a, -0.007), P0((a + b) / 2, 0, R + 0.0022), P0(b, 0.007)], 0.00115, 6, 5), tube([P0(a, 0.007), P0((a + b) / 2, 0, R + 0.0034), P0(b, -0.007)], 0.00115, 6, 5)); } ts.push(tube([[R, y, 0], [R + 0.012, y - 0.012, 0.006], [R + 0.016, y - 0.034, 0.004], [R + 0.012, y - 0.052, 0.01]], 0.0010, 12, 5)); th.add(mesh(merge(ts), tm)); fo.add(th); this.arms.push({ up, fore: fo, el, sh, thread: th }); this.root.add(up, fo, el, sh); }
     // the vial: a tiny corked glass with living light inside
-    const vg = new THREE.MeshPhysicalMaterial({ color: "#CFEFFF", roughness: 0.04, transparent: true, opacity: 0.24, clearcoat: 1, envMapIntensity: 1.6, depthWrite: false }); this.liquid = new THREE.MeshPhysicalMaterial({ color: "#062A38", emissive: PAL.cyan, emissiveIntensity: 1.7, roughness: 0.15 }); const tubeP: [number, number][] = [[0, 0], [0.0062, 0.0006], [0.0085, 0.004], [0.0085, 0.038], [0.0066, 0.043], [0.0066, 0.050], [0.0082, 0.051], [0.0082, 0.053], [0.0062, 0.053]]; const outer = mesh(lathe(tubeP, 32), vg); outer.castShadow = false; outer.renderOrder = 9; this.vial.add(mesh(lathe([[0, 0.0015], [0.0056, 0.002], [0.0072, 0.005], [0.0072, 0.029], [0, 0.0285]], 28), this.liquid), outer, mesh(cyl(0.0060, 0.0054, 0.013, 16), paint("#B98A55", { roughness: 0.9 }), [0, 0.0535, 0]), mesh(new THREE.TorusGeometry(0.0072, 0.0009, 6, 24), paint(PAL.thread, { roughness: 0.7 }), [0, 0.0465, 0], [Math.PI / 2, 0, 0]), this.vh); this.vh.position.y = 0.018; this.vial.scale.setScalar(1.9); this.vial.visible = false; this.R.hold.add(this.vial); this.vial.scale.multiplyScalar(1 / this.R.H); this.vial.position.set(0, -0.045, 0); return this;
+    const vg = new THREE.MeshPhysicalMaterial({ color: "#CFEFFF", roughness: 0.04, transparent: true, opacity: 0.24, clearcoat: 1, envMapIntensity: 1.6, depthWrite: false }); this.liquid = new THREE.MeshPhysicalMaterial({ color: "#062A38", emissive: PAL.cyan, emissiveIntensity: 1.7, roughness: 0.15 }); const tubeP: [number, number][] = [[0, 0], [0.0062, 0.0006], [0.0085, 0.004], [0.0085, 0.038], [0.0066, 0.043], [0.0066, 0.050], [0.0082, 0.051], [0.0082, 0.053], [0.0062, 0.053]]; const outer = mesh(lathe(tubeP, 32), vg); outer.castShadow = false; outer.renderOrder = 9; this.vial.add(mesh(lathe([[0, 0.0015], [0.0056, 0.002], [0.0072, 0.005], [0.0072, 0.029], [0, 0.0285]], 28), this.liquid), outer, mesh(cyl(0.0060, 0.0054, 0.013, 16), paint("#B98A55", { roughness: 0.9 }), [0, 0.0535, 0]), mesh(new THREE.TorusGeometry(0.0072, 0.0009, 6, 24), paint(PAL.thread, { roughness: 0.7 }), [0, 0.0465, 0], [Math.PI / 2, 0, 0]), this.vh); this.vh.position.y = 0.018; this.vial.scale.setScalar(1.9); this.vial.visible = false; this.R.hold.add(this.vial); this.vial.scale.multiplyScalar(1 / this.R.H); this.vial.position.set(0, 0, 0); return this;
   }
   update(f: number, year: number, o: MercyPose) {
     this.rep.uRep.value = REPAIR[year] ?? 0; const t = o.t ?? 0.5, p = o.at ? new THREE.Vector3(...o.at) : RAIL.getPointAt(t), T = o.at ? new THREE.Vector3(-1, 0, 0.2) : RAIL.getTangentAt(t), a = Math.atan2(-T.z, T.x), sw = Math.sin(f * 0.023) * 0.010; this.body.position.copy(p); this.body.rotation.set(0, a, 0); this.wheels.forEach((w) => (w.rotation.y = t * 420)); const drop = o.drop ?? 1.5; this.stem.scale.y = drop - 0.44; this.stem.position.y = -0.17 - (drop - 0.44) / 2; this.head.position.y = -drop; const [tx, ty, tz] = o.tilt ?? [0, 0, 0]; this.head.rotation.set(tx + sw, ty - a, tz + sw * 0.7); this.body.updateMatrixWorld(true); this.head.getWorldPosition(this.lampAt);
@@ -78,7 +83,7 @@ export class Mercy {
       const F = 0.40, d = W.clone().sub(sh), D = d.length(), U = Math.max(0.35, Math.min(1.25, D * 0.72)), dd = Math.min(D, (F + U) * 0.999), x = (U * U - F * F + dd * dd) / (2 * dd), hgt = Math.sqrt(Math.max(0, U * U - x * x)), dir = d.clone().normalize(), hint = new THREE.Vector3(...(h.elbow ?? [i ? 1 : -1, 0.35, 0.2])); hint.addScaledVector(dir, -hint.dot(dir)).normalize(); const E = sh.clone().addScaledVector(dir, x).addScaledVector(hint, hgt); A.sh.position.copy(sh); A.el.position.copy(E); const Y = new THREE.Vector3(0, 1, 0); A.up.position.copy(sh); A.up.quaternion.setFromUnitVectors(Y, E.clone().sub(sh).normalize()); A.up.scale.set(1, U, 1); const fd = W.clone().sub(E), fl = fd.length(); A.fore.position.copy(E); A.fore.quaternion.setFromUnitVectors(Y, fd.normalize()); A.fore.scale.set(1, fl / F, 1); });
   }
   /** the vial always stands almost upright, whatever the hand does */
-  upright() { if (!this.vial.visible) return; const q = this.R.hold.getWorldQuaternion(new THREE.Quaternion()).invert(); this.vial.quaternion.copy(q.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0.10, 0, 0.16)))); }
+  upright() { if (!this.vial.visible) return; const q = this.R.hold.getWorldQuaternion(new THREE.Quaternion()).invert(); this.vial.quaternion.copy(q.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0.10, 0, 0.16)))); this.vial.position.set(0, -0.034 * this.vial.scale.x, 0).applyQuaternion(this.vial.quaternion); }
   showVial(k: number, glow = 1) { this.vial.visible = k > 0; this.liquid.emissiveIntensity = 1.7 * glow; (this.vh.material as THREE.SpriteMaterial).color.copy(col(PAL.cyan, 0.45 * glow)); }
 }
 void clamp01;

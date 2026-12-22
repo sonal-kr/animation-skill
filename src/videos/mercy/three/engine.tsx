@@ -34,7 +34,7 @@ export class Film {
     for (let i = 1; i <= 6; i++) for (const a of [this.mips, this.ups]) a.push(new THREE.WebGLRenderTarget(Math.max(2, w >> i), Math.max(2, h >> i), o));
     this.mesh.frustumCulled = false; this.qs.add(this.mesh);
     this.mDof = pass(`varying vec2 vUv; uniform sampler2D tMap; uniform vec2 texel; ${DEPTH}
-      vec3 lim(vec3 c){ float m = max(c.r, max(c.g, c.b)); return c*min(1., 9./max(m, 1e-4)); }
+      vec3 lim(vec3 c){ if(!(c.r >= 0. && c.g >= 0. && c.b >= 0.)) return vec3(0.); float m = max(c.r, max(c.g, c.b)); return c*min(1., 9./max(m, 1e-4)); }
       void main(){ float c0 = coc(vUv), z0 = linZ(vUv); vec3 sum = lim(texture2D(tMap, vUv).rgb); float w = 1.;
         for(int i=1;i<=56;i++){ float fi = float(i), r = sqrt(fi/56.), a = fi*2.39996323; vec2 uv = vUv + vec2(cos(a), sin(a))*r*25.*texel;
           float c = coc(uv), z = linZ(uv), reach = z < z0 ? c : min(c, c0), k = smoothstep(r-.10, r+.05, reach+.02); vec3 s = lim(texture2D(tMap, uv).rgb);
@@ -58,9 +58,10 @@ export class Film {
     this.mOut = pass(`varying vec2 vUv; uniform sampler2D tMap, tDof, tBloom, tAo, tWide; uniform float aoK, bloom, exposure, fade, vig, time, sat, con; uniform vec2 aoTexel, res; uniform vec3 lift; ${DEPTH}
       float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
       vec3 tone(vec3 c){ float x = min(c.r, min(c.g, c.b)), o = x < .08 ? x-6.25*x*x : .04; c -= o; float p = max(c.r, max(c.g, c.b)); if(p < .74) return c; float d = 1.-.74, np = 1.-d*d/(p+d-.74); c *= np/p; float g = 1.-1./(.13*(p-np)+1.); return mix(c, vec3(np), g); }
+      vec3 ok(vec3 c){ return (c.r >= 0. && c.g >= 0. && c.b >= 0.) ? min(c, vec3(60.)) : vec3(.02); }
       vec3 toS(vec3 c){ return mix(12.92*c, 1.055*pow(max(c, vec3(1e-5)), vec3(1./2.4))-.055, step(.0031308, c)); }
       void main(){ vec2 q = vUv-.5; float c = coc(vUv); vec2 ca = q*dot(q,q)*.0045;
-        vec3 sh = vec3(texture2D(tMap, vUv+ca).r, texture2D(tMap, vUv).g, texture2D(tMap, vUv-ca).b), col = mix(sh, texture2D(tDof, vUv).rgb, smoothstep(.03, .2, c));
+        vec3 sh = vec3(texture2D(tMap, vUv+ca).r, texture2D(tMap, vUv).g, texture2D(tMap, vUv-ca).b), col = mix(ok(sh), texture2D(tDof, vUv).rgb, smoothstep(.03, .2, c));
         float ao = 0.; for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) ao += texture2D(tAo, vUv+vec2(float(i), float(j))*aoTexel).r; ao /= 9.;
         float l0 = dot(col, vec3(.3,.55,.15)); col *= mix(vec3(1.), mix(vec3(.05,.07,.16), vec3(1.), ao), aoK*(1.-smoothstep(.6, 1.6, l0)));
         col += texture2D(tBloom, vUv).rgb*bloom; vec3 wd = texture2D(tWide, vUv).rgb; col += wd*vec3(1.05,.9,.95)*bloom*.22;
@@ -91,7 +92,7 @@ export function makeEnv(r: THREE.WebGLRenderer): THREE.Texture {
   s.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: `varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
     fragmentShader: `varying vec3 p; void main(){ float h = p.y; vec3 c = mix(vec3(.012,.03,.13), vec3(.03,.10,.42), smoothstep(-.3,.9,h)); c += vec3(.0,.32,.62)*exp(-pow(length(p-normalize(vec3(-.8,.25,-.5)))*2.4,2.))*2.2; c += vec3(1.,.42,.08)*exp(-pow(length(p-normalize(vec3(.35,.85,.35)))*2.2,2.))*1.8; gl_FragColor = vec4(c,1.); }` })));
   const panel = (c: string, k: number, w: number, h: number, p: [number, number, number]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(...p); m.lookAt(0, 0, 0); s.add(m); };
-  panel("#BFE6FF", 7, 5, 24, [-26, 8, -6]); panel("#BFE6FF", 4, 3, 24, [-22, 8, -16]); panel("#FFD9A0", 9, 7, 7, [10, 24, 8]); panel("#FFB347", 4, 14, 3, [24, 3, 6]); panel("#5AA8FF", 2.4, 26, 5, [0, 2, 28]);
+  panel("#BFE6FF", 7, 5, 24, [-26, 8, -6]); panel("#BFE6FF", 4, 3, 24, [-22, 8, -16]); panel("#FFD9A0", 9, 7, 7, [10, 24, 8]); panel("#FFB347", 4, 14, 3, [24, 3, 6]); panel("#5AA8FF", 2.4, 26, 5, [0, 2, 28]); panel("#FFD9A6", 2.6, 22, 9, [6, 15, 26]);
   for (let i = 0; i < 26; i++) { const a = i * 2.4, y = 6 + (i % 7) * 4; panel(i % 5 ? "#FFB030" : "#40D0FF", 10, 0.9, 1.2, [Math.cos(a) * 24, y, Math.sin(a) * 24]); }
   const g = new THREE.PMREMGenerator(r), t = g.fromScene(s, 0.015).texture; g.dispose(); return t;
 }
