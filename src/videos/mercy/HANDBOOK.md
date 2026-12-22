@@ -43,6 +43,24 @@ Sculptures and the bake are not in git. `scripts/mercy/prep.sh` makes them; the 
 Ground surfaces made with `surf()` must have the angle running backwards (`-u`), otherwise the land faces down and looks black from above.
 Do not edit a shell script while it runs; `look.sh` is copied to `out/me/look-run.sh` first.
 
+## Added in Parts 3 to 5
+| File | What |
+|---|---|
+| `three/cast.ts`, `three/people2.ts` | faces of Nell, old Ida, Theo, Mara, nurse, second doctor, village mother; `Patient` (in bed), `Stander`, `Coated`, `clayHand`, `headwear`, `Baby` |
+| `scripts/mercy/sculpt/run2.ts` | the `q-*` sculptures, written to `public/mercy/mesh2/` |
+| `sets/classroom.ts` | empty classroom with fishbowl |
+| `sets/reef.ts` | the inside of a cell, threads that sweep it clean |
+| `sets/loom.ts` | weaving hall: cloth of genes, `fix`, `hole`, evening light `red`; exports `HOLE`, `LOOM_RAIL` |
+| `sets/village.ts` | village, sleeping child under a cloth, mosquito |
+| `sets/vault.ts` | frozen vault, round door, wheel, `frostGlass` |
+| `sets/earth.ts` | the globe with two lab lights |
+| `sets/coast2.ts` | `Fleet` (paper boats), `Gate` (rain, crowd, stretcher), `Oak` (the tree in 2182); reached through `Coast.extend()` |
+| `sets/years.ts` | what each era leaves in the room: hat, socks, framed branch, jars, dragonflies |
+| `parts/kitp.ts` | `mixMood`, `gobo` (window light), `bedLight`, `faceL`, `watch` |
+
+Lessons: `wool_boucle` is a tartan, use `knitted_fleece` (dark: needs `lift` 2 to 5). A `THREE.Shape` made from one full `absarc` collapses when it has a hole: build it from points. Sprites on a sphere need `depthTest: false`. Value noise shows square cells above about 40 per metre: rotate and bend the position per octave (`frosty`). Blue moonlight on red brick turns purple: use cyan-blue. Leaves closer than 2.2 m to the lens are hidden in the shader. Night and rain use `coast.update({ night, rain })`.
+Everything baked or sculpted is made in the cloud by `.github/actions/mercy`. Drafts render in 40 pieces: `bash out/draft.sh Mercy-P3 Mercy-P3-draft1`.
+
 ## Fixed places
 Bed (0, 0, -15.3), blank lantern (0, 3.02, -14.62), table (0.92, 0, -15.72), dice (0.93, 0.6545, -15.60), bell on bay 1 (about x 3.5, y 2.4), window bay 23 on the left, rail height 5.35. `CAM4` (shot 4) returns in shot 77. `DICE_CAM` and `roll()` serve all 12 dice.
 
