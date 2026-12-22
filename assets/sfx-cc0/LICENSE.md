@@ -88,3 +88,9 @@ Orchestra: VSCO 2 Community Edition, CC0 1.0, https://github.com/sgossner/VSCO-2
 - 1425.mp3: https://bigsoundbank.com/cough-4-year-old-girl-3-s1425.html
 - 1072.mp3: https://bigsoundbank.com/school-playground-football-s1072.html (70 s taken from it)
 - 0150.mp3: https://bigsoundbank.com/water-bubbles-s0150.html
+- 0797.mp3: https://bigsoundbank.com/bumblebee-against-a-window-s0797.html (45 s taken from it)
+- 0894.mp3: https://bigsoundbank.com/four-month-old-baby-babbles-s0894.html (45 s taken from it)
+- 0978.mp3: https://bigsoundbank.com/hens-lays-s0978.html
+- 1020.mp3: https://bigsoundbank.com/field-cricket-s1020.html
+- 0303.mp3: https://bigsoundbank.com/grinding-metal-gate-1-s0303.html
+- 1380.mp3: https://bigsoundbank.com/goat-1-s1380.html

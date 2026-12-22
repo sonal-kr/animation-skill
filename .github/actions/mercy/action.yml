@@ -1,0 +1,60 @@
+# Mercy: sculptures and baked light are made in the cloud, not stored in git. Each piece is kept until its own source changes.
+# what = names to make (see scripts/mercy/prep.sh); empty = everything
+name: mercy-prep
+inputs:
+  what: { description: "names, space separated", default: "" }
+runs:
+  using: composite
+  steps:
+    - if: inputs.what == '' || contains(format(' {0} ', inputs.what), ' mesh ')
+      uses: actions/cache@v5
+      with:
+        path: public/mercy/mesh
+        key: "mesh-${{ hashFiles('scripts/mercy/sculpt/run.ts', 'scripts/mercy/sculpt/people.ts', 'scripts/mercy/sculpt/children.ts', 'scripts/mercy/sculpt/childkit.ts', 'scripts/mercy/sculpt/sdf.ts', 'src/videos/mercy/three/geo.ts') }}"
+    - if: inputs.what == '' || contains(format(' {0} ', inputs.what), ' mesh2 ')
+      uses: actions/cache@v5
+      with:
+        path: public/mercy/mesh2
+        key: "mesh2-${{ hashFiles('scripts/mercy/sculpt/run2.ts', 'src/videos/mercy/three/cast.ts', 'scripts/mercy/sculpt/people.ts', 'scripts/mercy/sculpt/children.ts', 'scripts/mercy/sculpt/childkit.ts', 'scripts/mercy/sculpt/sdf.ts', 'src/videos/mercy/three/geo.ts') }}"
+    - if: inputs.what == '' || contains(format(' {0} ', inputs.what), ' hall ')
+      uses: actions/cache@v5
+      with:
+        path: public/mercy/bake/hall.bin
+        key: "bake64-hall-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts') }}"
+    - if: inputs.what == '' || contains(format(' {0} ', inputs.what), ' lab ')
+      uses: actions/cache@v5
+      with:
+        path: public/mercy/bake/lab.bin
+        key: "bake64-lab-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/sets/lab-geo.ts') }}"
+    - if: inputs.what == '' || contains(format(' {0} ', inputs.what), ' tower ')
+      uses: actions/cache@v5
+      with:
+        path: public/mercy/bake/tower.bin
+        key: "bake64-tower-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/sets/tower-geo.ts') }}"
+    - if: inputs.what == '' || contains(format(' {0} ', inputs.what), ' yard ')
+      uses: actions/cache@v5
+      with:
+        path: public/mercy/bake/yard.bin
+        key: "bake64-yard-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/sets/yard-geo.ts') }}"
+    - if: inputs.what == '' || contains(format(' {0} ', inputs.what), ' class ')
+      uses: actions/cache@v5
+      with:
+        path: public/mercy/bake/class.bin
+        key: "bake64-class-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/sets/class-geo.ts') }}"
+    - if: inputs.what == '' || contains(format(' {0} ', inputs.what), ' loom ')
+      uses: actions/cache@v5
+      with:
+        path: public/mercy/bake/loom.bin
+        key: "bake64-loom-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/sets/loom-geo.ts') }}"
+    - if: inputs.what == '' || contains(format(' {0} ', inputs.what), ' village ')
+      uses: actions/cache@v5
+      with:
+        path: public/mercy/bake/village.bin
+        key: "bake64-village-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/village-geo.ts') }}"
+    - if: inputs.what == '' || contains(format(' {0} ', inputs.what), ' vault ')
+      uses: actions/cache@v5
+      with:
+        path: public/mercy/bake/vault.bin
+        key: "bake64-vault-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/sets/vault-geo.ts') }}"
+    - shell: bash
+      run: bash scripts/mercy/prep.sh ${{ inputs.what }}
