@@ -9,7 +9,7 @@ import { aimHand, DICE, mix3, railT, type Shot, type Stage, wristFor } from "../
 import type { Mood } from "../sets/hall";
 
 const NIGHT: Mood = { moon: 1, bed: 1, glow: 0, snow: 1, frost: 0.75, night: 1, fog: 0.013 };
-const FULL: Mood = { moon: 0.32, bed: 0.85, glow: 1, snow: 0, frost: 0, night: 0.62, fog: 0.010 };
+const FULL: Mood = { moon: 0.32, bed: 0.85, glow: 1, snow: 0, frost: 0, night: 0.92, fog: 0.010 };
 const ROOM: Mood = { ...FULL, bed: 1.15 };
 /** the small warm light and the cool edge for every shot at the table */
 const tableLight = (s: Stage, k: number) => { const { hall } = s; hall.face.position.set(0.62, 1.42, -14.80); hall.face.color.set("#FFE0B8"); hall.face.intensity = 0.62 * k; hall.rim.position.set(-2.6, 2.4, -16.1); hall.rim.target.position.set(0.9, 0.7, -15.6); hall.rim.intensity = 13; hall.rim.color.set("#5CC0FF"); };
