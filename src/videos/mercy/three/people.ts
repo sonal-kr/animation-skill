@@ -109,6 +109,8 @@ export class Child {
   async load() { const S = this.S, [b] = await Promise.all([sculpt(this.mesh_), this.face.load()]); this.body = mesh(b, clothMat("rough_linen", 0.12, { normal: 0.6, id2: "knitted_fleece" })); const p = new THREE.Vector3(0, -1.25 * S, -0.22 * S); this.neck.position.copy(p); this.face.root.position.copy(p).negate(); this.neck.add(this.face.root); this.lean.add(this.body, this.neck); this.lean.position.y = 10.75 * S; const pv = new THREE.Group(); pv.add(this.lean); this.root.add(pv); this.root.scale.setScalar(this.k); return this; }
   /** feet at (x, y, z); head angles in radians; bob lifts, sway leans about the feet; neckAt moves the head for bodies that lean */
   pose(o: { x: number; z: number; y?: number; yaw: number; head?: V3; sway?: V3; neckAt?: V3; stretch?: number }) { this.root.position.set(o.x, o.y ?? 0, o.z); this.root.rotation.set(0, o.yaw, 0); (this.root.children[0] as THREE.Group).rotation.set(...(o.sway ?? [0, 0, 0])); const S = this.S, n = o.neckAt ?? [0, 0, 0]; this.neck.position.set(n[0] * S, (-1.25 + n[1]) * S, (-0.22 + n[2]) * S); this.neck.rotation.set(...(o.head ?? [0, 0, 0])); this.root.children[0].scale.set(1 / Math.sqrt(o.stretch ?? 1), o.stretch ?? 1, 1 / Math.sqrt(o.stretch ?? 1)); }
+  /** colour the clothes and skin a little darker or lighter */
+  tint(c: string) { (this.body.material as THREE.MeshStandardMaterial).color.set(c); }
   /** a point of the body sculpture in the world */
   at(p: V3) { this.root.updateWorldMatrix(true, true); return this.body.localToWorld(new THREE.Vector3(...p).multiplyScalar(this.S)); }
 }

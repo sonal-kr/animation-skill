@@ -26,6 +26,23 @@ Title: "I Gave an AI 500 Years to Cure Every Disease on Earth". Voice 641.16 s =
 
 Sculptures and the bake are not in git. `scripts/mercy/prep.sh` makes them; the cloud workflows call it and keep the result until the source changes.
 
+## Added in Part 2
+| File | What |
+|---|---|
+| `film.ts` | the list of parts: shots and what each part `need`s. A part loads only its own places. |
+| `sets/bakes.ts` | sun, lamp and range of every baked place (hall, lab, tower, yard) |
+| `three/place.ts` | the generic place outside the hall: sun, lamp, rim, face, camera, grade |
+| `sets/lab-geo.ts`, `sets/lab.ts` | Mercy's lab: glass organ, keys, folding paper strips, dish with germs |
+| `sets/tower-geo.ts`, `sets/coast.ts` | the tower from outside, headland, THE TREE with carved names, town, harbour, the cyan wave |
+| `sets/yard-geo.ts`, `sets/yard.ts` | school yard with 8 children |
+| `parts/dice.ts` | `diceShot()`: one function for all 12 rolls (thread breaks with `snap`, winning number with `mark`) |
+| `three/people.ts` | `Child` and `IdaOne` next to the adults |
+
+`Stage.go(place)` switches places. `patches(n, soft)` turns lanterns dark in patches. The bell rope can break (`broken`) and gets the red knot (`tie` 0 to 1).
+`scripts/mercy/check-assets.py` runs before every look test: a half-downloaded prop fails every cloud machine.
+Ground surfaces made with `surf()` must have the angle running backwards (`-u`), otherwise the land faces down and looks black from above.
+Do not edit a shell script while it runs; `look.sh` is copied to `out/me/look-run.sh` first.
+
 ## Fixed places
 Bed (0, 0, -15.3), blank lantern (0, 3.02, -14.62), table (0.92, 0, -15.72), dice (0.93, 0.6545, -15.60), bell on bay 1 (about x 3.5, y 2.4), window bay 23 on the left, rail height 5.35. `CAM4` (shot 4) returns in shot 77. `DICE_CAM` and `roll()` serve all 12 dice.
 

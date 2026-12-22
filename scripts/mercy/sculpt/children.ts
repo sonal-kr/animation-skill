@@ -15,7 +15,7 @@ export const FIST: HandPose = { curl: [[1.15, 1.45, 0.75], [1.2, 1.5, 0.75], [1.
 const folds = (x: number, y: number, z: number, k: number, fx: number, fy: number, s: number) => (Math.abs(noise3(x * fx + 3 * fbm3(x, y, z, 2) + s, y * fy, z * fx) - 0.5) * 2 - 0.45) * k;
 const HS = 1.24;
 
-export function child(name: string, o: ChildOpt, scale: number, h = 0.05) {
+export function child(name: string, o: ChildOpt, scale: number, h = /give|take|ring|coat/.test(name) ? 0.037 : 0.05) {
   const L = o.lean ?? [0, 0, 0], coat = o.wear === "coat", gown = o.wear === "nightdress", skirt = o.wear !== "shorts", hem = o.hem ?? (gown ? -8.9 : coat ? -7.0 : -6.9), flare = o.flare ?? (gown ? 1.35 : coat ? 1.42 : 1.75), g = coat ? 0.17 : gown ? 0.08 : 0, short = o.sleeve === "short";
   // hands: turned so that fingers follow y and the palm follows z; the left one is a mirror picture
   const H = o.hands.map((q, i) => { const n = (v: V): V => { const l = len(...v); return [v[0] / l, v[1] / l, v[2] / l]; }, Y = n(q.y), k = q.z[0] * Y[0] + q.z[1] * Y[1] + q.z[2] * Y[2], Z = n([q.z[0] - Y[0] * k, q.z[1] - Y[1] * k, q.z[2] - Y[2] * k]), X: V = [Y[1] * Z[2] - Y[2] * Z[1], Y[2] * Z[0] - Y[0] * Z[2], Y[0] * Z[1] - Y[1] * Z[0]], m = i ? -1 : 1, w = o.arms[i].c, f = hand0(q.pose, o.skin); return { w, loc: (x: number, y: number, z: number): V => { const a = (x - w[0]) / HS, b = (y - w[1]) / HS, c = (z - w[2]) / HS; return [m * (a * X[0] + b * X[1] + c * X[2]), a * Y[0] + b * Y[1] + c * Y[2], a * Z[0] + b * Z[1] + c * Z[2]]; }, f }; });

@@ -54,6 +54,8 @@ export function pbr(id: string, o: PbrOpt = {}) {
 }
 /** plain-coloured but still lit by the room */
 export const paint = (c: string, o: THREE.MeshPhysicalMaterialParameters = {}, snow = 0) => setLight(new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.5, ...o }), false, snow) as THREE.MeshPhysicalMaterial;
+/** round trees and hedges: clumps of leaves with dark gaps instead of smooth balls; k = clumps per metre */
+export const foliage = (k: number) => { const m = paint("#ffffff", { roughness: 0.95 }), prev = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { prev.call(m, s, r); s.fragmentShader = s.fragmentShader.replace("#include <map_fragment>", `#include <map_fragment>\n float lf = nN(vWp*${k.toFixed(2)})*.55+nN(vWp*${(k * 3.1).toFixed(2)})*.45; diffuseColor.rgb *= .30+1.35*smoothstep(.25,.80,lf); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.25,1.12,.6), smoothstep(.55,.8,lf));`).replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n { vec3 g = vec3(nN(vWp*${(k * 2).toFixed(2)}+3.), nN(vWp*${(k * 2).toFixed(2)}+11.), nN(vWp*${(k * 2).toFixed(2)}+23.))-.5; normal = normalize(normal+(viewMatrix*vec4(g,0.)).xyz*1.5); }`); }; m.customProgramCacheKey = () => "leafball" + k; return m; };
 export const brass = (o: { rough?: number; tint?: string; baked?: boolean } = {}) => { const m = pbr("metal_plate_02", { size: 0.7, metal: 1, rough: o.rough ?? 0.75, normal: 0.35, env: 1.15, baked: o.baked }); m.map = null; m.color.set(o.tint ?? PAL.brass); return m; };
 
 /** reads the baked hall: one mesh per material */
