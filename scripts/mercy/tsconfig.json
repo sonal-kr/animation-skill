@@ -1,0 +1,1 @@
+{ "extends": "../../tsconfig.json", "compilerOptions": { "incremental": true, "tsBuildInfoFile": "../../out/me/tsc.json" }, "include": ["../../src/videos/mercy"] }

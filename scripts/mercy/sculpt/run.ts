@@ -1,0 +1,23 @@
+/** node out/me/sculpt.mjs <names…>: writes public/mercy/mesh/*.bin. No names = everything. */
+import { ADULT, CHILD, coat, type Face, hairMesh, handMesh, headMesh, mercyParts, nightdress } from "./people";
+const S = 0.108, SA = 0.112, want = process.argv.slice(2), job: Record<string, () => void> = {};
+const IDA: Face = CHILD; const nail = "#F2C2AE";
+// ── Ida Rowe (the first and the second): auburn, freckles, one curl that won't lie flat ──
+job["ida-head"] = () => headMesh("ida-head", IDA, S, 0.0135);
+job["ida-hair"] = () => hairMesh("ida-hair", IDA, { n: 620, len: (a, up) => 1.75 + 0.6 * up - 0.45 * Math.max(0, Math.cos(a)), wave: 0.34, curl: 2.3, r: 0.062, c: ["#7A3418", "#8F4320", "#5F2612", "#A85A2B"], part: 0.12, fall: [0, -1, 0], back: 0.42, seed: 1, lift: 0.075, line: 0.70, stray: 0.09 }, S);
+job["ida-push"] = () => handMesh("ida-push", { curl: [[0.10, 0.18, 0.12], [0.02, 0.14, 0.10], [0.08, 0.20, 0.12], [0.16, 0.28, 0.16]], spread: 1, thumb: [0.2, -0.15, 0.25] }, { skin: IDA.skin, nail, slim: 0.95, child: true }, 0.135);
+job["ida-grip"] = () => handMesh("ida-grip", { curl: [[0.95, 1.25, 0.6], [1.0, 1.3, 0.6], [1.05, 1.32, 0.62], [1.05, 1.3, 0.62]], spread: 0.15, thumb: [0.9, 0.65, 0.75] }, { skin: IDA.skin, nail, slim: 0.95, child: true }, 0.135);
+job["ida-dress"] = () => nightdress("ida-dress", [{ sh: [0.98, -2.05, -0.22], el: [1.62, -3.15, 0.30], wr: [1.10, -2.62, 1.52] }, { sh: [-0.98, -2.05, -0.22], el: [-1.55, -3.45, 0.15], wr: [-0.72, -3.55, 1.28] }], "#DDE6F6", "#5FB4F2", S);
+// ── the three doctors of 2027 ──
+const A: Face = { ...ADULT, skin: "#B97B55", blush: "#A24A3A", lipC: "#9A4A44", age: 0.95, chin: -0.94, jaw: 0.52, cheek: 0.23, nose: 1.12, noseW: 1.05, open: 0.10 }, B: Face = { ...ADULT, skin: "#6E4028", blush: "#6A2A20", lipC: "#7A3C34", age: 0.55, jaw: 0.60, chin: -1.02, nose: 1.12, noseW: 1.42, lip: 1.28, mouthW: 0.265, brow: 0.075 }, C: Face = { ...ADULT, skin: "#EBC09E", blush: "#DE7E6C", lipC: "#C25A5C", age: 0, chin: -0.92, jaw: 0.49, cheek: 0.26, nose: 0.92, noseW: 0.95, er: 0.232, open: 0.122, tilt: 0.10, brow: 0.01 };
+job["docA-head"] = () => headMesh("docA-head", A, SA, 0.0155); job["docB-head"] = () => headMesh("docB-head", B, SA, 0.0155); job["docC-head"] = () => headMesh("docC-head", C, SA, 0.0155);
+job["docA-hair"] = () => hairMesh("docA-hair", A, { n: 420, len: () => 1.25, wave: 0.05, curl: 0.6, r: 0.062, c: ["#8E93A0", "#B9BECA", "#6D7280", "#D5D8E0"], part: 0.05, fall: [0, -0.1, -0.7], back: 1.4, seed: 3, tie: [0, 0.42, -1.22], lift: 0.05, line: 0.66, stray: 0.05 }, SA);
+job["docB-hair"] = () => hairMesh("docB-hair", B, { n: 1500, len: () => 0.17, wave: 0.9, curl: 1.4, r: 0.032, c: ["#17120F", "#241B16", "#3B332D"], part: 0, fall: [0, 0.2, 0], back: 0.1, seed: 4, lift: 0.02, line: 0.72, stray: 0 }, SA);
+job["docC-hair"] = () => hairMesh("docC-hair", C, { n: 640, len: (a, up) => 1.15 + 0.62 * up - 0.75 * Math.max(0, Math.cos(a)) ** 2, wave: 0.03, curl: 0.4, r: 0.058, c: ["#12131C", "#1B1E2C", "#0C0D14"], part: 0.3, fall: [0, -1, 0], back: 0.25, seed: 5, lift: 0.05, line: 0.66, stray: 0.03 }, SA);
+job["docA-coat"] = () => coat("docA-coat", { w: 0.98, bust: 0.10, seed: 2, coat: "#DCE4F2", knit: "#0A6FD0", shirt: "#EDEFF5", arms: [{ sh: [1.02, -2.2, -0.26], el: [1.42, -3.95, 0.05], wr: [0.36, -4.05, 1.05] }, { sh: [-1.02, -2.2, -0.26], el: [-1.42, -3.95, 0.05], wr: [-0.30, -4.20, 1.05] }] }, SA);
+job["docB-coat"] = () => coat("docB-coat", { w: 1.12, seed: 7, coat: "#D6DEEE", knit: "#0E3FA0", shirt: "#CFE6F8", tie: "#E0338C", arms: [{ sh: [1.14, -2.2, -0.26], el: [1.50, -4.1, -0.05], wr: [1.32, -5.6, 0.40] }, { sh: [-1.14, -2.2, -0.26], el: [-1.55, -4.0, 0.10], wr: [-0.70, -3.10, 1.05] }] }, SA);
+job["docC-coat"] = () => coat("docC-coat", { w: 0.92, bust: 0.08, seed: 12, coat: "#E0E7F4", knit: "#E2489A", shirt: "#F1F1F4", arms: [{ sh: [0.96, -2.2, -0.26], el: [1.35, -4.0, 0.05], wr: [0.25, -4.30, 0.95] }, { sh: [-0.96, -2.2, -0.26], el: [-1.30, -4.0, 0.0], wr: [-1.05, -5.5, 0.45] }] }, SA);
+job["hand-rest"] = () => handMesh("hand-rest", { curl: [[0.35, 0.40, 0.25], [0.42, 0.45, 0.28], [0.50, 0.50, 0.30], [0.55, 0.55, 0.32]], spread: 0.35, thumb: [0.4, 0.25, 0.4] }, { skin: "#FFFFFF", nail: "#FFE4DC" }, 0.185);
+job["hand-chin"] = () => handMesh("hand-chin", { curl: [[0.55, 0.9, 0.5], [1.15, 1.35, 0.7], [1.25, 1.4, 0.7], [1.3, 1.4, 0.7]], spread: 0.1, thumb: [0.6, 0.1, 0.35] }, { skin: "#FFFFFF", nail: "#FFE4DC" }, 0.185);
+job["mercy"] = mercyParts;
+for (const [k, f] of Object.entries(job)) if (!want.length || want.includes(k)) { const t = Date.now(); f(); console.log("   ", ((Date.now() - t) / 1000).toFixed(1), "s"); }

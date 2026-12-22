@@ -7,3 +7,5 @@ coldframe-out/
 .DS_Store
 Thumbs.db
 .claude/settings.local.json
+public/mercy/mesh/
+public/mercy/bake/

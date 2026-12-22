@@ -1,0 +1,65 @@
+# Look tests for Mercy: draws contact sheets of the real film world on several machines at once.
+#   gh workflow run look.yml -f sets='[[["cams","a",0,[[0,1.9,-10,0,1.5,-15,40]],2,1280]], [["sheet","b",[0,60],3,960]]]'
+# One entry of `sets` = one machine. Sculptures and hall light are made in the cloud and kept until their source changes.
+name: look
+on:
+  workflow_dispatch:
+    inputs:
+      sets: { description: "JSON: list of job lists", required: true }
+      rays: { description: "Rays per point for the hall light", default: "32" }
+permissions:
+  contents: read
+jobs:
+  prep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: "22", cache: npm }
+      - uses: actions/cache@v5
+        with: { path: public/mercy/mesh, key: "mesh-${{ hashFiles('scripts/mercy/sculpt/**', 'src/videos/mercy/three/geo.ts') }}" }
+      - uses: actions/cache@v5
+        with: { path: public/mercy/bake, key: "bake-${{ inputs.rays }}-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/three/geo.ts') }}" }
+      - run: npm ci --no-audit --no-fund
+      - run: bash scripts/mercy/prep.sh ${{ inputs.rays }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: made
+          retention-days: 3
+          path: |
+            public/mercy/bake
+            public/mercy/mesh
+  look:
+    needs: prep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        set: ${{ fromJSON(inputs.sets) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: "22", cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v8
+        with: { name: made, path: public/mercy }
+      - name: Draw
+        env:
+          SET: ${{ toJSON(matrix.set) }}
+        run: |
+          ls public/mercy; mkdir -p out/me; (node scripts/mercy/server.mjs &) ; sleep 2
+          URL="http://localhost:4380/?j=$(node -p 'encodeURIComponent(JSON.stringify(JSON.parse(process.env.SET)))')"
+          (google-chrome --headless=new --no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist --user-data-dir=/tmp/c "$URL" > /tmp/chrome.log 2>&1 &)
+          for i in $(seq 1100); do grep -qE "^(DONE|ERR)" out/me/log.jpg 2>/dev/null && break; sleep 2; done
+          cut -c1-2500 out/me/log.jpg || tail -40 /tmp/chrome.log
+          mv out/me/log.jpg out/me/log-${{ strategy.job-index }}.txt; grep -q "^DONE" out/me/log-${{ strategy.job-index }}.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: look-${{ strategy.job-index }}
+          retention-days: 3
+          path: |
+            out/me/*.jpg
+            out/me/*.txt
