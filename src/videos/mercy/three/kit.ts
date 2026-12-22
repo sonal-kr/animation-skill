@@ -22,7 +22,7 @@ export const bin = async (path: string) => { const r = await fetch(base(path)); 
 /** how many lanterns are lit, by height (rows) and direction (columns) */
 export const LIT = { cols: 16, rows: 24, data: new Uint8Array(16 * 24 * 4), y0: 5, y1: 57 };
 const litTex = new THREE.DataTexture(LIT.data, LIT.cols, LIT.rows); litTex.wrapS = THREE.RepeatWrapping; litTex.magFilter = litTex.minFilter = THREE.LinearFilter; litTex.needsUpdate = true; export const litDirty = () => { litTex.needsUpdate = true; };
-export const BAKE = { uMoon: { value: new THREE.Color() }, uBed: { value: new THREE.Color() }, uGlow: { value: new THREE.Color() }, uLit: { value: litTex as THREE.Texture }, uSnow: { value: 0 }, uFrost: { value: 0 }, uTime: { value: 0 } };
+export const BAKE = { uMoon: { value: new THREE.Color() }, uBed: { value: new THREE.Color() }, uGlow: { value: new THREE.Color() }, uLit: { value: litTex as THREE.Texture }, uSnow: { value: 0 }, uFrost: { value: 0 }, uTime: { value: 0 }, /** the long shadow of the die: start x, start z, reach, strength */ uShade: { value: new THREE.Vector4(0, 0, 1, 0) } };
 const NOISE = `float hN(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7)))*43758.5453); }
   float nN(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(mix(hN(i),hN(i+vec3(1,0,0)),f.x),mix(hN(i+vec3(0,1,0)),hN(i+vec3(1,1,0)),f.x),f.y),mix(mix(hN(i+vec3(0,0,1)),hN(i+vec3(1,0,1)),f.x),mix(hN(i+vec3(0,1,1)),hN(i+vec3(1,1,1)),f.x),f.y),f.z); }`;
 /** adds stored light and settled snow to a standard material; `baked` false = a prop that only takes the average light */
@@ -31,13 +31,14 @@ export function setLight(m: THREE.MeshStandardMaterial, baked: boolean, snow = 1
     Object.assign(s.uniforms, BAKE);
     s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>\n${baked ? "attribute vec4 bake;" : ""} varying vec3 vBk, vWp, vWn;`)
       .replace("#include <begin_vertex>", `#include <begin_vertex>\n vBk = ${baked ? "bake.rgb*bake.rgb" : "vec3(.32,.05,.5)"}; mat4 mW = modelMatrix;\n #ifdef USE_INSTANCING\n mW = modelMatrix*instanceMatrix;\n #endif\n vWp = (mW*vec4(transformed,1.)).xyz; vWn = normalize(mat3(mW)*objectNormal);`);
-    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\n varying vec3 vBk, vWp, vWn; uniform vec3 uMoon, uBed, uGlow; uniform sampler2D uLit; uniform float uSnow, uFrost; ${NOISE}
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\n varying vec3 vBk, vWp, vWn; uniform vec3 uMoon, uBed, uGlow; uniform sampler2D uLit; uniform float uSnow, uFrost; uniform vec4 uShade; ${NOISE}
       float snowAt(){ if(uSnow <= 0.) return 0.; vec3 n = normalize(vWn); float d = min(length((vWp.xz-vec2(-4.2,-14.6))*vec2(1.,.8))*.30, length(vWp.xz-vec2(-1.,-7.))*.24), reg = 1.3-d + (nN(vWp*vec3(1.7,.6,1.7))-.5)*1.1 + smoothstep(8.,30.,vWp.y)*.8; return smoothstep(.35,.62, n.y*.8 + (nN(vWp*9.)-.5)*.35 - (1.-clamp(reg*uSnow*1.2,0.,1.))*1.1 + .02)*step(.25,n.y); }`)
       .replace("#include <map_fragment>", `#include <map_fragment>\n ${gray ? `{ vec3 mp = diffuseColor.rgb/max(diffuse, vec3(.001)); diffuseColor.rgb = diffuse*mix(mp, vec3(dot(mp, vec3(.3,.55,.15))), ${gray.toFixed(2)}); }` : ""}`)
       .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n float sK = ${snow ? "snowAt()" : "0."}; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.80,.87,.98)*(.86+.14*nN(vWp*30.)), sK); roughnessFactor = mix(roughnessFactor, .75, sK);`)
       .replace("#include <metalnessmap_fragment>", `#include <metalnessmap_fragment>\n metalnessFactor *= 1.-sK;`)
       .replace("#include <lights_fragment_maps>", `#include <lights_fragment_maps>\n vec2 lu = vec2(atan(vWp.x, -vWp.z)/6.2831853, (vWp.y-${LIT.y0.toFixed(1)})/${(LIT.y1 - LIT.y0).toFixed(1)}); float lk = texture2D(uLit, vec2(lu.x, clamp(lu.y+.04, .03, .97))).r*.7 + texture2D(uLit, vec2(lu.x, clamp(lu.y+.2, .03, .97))).r*.3;
         irradiance += vBk.x*uMoon + vBk.y*uBed + vBk.z*uGlow*lk; float occ = clamp(vBk.x*1.6 + vBk.z*1.5 + vBk.y*2. + .06, 0., 1.); iblIrradiance *= occ; radiance *= occ;`);
+    s.fragmentShader = s.fragmentShader.replace("#include <opaque_fragment>", `if(uShade.w > .001){ float al = (uShade.x-vWp.x)/uShade.z, z0 = uShade.y+al*.10, wd = .030+.30*al; vec2 q = vec2((al-.62)/.46, (vWp.z-z0)/max(wd,.01)); float neck = smoothstep(.02,.10,al)*smoothstep(1.,.80,abs(vWp.z-z0)/(wd*.72))*step(al,.72), ball = smoothstep(1.06,.90,length(q)); outgoingLight *= 1.-uShade.w*max(neck,ball)*step(0.,al)*step(-17.,vWp.z)*step(vWp.z,-13.); }\n#include <opaque_fragment>`);
   }; m.customProgramCacheKey = () => `lit${baked}${snow}${gray}`; return m;
 }
 export interface PbrOpt { size?: number; tint?: string; normal?: number; rough?: number; metal?: number; env?: number; baked?: boolean; snow?: number; side?: THREE.Side; gray?: number; lift?: number }

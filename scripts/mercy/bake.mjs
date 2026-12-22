@@ -6,7 +6,7 @@
  */
 import fs from "fs"; import os from "os"; import path from "path"; import { fileURLToPath } from "url"; import { Worker, isMainThread, parentPort, workerData } from "worker_threads"; import { build } from "esbuild";
 const RAYS = +(process.argv[2] || 64), OUT = "public/mercy/bake";
-const MOON = (() => { const d = [-0.66, 0.42, -0.5], l = Math.hypot(...d); return d.map((x) => x / l); })(), LAMP = [0, 2.95, -14.35];
+const MOON = (() => { const d = [-0.66, 0.42, -0.5], l = Math.hypot(...d); return d.map((x) => x / l); })(), LAMP = [0, 2.86, -14.62];
 
 /** bounding volume tree over triangles, flat arrays */
 function bvh(P) {
