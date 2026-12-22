@@ -1,0 +1,43 @@
+# Mercy (video 8): handbook. Read this before touching any part.
+
+Title: "I Gave an AI 500 Years to Cure Every Disease on Earth". Voice 641.16 s = 38,470 frames at 60 fps. Sources: Desktop/Begining/production video/video 8 ai/ (scrit/ANIMATOR-BRIEF.md has all 96 shots).
+
+## Decisions (user, 2026-12-22)
+- Video 7's look was rejected: no void sets, no pedestals, no neon signs, no empty papers, very little text, same quality in every part.
+- Colours: the user's three palettes (`palette.ts`). Night and stone = royal blue and cyan; flames = amber and yellow; other palette colours live in the lantern glass, the quilt and small things. Purple only in small real things, never as light. One added colour: `PAL.thread` red, only Mercy's thread.
+- People: handmade film style. Rowe yellow (`PAL.sun`) = one item on every Rowe.
+- Free CC0 materials and props from polyhaven.com / ambientcg.com are allowed (in `public/mercy/tex`, `public/mercy/model`).
+- Part 1 = S01 + S02. Wait for the user's approval of each part before the next one.
+
+## How it is built
+| File | What |
+|---|---|
+| `stage.ts` | `Stage` owns everything. A shot calls `room()` (year, light, winter, growth), poses people and Mercy, sets the camera, then `finish()`. `reset()` runs before every frame, so any frame can be drawn alone. |
+| `sets/hall-geo.ts` | the tower as pure geometry. Any change needs a new light bake (automatic in the cloud). |
+| `sets/hall.ts` | materials, window glass, moon, lamp over the bed, camera, `Mood` |
+| `sets/lanterns.ts` | 9,999 lanterns in three detail levels + `HeroLantern` for close-ups |
+| `sets/bednine.ts` | bed, quilt (empty and occupied), table, bell with and without the red knot, `Ward`, `DiceSet` |
+| `sets/mercy.ts` | rail, lamp, arms, jointed hands, `POSE`, `REPAIR` by year |
+| `sets/extras.ts` | roots and limbs, moon shafts, dust, nurses, six named lanterns |
+| `sets/outside.ts` | sky, sea, cliff, THE TREE (`grow` 0 to 1), snowfall |
+| `three/people.ts` | Ida, three doctors, faces (look, blink, jaw, smile, brow) |
+| `scripts/mercy/sculpt/` | sculptures as distance fields: heads, hands, hair, clothes, porcelain |
+| `scripts/mercy/bake.mjs` | light worked out in advance: moon bounce, bed lantern, lantern field |
+
+Sculptures and the bake are not in git. `scripts/mercy/prep.sh` makes them; the cloud workflows call it and keep the result until the source changes.
+
+## Fixed places
+Bed (0, 0, -15.3), blank lantern (0, 3.02, -14.62), table (0.92, 0, -15.72), dice (0.93, 0.6545, -15.60), bell on bay 1 (about x 3.5, y 2.4), window bay 23 on the left, rail height 5.35. `CAM4` (shot 4) returns in shot 77. `DICE_CAM` and `roll()` serve all 12 dice.
+
+## Hands
+Aim with `aimHand(fingers, palm)`, place with `wristFor(point, rotation, left, hold)`. `pinch` holds the vial, `ball` the die, `touch` points. Best "holding from above" pose: fingers (-0.88, 0.22, -0.40), palm (-0.36, -0.92, 0.12). Arms come from above, so hands hang; fingers up means a broken wrist.
+
+## Light levels that looked right
+Bed lamp `bed` 0.85 to 1.15 (rooms), 1.7 for the far wide shots. Rim 11 to 22. Face light 0.04 (vial) to 2.5 (doctors). Full hall: `gain` 0.42 behind a hero lantern, 0.62 beside the walkway, 0.7 looking up. Anything within a hand of a flame needs `tame()`.
+
+## Checking
+The PC (4 GB) cannot hold the scene. `bash scripts/mercy/look.sh <tag> '<sets>'` draws contact sheets on several cloud machines, one inner list per machine, result in `out/look/<tag>`. Jobs: `["sheet",name,[frames],columns,width]`, `["cams",name,frame,[[x,y,z,lx,ly,lz,fov]],columns,width]`, `["turns",from,to,step]`.
+Two or more critique rounds before a draft. Compare with the approved Part 1 frames.
+
+## Sound
+`scripts/score/mercy.py` (themes) + `mercy_pN.py`. THE BELL = the note A; it goes missing after shot 66. MERCY = lullaby in falling pairs. NO NAME = A then B flat. Music about 16 dB and effects about 21 dB under the voice.
