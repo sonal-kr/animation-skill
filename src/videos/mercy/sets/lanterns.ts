@@ -29,7 +29,7 @@ const F = `varying vec3 vN, vV, vC, vL, vW; varying vec2 vI; varying float vP; u
   void main(){ vec3 n = normalize(vN), v = normalize(vV); if(dot(n,v)<0.) n = -n; float nv = max(dot(n,v), 0.), fr = pow(1.-nv, 3.); vec3 r = reflect(-v, n), refl = sky(r); float lit = vI.x, a = 1.; vec3 c;
     if(vP > .5){ c = vec3(.50,.27,.07)*(sky(n)*3. + uGlow*.45 + lit*vC*.8*smoothstep(-.05,-.2,vL.y+.05)) + refl*vec3(1.,.66,.28)*1.3; }
     else { float core = exp(-pow((vL.y+.30)/.115, 2.)); vec3 hot = mix(vC, vec3(1.,.86,.55), .55*core*nv);
-      vec3 glow = hot*lit*vI.y*gain*(.42 + 1.55*pow(nv, 1.8)*(.35+.65*core)); vec3 dark = mix(vec3(.012,.035,.12), vC*.05, .35) + uGlow*vC*.10;
+      vec3 glow = hot*lit*vI.y*gain*(.42 + 1.55*pow(nv, 1.8)*(.35+.65*core)); vec3 dark = mix(vec3(.008,.050,.105), vC*vec3(.03,.05,.06), .30) + uGlow*vC*vec3(.028,.040,.022);
       c = mix(dark, vec3(0.), lit*.8) + refl*(.10+.9*fr)*1.25 + vec3(.10,.42,.85)*fr*.30*(1.-lit*.6)*(.4+uMoon.b*.12) + glow; a = mix(1., clamp(.16 + fr*.75 + lit*.45*(.4+core), 0., 1.), near); if(near>.5) c = mix(c, c+vC*.02, 1.); }
     float d = length(cameraPosition-vW); c = mix(fogC, c, exp(-d*d*fogK*fogK)*(1.-lit*.0)+lit*.0); gl_FragColor = vec4(c, a); }`;
 
