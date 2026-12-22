@@ -36,6 +36,8 @@ jobs:
       output-name: ${{ inputs.output-name }}
       # We author at 1920x1080; --scale=2 renders true 4K (vector-sharp, not upscaled). CRF 12 + slow = high-bitrate master.
       extra-args: ${{ inputs.quality == '1080p' && '--scale=1 --crf=20' || '--scale=2 --crf=12 --x264-preset=slow' }}
-      concurrency: "100%"
+      # Mercy loads a very large world: two tabs per machine, and ten minutes for the first frame
+      concurrency: ${{ startsWith(inputs.composition, 'Mercy') && '2' || '100%' }}
+      frame-timeout: ${{ startsWith(inputs.composition, 'Mercy') && 600000 || 120000 }}
       chunk-timeout: 330
       min-frames-per-chunk: 60

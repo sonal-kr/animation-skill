@@ -21,7 +21,7 @@ const browser = await openBrowser("chrome", { browserExecutable: exe, chromiumOp
 const composition = await selectComposition({ serveUrl, id, puppeteerInstance: browser, browserExecutable: exe, chromiumOptions: { gl } });
 for (const f of frames) {
   const output = path.join(outDir, `f${String(f).padStart(4, "0")}.png`);
-  await renderStill({ serveUrl, composition, frame: Number(f), output, scale, puppeteerInstance: browser, browserExecutable: exe, chromiumOptions: { gl }, timeoutInMilliseconds: 120000 });
+  await renderStill({ serveUrl, composition, frame: Number(f), output, scale, puppeteerInstance: browser, browserExecutable: exe, chromiumOptions: { gl }, timeoutInMilliseconds: 600000 });
   console.log("still", output, ((Date.now() - t0) / 1000).toFixed(1) + " s");
 }
 await browser.close({ silent: true });
