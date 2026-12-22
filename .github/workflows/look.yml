@@ -6,30 +6,52 @@ on:
   workflow_dispatch:
     inputs:
       sets: { description: "JSON: list of job lists", required: true }
-      rays: { description: "Rays per point for the hall light", default: "32" }
 permissions:
   contents: read
 jobs:
   prep:
+    name: make ${{ matrix.what }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    strategy:
+      matrix:
+        what: [mesh, hall, lab, tower, yard]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: "22", cache: npm }
-      - uses: actions/cache@v5
-        with: { path: public/mercy/mesh, key: "mesh-${{ hashFiles('scripts/mercy/sculpt/**', 'src/videos/mercy/three/geo.ts') }}" }
-      - uses: actions/cache@v5
-        with: { path: public/mercy/bake, key: "bake-${{ inputs.rays }}-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/*-geo.ts', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts') }}" }
+      - if: matrix.what == 'mesh'
+        uses: actions/cache@v5
+        with:
+          path: public/mercy/mesh
+          key: "mesh-${{ hashFiles('scripts/mercy/sculpt/**', 'src/videos/mercy/three/geo.ts') }}"
+      - if: matrix.what == 'hall'
+        uses: actions/cache@v5
+        with:
+          path: public/mercy/bake/hall.bin
+          key: "bake64-hall-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts') }}"
+      - if: matrix.what == 'lab'
+        uses: actions/cache@v5
+        with:
+          path: public/mercy/bake/lab.bin
+          key: "bake64-lab-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/sets/lab-geo.ts') }}"
+      - if: matrix.what == 'tower'
+        uses: actions/cache@v5
+        with:
+          path: public/mercy/bake/tower.bin
+          key: "bake64-tower-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/sets/tower-geo.ts') }}"
+      - if: matrix.what == 'yard'
+        uses: actions/cache@v5
+        with:
+          path: public/mercy/bake/yard.bin
+          key: "bake64-yard-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/sets/yard-geo.ts') }}"
       - run: npm ci --no-audit --no-fund
-      - run: bash scripts/mercy/prep.sh ${{ inputs.rays }}
+      - run: bash scripts/mercy/prep.sh ${{ matrix.what }}
       - uses: actions/upload-artifact@v7
         with:
-          name: made
+          name: made-${{ matrix.what }}
           retention-days: 3
-          path: |
-            public/mercy/bake
-            public/mercy/mesh
+          path: ${{ matrix.what == 'mesh' && 'public/mercy/mesh' || format('public/mercy/bake/{0}.bin', matrix.what) }}
   look:
     needs: prep
     runs-on: ubuntu-24.04
@@ -44,7 +66,9 @@ jobs:
         with: { node-version: "22", cache: npm }
       - run: npm ci --no-audit --no-fund
       - uses: actions/download-artifact@v8
-        with: { name: made, path: public/mercy }
+        with: { name: made-mesh, path: public/mercy/mesh }
+      - uses: actions/download-artifact@v8
+        with: { pattern: "made-[hlty]*", path: public/mercy/bake, merge-multiple: true }
       - name: Draw
         env:
           SET: ${{ toJSON(matrix.set) }}
