@@ -1,5 +1,5 @@
 /** Part boundaries on the global clock (60 fps). Every cut sits in a pause of the voiceover. */
-export const PARTS = [{ start: 0, end: 4676 }, { start: 4676, end: 10334 }, { start: 10334, end: 15090 }, { start: 15090, end: 18690 }, { start: 18690, end: 22940 }, { start: 22940, end: 27144 }, { start: 27144, end: 30636 }, { start: 30636, end: 34296 }] as const;
+export const PARTS = [{ start: 0, end: 4676 }, { start: 4676, end: 10334 }, { start: 10334, end: 15090 }, { start: 15090, end: 18690 }, { start: 18690, end: 22940 }, { start: 22940, end: 27144 }, { start: 27144, end: 30636 }, { start: 30636, end: 34296 }, /* the voice ends at 38470; two seconds of black for the last note */ { start: 34296, end: 38590 }] as const;
 export const total = (n: number) => PARTS[n - 1].end - PARTS[n - 1].start;
 export const P1 = { start: 0, total: 4676 } as const;
 export const P2 = { start: 4676, total: 5658 } as const;
@@ -14,3 +14,5 @@ export const SHOT5 = { s50: 18690, s51: 19058, s51b: 19176, s52: 19340, s52b: 19
 export const SHOT6 = { s60: 22940, s60b: 23256, s60c: 23450, s61: 23628, s61b: 23858, s61c: 24038, s62: 24252, s63: 25232, s64: 25582, s64b: 25690, s65: 25830, s65b: 25972, s66: 26100, s66b: 26232, s67: 26372, s67b: 26474, s68: 26570, s68b: 26942, end: 27144 } as const;
 export const SHOT7 = { s69: 27144, s70: 27458, s71: 27840, s72: 28234, s73: 28344, s73b: 28566, s73c: 28850, s74: 29086, s74b: 29372, s74c: 29502, s75: 29766, s76: 30178, s76b: 30328, s76c: 30462, end: 30636 } as const;
 export const SHOT8 = { s77: 30636, s77b: 30948, s78: 31062, s79: 31208, s79b: 31412, s80: 31842, s81: 32390, s81b: 32634, s82: 32848, s82b: 33078, s83: 33294, s84: 33920, s85: 34092, s86: 34188, end: 34296 } as const;
+/** Part 9 = S10 What it cost + S11 The last label */
+export const SHOT9 = { s87: 34296, s87b: 34595, s88: 34845, s88b: 35130, s89: 35290, s90: 35770, s91: 35950, s91b: 36180, s91c: 36345, s92: 36560, s92b: 36764, s93: 36970, s93b: 37208, s94: 37335, s94b: 37590, s94c: 37760, s94d: 37878, s95: 37946, s96: 38320, black: 38446, end: 38590 } as const;

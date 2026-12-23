@@ -1,6 +1,6 @@
 /** The people of Parts 6 to 8: node out/me/sculpt3.mjs <names…> writes public/mercy/mesh3/w-*.bin; --list prints the names. */
 import { CAST3 } from "../../../src/videos/mercy/three/cast3";
-import { type Face, hairMesh, type HairOpt, handMesh, headMesh, nightdress } from "./people";
+import { CHILD, type Face, hairMesh, type HairOpt, handMesh, headMesh, nightdress } from "./people";
 import { child, type ChildOpt, EASY, FLAT, GRIP, type Limb } from "./children";
 import { cap, D, ell, fbm3, polygonise, rgb, save, sm, U, type V } from "./childkit";
 const want = process.argv.slice(2), job: Record<string, () => void> = {}, S = 0.108, SA = 0.112;
@@ -12,11 +12,19 @@ const HAIR: Record<string, HairOpt> = {
   gramps: { n: 520, len: (a, up) => 0.34 + 0.12 * up, wave: 0.20, curl: 1.2, seg: 7, r: 0.046, c: ["#EDEAE4", "#D8D4CC", "#F8F6F2"], part: 0.3, fall: [0, -0.4, -0.4], back: 0.8, seed: 83, lift: 0.04, line: 0.78, stray: 0.03 },
   daughter: { n: 820, len: () => 1.35, wave: 0.10, curl: 0.9, seg: 12, r: 0.052, c: ["#17110E", "#241A14", "#0F0B09", "#3A2A20"], part: 0.1, fall: [0, -0.1, -0.7], back: 1.4, seed: 84, tie: [0, 0.30, -1.24], lift: 0.06, line: 0.64, stray: 0.05 },
   father: { n: 980, len: (a, up) => 0.52 + 0.26 * up, wave: 0.14, curl: 1.0, seg: 8, r: 0.050, c: ["#8E2E10", "#A43A14", "#7A280C", "#B8481A"], part: 0.32, fall: [0.2, -0.5, -0.2], back: 0.6, seed: 85, lift: 0.07, line: 0.66, stray: 0.03, fringe: 0.35, fringeLen: 0.42, curlUp: true },
+  oldfather: { n: 420, len: (a, up) => 0.46 + 0.16 * up, wave: 0.12, curl: 0.8, seg: 8, r: 0.042, c: ["#F4F1EC", "#E4DFD8", "#FBF9F6"], part: 0.32, fall: [0.2, -0.5, -0.4], back: 0.9, seed: 86, lift: 0.04, line: 0.80, stray: 0.05 },
 };
 for (const [k, o] of Object.entries(HAIR)) job[`w-${k}-hair`] = () => hairMesh(`w-${k}-hair`, CAST3[k].face as Face, o, SA);
 /** a small flat thing held between thumb and fingers */
 const CARD = { curl: [[0.55, 0.70, 0.40], [0.60, 0.74, 0.42], [0.66, 0.78, 0.42], [0.72, 0.80, 0.42]], spread: 0.25, thumb: [0.75, 0.25, 0.45] as [number, number, number] };
 const NAVY = "#26345E", SKJ = CAST3.jonah.hand, JON: Partial<ChildOpt> = { low: NAVY, trim: "#E9EDF6", sock: "#F4F6FA", shoe: "#1D2B3C", skin: SKJ, tall: 1.42 }, COAT = (top: string, skin: string, seed: number): Partial<ChildOpt> => ({ wear: "coat", wool: true, top, low: top, trim: "#1A1D28", sock: "#1A1F30", shoe: "#15131A", skin, tall: 1.42, seed, hem: -8.2, legs: [stand(1), stand(-1)], feet: [[0.12, 0, 1], [-0.12, 0, 1]] });
+/** the last Ida on her feet: the nightdress of the first minute, nine years old for ever. Right hand on her father's hand, on the bark, on the rope (and letting go in four steps) */
+const G9: Partial<ChildOpt> = { wear: "nightdress", top: "#DDE6F6", low: "#DDE6F6", trim: "#F4F7FD", button: "#5FB4F2", sock: "#fff", shoe: "#fff", skin: CHILD.skin, bare: true, seed: 3, hem: -8.4, legs: [R(hip(1), [0.48, -7.55, 0.05], [0.44, -10.12, -0.12]), R(hip(-1), [-0.48, -7.55, 0.05], [-0.44, -10.12, -0.12])], feet: [[0.14, 0, 1], [-0.14, 0, 1]] }, LOW = R(sh(-1), [-1.30, -3.55, -0.12], [-1.20, -5.02, 0.32]), LH = { pose: EASY, y: [0.02, -0.96, 0.20] as V, z: [0.95, 0, 0.1] as V }, mixC = (k: number) => { const a = [[0.78, 0.98, 0.48], [0.84, 1.04, 0.5], [0.92, 1.10, 0.52], [1.0, 1.15, 0.55]], b = FLAT.curl; return { curl: a.map((r, i) => r.map((x, j) => x + (b[i][j] - x) * k)), spread: 0.15 + 0.7 * k, thumb: [0.85 - 0.6 * k, 0.55 - 0.6 * k, 0.65 - 0.35 * k] as [number, number, number] }; };
+const IDA9: Record<string, [ChildOpt, number, number]> = {
+  "ida9-stand": [{ ...G9, arms: [R(sh(1), [1.22, -2.75, 1.25], [0.85, -2.66, 2.62]), LOW], hands: [{ pose: EASY, y: [-0.08, -0.22, 0.96], z: [0, -0.96, -0.22] }, LH] } as ChildOpt, S, 0.038],
+  "ida9-touch": [{ ...G9, arms: [R(sh(1), [1.25, -1.62, 1.30], [0.55, -0.22, 2.50]), LOW], hands: [{ pose: { ...FLAT, spread: 1.0 }, y: [-0.05, 0.97, 0.20], z: [0, -0.18, 0.98] }, LH] } as ChildOpt, S, 0.036],
+  ...Object.fromEntries([0, 0.34, 0.68, 1].map((k, i) => [`ida9-rope${i}`, [{ ...G9, arms: [R(sh(1), [1.25, -1.62 - 0.25 * k, 1.30], [0.45 + 0.35 * k, 0.02 - 0.55 * k, 2.42 - 0.15 * k]), LOW], hands: [{ pose: mixC(k), y: [-0.72 + 0.35 * k, 0.60 + 0.2 * k, 0.26], z: [-0.30 - 0.25 * k, -0.22, 0.92] }, LH] } as ChildOpt, S, 0.036]])) as Record<string, [ChildOpt, number, number]>,
+};
 const BODY: Record<string, [ChildOpt, number, number]> = {
   // on the edge of the bed, both hands round one photograph
   "jonah-sit": [{ ...JON, wear: "jacket", top: "#FDD43B", trim: "#1B49C8", seed: 91, arms: [R(sh(1, 1.0), [1.52, -3.72, 0.55], [0.72, -4.12, 2.30]), R(sh(-1, 1.0), [-1.52, -3.76, 0.52], [-0.72, -4.16, 2.26])], hands: [{ pose: CARD, y: [-0.30, 0.10, 0.92], z: [-0.86, 0.42, -0.28] }, { pose: CARD, y: [0.30, 0.10, 0.92], z: [0.86, 0.42, -0.28] }], legs: [R(hip(1), [0.72, -6.20, 3.00], [0.70, -9.05, 3.20]), R(hip(-1), [-0.66, -6.25, 3.02], [-0.76, -9.05, 3.42])], feet: [[0.22, 0, 1], [-0.30, 0, 1]] } as ChildOpt, SA, 0.040],
@@ -31,10 +39,12 @@ const BODY: Record<string, [ChildOpt, number, number]> = {
   "mourner-still": [{ ...COAT("#9AA2B4", "#A5714C", 98), arms: [R(sh(1), [1.42, -3.62, 0.12], [0.32, -4.25, 1.42]), R(sh(-1), [-1.42, -3.62, 0.12], [-0.32, -4.38, 1.42])], hands: [{ pose: EASY, y: [-0.75, -0.50, 0.30], z: [-0.1, 0.1, -0.98] }, { pose: EASY, y: [0.75, -0.50, 0.30], z: [0.1, 0.1, -0.98] }] } as ChildOpt, SA, 0.055],
   // he bends over the bed; the kiss itself is a small nod
   "father-lean": [{ wear: "trousers", top: "#2FA59A", low: "#3A4668", trim: "#F6F2E8", sock: "#F4F6FA", shoe: "#5A3220", skin: CAST3.father.hand, tall: 1.42, seed: 99, lean: [0, 0, 1.2], arms: [R([1.0, -2.08, 0.96], [1.42, -3.55, 1.25], [1.05, -4.55, 2.55]), R([-1.0, -2.08, 0.96], [-1.42, -3.55, 1.25], [-1.05, -4.60, 2.50])], hands: [{ pose: FLAT, y: [-0.15, -0.30, 0.94], z: [0, -0.95, -0.30] }, { pose: FLAT, y: [0.15, -0.30, 0.94], z: [0, -0.95, -0.30] }], legs: [stand(1, 0.10), stand(-1, 0.10)], feet: [[0.15, 0, 1], [-0.15, 0, 1]] }, SA, 0.050],
-};
+  ...IDA9 };
 for (const [k, [o, s, h]] of Object.entries(BODY)) job["w-" + k] = () => child("w-" + k, o, s, h);
 // the last Ida with her hands at rest on the quilt: the same nightdress as in the first minute of the film
 job["w-ida-rest"] = () => nightdress("w-ida-rest", [{ sh: [0.98, -2.05, -0.22], el: [1.62, -3.60, 0.30], wr: [1.25, -4.05, 1.95] }, { sh: [-0.98, -2.05, -0.22], el: [-1.62, -3.65, 0.30], wr: [-1.15, -4.05, 1.90] }], "#DDE6F6", "#5FB4F2", S);
+// her father at 78, under the quilt: one hand near the edge of the bed, the other on his chest
+job["w-oldfather-gown"] = () => nightdress("w-oldfather-gown", [{ sh: [1.08, -2.10, -0.22], el: [1.95, -3.40, 0.55], wr: [0.62, -3.55, 2.05] }, { sh: [-1.08, -2.10, -0.22], el: [-2.15, -3.40, 0.40], wr: [-2.72, -4.05, 1.72] }], "#9CC8E8", "#F4F6FA", SA, { w: 1.06, bust: 0.0 });
 job["w-hand-pen"] = () => handMesh("w-hand-pen", { curl: [[0.78, 0.92, 0.42], [0.86, 0.98, 0.45], [1.02, 1.10, 0.52], [1.12, 1.15, 0.55]], spread: 0.12, thumb: [0.92, 0.30, 0.52], stub: -0.10 }, { skin: "#FFFFFF", nail: "#FFE4DC" }, 0.185);
 job["w-hand-lay"] = () => handMesh("w-hand-lay", { curl: [[0.22, 0.30, 0.20], [0.26, 0.34, 0.22], [0.32, 0.38, 0.24], [0.38, 0.42, 0.26]], spread: 0.45, thumb: [0.3, 0.2, 0.3], stub: -0.10 }, { skin: "#FFFFFF", nail: "#FFE4DC" }, 0.185);
 // ── her boots: decimetres, soles at y = 0, toes towards +z ──

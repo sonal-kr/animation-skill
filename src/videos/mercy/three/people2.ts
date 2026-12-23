@@ -3,10 +3,10 @@ import * as THREE from "three";
 import { CAST as FIRST } from "./cast";
 import { CAST3 } from "./cast3";
 import { brass, clamp01, curve, lathe, mergeRaw, mesh, paint, pbr, rnd, surf, taper, type V3 } from "./kit";
-import { clothMat, Face, noFace, sculpt, skinMat } from "./people";
+import { clothMat, Face, noFace, sculpt, skinMat, Ida } from "./people";
 
 const CAST = { ...FIRST, ...CAST3 };
-export const SIZE: Record<string, number> = { jonah: 0.112, wife: 0.112, gramps: 0.112, daughter: 0.112, father: 0.112, nell: 0.112, oldida: 0.112, theo: 0.108, mara: 0.108, nurse: 0.112, docd: 0.112, mother: 0.112 };
+export const SIZE: Record<string, number> = { jonah: 0.112, wife: 0.112, gramps: 0.112, daughter: 0.112, father: 0.112, oldfather: 0.112, nell: 0.112, oldida: 0.112, theo: 0.108, mara: 0.108, nurse: 0.112, docd: 0.112, mother: 0.112 };
 export const faceOf = (k: string) => { const c = CAST[k], F = c.face; return new Face({ head: `${k in CAST3 ? "w" : "q"}-${k}-head`, hair: `${k in CAST3 ? "w" : "q"}-${k}-hair`, scale: SIZE[k], eye: F.eye, er: F.er, open: F.open, tilt: F.tilt, iris: c.iris, brow: c.brow, lash: c.lash, hairRough: c.hairRough }); };
 const bare = (g: THREE.BufferGeometry) => { g.deleteAttribute("axis"); g.deleteAttribute("birth"); return g; };
 /** neck pivot with the face hung on it */
@@ -23,6 +23,15 @@ export class Patient {
   pose(f: number, o: { yaw?: number; pitch?: number; roll?: number; breath?: number; deep?: number; sit?: number } = {}) { const b = Math.sin(f * 0.055 * (o.breath ?? 1)) * (o.deep ?? 1); this.torso.rotation.set(-0.36 + 0.30 * (o.sit ?? 0) + b * 0.006, 0, 0); this.torso.scale.set(1, 1, 1 + 0.012 * b); this.torso.position.y = b * 0.0016; this.neck.rotation.set((o.pitch ?? 0) + 0.22 + b * 0.006, o.yaw ?? 0, o.roll ?? 0); }
   /** a point of the body in the world */
   at(p: V3) { this.root.updateWorldMatrix(true, true); return this.body.localToWorld(new THREE.Vector3(...p).multiplyScalar(this.S)); }
+}
+/** the last Ida out of bed: the very same head, ribbon and nightdress on standing bodies, one sculpture for each gesture */
+export class IdaUp {
+  root = new THREE.Group(); private src = new Ida(); private pv = new THREE.Group(); private bodies = new Map<string, THREE.Mesh>(); readonly S = 0.108; get face() { return this.src.face; } get neck() { return this.src.neck; }
+  async load() { const N = ["stand", "touch", "rope0", "rope1", "rope2", "rope3"], [bs] = await Promise.all([Promise.all(N.map((n) => sculpt(`w-ida9-${n}`))), this.src.load()]), m = clothMat("rough_linen", 0.09, { normal: 0.7 }), up = new THREE.Group(); N.forEach((n, i) => { const o = mesh(bs[i], m); this.bodies.set(n, o); up.add(o); }); up.add(this.src.neck); up.position.y = 10.75 * this.S; this.pv.add(up); this.root.add(this.pv); return this; }
+  /** feet at (x, y, z); body = which gesture; sway leans about the feet */
+  pose(o: { body: string; x: number; z: number; y?: number; yaw: number; head?: V3; sway?: V3 }) { this.root.visible = true; this.root.position.set(o.x, o.y ?? 0, o.z); this.root.rotation.set(0, o.yaw, 0); this.pv.rotation.set(...(o.sway ?? [0, 0, 0])); this.neck.rotation.set(...(o.head ?? [0, 0, 0])); this.bodies.forEach((m, k) => { m.visible = k === o.body; }); }
+  /** a point of the body (half heads) in the world */
+  at(p: V3) { this.root.updateWorldMatrix(true, true); return this.pv.children[0].localToWorld(new THREE.Vector3(...p).multiplyScalar(this.S)); }
 }
 /** someone standing: a whole posed body with a living head. T = how much longer than a child below the shoulders */
 export class Stander {

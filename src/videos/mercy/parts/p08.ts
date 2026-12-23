@@ -15,21 +15,21 @@ import { bedside, CAM4 } from "./p01";
 import { calm, coolRim } from "./p07";
 
 const NIGHT: Mood = { moon: 1, bed: 1, glow: 0, snow: 1, frost: 0.75, night: 1, fog: 0.013 };
-const last = (s: Stage, f: number, o: RoomO = {}) => { s.room(f, { mood: NIGHT, year: 2526, lit: 0, grow: 1, winter: 1, who: true, knot: true, ...o }); s.relics.word.write(1); };
-const FIN = { lit: 0, grow: 1 };
-const STOOL: V3 = [-0.90, 0, -14.98], TOP = 0.578 * 1.16;
+export const last = (s: Stage, f: number, o: RoomO = {}) => { s.room(f, { mood: NIGHT, year: 2526, lit: 0, grow: 1, winter: 1, who: true, knot: true, ...o }); s.relics.word.write(1); };
+export const FIN = { lit: 0, grow: 1 };
+export const STOOL: V3 = [-0.90, 0, -14.98], TOP = 0.578 * 1.16;
 /** the cake on a stool beside the bed, the family knife next to it: there from shot 78 to the end of the night */
-const party = (s: Stage) => { const R = s.relics; R.put(R.stool, STOOL, [0, 0.35, 0], 1.16); R.put(R.cake, [STOOL[0] - 0.01, TOP, STOOL[2] - 0.045], [0, 0.4, 0]); R.put(R.knife, [STOOL[0] + 0.085, TOP + 0.0055, STOOL[2] + 0.170], [Math.PI / 2, 0, 0.10], 1.05); };
+export const party = (s: Stage) => { const R = s.relics; R.put(R.stool, STOOL, [0, 0.35, 0], 1.16); R.put(R.cake, [STOOL[0] - 0.01, TOP, STOOL[2] - 0.045], [0, 0.4, 0]); R.put(R.knife, [STOOL[0] + 0.085, TOP + 0.0055, STOOL[2] + 0.170], [Math.PI / 2, 0, 0.10], 1.05); };
 /** the clock on the window sill; m = minutes after eleven */
 const CLOCK = new THREE.Vector3(0.62, 0.972, -0.12).applyMatrix4(bay(23));
-const clock = (s: Stage, m: number) => { const R = s.relics; R.put(R.clock.root, [CLOCK.x, CLOCK.y, CLOCK.z], [0, 0.2618 + 0.10, 0], 1.18); R.clock.set(m); };
+export const clock = (s: Stage, m: number) => { const R = s.relics; R.put(R.clock.root, [CLOCK.x, CLOCK.y, CLOCK.z], [0, 0.2618 + 0.10, 0], 1.18); R.clock.set(m); };
 /** her father at the left of the bed; p = how far he bends */
-const dad = (s: Stage, f: number, p: number, o: { nod?: number; yaw?: number; roll?: number; look?: [number, number]; blink?: number; smile?: number; brow?: number; jaw?: number }) => { const a = s.father, b = 0.006 * Math.sin(f * 0.04); a.root.visible = true; a.pose({ x: -0.815, z: -15.75, yaw: Math.PI / 2, sway: [p + b, 0, 0], head: [(o.nod ?? 0) + b, o.yaw ?? 0, o.roll ?? 0] }); a.face.set({ look: o.look ?? [0, 0], blink: o.blink ?? 0, smile: o.smile ?? 0.9, brow: o.brow ?? 0.1, jaw: o.jaw ?? 0.02 }); };
+export const dad = (s: Stage, f: number, p: number, o: { nod?: number; yaw?: number; roll?: number; look?: [number, number]; blink?: number; smile?: number; brow?: number; jaw?: number }) => { const a = s.father, b = 0.006 * Math.sin(f * 0.04); a.root.visible = true; a.pose({ x: -0.815, z: -15.75, yaw: Math.PI / 2, sway: [p + b, 0, 0], head: [(o.nod ?? 0) + b, o.yaw ?? 0, o.roll ?? 0] }); a.face.set({ look: o.look ?? [0, 0], blink: o.blink ?? 0, smile: o.smile ?? 0.9, brow: o.brow ?? 0.1, jaw: o.jaw ?? 0.02 }); };
 /** the dial and the die at the foot of the quilt: the same table picture, moved */
-const FOOT: V3 = [0.0, 0.7535, -14.60], SH: V3 = [FOOT[0] - DICE[0], FOOT[1] - DICE[1], FOOT[2] - DICE[2]];
+export const FOOT: V3 = [0.0, 0.7535, -14.60], SH: V3 = [FOOT[0] - DICE[0], FOOT[1] - DICE[1], FOOT[2] - DICE[2]];
 const LAND = [33548, 33614, 33692, 33764], odds = (f: number) => 20 * ss(f, 33352, 33392) + LAND.reduce((a, l) => a + 10 * ss(f, l + 6, l + 34), 0);
 /** inhaler, knitted hat, paper boat, photograph: each falls a hand's width and stays */
-const prices = (s: Stage, f: number) => { const R = s.relics, P: [THREE.Object3D, V3, V3, number][] = [[R.inh, [-0.178, 0.0145, 0.070], [0.0, 0.5, -1.42], 1.12], [R.hat, [-0.232, 0.020, -0.120], [0.12, 0.4, 0.10], 0.92], [R.boat, [0.232, -0.006, -0.112], [0.03, 0.7, 0.02], 1.12], [R.foto2, [0.205, 0.012, 0.066], [-1.40, 0.06, -0.24], 0.92]]; P.forEach(([o, p, r, k], i) => { const l = LAND[i], t = (f - (l - 15)) / 15; if (t < 0) return; const h = t < 1 ? 0.30 * (1 - t * t) : 0.012 * Math.max(0, Math.sin((f - l) * 0.42)) * Math.exp(-(f - l) / 6), w = t < 1 ? 1 - t : 0; R.put(o, [FOOT[0] + p[0], FOOT[1] + p[1] + h, FOOT[2] + p[2]], [r[0] + 0.7 * w, r[1] + 0.5 * w, r[2] + 0.4 * w], k); }); };
+export const prices = (s: Stage, f: number) => { const R = s.relics, P: [THREE.Object3D, V3, V3, number][] = [[R.inh, [-0.178, 0.0145, 0.070], [0.0, 0.5, -1.42], 1.12], [R.hat, [-0.232, 0.020, -0.120], [0.12, 0.4, 0.10], 0.92], [R.boat, [0.232, -0.006, -0.112], [0.03, 0.7, 0.02], 1.12], [R.foto2, [0.205, 0.012, 0.066], [-1.40, 0.06, -0.24], 0.92]]; P.forEach(([o, p, r, k], i) => { const l = LAND[i], t = (f - (l - 15)) / 15; if (t < 0) return; const h = t < 1 ? 0.30 * (1 - t * t) : 0.012 * Math.max(0, Math.sin((f - l) * 0.42)) * Math.exp(-(f - l) / 6), w = t < 1 ? 1 - t : 0; R.put(o, [FOOT[0] + p[0], FOOT[1] + p[1] + h, FOOT[2] + p[2]], [r[0] + 0.7 * w, r[1] + 0.5 * w, r[2] + 0.4 * w], k); }); };
 
 export const P08: Shot[] = [
   // 77. The frame from the first minute. Mercy needs one patient. The deadline is midnight.

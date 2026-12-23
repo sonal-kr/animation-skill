@@ -53,6 +53,8 @@ export class Tree {
     // the sapling: its own young shape, because a small tree is not a shrunken big one
     const yg: THREE.BufferGeometry[] = [], yt: typeof tips = []; branches([0, 0, 0], [0.05, 1, 0.03], 2.5, 0.042, 2, 77, 0, 1, yg, yt, { up: 0.08, gnarl: 0.22, kids: 7 }); this.young.add(mesh(asRaw(yg), growMat(pbr("bark_brown_02", { size: 0.5, tint: "#C9B49E", normal: 0.8, env: 0.35 }) as THREE.MeshStandardMaterial, { value: 1 }))); const yl = new THREE.InstancedMesh(lg, new THREE.MeshStandardMaterial({ color: "#8CC63A", roughness: 0.55, side: THREE.DoubleSide, emissive: "#2C5A08", emissiveIntensity: 0.25 }), yt.length * 7), mm = new THREE.Matrix4(); let c = 0; yt.forEach((q, i) => { for (let k = 0; k < 7; k++) { const r = (a: number) => rnd(i * 7 + k, a); mm.compose(q.p.clone().add(new THREE.Vector3((r(1) - 0.5) * 0.16, (r(2) - 0.6) * 0.2, (r(3) - 0.5) * 0.16)), new THREE.Quaternion().setFromEuler(new THREE.Euler(r(4) * 2 - 0.4, r(5) * 6.28, r(6) * 2.4 - 1.2)), new THREE.Vector3().setScalar(0.5 + 0.45 * r(7))); yl.setMatrixAt(c++, mm); } }); yl.castShadow = true; yl.frustumCulled = false; this.sapLeaves = yl; this.young.add(yl); this.root.add(this.young);
   }
+  /** the colour of what grows on the twigs: green leaves, or white and pink */
+  tint(c = "#6FA02A") { (this.leaves.material as THREE.MeshStandardMaterial).color.set(c); }
   private tips: { p: THREE.Vector3; d: THREE.Vector3; b: number }[]; young = new THREE.Group(); private sapLeaves!: THREE.InstancedMesh;
   /** g 0 to 1; leaf 0 to 1 */
   update(f: number, g: number, leaf: number) {
