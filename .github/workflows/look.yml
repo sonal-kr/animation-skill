@@ -1,6 +1,4 @@
-# Look tests for Mercy: draws contact sheets of the real film world on several machines at once.
-#   gh workflow run look.yml -f sets='[[["cams","a",0,[[0,1.9,-10,0,1.5,-15,40]],2,1280]], [["sheet","b",[0,60],3,960]]]'
-# One entry of `sets` = one machine. Sculptures and hall light are made in the cloud and kept until their source changes.
+# Look tests for Norhaven (video 10): draws contact sheets of the real film world. At most 5 machines, so other videos keep theirs.
 name: look
 on:
   workflow_dispatch:
@@ -9,61 +7,44 @@ on:
 permissions:
   contents: read
 jobs:
-  prep:
-    name: make ${{ matrix.what }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    strategy:
-      matrix:
-        what: [mesh, mesh2, mesh3, hall, lab, tower, yard, class, loom, village, vault, kitchen, parlour]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with: { node-version: "22", cache: npm }
-      - run: npm ci --no-audit --no-fund
-      - uses: ./.github/actions/mercy
-        with: { what: "${{ matrix.what }}" }
-      - uses: actions/upload-artifact@v7
-        with:
-          name: ${{ startsWith(matrix.what, 'mesh') && matrix.what || format('bake-{0}', matrix.what) }}
-          retention-days: 3
-          path: ${{ startsWith(matrix.what, 'mesh') && format('public/mercy/{0}', matrix.what) || format('public/mercy/bake/{0}.bin', matrix.what) }}
   look:
-    needs: prep
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 50
     strategy:
       fail-fast: false
+      max-parallel: 5
       matrix:
         set: ${{ fromJSON(inputs.sets) }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            src/videos/norhaven
+            src/videos/mercy/three
+            scripts
+            .github
+            public/norhaven
+            public/mercy/tex
+            public/mercy/model
       - uses: actions/setup-node@v7
         with: { node-version: "22", cache: npm }
       - run: npm ci --no-audit --no-fund
-      - uses: actions/download-artifact@v8
-        with: { name: mesh, path: public/mercy/mesh }
-      - uses: actions/download-artifact@v8
-        with: { name: mesh2, path: public/mercy/mesh2 }
-      - uses: actions/download-artifact@v8
-        with: { name: mesh3, path: public/mercy/mesh3 }
-      - uses: actions/download-artifact@v8
-        with: { pattern: "bake-*", path: public/mercy/bake, merge-multiple: true }
+      - uses: ./.github/actions/norhaven
       - name: Draw
         env:
           SET: ${{ toJSON(matrix.set) }}
         run: |
-          ls public/mercy; mkdir -p out/me; (node scripts/mercy/server.mjs &) ; sleep 2
-          URL="http://localhost:4380/?j=$(node -p 'encodeURIComponent(JSON.stringify(JSON.parse(process.env.SET)))')"
+          mkdir -p out/nh; (node scripts/norhaven/server.mjs &) ; sleep 2
+          URL="http://localhost:4391/?j=$(node -p 'encodeURIComponent(JSON.stringify(JSON.parse(process.env.SET)))')"
           (google-chrome --headless=new --no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist --user-data-dir=/tmp/c "$URL" > /tmp/chrome.log 2>&1 &)
-          for i in $(seq 1100); do grep -qE "^(DONE|ERR)" out/me/log.jpg 2>/dev/null && break; sleep 2; done
-          cut -c1-2500 out/me/log.jpg || tail -40 /tmp/chrome.log
-          mv out/me/log.jpg out/me/log-${{ strategy.job-index }}.txt; grep -q "^DONE" out/me/log-${{ strategy.job-index }}.txt
+          for i in $(seq 1300); do grep -qE "^(DONE|ERR)" out/nh/log.jpg 2>/dev/null && break; sleep 1; done
+          cut -c1-2500 out/nh/log.jpg || tail -40 /tmp/chrome.log
+          mv out/nh/log.jpg out/nh/log-${{ strategy.job-index }}.txt; grep -q "^DONE" out/nh/log-${{ strategy.job-index }}.txt
       - if: always()
         uses: actions/upload-artifact@v7
         with:
           name: look-${{ strategy.job-index }}
           retention-days: 3
           path: |
-            out/me/*.jpg
-            out/me/*.txt
+            out/nh/*.jpg
+            out/nh/log-*.txt

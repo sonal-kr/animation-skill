@@ -1,0 +1,15 @@
+# Norhaven: sculptures and stored light are made in the cloud and kept until their own source changes.
+name: norhaven-prep
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@v5
+      with:
+        path: public/norhaven/mesh
+        key: "nh-mesh-${{ hashFiles('scripts/norhaven/sculpt/*.ts', 'src/videos/norhaven/three/cast.ts', 'scripts/mercy/sculpt/*.ts') }}"
+    - uses: actions/cache@v5
+      with:
+        path: public/norhaven/bake
+        key: "nh-bake-${{ hashFiles('scripts/norhaven/bake.mjs', 'src/videos/norhaven/sets/bakes.ts', 'src/videos/norhaven/three/geo.ts', 'src/videos/norhaven/sets/*geo.ts', 'src/videos/norhaven/sets/arch.ts', 'src/videos/norhaven/blocks.ts') }}"
+    - shell: bash
+      run: bash scripts/norhaven/prep.sh
