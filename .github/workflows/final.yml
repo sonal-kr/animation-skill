@@ -17,8 +17,8 @@ on:
       only: { description: "Piece numbers to test (blank = whole film)", default: "" }
       extra: { description: Render flags, default: "--scale=2 --crf=18 --x264-preset=medium" }
       concurrency: { description: Browser tabs per machine, default: "4" }
-      wait-for: { description: "Run id of another render; until it is done only the first pieces are drawn, 5 at a time", default: "" }
-      first: { description: "With wait-for: how many pieces are drawn at once, before the other render is done", default: "30" }
+      wait-for: { description: "Run id of another render; until it is done only the first pieces are drawn, 4 at a time", default: "" }
+      first: { description: "With wait-for: how many pieces are drawn at once, before the other render is done", default: "22" }
       output-name: { description: Output file name, default: "MarsAir-Full-4K60" }
 
 permissions:
@@ -79,7 +79,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: ${{ inputs.wait-for != '' && 5 || 15 }}
+      max-parallel: ${{ inputs.wait-for != '' && 4 || 15 }}
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps: &draw
       - uses: actions/checkout@v7
