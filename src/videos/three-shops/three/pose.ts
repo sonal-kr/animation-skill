@@ -23,7 +23,7 @@ export class Rig {
   bones = Array.from({ length: NJ }, m4); private root = m4(); private A = Array.from({ length: 14 }, v); readonly k: number; readonly sk: Skeleton;
   constructor(kind: "adult" | "kid" | "robot") { this.sk = kind === "adult" ? ADULT : kind === "kid" ? KID : ROBOT; this.k = this.sk.tall / 1.76; }
   solve(p0: Pose) {
-    const p = { ...REST, ...p0 } as Required<Pose>, { sk, bones: B } = this, k = sk === ADULT ? 1 : this.k, [S, El, W, D, P, a, b, c, pole, rd, rp, fd, pn, tm] = this.A, bot = sk === ROBOT;
+    const p = {} as Required<Pose>; for (const q of KEYS) (p as Record<string, unknown>)[q] = p0[q] ?? REST[q]; const { sk, bones: B } = this, k = sk === ADULT ? 1 : this.k, [S, El, W, D, P, a, b, c, pole, rd, rp, fd, pn, tm] = this.A, bot = sk === ROBOT;
     this.root.makeRotationFromEuler(E.set(0, p.yaw, 0)); this.root.scale(X.setScalar(p.s)); this.root.setPosition(...p.at); if (p.tip[0] || p.tip[1]) this.root.multiply(F0.makeRotationFromEuler(E.set(p.tip[0], 0, p.tip[1])));
     about(B[0], sk.hips, p.hipR, [p.hip[0] * k, p.hip[1] * k, p.hip[2] * k]); about(B[1], sk.chest, p.chest).premultiply(B[0]); about(B[2], sk.head, p.head).premultiply(B[1]);
     for (const m of [1, -1]) {

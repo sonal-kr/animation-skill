@@ -44,11 +44,12 @@ export class People {
   /** ask for the sculptures before the first frame */
   need(...l: Look[]) { for (const o of l) for (const n of this.names(o)) this.part(n); }
   private names(o: Look) { if (o.b === "robot") return [o.hi === false ? "robot-lo" : "robot", ...(o.fit ? ["fit-" + o.fit] : [])]; return [(o.hi && HB.has(o.b) ? "bh-" : "b-") + o.b, (o.hi && o.h && HH.has(o.h) ? "hh-" : "h-") + o.h]; }
-  begin() { this.n = 0; for (const p of this.parts.values()) p.n = 0; this.eyes.n = 0; }
+  /** who stands where in this frame, for the automatic checks */ log: { k: string; p: V3; s: number; hi: boolean }[] = [];
+  begin() { this.log.length = 0; this.n = 0; for (const p of this.parts.values()) p.n = 0; this.eyes.n = 0; }
   private lin(c: string) { let v = this.cache.get(c); if (!v) { this.c.set(c); this.cache.set(c, (v = [this.c.r, this.c.g, this.c.b])); } return v; }
   /** adds one person for this frame; returns the solved rig (valid until the next add of the same kind) so props can be put into hands */
   add(o: Look, pose: Pose): Rig {
-    const bot = o.b === "robot", kid = KIDS.has(o.b), rig = this.rigs[bot ? "robot" : kid ? "kid" : "adult"], s = (o.s ?? 1) * (pose.s ?? 1), B = rig.solve({ ...pose, s }), r = this.n; if (r >= MAX) return rig; this.n++; const d = this.data, at = r * W * 4;
+    const bot = o.b === "robot", kid = KIDS.has(o.b), rig = this.rigs[bot ? "robot" : kid ? "kid" : "adult"], s = (o.s ?? 1) * (pose.s ?? 1), B = rig.solve({ ...pose, s }), r = this.n; if (r >= MAX) return rig; this.n++; this.log.push({ k: `${o.b}${o.h}${o.fit}${o.skin}${o.hair}${o.top}${o.low}${o.s}`, p: pose.at ?? [0, 0, 0], s, hi: !!o.hi || bot }); const d = this.data, at = r * W * 4;
     for (let j = 0; j < NJ; j++) { const e = B[j].elements; for (let k = 0; k < 3; k++) { const q = at + (j * 3 + k) * 4; d[q] = e[k]; d[q + 1] = e[4 + k]; d[q + 2] = e[8 + k]; d[q + 3] = e[12 + k]; } }
     const C = (z: number, c: string, rough: number) => { const q = at + (45 + z) * 4, v = this.lin(c); d[q] = v[0]; d[q + 1] = v[1]; d[q + 2] = v[2]; d[q + 3] = rough; };
     if (bot) { const lane = o.fit === "apron" ? LANE.gpt : o.fit === "scarf" ? LANE.grok : LANE.claude, l = o.acc ?? lane; C(0, "#FFFFFF", 0.4); C(1, "#FFFFFF", 0.4); C(2, l, 0.6); C(3, o.low ?? (o.fit === "scarf" ? PAL.sun : o.fit === "satchel" ? "#C9660A" : PAL.milk), 0.85); C(4, l, o.fit ? 0.62 : 0.4); C(5, PAL.sun, 0.5); C(6, "#EDF2FF", 0.3); C(7, "#0B1550", 0.45); C(8, "#C9D8FF", 0.25); C(9, INNER, 0.3); C(10, "#01020A", 0.06); }

@@ -2,7 +2,7 @@
 import { body, type Dress } from "./body";
 import { headRig, type HeadOpt } from "./heads";
 import { outfits, robot } from "./robot";
-const job: Record<string, () => void> = { robot: () => robot("robot", 1.3), "robot-lo": () => robot("robot-lo", 2.1), outfits }, fine = 0.0074, far = 0.021;
+const job: Record<string, () => void> = { robot: () => robot("robot", 1.3), "robot-lo": () => robot("robot-lo", 2.1), outfits }, fine = 0.0074, far = 0.0158;
 const B: Record<string, Omit<Dress, "h">> = {
   jacketF: { fem: 1, top: "jacket", hem: 0.9, low: "slim", shoe: "boot", seed: 1 }, jacketM: { top: "jacket", hem: 0.87, low: "trousers", shoe: "sneaker", seed: 2 }, barista: { fem: 0.3, top: "shirt", hem: 0.93, low: "slim", shoe: "sneaker", apron: true, seed: 3 },
   coatF: { fem: 1, top: "coat", hem: 0.56, flare: 0.04, low: "slim", shoe: "boot", seed: 4 }, dress: { fem: 1, top: "dress", hem: 0.52, flare: 0.13, sleeve: "short", low: "bare", shoe: "flat", seed: 5 }, suit: { top: "suit", hem: 0.83, low: "trousers", shoe: "flat", seed: 6 },

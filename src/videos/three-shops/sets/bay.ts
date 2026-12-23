@@ -5,7 +5,7 @@ import type { Mirror } from "../three/engine";
 import { Build, clamp01, Copies, G, glow, GLSL_NOISE, lerp, mesh, paint, patch, rnd, setGlow, tube, type V3 } from "../three/kit";
 import { SKY_GLSL, SKYU } from "../three/mood";
 export const WATER_GLSL = `uniform sampler2D uMir; uniform vec2 uMirR; uniform float uMirK; uniform float uTime; uniform vec3 uDeep, uShal, uFogC; uniform float uFogK, uRough;
-  vec3 wave(vec2 p, float d){ float t = uTime; vec2 g = vec2(0.); float far = 1./(1.+d*.010); vec2 w = p+2.2*vec2(sin(p.y*.11+t*.3), cos(p.x*.13-t*.25)); g += vec2(.8,.6)*cos(dot(w,vec2(.8,.6))*.55+t*1.1)*.30; g += vec2(-.5,.86)*cos(dot(w,vec2(-.5,.86))*.95+t*1.4)*.26; g += vec2(.96,-.28)*cos(dot(w,vec2(.96,-.28))*1.9+t*1.9)*.22*far; g += vec2(.2,.98)*cos(dot(w,vec2(.2,.98))*3.3+t*2.6+sin(w.x*.8))*.20*far; g += vec2(-.9,-.43)*cos(dot(w,vec2(-.9,-.43))*6.1+t*3.7+sin(w.y*1.3))*.15*far*far; return normalize(vec3(-g.x*uRough, 1., -g.y*uRough)); }`;
+  vec3 wave(vec2 p, float d){ float t = uTime; vec2 g = vec2(0.); float far = 1./(1.+d*.010); vec2 w = p+2.2*vec2(sin(p.y*.11+t*.3), cos(p.x*.13-t*.25)); float ff = mix(1., .22, smoothstep(140., 520., d)); g += vec2(.8,.6)*cos(dot(w,vec2(.8,.6))*.55+t*1.1)*.30*ff; g += vec2(-.5,.86)*cos(dot(w,vec2(-.5,.86))*.95+t*1.4)*.26*ff; g += vec2(.96,-.28)*cos(dot(w,vec2(.96,-.28))*1.9+t*1.9)*.22*far; g += vec2(.2,.98)*cos(dot(w,vec2(.2,.98))*3.3+t*2.6+sin(w.x*.8))*.20*far; g += vec2(-.9,-.43)*cos(dot(w,vec2(-.9,-.43))*6.1+t*3.7+sin(w.y*1.3))*.15*far*far; return normalize(vec3(-g.x*uRough, 1., -g.y*uRough)); }`;
 /** one water surface: the bay (calm = 0.2) or a canal (calm = 0.08) */
 export function waterMat(mir: Mirror, o: { deep: string; shal: string; rough: number; foam?: boolean }) { return new THREE.ShaderMaterial({ fog: false, uniforms: { ...SKYU, ...mir.uni, uTime: G.uTime, uDeep: { value: new THREE.Color(o.deep) }, uShal: { value: new THREE.Color(o.shal) }, uFogC: { value: new THREE.Color() }, uFogK: { value: 0 }, uRough: { value: o.rough }, uGlit: { value: 1 }, uAmb: { value: 1 } },
   vertexShader: `varying vec3 vP; void main(){ vec4 w = modelMatrix*vec4(position,1.); vP = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
@@ -48,4 +48,4 @@ export class Bridge {
   }
 }
 /** the bridge on any day of the story */
-export const bridgeOn = (day: number) => (day <= 7 ? { gap: 118 } : day <= 14 ? { gap: 62 } : day <= 21 ? { gap: 38 } : day < 29 ? { gap: 12, piece: 0 } : { gap: 0, lit: 1, crowd: 0.6, flags: true });
+export const bridgeOn = (day: number) => (day <= 7 ? { gap: 118 } : day <= 14 ? { gap: 62 } : day <= 21 ? { gap: 38 } : day < 29 ? { gap: 12, piece: 0, lit: 0.35 } : { gap: 0, lit: 1, crowd: 0.6, flags: true });

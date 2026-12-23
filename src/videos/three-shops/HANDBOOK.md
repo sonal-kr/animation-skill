@@ -25,4 +25,29 @@ Film: Claude plays ChatGPT, Grok and itself with $1,000 each. Voice 41,796 frame
 | `scripts/three-shops/sculpt/` | sculptures; `node scripts/three-shops/sculpt.mjs <names>` |
 | `scripts/three-shops/shots.json` | every shot with its voice frames |
 
-Preview: launch config `ts`, `http://localhost:4390/?j=[["sheet","name",[frames],2,960]]`, then `bash scripts/three-shops/job.sh`; pictures land in `out/ts/`.
+| `sets/street.ts` | shared materials `S`, houses with rooms behind every window, signs, strings of lights |
+| `sets/station.ts` `market.ts` `river.ts` | the three shops; the laundry is inside `river.ts` |
+| `sets/small.ts` `more.ts` `van.ts` | test lab, referee roof, drone docks, street, hospital, campus, train car, glass tower, van |
+| `sets/dice.ts` | hundred-sided die and odds dial; one `Roll` per dice shot (`R1` to `R12`) |
+| `sets/props.ts` | everything hands hold |
+| `parts/p01.ts` to `p06.ts` | all 95 shots; `kitp.ts` = the look of each place per week, crowds, robot poses |
+| `cues.ts`, `voice.json` | shot starts and `say(shot, word)` = frame of a spoken word |
+| `hud.tsx` | money board; glides in on its cues |
+| `Full.tsx` | composition `Shops-Full` (41,920 frames) |
+| `scripts/score/shops.py`, `shops_p1.py` to `p6.py` | score, effects, mix |
+
+## Rules learned here
+- Sea lies at y = -0.6, land at 0. Mirror height is an option of `day()`: station `FLOOR`, market 0.06, canal 0.35, inside rooms `null`.
+- Walkers (`flow`) must start and end out of sight (market a -35, b 35: they leave through houses). `skip` keeps a walker out of the whole shot.
+- White surfaces near lamps burn out: point lights 5 to 25, lab 8.
+- Robots stand on a 0.42 to 0.45 step behind counters, otherwise only the hat shows.
+- Reading a texture in a shader loop needs `textureLod`, otherwise this PC compiles for minutes.
+- Lane order on screen, left to right: ChatGPT, Claude, Grok.
+
+## Checking
+- `python scripts/three-shops/words.py`: every cue word exists in the voice.
+- `http://localhost:4390/?j=[["check",from,to,13]]`: people who pop in or out, people too close, camera jumps. Runs on the PC in seconds, no drawing.
+- Stills on the PC: `[["sheet","name",[frames],2,960]]`, then `bash scripts/three-shops/job.sh`; the first frame of each place compiles for up to a minute.
+- Stills in the cloud: `bash scripts/three-shops/look.sh <tag> "$(python scripts/three-shops/plan.py <first shot> <last shot> <machines>)"`, result in `out/look9/<tag>`.
+- Score: `gh workflow run score.yml --ref video9-three-shops -f script="shops_p1.py ... shops_p6.py" -f slug=three-shops` gives `final-mix.m4a`.
+- Final: `gh workflow run final.yml --ref video9-three-shops -f composition=Shops-Full -f cues=src/videos/three-shops/cues.ts -f audio=public/three-shops/final-mix.m4a -f piece=170 -f concurrency=2 -f output-name=ThreeShops-Full-4K60`.
