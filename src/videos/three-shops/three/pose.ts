@@ -39,6 +39,8 @@ export class Rig {
   }
   /** the middle of a palm in the world: x thumb, y fingers, z out of the palm */
   grip(side: "L" | "R", o = m4()) { const m = side === "L" ? 1 : -1, { sk } = this, ax = (sk.wri[0] - sk.elb[0]), ay = sk.wri[1] - sk.elb[1], l = Math.hypot(ax, ay), dx = (ax / l) * m, dy = ay / l, h = sk.hand; o.makeBasis(X.set(0, 0, m === 1 ? 1 : 1), Y.set(dx, dy, 0), Zz.set(dy * m, -dx * m, 0)); o.setPosition(sk.wri[0] * m + dx * h * 0.45 + dy * m * h * 0.2, sk.wri[1] + dy * h * 0.45 - dx * m * h * 0.2, sk.wri[2] + 0.02); return o.premultiply(this.bones[side === "L" ? J.haL : J.haR]); }
+  /** a point on top of the sleeve, a hand's width behind the wrist */
+  sleeve(side: "L" | "R"): V3 { const m = side === "L" ? 1 : -1, { sk } = this, k = 0.78, p = new THREE.Vector3((sk.elb[0] + (sk.wri[0] - sk.elb[0]) * k) * m, sk.elb[1] + (sk.wri[1] - sk.elb[1]) * k, sk.wri[2]).applyMatrix4(this.bones[side === "L" ? J.faL : J.faR]); return [p.x, p.y + 0.047, p.z]; }
   headAt(o = m4()) { return o.makeTranslation(...this.sk.headAt).premultiply(this.bones[J.head]); }
 }
 // ── ready-made movement ──
