@@ -17,6 +17,7 @@ on:
       only: { description: "Piece numbers to test (blank = whole film)", default: "" }
       extra: { description: Render flags, default: "--scale=2 --crf=18 --x264-preset=medium" }
       concurrency: { description: Browser tabs per machine, default: "4" }
+      parallel: { description: Machines at the same time (cannot change once started), default: "15" }
       output-name: { description: Output file name, default: "MarsAir-Full-4K60" }
 
 permissions:
@@ -66,7 +67,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: ${{ fromJSON(inputs.parallel) }}
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v7

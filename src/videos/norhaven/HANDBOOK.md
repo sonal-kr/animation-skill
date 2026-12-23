@@ -28,3 +28,9 @@ Voice 711.504 s = 42,690 frames at 60 fps + 200 tail = 42,890. Brief: Desktop/Be
 - Soundtrack: `gh workflow run score.yml --ref video10-alone -f script=norhaven.py -f slug=norhaven`
 - `tint` of a scanned material is its real final colour (`MEAN` in kit.ts divides the dark scans out)
 - `node_modules` here is a junction to the main folder: never delete it with a recursive delete.
+
+## Final render
+- The soundtrack is finished: `public/norhaven/final-mix.m4a` (714.83 s, voice 17.5 dB over the music)
+- Full-film frames with the scoreboard: `gh workflow run stills.yml --ref video10-alone -f composition=Norhaven-Full -f frames="3118 13518"`
+- Start: `gh workflow run final.yml --ref video10-alone -f composition=Norhaven-Full -f cues=src/videos/norhaven/cues.ts -f audio=public/norhaven/final-mix.m4a -f piece=170 -f concurrency=2 -f parallel=15 -f output-name=Norhaven-Full-4K60`; failed pieces: `gh run rerun <id> --failed`
+- Machines (agreed with the video 9 chat): 5 each while video 8 renders, then 10 each; a final may use 15 while the other stays at 5. Tell the other chat before starting a final.
