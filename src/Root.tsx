@@ -1,3 +1,5 @@
+import { ShopsFull } from "./videos/three-shops/Full";
+import { TOTAL as SHOPS_TOTAL } from "./videos/three-shops/cues";
 import { MercyFull, MercyPart } from "./videos/mercy/Part";
 import { PARTS as MERCY_PARTS, total as mercyTotal } from "./videos/mercy/cues";
 import React from "react";
@@ -964,5 +966,7 @@ export const RemotionRoot: React.FC = () => (
     {MERCY_PARTS.map((_, i) => (
       <Composition key={i} id={`Mercy-P${i + 1}`} component={MercyPart} fps={60} width={1920} height={1080} durationInFrames={mercyTotal(i + 1)} defaultProps={{ n: i + 1 }} />
     ))}
+    {/* Video 9: Claude plays ChatGPT, Grok and itself with $1,000 each */}
+    <Composition id="Shops-Full" component={ShopsFull} fps={60} width={1920} height={1080} durationInFrames={SHOPS_TOTAL} />
   </>
 );
