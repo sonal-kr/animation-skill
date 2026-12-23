@@ -74,6 +74,18 @@ Everything baked or sculpted is made in the cloud by `.github/actions/mercy`. Dr
 
 `public/mercy/photo.jpg` is the photograph: it is a picture of frame 900000 and must stay outside `tex/` (the asset check wants `_n` and `_a` files there). From shot 72 on the last tag says AGEING, so every room shot calls `relics.word.write(1)`. Names that start with `gl_` are not allowed in shaders.
 
+## Added in Part 9
+| File | What |
+|---|---|
+| `parts/p09.ts` | S10 + S11, shots 87 to 96. The voice ends at 38470, the picture is black from 38446, the last note rings to 38590 (part length 4294) |
+| `sets/spring.ts` | 2566: `Spring` (bough over the bed, petals in the air and on the floor, grass, ivy); tools `blossoms`, `PetalFall`, `lying`, `tufts` |
+| `sets/winter.ts` | `new WinterTree(env, true)` = the same tree in blossom, same names, same empty place |
+| `three/people2.ts` | `IdaUp`: the last Ida standing, same head and ribbon; bodies `stand`, `touch`, `rope0` to `rope3` (she lets go in four steps) |
+| `sets/lanterns.ts` | `HeroLantern.viewer(k, age, t)`: somebody reflected in the glass, 0 child, 1 grown up, 2 old |
+| `stage.ts` | `fresh` (the lantern Mercy hangs for itself, word `mark` = MERCY), `match`, `oldfather` |
+
+The need `spring` turns the winter tree into the spring tree, so a part can film only one of them. The note A comes back at frame 37924 and stays.
+
 ## Fixed places
 Bed (0, 0, -15.3), blank lantern (0, 3.02, -14.62), table (0.92, 0, -15.72), dice (0.93, 0.6545, -15.60), bell on bay 1 (about x 3.5, y 2.4), window bay 23 on the left, rail height 5.35. `CAM4` (shot 4) returns in shot 77. `DICE_CAM` and `roll()` serve all 12 dice.
 
