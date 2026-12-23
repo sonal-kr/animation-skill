@@ -23,4 +23,8 @@ Voice 711.504 s = 42,690 frames at 60 fps + 200 tail = 42,890. Brief: Desktop/Be
 ## Commands
 - Look test: `bash scripts/norhaven/look.sh <tag> '[[["sheet","a",[frames],3,960]]]'` → `out/look10/<tag>/` (one inner list = one machine; frames 900000+ are test pictures from `lookdev.ts`)
 - Bundle check: `npx esbuild scripts/norhaven/main.ts --bundle --format=esm --jsx=automatic --outfile=out/nh/main.js`. Types: `npx tsc -p scripts/norhaven/tsconfig.json` (slow, run in the background)
+- Dry run (no graphics, 1 s per scene): `npx esbuild scripts/norhaven/dry.ts --bundle --platform=node --format=esm --jsx=automatic --outfile=out/nh/dry.mjs --define:process.env.NODE_ENV='"production"'` then `node out/nh/dry.mjs <scene> 6 0.15,0.5,0.88`: crashes, camera jumps, and where every character stands in the frame
+- Sheets for all shots: `bash scripts/norhaven/look.sh f3 "$(python scripts/norhaven/sheets.py 0.3,0.82)"`, or only some: add `s4 23 88`
+- Soundtrack: `gh workflow run score.yml --ref video10-alone -f script=norhaven.py -f slug=norhaven`
+- `tint` of a scanned material is its real final colour (`MEAN` in kit.ts divides the dark scans out)
 - `node_modules` here is a junction to the main folder: never delete it with a recursive delete.
