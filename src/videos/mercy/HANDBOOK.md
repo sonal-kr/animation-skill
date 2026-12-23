@@ -61,6 +61,19 @@ Do not edit a shell script while it runs; `look.sh` is copied to `out/me/look-ru
 Lessons: `wool_boucle` is a tartan, use `knitted_fleece` (dark: needs `lift` 2 to 5). A `THREE.Shape` made from one full `absarc` collapses when it has a hole: build it from points. Sprites on a sphere need `depthTest: false`. Value noise shows square cells above about 40 per metre: rotate and bend the position per octave (`frosty`). Blue moonlight on red brick turns purple: use cyan-blue. Leaves closer than 2.2 m to the lens are hidden in the shader. Night and rain use `coast.update({ night, rain })`.
 Everything baked or sculpted is made in the cloud by `.github/actions/mercy`. Drafts render in 40 pieces: `bash out/draft.sh Mercy-P3 Mercy-P3-draft1`.
 
+## Added in Parts 6 to 8
+| File | What |
+|---|---|
+| `three/cast3.ts` | Jonah, his wife, grandfather, daughter, father; heads and hair are `w-*`; `beard()` in `people2.ts` |
+| `scripts/mercy/sculpt/run3.ts` | the `w-*` sculptures (Jonah sitting and walking, mourners, doctors, hands), written to `public/mercy/mesh3/` |
+| `sets/homes.ts`, `sets/home-geo.ts` | `Kitchen` (bin with the photograph), `Parlour` with the grey tide (`update(f, { lvl, back })`), `PhotoSea` (the scene inside the photograph, dev frame 900000) |
+| `sets/relics.ts` | `Relics`: stool, photograph, boots, fountain pen, ink `Word` (AGEING now, MERCY later), poppy, cake, clock, inhaler, `reach` arm. Call `put()` after `quiet()` |
+| `sets/coast3.ts` | red thread as roots through the town, the graveyard `GRAVE` and the bell tower |
+| `sets/winter.ts` | the tree on the cliff in the last night of 2526: huge trunk with 500 years of carved names, one smooth gap at child height (`TRUNK`, `barkAt(angle, y)`) |
+| `parts/p07.ts` | exports `calm`, `coolRim`; ghosts of the lost in the blank lantern are `stage.ghost(i, k, turn)` |
+
+`public/mercy/photo.jpg` is the photograph: it is a picture of frame 900000 and must stay outside `tex/` (the asset check wants `_n` and `_a` files there). From shot 72 on the last tag says AGEING, so every room shot calls `relics.word.write(1)`. Names that start with `gl_` are not allowed in shaders.
+
 ## Fixed places
 Bed (0, 0, -15.3), blank lantern (0, 3.02, -14.62), table (0.92, 0, -15.72), dice (0.93, 0.6545, -15.60), bell on bay 1 (about x 3.5, y 2.4), window bay 23 on the left, rail height 5.35. `CAM4` (shot 4) returns in shot 77. `DICE_CAM` and `roll()` serve all 12 dice.
 

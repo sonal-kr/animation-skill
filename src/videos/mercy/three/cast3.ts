@@ -3,7 +3,7 @@ import type { Cast, FaceNums } from "./cast";
 const BIG: FaceNums = { eye: [0.335, 0.05, 0.62], er: 0.225, open: 0.115, tilt: 0.02, jaw: 0.55, jawY: -0.58, chin: -0.98, cheek: 0.24, cheekY: -0.34, nose: 1.15, noseW: 1.1, noseY: -0.33, mouthY: -0.66, mouthW: 0.235, lip: 1, brow: 0.05, age: 0.4, neck: 0.37, skin: "#E9B391", blush: "#DE6C58", lipC: "#C65A58", freckle: 0, fore: 0.55 };
 export const CAST3: Record<string, Cast> = {
   /** 41, a fisherman, salt in the beard, the family freckles */
-  jonah: { face: { ...BIG, skin: "#DDA582", blush: "#CC6A52", lipC: "#B25C54", open: 0.108, tilt: -0.05, jaw: 0.575, chin: -1.0, nose: 1.14, noseW: 1.08, lip: 0.82, brow: 0.045, age: 0.62, freckle: 0.7, neck: 0.39, scalp: "#7E3414", line: 0.66 }, iris: "#2E8F8B", brow: { c: "#7A361A", w: 1.4, n: 56, y: 0.375 }, lash: 14, hand: "#DDA582" },
+  jonah: { face: { ...BIG, skin: "#E0AE8C", blush: "#D28A70", lipC: "#B8685E", open: 0.108, tilt: -0.05, jaw: 0.575, chin: -1.0, nose: 1.14, noseW: 1.08, lip: 0.82, brow: 0.045, age: 0.62, freckle: 0.7, neck: 0.39, scalp: "#7E3414", line: 0.66 }, iris: "#2E8F8B", brow: { c: "#7A361A", w: 1.4, n: 56, y: 0.375 }, lash: 14, hand: "#DDA582" },
   /** she only lives in the photograph */
   wife: { face: { ...BIG, skin: "#D9A27C", blush: "#D0705A", lipC: "#B8504E", er: 0.238, open: 0.126, tilt: 0.06, jaw: 0.50, chin: -0.93, cheek: 0.265, nose: 0.96, noseW: 1.0, lip: 1.12, brow: 0.01, age: 0.1, neck: 0.33, scalp: "#2A1810", line: 0.62 }, iris: "#5A3A1E", brow: { c: "#2A1810", w: 1.0, n: 46, y: 0.385 }, lash: 30, hand: "#D9A27C" },
   /** 79: the tide has been in his room for years */
