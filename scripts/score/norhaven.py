@@ -12,6 +12,24 @@ F = Mercy(0, 42890, seed=10)
 s, n, c = F.s, F.n, F.c
 
 
+_shot, _bed = F.shot, F.bed
+STORM = (s(A(53)), s(B(69)))
+
+
+def quiet_shot(name, t, g, **k):
+    """small sounds of the calm chapters are lifted so that they can be heard; the storm is already loud"""
+    calm = not STORM[0] <= t < STORM[1]
+    _shot(name, t, min(g + 9, max(g, -4)) if calm and g > -40 else g - 1, **k)
+
+
+def quiet_bed(name, t0, t1, g, **k):
+    calm = not STORM[0] - 1 <= t0 < STORM[1]
+    _bed(name, t0, t1, g + 9 if calm else g - 2, **k)
+
+
+F.shot, F.bed = quiet_shot, quiet_bed
+
+
 def bell(f, v=0.26):
     """Juniper"""
     n("glock", 81, s(f), 1.8, v * 0.7, hall=0.7, rel=1.4, human=0); n("glock", 88, s(f + 9), 2.2, v * 0.6, hall=0.75, rel=1.7, human=0); n("harp", 69, s(f), 1.6, v, hall=0.6, rel=1.2, human=0)
@@ -374,7 +392,7 @@ F.bed("1046", s(A(69)), s(A(69, 250)), -15, off=30, lp=2600, fi=0.2, fo=0.5, hal
 F.shot("3061", s(A(70, 42)), -9, d=0.8, lp=2600, hall=0.6, peak=False); hum(A(70, 42), B(70), -21)
 # the calm
 F.bed("2715", s(A(71)), s(B(72)), -23, off=24, lp=5200, fi=0.6, fo=0.4); F.bed("1072", s(A(71)), s(B(71)), -33, off=8, lp=1800, fi=0.6, fo=0.6, hall=0.7)
-F.shot("0756" if False else "0792", s(A(72, 340)), -22, d=0.8, lp=2400, hall=0.3, peak=False)
+F.shot("0792", s(A(72, 340)), -22, d=0.8, lp=2400, hall=0.3, peak=False)
 for k in range(4):
     F.shot("0572", s(A(72, 402) + k * 27.3), -14, d=0.45, lp=3200, pan=0.3, hall=0.3, speed=0.8, peak=False)
 F.bed("1046", s(A(73)), s(B(75)), -25, off=20, lp=3600, fi=0.6, fo=0.6); F.shot("1796", s(A(73, 494)), -17, d=0.5, lp=4200, hall=0.2, speed=1.3, peak=False); F.shot("0339", s(A(73, 548)), -19, d=0.6, hp=900, hall=0.3)
@@ -388,7 +406,7 @@ for k in range(5):
 F.shot("0627", s(A(76, 260)), -18, d=0.5, lp=4200, hall=0.3, peak=False); steps(A(76, 206), A(76, 366), 29, -20)
 F.bed("0126", s(A(77)), s(B(77)), -24, off=2, lp=1200, fi=0.5, fo=0.8)
 for k in range(40):
-    F.shot("0011" if False else "1742", s(A(78, 40) + k * 11), -23, d=0.1, lp=5200, pan=-0.5 + 0.1 * (k % 11), hall=0.3, peak=False)
+    F.shot("1742", s(A(78, 40) + k * 11), -23, d=0.1, lp=5200, pan=-0.5 + 0.1 * (k % 11), hall=0.3, peak=False)
 F.shot("0812", s(A(79, 150)), -27, off=1, d=2.2, lp=5200, hp=1200, hall=0.4, peak=False)
 F.bed("0147", s(A(81)), s(B(82)), -17, off=24, lp=2200, fi=0.6, fo=0.3); F.bed("0467", s(A(81, 170)), s(B(82)), -13, off=0.6, lp=2600, fi=1.0, fo=0.05, speed=1.15); F.shot("0581", s(A(83, 14)), -10, d=1.6, lp=4600, hall=0.3, peak=False); F.shot("1776", s(A(83, 100)), -3, d=1.4, lp=2600, hall=0.5, speed=0.8, peak=False); F.shot("0134", s(A(83, 100)), -5, d=0.9, lp=5200, hall=0.4, peak=False)
 F.bed("3411", s(A(83, 112)), s(A(84, 330)), -14, off=0.2, lp=2600, fi=0.1, fo=1.6, hall=0.5); F.bed("3411", s(A(85)), s(A(86, 200)), -29, off=1, lp=900, fi=0.6, fo=1.0, hall=0.6); F.shot("1643", s(A(84, 144)), -4, d=1.0, lp=7000, hall=0.25, peak=False)
@@ -400,7 +418,7 @@ F.bed("2715", s(A(94)), s(B(95)), -21, off=18, lp=5200, fi=0.8, fo=0.5); F.shot(
 for k in range(7):
     F.shot("3202", s(A(95, 4) + k * 27), -18, off=0.5 + 0.7 * k, d=0.4, lp=2600, hall=0.25, peak=False)
 F.shot("1845", s(A(95, 262)), -10, off=0.4, d=0.5, lp=1500, hall=0.2, peak=False); F.shot("1845", s(A(95, 296)), -12, off=1.0, d=0.5, lp=1700, hall=0.2, peak=False); tram(A(96, 50), B(97), -15); doors(A(96, 30), -14)
-F.bed("2715", s(A(98)), s(B(99)), -22, off=44, lp=5200, fi=0.6, fo=1.0); F.shot("0627", s(A(98, 148)), -13, d=0.5, lp=3600, hall=0.25, speed=0.8, peak=False); F.shot("0572", s(A(98, 398)), -11, d=1.4, lp=2600, hall=0.25, speed=0.5, peak=False); F.shot("1660", s(A(98, 420)), -60, d=0.1); F.shot("0627", s(A(99, 180)), -18, d=0.5, lp=4600, hall=0.2, peak=False)
+F.bed("2715", s(A(98)), s(B(99)), -22, off=44, lp=5200, fi=0.6, fo=1.0); F.shot("0627", s(A(98, 148)), -13, d=0.5, lp=3600, hall=0.25, speed=0.8, peak=False); F.shot("0572", s(A(98, 398)), -11, d=1.4, lp=2600, hall=0.25, speed=0.5, peak=False); F.shot("0627", s(A(99, 180)), -18, d=0.5, lp=4600, hall=0.2, peak=False)
 for k in range(10):
     F.shot("3061", s(A(100, 300) + k * 12), -13, d=0.5, lp=1900, pan=0.6 - 0.12 * k, hall=0.55, speed=0.8, peak=False)
 for k in range(7):
@@ -418,4 +436,4 @@ for f, g in ((A(110, 120), -20), (A(110, 380), -21), (A(111, 60), -21)):
     F.shot("3483", s(f), g, off=0.28, d=1.7, pan=-0.4, hall=0.45, peak=False)
 F.shot("0627", s(A(111, 350)), -10, d=0.6, lp=4600, hall=0.2, peak=False)
 
-F.finish("norhaven", check=[(s(A(30, 200)), s(A(30, 400)), "D F# A E"), (s(A(104, 300)), s(A(104, 470)), "D major")], level=-7.8, fxlevel=5.0, fxunder=2.5)
+F.finish("norhaven", check=[(s(A(30, 200)), s(A(30, 400)), "D F# A E"), (s(A(104, 300)), s(A(104, 470)), "D major")], level=-9.4, fxlevel=5.0, fxunder=4.0)
