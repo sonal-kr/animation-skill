@@ -1,4 +1,6 @@
 import { MercyFull, MercyPart } from "./videos/mercy/Part";
+import { NorhavenFull, NorhavenPart } from "./videos/norhaven/Part";
+import { PARTS as NH_PARTS, TOTAL as NH_TOTAL } from "./videos/norhaven/cues";
 import { PARTS as MERCY_PARTS, total as mercyTotal } from "./videos/mercy/cues";
 import React from "react";
 import { Composition } from "remotion";
@@ -960,6 +962,10 @@ export const RemotionRoot: React.FC = () => (
       }}
     />
     {/* Video 8: "I Gave an AI 500 Years to Cure Every Disease on Earth" */}
+    <Composition id="Norhaven-Full" component={NorhavenFull} fps={60} width={1920} height={1080} durationInFrames={NH_TOTAL} />
+    {NH_PARTS.map((p, i) => (
+      <Composition key={i} id={`Norhaven-P${i + 1}`} component={NorhavenPart} fps={60} width={1920} height={1080} durationInFrames={p.end - p.start} defaultProps={{ n: i + 1 }} />
+    ))}
     <Composition id="Mercy-Full" component={MercyFull} fps={60} width={1920} height={1080} durationInFrames={MERCY_PARTS[MERCY_PARTS.length - 1].end} />
     {MERCY_PARTS.map((_, i) => (
       <Composition key={i} id={`Mercy-P${i + 1}`} component={MercyPart} fps={60} width={1920} height={1080} durationInFrames={mercyTotal(i + 1)} defaultProps={{ n: i + 1 }} />

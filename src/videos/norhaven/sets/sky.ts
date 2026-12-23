@@ -9,7 +9,7 @@ export const MOOD = {
   dawn: M({ dir: [0.72, 0.20, 0.62], sun: 3.4, sunC: "#FFB36A", top: "#0A46C8", mid: "#3C9BFF", hor: "#FFC9A0", glow: "#FFC23A", glowK: 1.7, cloudC: "#FFC2DC", amb: "#AFC6F6", ambK: 0.72, bnc: "#FFB98A", bncK: 0.75, fog: 0.0006, win: 1.3 }),
   summer: M({}),
   dusk: M({ dir: [-0.80, 0.16, 0.55], sun: 2.9, sunC: "#FF9A5C", top: "#0B2FA8", mid: "#3A6BFF", hor: "#FFA0A8", glow: "#FFAA3A", glowK: 1.7, cloudC: "#FF9CC6", amb: "#7898FF", ambK: 0.62, bnc: "#FF9C7C", bncK: 0.62, fog: 0.001, win: 1.8 }),
-  night: M({ dir: [-0.42, 0.58, 0.70], sun: 0.62, sunC: "#8FC0FF", top: "#010A3A", mid: "#04208A", hor: "#0B56C4", glow: "#9FD4FF", glowK: 0.5, disc: 1, stars: 1, cloud: 0.45, cloudC: "#2A56B8", amb: "#2E62D8", ambK: 0.34, bnc: "#3F7BEE", bncK: 0.20, fog: 0.0009, win: 2.3, sky: 0.8 }),
+  night: M({ dir: [-0.42, 0.58, 0.70], sun: 0.62, sunC: "#8FC0FF", top: "#010830", mid: "#031A72", hor: "#0A4CB4", glow: "#9FD4FF", glowK: 0.5, disc: 1, stars: 1, cloud: 0.45, cloudC: "#2A56B8", amb: "#2E62D8", ambK: 0.34, bnc: "#3F7BEE", bncK: 0.20, fog: 0.0009, win: 2.3, sky: 0.8 }),
   /** days 21 to 45: hot haze */
   heat: M({ dir: [-0.35, 0.72, 0.60], sun: 3.7, sunC: "#FFD890", top: "#1373E8", mid: "#6CBcff", hor: "#FFE6B8", glow: "#FFDF90", glowK: 1.6, cloud: 0.4, cloudC: "#FFF3D8", amb: "#C2DAFA", ambK: 1.05, bnc: "#FFD79A", bncK: 0.95, fog: 0.0010 }),
   heatDawn: M({ dir: [0.70, 0.24, 0.67], sun: 3.5, sunC: "#FFA657", top: "#1257D0", mid: "#67A6FF", hor: "#FFD08C", glow: "#FFB02E", glowK: 2.1, cloud: 0.4, cloudC: "#FFD0A0", amb: "#B6CBF4", ambK: 0.78, bnc: "#FFB67A", bncK: 0.85, fog: 0.0010, win: 1.2 }),

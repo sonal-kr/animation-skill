@@ -53,6 +53,8 @@ jobs:
       # Mercy: sculptures and baked light are made here, not stored in git
       - if: startsWith(inputs.composition, 'Mercy')
         uses: ./.github/actions/mercy
+      - if: startsWith(inputs.composition, 'Norhaven')
+        uses: ./.github/actions/norhaven
       - run: npx remotion bundle --out-dir=final-bundle
       - uses: actions/upload-artifact@v7
         with: { name: final-bundle, path: final-bundle, retention-days: 5, include-hidden-files: true, overwrite: true }

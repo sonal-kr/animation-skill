@@ -30,7 +30,8 @@ export function facade(id: string, o: FacadeOpt) {
         c *= .55+.75*r2; float blind = step(.84, hN(vec3(gCell, 91.+hs)))*step(1.-.6*r1, u.y); c = mix(c, lc*.40*(.85+.15*sin(p0.y*60.)), blind); vec3 far = mix(warm, L.rgb*1.15, .86)*.50; float ff = max(gFar, smoothstep(45.,170.,length(vWp-cameraPosition))); gEm = mix(c*1.45, far, ff)*on*uWin*gW; diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*.5, on*gW); }`)
       .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, .075+.10*gFar, gW);`)
       .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n { vec3 j = vec3(hN(vec3(gCell,1.)), hN(vec3(gCell,2.)), hN(vec3(gCell,3.)))-.5; normal = normalize(normal + (viewMatrix*vec4(j,0.)).xyz*.022*gW*(1.-gFar)); }`)
-      .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\n totalEmissiveRadiance += gEm;`);
+      .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\n totalEmissiveRadiance += gEm;`)
+      .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n reflectedLight.directSpecular *= 1.-.90*gW;");
   });
 }
 /** thin strips that carry the colour of the block's owner; k = brightness */
