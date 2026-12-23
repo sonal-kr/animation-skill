@@ -16,6 +16,11 @@ runs:
       with:
         path: public/mercy/mesh2
         key: "mesh2-${{ hashFiles('scripts/mercy/sculpt/run2.ts', 'src/videos/mercy/three/cast.ts', 'scripts/mercy/sculpt/people.ts', 'scripts/mercy/sculpt/children.ts', 'scripts/mercy/sculpt/childkit.ts', 'scripts/mercy/sculpt/sdf.ts', 'src/videos/mercy/three/geo.ts') }}"
+    - if: inputs.what == '' || contains(format(' {0} ', inputs.what), ' mesh3 ')
+      uses: actions/cache@v5
+      with:
+        path: public/mercy/mesh3
+        key: "mesh3-${{ hashFiles('scripts/mercy/sculpt/run3.ts', 'src/videos/mercy/three/cast3.ts', 'scripts/mercy/sculpt/people.ts', 'scripts/mercy/sculpt/children.ts', 'scripts/mercy/sculpt/childkit.ts', 'scripts/mercy/sculpt/sdf.ts', 'src/videos/mercy/three/geo.ts') }}"
     - if: inputs.what == '' || contains(format(' {0} ', inputs.what), ' hall ')
       uses: actions/cache@v5
       with:
@@ -56,5 +61,15 @@ runs:
       with:
         path: public/mercy/bake/vault.bin
         key: "bake64-vault-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/sets/vault-geo.ts') }}"
+    - if: inputs.what == '' || contains(format(' {0} ', inputs.what), ' kitchen ')
+      uses: actions/cache@v5
+      with:
+        path: public/mercy/bake/kitchen.bin
+        key: "bake64-kitchen-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/sets/home-geo.ts') }}"
+    - if: inputs.what == '' || contains(format(' {0} ', inputs.what), ' parlour ')
+      uses: actions/cache@v5
+      with:
+        path: public/mercy/bake/parlour.bin
+        key: "bake64-parlour-${{ hashFiles('scripts/mercy/bake.mjs', 'src/videos/mercy/sets/bakes.ts', 'src/videos/mercy/three/geo.ts', 'src/videos/mercy/sets/hall-geo.ts', 'src/videos/mercy/sets/home-geo.ts') }}"
     - shell: bash
       run: bash scripts/mercy/prep.sh ${{ inputs.what }}

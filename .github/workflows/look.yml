@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 30
     strategy:
       matrix:
-        what: [mesh, mesh2, hall, lab, tower, yard, class, loom, village, vault]
+        what: [mesh, mesh2, mesh3, hall, lab, tower, yard, class, loom, village, vault, kitchen, parlour]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -45,6 +45,8 @@ jobs:
         with: { name: mesh, path: public/mercy/mesh }
       - uses: actions/download-artifact@v8
         with: { name: mesh2, path: public/mercy/mesh2 }
+      - uses: actions/download-artifact@v8
+        with: { name: mesh3, path: public/mercy/mesh3 }
       - uses: actions/download-artifact@v8
         with: { pattern: "bake-*", path: public/mercy/bake, merge-multiple: true }
       - name: Draw

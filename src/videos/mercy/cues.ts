@@ -1,5 +1,5 @@
 /** Part boundaries on the global clock (60 fps). Every cut sits in a pause of the voiceover. */
-export const PARTS = [{ start: 0, end: 4676 }, { start: 4676, end: 10334 }, { start: 10334, end: 15090 }, { start: 15090, end: 18690 }, { start: 18690, end: 22940 }] as const;
+export const PARTS = [{ start: 0, end: 4676 }, { start: 4676, end: 10334 }, { start: 10334, end: 15090 }, { start: 15090, end: 18690 }, { start: 18690, end: 22940 }, { start: 22940, end: 27144 }, { start: 27144, end: 30636 }, { start: 30636, end: 34296 }] as const;
 export const total = (n: number) => PARTS[n - 1].end - PARTS[n - 1].start;
 export const P1 = { start: 0, total: 4676 } as const;
 export const P2 = { start: 4676, total: 5658 } as const;
@@ -10,3 +10,7 @@ export const SHOT2 = { s15: 4676, s16: 5142, s16b: 5505, s17: 5620, s18: 5966, s
 export const SHOT3 = { s30: 10334, s30b: 10556, s30c: 10772, s31: 11000, s31b: 11190, s31c: 11425, s32: 11520, s33: 11792, s34: 12142, s35: 12514, s36: 12800, s37: 13208, s38: 13535, s38b: 13716, s39: 13862, s39b: 14100, s40: 14345, s41: 14662, s41b: 14868, end: 15090 } as const;
 export const SHOT4 = { s42: 15090, s42b: 15352, s43: 15545, s43b: 15746, s44: 15850, s44b: 15914, s44c: 16018, s45: 16166, s45b: 16452, s45c: 16664, s46: 16886, s46b: 17000, s47: 17384, s48: 17500, s48b: 17744, s48c: 17906, s49: 18034, s49b: 18262, s49c: 18376, end: 18690 } as const;
 export const SHOT5 = { s50: 18690, s51: 19058, s51b: 19176, s52: 19340, s52b: 19502, s52c: 19736, s53: 20004, s54: 20534, s55: 20954, s55b: 21172, s55c: 21398, s56: 21512, s56b: 21640, s57: 21710, s57b: 21872, s57c: 22116, s58: 22172, s58b: 22420, s59: 22600, end: 22940 } as const;
+/** Part 6 = S07 Jonah, Part 7 = S08 The lantern with no name, Part 8 = S09 Midnight */
+export const SHOT6 = { s60: 22940, s60b: 23256, s60c: 23450, s61: 23628, s61b: 23858, s61c: 24038, s62: 24252, s63: 25232, s64: 25582, s64b: 25690, s65: 25830, s65b: 25972, s66: 26100, s66b: 26232, s67: 26372, s67b: 26474, s68: 26570, s68b: 26942, end: 27144 } as const;
+export const SHOT7 = { s69: 27144, s70: 27458, s71: 27840, s72: 28234, s73: 28344, s73b: 28566, s73c: 28850, s74: 29086, s74b: 29372, s74c: 29502, s75: 29766, s76: 30178, s76b: 30328, s76c: 30462, end: 30636 } as const;
+export const SHOT8 = { s77: 30636, s77b: 30948, s78: 31062, s79: 31208, s79b: 31412, s80: 31842, s81: 32390, s81b: 32634, s82: 32848, s82b: 33078, s83: 33294, s84: 33920, s85: 34092, s86: 34188, end: 34296 } as const;

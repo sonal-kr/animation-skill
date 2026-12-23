@@ -1,11 +1,13 @@
 /** The people of Parts 3 to 5: those who lie in Bed Nine, those who stand, those in coats. Faces come from cast.ts, bodies from scripts/mercy/sculpt/run2.ts. */
 import * as THREE from "three";
-import { CAST } from "./cast";
+import { CAST as FIRST } from "./cast";
+import { CAST3 } from "./cast3";
 import { brass, clamp01, curve, lathe, mesh, paint, pbr, surf, taper, type V3 } from "./kit";
 import { clothMat, Face, noFace, sculpt, skinMat } from "./people";
 
-export const SIZE: Record<string, number> = { nell: 0.112, oldida: 0.112, theo: 0.108, mara: 0.108, nurse: 0.112, docd: 0.112, mother: 0.112 };
-export const faceOf = (k: string) => { const c = CAST[k], F = c.face; return new Face({ head: `q-${k}-head`, hair: `q-${k}-hair`, scale: SIZE[k], eye: F.eye, er: F.er, open: F.open, tilt: F.tilt, iris: c.iris, brow: c.brow, lash: c.lash, hairRough: c.hairRough }); };
+const CAST = { ...FIRST, ...CAST3 };
+export const SIZE: Record<string, number> = { jonah: 0.112, wife: 0.112, gramps: 0.112, daughter: 0.112, father: 0.112, nell: 0.112, oldida: 0.112, theo: 0.108, mara: 0.108, nurse: 0.112, docd: 0.112, mother: 0.112 };
+export const faceOf = (k: string) => { const c = CAST[k], F = c.face; return new Face({ head: `${k in CAST3 ? "w" : "q"}-${k}-head`, hair: `${k in CAST3 ? "w" : "q"}-${k}-hair`, scale: SIZE[k], eye: F.eye, er: F.er, open: F.open, tilt: F.tilt, iris: c.iris, brow: c.brow, lash: c.lash, hairRough: c.hairRough }); };
 const bare = (g: THREE.BufferGeometry) => { g.deleteAttribute("axis"); g.deleteAttribute("birth"); return g; };
 /** neck pivot with the face hung on it */
 const headOn = (face: Face, S: number, y = -1.2) => { const n = new THREE.Group(), p = new THREE.Vector3(0, y * S, -0.22 * S); n.position.copy(p); face.root.position.copy(p).negate(); n.add(face.root); return n; };

@@ -2,6 +2,7 @@
 import type * as THREE from "three";
 import type { Piece, V3 } from "../three/geo";
 import { buildClass } from "./class-geo";
+import { buildKitchen, buildParlour } from "./home-geo";
 import { buildBlockers, buildHall } from "./hall-geo";
 import { buildLab } from "./lab-geo";
 import { buildLoom } from "./loom-geo";
@@ -19,4 +20,6 @@ export const SETS: Record<string, BakeSet> = {
   loom: { build: buildLoom, sun: [-0.72, 0.62, 0.22], lamp: [0, 6.6, -1.0], glow: "open", range: 20 },
   village: { build: buildVillage, sun: [-0.56, 0.70, 0.44], lamp: [0, -50, 0], glow: "open", range: 90 },
   vault: { build: buildVault, sun: [0.0, 0.3, 0.95], lamp: [0, 3.1, 1.4], glow: "open", range: 12 },
+  kitchen: { build: buildKitchen, sun: [-0.78, 0.52, 0.30], lamp: [0, -50, 0], glow: "open", range: 9 },
+  parlour: { build: buildParlour, sun: [-0.84, 0.46, 0.16], lamp: [0.95, 0.35, -2.0], glow: "open", range: 9 },
 };
