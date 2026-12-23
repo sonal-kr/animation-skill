@@ -6,10 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       sets: { description: "JSON: list of job lists", required: true }
+      film: { description: "mercy or three-shops", default: "mercy" }
 permissions:
   contents: read
 jobs:
   prep:
+    if: inputs.film != 'three-shops'
     name: make ${{ matrix.what }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -29,6 +31,7 @@ jobs:
           retention-days: 3
           path: ${{ startsWith(matrix.what, 'mesh') && format('public/mercy/{0}', matrix.what) || format('public/mercy/bake/{0}.bin', matrix.what) }}
   look:
+    if: inputs.film != 'three-shops'
     needs: prep
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -67,3 +70,41 @@ jobs:
           path: |
             out/me/*.jpg
             out/me/*.txt
+  # Three Shops: everything it needs is in git, so each machine starts drawing at once
+  shops:
+    if: inputs.film == 'three-shops'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        set: ${{ fromJSON(inputs.sets) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            src
+            scripts
+            public/three-shops
+      - uses: actions/setup-node@v7
+        with: { node-version: "22" }
+      - run: npm i --no-save --no-audit --no-fund --no-package-lock esbuild@0.25 three@0.187.0 react@19.2.3 react-dom@19.2.3 remotion@4.0.549
+      - name: Draw
+        env:
+          SET: ${{ toJSON(matrix.set) }}
+        run: |
+          mkdir -p out/ts; (node scripts/three-shops/server.mjs &) ; sleep 1
+          URL="http://localhost:4390/?j=$(node -p 'encodeURIComponent(JSON.stringify(JSON.parse(process.env.SET)))')"
+          (google-chrome --headless=new --no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist --user-data-dir=/tmp/c "$URL" > /tmp/chrome.log 2>&1 &)
+          for i in $(seq 1500); do grep -qE "^(DONE|ERR)" out/ts/log.jpg 2>/dev/null && break; sleep 1; done
+          cut -c1-2500 out/ts/log.jpg || tail -40 /tmp/chrome.log
+          mv out/ts/log.jpg out/ts/log-${{ strategy.job-index }}.txt; rm -f out/ts/step.jpg; grep -q "^DONE" out/ts/log-${{ strategy.job-index }}.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: look-${{ strategy.job-index }}
+          retention-days: 3
+          path: |
+            out/ts/*.jpg
+            out/ts/*.txt

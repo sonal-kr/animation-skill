@@ -5,7 +5,7 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { AbsoluteFill, cancelRender, continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
-import { PX } from "./kit";
+import { MIR, PX } from "./kit";
 
 export interface Lens {
   /** focus distance in metres; 0 = everything sharp */ focus: number;
@@ -17,7 +17,7 @@ export interface Lens {
 export interface World { scene: THREE.Scene; camera: THREE.PerspectiveCamera; lens: Lens; update: (frame: number) => void; /** loads what this frame needs */ prepare: (frame: number) => Promise<void>; /** a level mirror (water, wet floor) for this frame */ mirror?: Mirror | null }
 /** Draws the scene upside down below a level plane into a small picture that water and wet ground look up. */
 export class Mirror {
-  on = false; y = 0; cam = new THREE.PerspectiveCamera(); rt: THREE.WebGLRenderTarget | null = null; hide: THREE.Object3D[] = []; uni = { uMir: { value: null as THREE.Texture | null }, uMirR: { value: new THREE.Vector2() }, uMirK: { value: 0 }, uMirY: { value: 0 } };
+  on = false; y = 0; cam = new THREE.PerspectiveCamera(); rt: THREE.WebGLRenderTarget | null = null; hide: THREE.Object3D[] = []; uni = MIR;
   private plane = new THREE.Plane(); private v = new THREE.Vector4(); private q = new THREE.Vector4();
   render(r: THREE.WebGLRenderer, scene: THREE.Scene, main: THREE.PerspectiveCamera, w: number, h: number) {
     this.uni.uMirK.value = this.on ? 1 : 0; this.uni.uMirY.value = this.y; if (!this.on) return; const W = w >> 1, H = h >> 1; if (!this.rt || this.rt.width !== W) { this.rt?.dispose(); this.rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 0, generateMipmaps: false }); }
