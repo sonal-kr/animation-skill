@@ -47,6 +47,8 @@ jobs:
       # Mercy: sculptures and baked light are made here, not stored in git
       - if: startsWith(inputs.composition, 'Mercy')
         uses: ./.github/actions/mercy
+      - if: startsWith(inputs.composition, 'Norhaven')
+        uses: ./.github/actions/norhaven
       - name: Render stills
         env:
           COMPOSITION: ${{ inputs.composition }}
