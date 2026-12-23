@@ -23,7 +23,7 @@ const DAY: Mood = { moon: 0.95, moonC: "#FFF1DC", bed: 0, glow: 0.03, snow: 0, f
 const LOW: Mood = { moon: 0.70, moonC: "#FFE2BE", bed: 0, glow: 0.02, snow: 0, frost: 0, night: 0.30, day: 0.6, rain: 0, fog: 0.008 };
 const DUSK: Mood = { moon: 0.62, moonC: "#8FC4FF", bed: 0, glow: 0, snow: 0, frost: 0, night: 0.92, day: 0, rain: 0, fog: 0.010 };
 const BLOOM = "#FFD6E2", OUT = { lit: 0, grow: 1, leaf: 1, gain: 0.8 };
-const spring = (s: Stage, f: number, mood: Mood, o: RoomO = {}) => { s.room(f, { mood, year: 2566, lit: 0, grow: 1, winter: 0, who: false, knot: true, namedLit: 0, flame: 0, halo: 0, light: 0, invade: 1, ...o }); s.relics.word.write(1); s.hall.tree.tint(BLOOM); s.hall.scene.add(s.ida9.root); const p = s.spring!; p.root.visible = true; p.update(f); s.mercy.root.visible = false; };
+const spring = (s: Stage, f: number, mood: Mood, o: RoomO = {}) => { s.room(f, { mood, year: 2566, lit: 0, grow: 1, winter: 0, who: false, knot: true, namedLit: 0, flame: 0, halo: 0, light: 0, invade: 1, shaft: 0.45, shaftC: mood.night > 0.5 ? "#6FB4FF" : "#D8E4E0", ...o }); s.relics.word.write(1); s.hall.tree.tint(BLOOM); s.hall.scene.add(s.ida9.root); const p = s.spring!; p.root.visible = true; p.update(f); s.mercy.root.visible = false; };
 /** morning through the window: a warm pattern on the wall, sky from above */
 const morning = (s: Stage, x = -0.2, k = 0.62) => { const { hall } = s; gobo(x, 2.0, 1.6, k, "#FFC878"); hall.rim.position.set(-3.6, 3.0, -15.4); hall.rim.target.position.set(0, 1.1, -15.7); hall.rim.intensity = 15; hall.rim.color.set("#FFE6BE"); hall.hemi.intensity = 0.34; hall.hemi.color.set("#FFF2DC"); hall.hemi.groundColor.set("#5E86B4"); };
 /** Ida at the left of the bed, her hand on his; exactly where he stood when he kissed her */
