@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { CAST as FIRST } from "./cast";
 import { CAST3 } from "./cast3";
-import { brass, clamp01, curve, lathe, mesh, paint, pbr, surf, taper, type V3 } from "./kit";
+import { brass, clamp01, curve, lathe, mergeRaw, mesh, paint, pbr, rnd, surf, taper, type V3 } from "./kit";
 import { clothMat, Face, noFace, sculpt, skinMat } from "./people";
 
 const CAST = { ...FIRST, ...CAST3 };
@@ -28,7 +28,7 @@ export class Patient {
 export class Stander {
   root = new THREE.Group(); private pv = new THREE.Group(); private lean = new THREE.Group(); neck!: THREE.Group; face: Face; body!: THREE.Mesh; readonly S: number; readonly H: number;
   constructor(private mesh_: string, readonly who: string, T = 1, readonly k = 1) { this.S = SIZE[who]; this.H = 2 + 8.75 * T; this.face = faceOf(who); }
-  async load() { const [b] = await Promise.all([sculpt(this.mesh_), this.face.load()]); this.body = mesh(b, clothMat("rough_linen", 0.12, { normal: 0.6, id2: "knitted_fleece" })); this.neck = headOn(this.face, this.S, -1.25); this.lean.add(this.body, this.neck); this.lean.position.y = this.H * this.S; this.pv.add(this.lean); this.root.add(this.pv); this.root.scale.setScalar(this.k); return this; }
+  async load() { const [b] = await Promise.all([sculpt(this.mesh_), this.face.load()]); this.body = mesh(b, clothMat("rough_linen", 0.12, { normal: 0.6, id2: "knitted_fleece" })); this.neck = headOn(this.face, this.S, -1.25); this.lean.add(this.body, this.neck); if (this.who === "jonah") await beard(this.face, "w-jonah-head", this.S, "#7A2C10"); this.lean.position.y = this.H * this.S; this.pv.add(this.lean); this.root.add(this.pv); this.root.scale.setScalar(this.k); return this; }
   /** feet at (x, y, z), or the head centre when `lie` is given: then rotation is free */
   pose(o: { x: number; z: number; y?: number; yaw: number; head?: V3; sway?: V3; stretch?: number }) { this.root.position.set(o.x, o.y ?? 0, o.z); this.root.rotation.set(0, o.yaw, 0); this.pv.rotation.set(...(o.sway ?? [0, 0, 0])); this.lean.position.set(0, this.H * this.S, 0); const s = o.stretch ?? 1; this.pv.scale.set(1 / Math.sqrt(s), s, 1 / Math.sqrt(s)); this.neck.rotation.set(...(o.head ?? [0, 0, 0])); }
   /** head centre at p, whole body turned by r: x lays it down, y then rolls it about its own length */
@@ -44,6 +44,8 @@ export class Coated {
   place(x: number, z: number, yaw: number, y = 15.18 * this.S) { this.root.position.set(x, y, z); this.root.rotation.set(0, yaw, 0); }
   pose(f: number, o: { yaw?: number; pitch?: number; roll?: number; lean?: V3 } = {}) { const b = Math.sin(f * 0.045); this.root.children[0].scale.set(1, 1, 1 + b * 0.004); this.root.rotation.x = o.lean?.[0] ?? 0; this.root.rotation.z = o.lean?.[2] ?? 0; this.neck.rotation.set((o.pitch ?? 0) + b * 0.004, o.yaw ?? 0, o.roll ?? 0); }
 }
+/** a short beard: hundreds of small curls along the jaw and over the lip */
+export async function beard(f: Face, head: string, S: number, c: string, n = 1000) { const hs: THREE.BufferGeometry[] = [], hd = await sculpt(head), P = hd.attributes.position, N = hd.attributes.normal; let made = 0; for (let i = 0; i < 30000 && made < n; i++) { const k = Math.floor(rnd(i, 1) * P.count), x = P.getX(k) / S, y = P.getY(k) / S, z = P.getZ(k) / S, ax = Math.abs(x); if (z < 0.02 || y < -1.14) continue; const edge = -0.56 - 0.08 * ax + (ax > 0.52 ? (ax - 0.52) * 3.2 : 0), mo = y > -0.605 && y < -0.475 && ax < 0.31 && z > 0.72; if (!(y < edge || mo)) continue; if (Math.abs(y + 0.665) < 0.070 && ax < 0.26) continue; if (N.getY(k) < -0.93) continue; made++; const v = new THREE.Vector3(N.getX(k), N.getY(k), N.getZ(k)), l = 0.050 + 0.050 * rnd(i, 2), q = new THREE.Vector3(x, y, z), d = (a: number, b: number, e: number) => new THREE.Vector3((rnd(i, a) - 0.5) * 0.08, (rnd(i, b) - 0.75) * 0.09, (rnd(i, e) - 0.5) * 0.08), a = q.clone().addScaledVector(v, l * 0.5).add(d(3, 4, 5)), e = q.clone().addScaledVector(v, l * 0.62).add(d(6, 7, 8)); hs.push(bare(taper(curve([q, a, e].map((w) => w.multiplyScalar(S).toArray() as V3)), (s) => 0.0140 * S * (1 - 0.7 * s), 3, 3))); } f.root.add(mesh(mergeRaw(hs), paint(c, { roughness: 0.75 }))); }
 /** nurse's cap, doctor's spectacles, the mother's headwrap: they ride on the head */
 export function headwear(f: Face, kind: "cap" | "glasses" | "wrap", S = 0.112) {
   const g = new THREE.Group(); if (kind === "cap") g.add(mesh(lathe([[0.60, 0], [0.66, 0.10], [0.62, 0.34], [0.50, 0.46], [0, 0.50]], 40), paint("#F4F7FC", { roughness: 0.8, sheen: 0.4 }), [0, 0.98 * S, -0.22 * S], [-0.28, 0, 0], S), mesh(new THREE.TorusGeometry(0.625, 0.035, 8, 48), paint("#0F7FD8", { roughness: 0.7 }), [0, 1.03 * S, -0.235 * S], [Math.PI / 2 - 0.28, 0, 0], S));
