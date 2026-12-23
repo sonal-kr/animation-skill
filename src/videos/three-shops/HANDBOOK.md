@@ -70,3 +70,9 @@ Film: Claude plays ChatGPT, Grok and itself with $1,000 each. Voice 41,796 frame
 - Afterwards 10 each; during a final 4K render the other film stays at 5 or fewer. Tell the video 10 session before starting the final.
 - `final.yml` on this branch has max-parallel 15 (it cannot change once a run has started; use 5 if video 8 is still rendering).
 - Video 10 works in `.claude/worktrees/video10`, branch `video10-alone`: leave both alone.
+
+## Final render
+- Started 2026-12-24, run 51463624639, commit 75c168e, 250 pieces of about 170 frames. The user dropped the 8-stills stop and asked for the render directly.
+- `wait-for`: the first 22 pieces are drawn at once on 4 machines, the other 228 on 15 machines when video 8 (run 51307815537) is done.
+- If the `gate` job gives up after 5.5 hours, `gh run rerun 51463624639 --failed` starts it again. `scripts/three-shops/final.sh 51463624639` waits, re-runs failures and downloads to `out/cloud/ThreeShops-Full-4K60.mp4`.
+- Pieces take 39 to 67 minutes in 4K. Tell the video 10 session when the run is done.
