@@ -17,10 +17,12 @@ on:
       only: { description: "Piece numbers to test (blank = whole film)", default: "" }
       extra: { description: Render flags, default: "--scale=2 --crf=18 --x264-preset=medium" }
       concurrency: { description: Browser tabs per machine, default: "4" }
+      wait-for: { description: "Run id that must finish before the pieces start (blank = start at once)", default: "" }
       output-name: { description: Output file name, default: "MarsAir-Full-4K60" }
 
 permissions:
   contents: read
+  actions: read
 
 env:
   FORCE_COLOR: "0"
@@ -56,6 +58,12 @@ jobs:
       - run: npx remotion bundle --out-dir=final-bundle
       - uses: actions/upload-artifact@v7
         with: { name: final-bundle, path: final-bundle, retention-days: 5, include-hidden-files: true, overwrite: true }
+      - name: Wait for the other render
+        if: inputs.wait-for != ''
+        env: { GH_TOKEN: "${{ github.token }}", OTHER: "${{ inputs.wait-for }}" }
+        run: |
+          for i in $(seq 165); do s=$(gh run view "$OTHER" --repo "$GITHUB_REPOSITORY" --json status -q .status || echo unknown); [ "$s" = completed ] && { echo "run $OTHER is done"; exit 0; }; [ $((i % 10)) = 1 ] && echo "$(date -u +%H:%M) $s"; sleep 120; done
+          echo "::error::run $OTHER is still going, run this one again later"; exit 1
 
   piece:
     name: Piece ${{ matrix.index }} · part ${{ matrix.part }} (${{ matrix.start }}-${{ matrix.end }})
