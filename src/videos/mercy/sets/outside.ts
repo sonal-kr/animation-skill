@@ -1,7 +1,7 @@
 /** What stands outside the tall window: sky, moon, sea, the cliff edge, and THE TREE, which grows for five hundred years. */
 import * as THREE from "three";
 import { PAL } from "../palette";
-import { BAKE, GLSL_NOISE, clamp01, col, fbm3, lerp, mergeRaw, mesh, pbr, rnd, softTex, taper, type V3 } from "../three/kit";
+import { pxs, BAKE, GLSL_NOISE, clamp01, col, fbm3, lerp, mergeRaw, mesh, pbr, rnd, softTex, taper, type V3 } from "../three/kit";
 
 export const MOON_DIR = new THREE.Vector3(-0.66, 0.42, -0.5).normalize();
 const SKY = `uniform vec3 top, mid, hor, moonC; uniform float stars, cloud, t, day; uniform vec3 md;
@@ -77,7 +77,7 @@ export class Snowfall extends THREE.Points<THREE.BufferGeometry, THREE.ShaderMat
   constructor(n: number, size: V3, at: V3, px = 0.03) {
     const g = new THREE.BufferGeometry(), p = new Float32Array(n * 3), s = new Float32Array(n); for (let i = 0; i < n; i++) { p.set([rnd(i, 1), rnd(i, 2), rnd(i, 3)], i * 3); s[i] = rnd(i, 4); } g.setAttribute("position", new THREE.BufferAttribute(p, 3)); g.setAttribute("s", new THREE.BufferAttribute(s, 1));
     super(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.NormalBlending, uniforms: { map: { value: softTex() }, box: { value: new THREE.Vector3(...size) }, at: { value: new THREE.Vector3(...at) }, d: { value: 0 }, t: { value: 0 }, k: { value: 1 }, h: { value: 1080 }, px: { value: px }, uMoon: BAKE.uMoon, lamp: { value: new THREE.Vector4(0, 2.7, -14.35, 1) } },
-      vertexShader: `attribute float s; uniform vec3 box, at; uniform float d, t, h, px; varying float a; varying vec3 w; void main(){ vec3 q = position; q.y = fract(q.y - d*(.55+.6*s)/box.y); q.x = fract(q.x + sin(t*.35+s*40.)*.012 + d*.10/box.x); q.z = fract(q.z + cos(t*.27+s*31.)*.012); a = smoothstep(0.,.08,q.y)*smoothstep(1.,.88,q.y); w = at+(q-.5)*box; vec4 m = viewMatrix*vec4(w,1.); gl_Position = projectionMatrix*m; gl_PointSize = clamp(px*(.5+s)*projectionMatrix[1][1]*h*.5/max(-m.z,.05), 1.2, h*.05); a *= smoothstep(.25,.9,-m.z); }`,
+      vertexShader: `attribute float s; uniform vec3 box, at; uniform float d, t, h, px; varying float a; varying vec3 w; void main(){ vec3 q = position; q.y = fract(q.y - d*(.55+.6*s)/box.y); q.x = fract(q.x + sin(t*.35+s*40.)*.012 + d*.10/box.x); q.z = fract(q.z + cos(t*.27+s*31.)*.012); a = smoothstep(0.,.08,q.y)*smoothstep(1.,.88,q.y); w = at+(q-.5)*box; vec4 m = viewMatrix*vec4(w,1.); gl_Position = projectionMatrix*m; gl_PointSize = ${pxs()}*(clamp(px*(.5+s)*projectionMatrix[1][1]*h*.5/max(-m.z,.05), 1.2, h*.05)); a *= smoothstep(.25,.9,-m.z); }`,
       fragmentShader: `uniform sampler2D map; uniform float k; uniform vec3 uMoon; uniform vec4 lamp; varying float a; varying vec3 w; void main(){ float x = texture2D(map, gl_PointCoord).a; float r = length(w-lamp.xyz); vec3 c = vec3(.10,.16,.30)*.9 + uMoon*.10 + vec3(1.,.62,.25)*lamp.w*1.5/(1.+r*r*1.2); gl_FragColor = vec4(c, smoothstep(.10,.55,x)*a*k); }` })); this.frustumCulled = false; this.renderOrder = 7;
   }
   /** d = metres fallen so far (may run backwards) */

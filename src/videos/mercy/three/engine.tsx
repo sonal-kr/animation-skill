@@ -5,6 +5,7 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { AbsoluteFill, cancelRender, continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
+import { PX } from "./kit";
 
 export interface Lens {
   /** focus distance in metres; 0 = everything sharp */ focus: number;
@@ -27,11 +28,12 @@ export class Film {
   private scene: THREE.WebGLRenderTarget; private dof: THREE.WebGLRenderTarget; private ao: THREE.WebGLRenderTarget; private mips: THREE.WebGLRenderTarget[] = []; private ups: THREE.WebGLRenderTarget[] = [];
   private mesh = new THREE.Mesh(quad); private qs = new THREE.Scene(); private qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   private mDof; private mAo; private mDown; private mUp; private mOut;
-  constructor(private r: THREE.WebGLRenderer, w: number, h: number) {
+  private up: number;
+  constructor(private r: THREE.WebGLRenderer, w: number, h: number) { const e = (this.up = Math.max(0, Math.round(Math.log2(h / 1080))));
     const o = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false } as const;
     this.scene = new THREE.WebGLRenderTarget(w, h, { ...o, depthBuffer: true, samples: 4 }); this.scene.depthTexture = new THREE.DepthTexture(w, h, THREE.UnsignedIntType);
     this.dof = new THREE.WebGLRenderTarget(w >> 1, h >> 1, o); this.ao = new THREE.WebGLRenderTarget(w >> 1, h >> 1, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false });
-    for (let i = 1; i <= 6; i++) for (const a of [this.mips, this.ups]) a.push(new THREE.WebGLRenderTarget(Math.max(2, w >> i), Math.max(2, h >> i), o));
+    for (let i = 1; i <= 6; i++) for (const a of [this.mips, this.ups]) a.push(new THREE.WebGLRenderTarget(Math.max(2, w >> (i + e)), Math.max(2, h >> (i + e)), o));
     this.mesh.frustumCulled = false; this.qs.add(this.mesh);
     this.mDof = pass(`varying vec2 vUv; uniform sampler2D tMap; uniform vec2 texel; ${DEPTH}
       vec3 lim(vec3 c){ if(!(c.r >= 0. && c.g >= 0. && c.b >= 0.)) return vec3(0.); float m = max(c.r, max(c.g, c.b)); return c*min(1., 9./max(m, 1e-4)); }
@@ -77,7 +79,7 @@ export class Film {
     const A = this.mAo.uniforms, th = Math.tan((camera.fov * Math.PI) / 360); A.tDepth.value = scene.depthTexture; A.near.value = camera.near; A.far.value = camera.far; A.radius.value = Math.max(0.01, lens.ao); A.tanHalf.value.set(th * camera.aspect, th); this.draw(this.mAo, this.ao);
     if (lens.focus > 0) { this.mDof.uniforms.texel.value.set(1 / scene.width, 1 / scene.height).multiplyScalar(scene.height / 1080); this.draw(this.mDof, this.dof); }
     let src: THREE.Texture = scene.texture, sw = scene.width, sh = scene.height;
-    this.mips.forEach((m, i) => { const u = this.mDown.uniforms; u.tMap.value = src; u.texel.value.set(1 / sw, 1 / sh); u.first.value = i ? 0 : 1; this.draw(this.mDown, m); src = m.texture; sw = m.width; sh = m.height; });
+    this.mips.forEach((m, i) => { const u = this.mDown.uniforms; u.tMap.value = src; u.texel.value.set(1 / sw, 1 / sh).multiplyScalar(i ? 1 : 1 << this.up); u.first.value = i ? 0 : 1; this.draw(this.mDown, m); src = m.texture; sw = m.width; sh = m.height; });
     for (let i = this.mips.length - 2; i >= 0; i--) { const from = i === this.mips.length - 2 ? this.mips[i + 1] : this.ups[i + 1], u = this.mUp.uniforms; u.tMap.value = from.texture; u.tAdd.value = this.mips[i].texture; u.texel.value.set(1 / from.width, 1 / from.height); this.draw(this.mUp, this.ups[i]); }
     const u = this.mOut.uniforms; u.tDof.value = lens.focus > 0 ? this.dof.texture : scene.texture; u.tBloom.value = this.ups[0].texture; u.tWide.value = this.ups[3].texture; u.tAo.value = this.ao.texture; u.aoK.value = lens.ao > 0 ? lens.aoK : 0; u.aoTexel.value.set(1 / this.ao.width, 1 / this.ao.height);
     u.bloom.value = lens.bloom * 0.2; u.exposure.value = lens.exposure; u.fade.value = lens.fade; u.vig.value = lens.vignette; u.sat.value = lens.saturation; u.con.value = lens.contrast; u.lift.value.copy(lens.lift); u.time.value = (frame % 97) * 0.137; this.draw(this.mOut, null);
@@ -102,7 +104,7 @@ export const ThreeFilm: React.FC<{ create: (r: THREE.WebGLRenderer, env: THREE.T
   const [ready, setReady] = useState(false), [handle] = useState(() => delayRender("Loading the 3D world", { timeoutInMilliseconds: 560000 }));
   useLayoutEffect(() => {
     let alive = true; const dpr = Math.min(2, Math.max(0.5, window.devicePixelRatio || 1)), W = Math.round(width * dpr), H = Math.round(height * dpr);
-    const r = new THREE.WebGLRenderer({ canvas: ref.current!, antialias: false, preserveDrawingBuffer: true, powerPreference: "high-performance" }); setupRenderer(r); r.setSize(W, H, false);
+    const r = new THREE.WebGLRenderer({ canvas: ref.current!, antialias: false, preserveDrawingBuffer: true, powerPreference: "high-performance" }); setupRenderer(r); r.setSize(W, H, false); PX.k = H / 1080;
     create(r, makeEnv(r)).then((world) => { if (!alive) return; world.camera.aspect = width / height; st.current = { film: new Film(r, W, H), world }; setReady(true); }).catch((e) => cancelRender(e));
     return () => { alive = false; };
   }, []);

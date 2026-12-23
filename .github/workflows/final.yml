@@ -50,6 +50,9 @@ jobs:
           }
           fix @rspack/binding @rspack/binding-linux-x64-gnu
           fix @remotion/renderer @remotion/compositor-linux-x64-gnu
+      # Mercy: sculptures and baked light are made here, not stored in git
+      - if: startsWith(inputs.composition, 'Mercy')
+        uses: ./.github/actions/mercy
       - run: npx remotion bundle --out-dir=final-bundle
       - uses: actions/upload-artifact@v7
         with: { name: final-bundle, path: final-bundle, retention-days: 5, include-hidden-files: true, overwrite: true }
