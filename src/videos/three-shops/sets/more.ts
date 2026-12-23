@@ -5,7 +5,7 @@ import { Build, glow, lathe, lerp, mesh, paint, rbox, rnd, setGlow, tube, type V
 import type { Place } from "../stage";
 import { crown } from "./city";
 import { house, S, sign, Strings, tree } from "./street";
-const WL = [PAL.ice, PAL.blush, "#8FC0FF", PAL.cream, PAL.lilac, PAL.mint, PAL.milk, "#FFB9DC"];
+const WL = [PAL.ice, PAL.blush, "#8FC0FF", "#FFD9B4", PAL.lilac, PAL.mint, PAL.milk, "#FFB9DC"];
 /** CITY STREET: a shopping street along x, shops on the north side at z = -7 and on the south side at z = 7 */
 export class Street implements Place { root = new THREE.Group(); shutter: THREE.Group; private lamp = glow("#FFC070", 3); strings: Strings; private lit = glow("#FFE6B8", 2);
   constructor() { const { root } = this, B = new Build(); root.position.set(140, 0.08, -420); B.box(S.road(), 90, 0.4, 7, [0, -0.2, 0]); for (const s of [-1, 1]) { B.box(S.slabs(), 90, 0.52, 4.2, [0, -0.14, s * 5.4]); B.box(S.conc("#DCE8FF"), 90, 0.2, 0.22, [0, 0.03, s * 3.4], 0.04); let x = -42; for (let i = 0; i < 11; i++) { const w = 7.6; B.at([x + w / 2, 0.12, s * 7.4], s < 0 ? 0 : Math.PI, () => house(B, { w: w - 0.08, floors: 2 + Math.floor(rnd(i, s + 4) * 3), wall: WL[(i * 3 + (s > 0 ? 1 : 0)) % 8], seed: i * 7 + (s > 0 ? 400 : 500), shop: s < 0 && i === 6 ? "none" : "glass", balcony: 0.4, d: 10, top: i % 3 === 1 ? "gable" : "terrace", brick: i % 4 === 3 })); x += w; } for (let i = 0; i < 8; i++) { const lx = -38 + i * 11; B.add(S.col("#1E2FB0", 0.4), lathe([[0.16, 0], [0.14, 0.18], [0.05, 0.34], [0.042, 3.6], [0.08, 3.7]], 14), [lx, 0.12, s * 3.9]); B.add(this.lamp, new THREE.SphereGeometry(0.18, 16, 12), [lx, 3.98, s * 3.9]); tree(B, [lx + 5.4, 0.12, s * 4.1], 3.3, i + (s > 0 ? 60 : 80)); } }
