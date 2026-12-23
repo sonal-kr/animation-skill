@@ -16,15 +16,20 @@ _shot, _bed = F.shot, F.bed
 STORM = (s(A(53)), s(B(69)))
 
 
+# places where an effect came closer than 12 dB to a spoken word (measured): a little softer
+TRIM = [(25, 25, 3), (33, 33, 4), (54, 56, 3), (62, 64, 2), (95, 95, 6), (100, 101, 6)]
+trim = lambda t: next((d for a, b, d in TRIM if s(A(a)) <= t < s(B(b))), 0)
+
+
 def quiet_shot(name, t, g, **k):
     """small sounds of the calm chapters are lifted so that they can be heard; the storm is already loud"""
     calm = not STORM[0] <= t < STORM[1]
-    _shot(name, t, min(g + 9, max(g, -4)) if calm and g > -40 else g - 1, **k)
+    _shot(name, t, (min(g + 9, max(g, -4)) if calm and g > -40 else g - 1) - trim(t), **k)
 
 
 def quiet_bed(name, t0, t1, g, **k):
     calm = not STORM[0] - 1 <= t0 < STORM[1]
-    _bed(name, t0, t1, g + 9 if calm else g - 2, **k)
+    _bed(name, t0, t1, (g + 9 if calm else g - 2) - trim(t0), **k)
 
 
 F.shot, F.bed = quiet_shot, quiet_bed
