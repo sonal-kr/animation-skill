@@ -6,6 +6,7 @@ import React, { useLayoutEffect, useRef, useState } from "react";
 import { AbsoluteFill, cancelRender, continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import { PX } from "./kit";
+import { nearFirst } from "./speed";
 
 export interface Lens {
   /** focus distance in metres; 0 = everything sharp */ focus: number;
@@ -86,7 +87,7 @@ export class Film {
   }
 }
 
-export const setupRenderer = (r: THREE.WebGLRenderer) => { r.setPixelRatio(1); r.toneMapping = THREE.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.localClippingEnabled = true; };
+export const setupRenderer = (r: THREE.WebGLRenderer) => { r.setPixelRatio(1); r.toneMapping = THREE.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.localClippingEnabled = true; r.setOpaqueSort(nearFirst); };
 
 /** Soft studio reflections in the palette blues with one warm side: gives glass, brass and porcelain something to mirror. */
 export function makeEnv(r: THREE.WebGLRenderer): THREE.Texture {

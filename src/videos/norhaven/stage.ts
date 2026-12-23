@@ -13,6 +13,7 @@ import { Envelope } from "./sets/tower";
 import { Isle, Ribbon } from "./sets/isle";
 import { sculpt } from "./three/people";
 import { curve, GLSL_NOISE, mesh } from "./three/kit";
+import { thin } from "./three/speed";
 import { teaCup } from "./three/tomas";
 import { COIN } from "./sets/rooms";
 
@@ -35,7 +36,7 @@ export class Stage implements World {
   room<T extends Place>(n: string) { return this.go(this.rooms[n] as T); }
   set<T>(n: string) { const k = this.kit[n]; k.root.visible = true; return k as unknown as T; }
   private cast(): THREE.Object3D[] { return [...this.bots.map((b) => b.root), ...this.teams.map((t) => t.root), ...(this.tomas ? [this.tomas.root] : []), this.dice.root, this.motes.root, this.props.root, this.letter.root, this.brick, this.fruit, this.isle.root, this.ribbon.root, this.cup_.root, this.wire_, this.bar_, this.sw_, this.dice12, this.coin_, ...this.extras.map((e) => e.root)]; }
-  update(f: number) { const s = this.shots.find((q) => f >= q.a && f < q.b) ?? this.shots[this.shots.length - 1]; this.reset(); s.draw(f, this); for (const t of this.teams) t.done(); this.camera.updateMatrixWorld(true); this.motes.face(this.camera); this.lod(); }
+  update(f: number) { const s = this.shots.find((q) => f >= q.a && f < q.b) ?? this.shots[this.shots.length - 1]; this.reset(); s.draw(f, this); for (const t of this.teams) t.done(); this.camera.updateMatrixWorld(true); this.motes.face(this.camera); this.lod(); const p = this.now; p.camera.aspect = 16 / 9; thin(p.camera, p.sun, p.lamp, p === this.city ? this.city.crowds : []); }
   private reset() { this.go(this.city); this.city.hole.value = 1; for (const b of this.bots) { b.root.visible = false; b.level = 1; } for (const t of this.teams) t.clear(); this.dice.root.visible = this.letter.root.visible = false; this.motes.clear(); this.brick.visible = this.fruit.visible = this.isle.root.visible = this.ribbon.root.visible = this.cup_.root.visible = this.wire_.visible = this.bar_.visible = this.sw_.visible = this.dice12.visible = this.coin_.visible = false; this.dice.blank(false); this.props.clear(); if (this.tomas) this.tomas.root.visible = false; for (const e of this.extras) { e.root.visible = false; e.quiet?.(); } for (const k of Object.values(this.kit)) { if (k.root.parent !== this.city.scene) this.city.scene.add(k.root); k.root.visible = false; } BAKE.uLamp.value.w = 0; BAKE.uWet.value = BAKE.uSnow.value = BAKE.uFrost.value = 0; BAKE.uWin.value = 1; BAKE.uPop.value.x = 0; this.city.sun.castShadow = true; }
   private lod() { const c = this.camera, h = Math.tan((c.fov * Math.PI) / 360); for (const b of this.bots) if (b.root.visible) b.detail(b.root.position.distanceTo(c.position) * h < 1.15); }
   private fruit = new THREE.InstancedMesh(new THREE.SphereGeometry(0.058, 20, 14).scale(1, 0.86, 1), paint("#FF3B2E", { roughness: 0.2, clearcoat: 1 }), 24);

@@ -14,7 +14,8 @@ on:
       cues: { description: Cue file with the part table, default: "src/videos/mars-air/cues.ts" }
       audio: { description: Finished soundtrack (AAC), default: "public/mars-air/final-mix.m4a" }
       piece: { description: Frames per piece, default: "240" }
-      only: { description: "Piece numbers to test (blank = whole film)", default: "" }
+      only: { description: "Piece numbers or ranges, like 0-59 120 (blank = whole film)", default: "" }
+      reuse: { description: "Run ids whose finished pieces complete this film (the join then runs even with only)", default: "" }
       extra: { description: Render flags, default: "--scale=2 --crf=18 --x264-preset=medium" }
       concurrency: { description: Browser tabs per machine, default: "4" }
       parallel: { description: Machines at the same time (cannot change once started), default: "15" }
@@ -22,6 +23,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 env:
   FORCE_COLOR: "0"
@@ -98,7 +100,7 @@ jobs:
 
   join:
     needs: [plan, piece]
-    if: needs.plan.outputs.whole == 'yes'
+    if: needs.plan.outputs.whole == 'yes' || inputs.reuse != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -109,6 +111,10 @@ jobs:
         with: { node-version: "22", cache: npm }
       - name: Install project
         run: *install
+      - name: Pieces from earlier runs
+        if: inputs.reuse != ''
+        env: { GH_TOKEN: "${{ github.token }}", REUSE: "${{ inputs.reuse }}" }
+        run: mkdir -p pieces; for r in $REUSE; do rm -rf old; gh run download "$r" --repo "$GITHUB_REPOSITORY" -p 'piece-*' -D old; find old -name '*.mkv' -exec mv -f {} pieces/ \;; done; ls pieces | wc -l
       - uses: actions/download-artifact@v8
         with: { pattern: "piece-*", path: pieces, merge-multiple: true }
       - name: Join and add the soundtrack
