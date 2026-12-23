@@ -24,7 +24,7 @@ export const MOOD = {
   blue: M({ dir: [-0.86, 0.05, 0.50], sun: 0.7, sunC: "#7FA8FF", top: "#020E4C", mid: "#0A34B0", hor: "#5E86FF", glow: "#FF9CC0", glowK: 0.6, disc: 0, stars: 0.6, cloud: 0.5, cloudC: "#4A62D8", amb: "#3C66E0", ambK: 0.42, bnc: "#4A72EE", bncK: 0.24, win: 2.2, sky: 0.85 }),
   /** the lights are out: only stars and the sea */
   black: M({ dir: [-0.42, 0.40, 0.80], sun: 0.015, sunC: "#7FB0FF", top: "#01051C", mid: "#020B34", hor: "#04185A", glow: "#6FA8FF", glowK: 0.12, disc: 0, stars: 1.2, cloud: 0.35, cloudC: "#0A1E58", amb: "#1C3E9C", ambK: 0.11, bnc: "#1C3E9C", bncK: 0.05, fog: 0.0004, win: 2.3, lamp: 1, sky: 0.55 }),
-  mist: M({ dir: [0.70, 0.16, 0.70], sun: 1.9, sunC: "#FFD2A4", top: "#5E9CF0", mid: "#A4CCFF", hor: "#FFE9DA", glow: "#FFE0B0", glowK: 1.1, disc: 1, cloud: 0.5, cloudC: "#FFE2E8", amb: "#B4D2FF", ambK: 0.85, bnc: "#FFDCC0", bncK: 0.6, fog: 0.0085, win: 0, lamp: 0.8 }),
+  mist: M({ dir: [0.70, 0.20, 0.70], sun: 3.6, sunC: "#FFC78C", top: "#2F78F2", mid: "#86BCFF", hor: "#FFDDBE", glow: "#FFD69A", glowK: 1.4, disc: 1, cloud: 0.5, cloudC: "#FFD6DC", amb: "#BBD0F8", ambK: 0.92, bnc: "#FFD2A8", bncK: 0.95, fog: 0.0050, win: 0, lamp: 0.8 }),
 } satisfies Record<string, Mood>;
 const mixC = (a: string, b: string, k: number) => `#${new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString()}`;
 export const mixMood = (a: Mood, b: Mood, k: number): Mood => { if (k <= 0) return a; if (k >= 1) return b; const o = {} as Record<string, unknown>; for (const q of Object.keys(a) as (keyof Mood)[]) { const x = a[q], y = b[q]; o[q] = typeof x === "number" ? x + ((y as number) - x) * k : typeof x === "string" ? mixC(x, y as string, k) : (x as V3).map((v, i) => v + ((y as V3)[i] - v) * k); } return o as unknown as Mood; };
