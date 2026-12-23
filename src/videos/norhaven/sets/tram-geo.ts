@@ -1,0 +1,27 @@
+/** THE GLASS TRAM as pure geometry. 22 m long along z (front +z), 2.5 m wide, floor 0.35 m up. Doors on both sides at z = -6, 0, 6. */
+import { block, cyl, Kit, lathe, merge, ring, rod, slab, tube, wall, xf, THREE, type Piece, type V3 } from "./arch";
+export const TRAM = { L: 22, W: 2.5, floor: 0.35, sill: 0.98, head: 2.86, doors: [-6, 0, 6], half: 0.72, seatY: 0.80 } as const;
+const R = 1.05;
+/** the curved front or back, from sill to roof: the piece of wall beyond |z| = 9.9 */
+export function nose(y0: number, y1: number, w: number, l: number, s: number, bulge = 0.35) { const pos: number[] = [], uv: number[] = [], N = 22, M = 8; for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) for (const [a, b] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) { const t = ((i + a) / N) * Math.PI - Math.PI / 2, v = (j + b) / M, y = y0 + (y1 - y0) * v, k = 1 - bulge * v * v * 0.8, x = Math.sign(Math.sin(t)) * Math.pow(Math.abs(Math.sin(t)), 0.72) * w / 2, z = 9.9 + Math.pow(Math.max(0, Math.cos(t)), 0.8) * (l / 2 - 9.9) * k; pos.push(-x * s, y, z * s); uv.push(x, y); } const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals(); return g; }
+/** side panels between the doors: [from, to] along z */
+export const BAYS: [number, number][] = [[-9.9, -6.72], [-5.28, -0.72], [0.72, 5.28], [6.72, 9.9]];
+export function seats(): { p: V3; ry: number }[] { const o: { p: V3; ry: number }[] = []; for (const [a, b] of BAYS) { const n = Math.floor((b - a - 0.5) / 0.86); for (let i = 0; i < n; i++) for (const s of [-1, 1]) for (const k of [0, 1]) o.push({ p: [s * (0.98 - k * 0.47), TRAM.floor, a + 0.62 + i * 0.86], ry: 0 }); } return o; }
+export function buildTram(): Piece[] {
+  const k = new Kit(), W = TRAM.W, L = TRAM.L;
+  k.add("wood", slab(W - 0.06, L - 0.5, R - 0.1, 0.30, 0.35, 6), 1.2, true); k.add("rubber", slab(W - 0.3, L - 1.6, R - 0.2, 0.16, 0.30, 5), 3);
+  for (const s of [-1, 1]) { for (const [a, b] of BAYS) { k.box("white", 0.07, 0.72, b - a, [s * (W / 2 - 0.035), 0.60, (a + b) / 2], 1, 0, 0.012); k.box("limep", 0.075, 0.05, b - a, [s * (W / 2 - 0.034), 0.90, (a + b) / 2]); k.box("dark", 0.09, 0.05, b - a, [s * (W / 2 - 0.045), 0.965, (a + b) / 2]); const n = Math.max(1, Math.round((b - a) / 1.5)); for (let i = 0; i <= n; i++) k.box("white", 0.055, 1.95, i === 0 || i === n ? 0.09 : 0.045, [s * (W / 2 - 0.045), 1.93, a + ((b - a) * i) / n]); } for (const z of TRAM.doors) { k.box("white", 0.10, 0.14, 1.52, [s * (W / 2 - 0.05), 2.80, z]); k.box("sunp", 0.26, 0.018, 1.40, [s * (W / 2 - 0.16), 0.358, z]); k.box("steel", 0.07, 0.04, 1.44, [s * (W / 2 - 0.03), 0.325, z]); } }
+  for (const s of [-1, 1]) { k.add("white", nose(0.24, 0.96, W, L, s, 0.02), 0.6); k.add("limep", xf(nose(0.875, 0.925, W + 0.012, L + 0.02, s, 0.02))); k.add("dark", nose(0.94, 0.99, W, L, s, 0.03)); k.add("white", nose(2.84, 3.02, W, L - 0.55, s, 0.02)); }
+  // roof with a shallow crown, vents and the power rail that will carry the whole city
+  k.add("white", slab(W, L - 0.5, R, 2.90, 3.02, 6), 1.5); k.add("white", xf(slab(W - 0.7, L - 2.4, 0.7, 3.02, 3.16, 5)), 2); for (let i = 0; i < 6; i++) k.add("dark", xf(block(1.1, 0.12, 1.6, 0.03, i, 0), [0, 3.22, -8 + i * 3.2])); k.box("steel", 0.10, 0.07, L - 3, [0.62, 3.21, 0]); k.box("steel", 0.10, 0.07, L - 3, [-0.62, 3.21, 0]);
+  k.add("plaster", xf(slab(W - 0.18, L - 0.9, R - 0.1, 2.84, 2.86, 6)), 1.2);
+  // bogies and wheels, couplers at both ends
+  for (const z of [-7.4, 7.4]) { k.box("rubber", 1.7, 0.22, 2.4, [0, 0.20, z]); for (const q of [-0.75, 0.75]) for (const s of [-1, 1]) { k.add("steel", xf(cyl(0.29, 0.29, 0.11, 26), [s * 0.74, 0.29, z + q], [0, 0, Math.PI / 2])); k.add("dark", xf(cyl(0.13, 0.13, 0.13, 16), [s * 0.75, 0.29, z + q], [0, 0, Math.PI / 2])); } } for (const s of [-1, 1]) k.add("steel", merge([xf(cyl(0.07, 0.07, 0.5, 12), [0, 0.42, s * (L / 2 + 0.1)], [Math.PI / 2, 0, 0]), xf(cyl(0.17, 0.17, 0.05, 22), [0, 0.42, s * (L / 2 + 0.36)], [Math.PI / 2, 0, 0])]));
+  // seats: a moulded shell on one leg, blue cloth
+  for (const q of seats()) { const P = (g: THREE.BufferGeometry) => xf(g, q.p); k.add("fabric", P(xf(block(0.42, 0.075, 0.42, 0.03, 0, 0), [0, 0.45, 0])), 0.3); k.add("fabric", P(xf(block(0.42, 0.62, 0.065, 0.028, 0, 0), [0, 0.80, -0.215], [-0.15, 0, 0])), 0.35); k.add("white", P(xf(block(0.435, 0.64, 0.02, 0.008, 0, 0), [0, 0.80, -0.258], [-0.15, 0, 0]))); k.add("steel", P(merge([rod([0, 0, 0], [0, 0.42, 0], 0.028, 8), xf(cyl(0.09, 0.09, 0.012, 14), [0, 0.006, 0])]))); }
+  // yellow poles, a rail along the ceiling, hanging loops
+  for (const z of [-6.8, -5.2, -0.8, 0.8, 5.2, 6.8]) for (const s of [-1, 1]) k.add("sunp", rod([s * 0.34, 0.35, z], [s * 0.34, 2.85, z], 0.017, 10)); for (const s of [-1, 1]) { k.add("sunp", rod([s * 0.34, 2.36, -9.4], [s * 0.34, 2.36, 9.4], 0.015, 8)); for (let i = 0; i < 24; i++) { const z = -8.9 + i * 0.77; k.add("royal", merge([rod([s * 0.34, 2.36, z], [s * 0.34, 2.20, z], 0.006, 5), xf(new THREE.TorusGeometry(0.052, 0.009, 6, 18), [s * 0.34, 2.15, z], [0, Math.PI / 2, 0])])); } }
+  // driver's shelf at the front: Juniper needs no driver, only a round eye-shaped lamp
+  for (const s of [-1, 1]) k.add("white", xf(lathe([[0, 0.98], [0.9, 0.98], [0.95, 0.95], [0.9, 0.92], [0, 0.92]], 40), [0, 0, s * 9.75], [0, 0, 0]));
+  void ring; void tube; void wall; return k.pieces();
+}
