@@ -42,4 +42,4 @@ F.bed("0266", s(40490), s(40980), -19, off=20, lp=2400, fi=0.8, fo=0.8); F.shot(
 F.pad("Am7", 40976, 41180, 0.15, att=1.0); F.shot("0305", s(say(93, "letter") - 18), -21, d=0.5, lp=2600); F.shot("1251", s(say(93, "letter") + 18), -13, d=0.6, hp=400, hall=0.2); F.pad("Dm7", 41176, 41350, 0.15); F.claude(41000, 41150, 0.24)
 F.shot("1251", s(41346), -17, off=0.5, d=0.7, hp=500); F.gpt(41360, 41540, 0.22, -12); F.pad("F", 41346, 41560, 0.16)
 n("pno", 72, s(41642), 2.4, 0.32, hall=0.7, rel=1.8, human=0); n("pno", 78, s(say(95, "Nadia")), 3.4, 0.38, hall=0.75, rel=2.4, human=0); F.pad((38, (56, 60, 63)), 41660, 41800, 0.2, trem=True, shape=UP, rel=0.8); F.n("vcP", 45, s(41800), 1.2, 0.5, hall=0.6, rel=1.0, human=0); F.n("cbP", 33, s(41800), 1.4, 0.5, hall=0.6, rel=1.2, human=0)
-F.finish("p6", check=[(s(35600), s(35800), "D")], level=-7.6, fxlevel=5.0, fxunder=2.0)
+F.finish("p6", check=[(s(35600), s(35800), "D")], level=-9.0, fxlevel=18.0, fxunder=1.0)

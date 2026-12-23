@@ -34,4 +34,4 @@ F.bed("1046", s(20269), s(20886), -25, fi=0.6, fo=0.4, lp=2600); F.pad("C", 2027
 for f, q in ((20281, 72), (20347, 79), (20416, 72), (20501, 79)):
     n("pno", q, s(f), 2.0, 0.32, hall=0.65, rel=1.5, human=0); n("harp", q + 12, s(f), 1.6, 0.2, hall=0.6, rel=1.2, human=0)
 F.pad("F", 20546, 20720, 0.18); F.claude(20560, 20700, 0.28); F.pad("Am7", 20716, 20884, 0.18, rel=0.3); n("pno", 72, s(20742), 2.0, 0.3, hall=0.65, rel=1.5, human=0); n("pno", 79, s(20806), 2.0, 0.32, hall=0.65, rel=1.5, human=0)
-F.finish("p3", check=[(s(19520), s(19700), "C")], level=-7.6, fxlevel=5.0, fxunder=2.0)
+F.finish("p3", check=[(s(19520), s(19700), "C")], level=-9.0, fxlevel=18.0, fxunder=1.0)

@@ -43,4 +43,4 @@ F.die(say(77, "The") - 20, say(77, "81") - 22, "bad"); F.cello([(34440, 53, 40),
 # 78, 79. opening day, forty minutes late
 F.bed("3515", s(34530), s(35020), -14, fi=0.4, fo=0.6, hall=0.25); F.c("horn", [50, 57, 62], s(34538), 2.0, 0.46, hall=0.7, att=0.06, rel=1.0, shape=DOWN, voices=2); F.pad("D", 34536, 34740, 0.34, att=0.2); F.groove(34600, 34745, ["D", "G"], 116, 0.32, 4); F.tense(34750, 35010, "Dm", 0.28, 14)
 F.cello([(35030, 57, 50), (35086, 56, 50), (35140, 53, 50), (35200, 52, 60), (35264, 50, 60), (35330, 49, 50), (35387, 45, 90)], 0.42); F.pad("Dm", 35020, 35240, 0.2); F.pad("E", 35236, 35470, 0.2, rel=0.8); F.shot("2195", s(35034), -21, d=1.6, hall=0.1, peak=False); F.shot("3233", s(say(79, "half") - 10), -14, d=0.6, peak=False); F.coins(say(79, "$300"), -14, 0.8)
-F.finish("p5", check=[(s(32220), s(32330), "C")], level=-7.6, fxlevel=5.0, fxunder=2.0)
+F.finish("p5", check=[(s(32220), s(32330), "C")], level=-9.0, fxlevel=18.0, fxunder=1.0)

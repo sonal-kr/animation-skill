@@ -43,4 +43,4 @@ for w in (say(30, "778"), say(30, "720"), say(30, "637")):
 F.pad("Am", 13566, 13720, 0.22); F.pad("Dm", 13716, 13868, 0.22, rel=0.6); F.cello([(13580, 64, 70), (13660, 62, 60), (13730, 60, 60), (13800, 57, 66)], 0.36)
 for w in (say(31, "all"), say(31, "less"), say(31, "they")):
     F.shot("3061", s(w + 4), -13, d=0.4, hall=0.45); n("pno", 45, s(w + 4), 1.4, 0.34, hall=0.5, rel=1.0, human=0)
-F.finish("p2", check=[(s(8200), s(8350), "F")], level=-7.6, fxlevel=5.0, fxunder=2.0)
+F.finish("p2", check=[(s(8200), s(8350), "F")], level=-9.0, fxlevel=18.0, fxunder=1.0)

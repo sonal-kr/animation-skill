@@ -47,4 +47,4 @@ for i in range(12):
 F.sting(5436, 0.4)
 # 14. the bridge
 F.bed("0266", s(5473), s(6125), -17, off=8, lp=2600, fi=0.8, fo=0.8); F.shot("2573", s(5560), -21, d=3.5, hall=0.5, peak=False, fo=1.2); F.bridge(5480, 5920, 1, 0.42); F.pad("Dm", 5916, 6118, 0.26, att=0.7, rel=0.6, shape=UP); F.cello([(5930, 62, 60), (5994, 65, 50), (6050, 64, 66)], 0.34)
-F.finish("p1", check=[(s(1120), s(1300), "Am"), (s(3700), s(3850), "G")], level=-7.6, fxlevel=5.0, fxunder=2.0)
+F.finish("p1", check=[(s(1120), s(1300), "Am"), (s(3700), s(3850), "G")], level=-9.0, fxlevel=18.0, fxunder=1.0)

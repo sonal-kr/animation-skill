@@ -50,4 +50,4 @@ F.bed("1046", s(27421), s(27984), -23, fi=0.8, fo=0.6, lp=2000); F.coins(say(63,
 F.tune("bsn", 27440, [(57, 2), (60, 1), (59, 1), (57, 2), (52, 3), (None, 1), (53, 2), (57, 1), (56, 1), (52, 4)], 26, 0.36, hall=0.5)
 for f in range(27450, 27960, 84):
     F.shot("0839", s(f), -22, off=0.3, d=0.5, lp=2600, hall=0.25, peak=False)
-F.finish("p4", check=[(s(25560), s(25670), "F")], level=-7.6, fxlevel=5.0, fxunder=2.0)
+F.finish("p4", check=[(s(25560), s(25670), "F")], level=-9.0, fxlevel=18.0, fxunder=1.0)
