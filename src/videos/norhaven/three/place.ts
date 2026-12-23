@@ -7,7 +7,7 @@ import type { Mirrors, Mood } from "../sets/sky";
 export interface CamOpt { hand?: number; roll?: number; focus?: V3 | THREE.Vector3; blur?: number; ends?: number; /** nearest distance drawn, metres */ near?: number }
 export class Place {
   scene = new THREE.Scene(); camera: THREE.PerspectiveCamera; look = new THREE.Vector3(); fog: THREE.FogExp2;
-  lens: Lens = { focus: 0, aperture: 0, bloom: 1, exposure: 1.05, fade: 0, vignette: 0.58, saturation: 1.12, ao: 0.4, aoK: 0.8, lift: new THREE.Color(0, 0.003, 0.012), contrast: 0.22 };
+  lens: Lens = { focus: 0, aperture: 0, bloom: 1, exposure: 1.10, fade: 0, vignette: 0.46, saturation: 1.05, ao: 0.4, aoK: 0.8, lift: new THREE.Color(0, 0.003, 0.012), contrast: 0.22 };
   sun = new THREE.DirectionalLight("#ffffff", 0); lamp = new THREE.SpotLight("#FFBE74", 0, 0, 1, 0.7, 1.6); rim = new THREE.SpotLight("#7CC8FF", 0, 0, 0.6, 0.8, 1.2); face = new THREE.PointLight("#FFD9B0", 0, 0, 1.8); hemi = new THREE.HemisphereLight("#BFDcff", "#3A5A2A", 0);
   constructor(env: THREE.Texture, o: { near: number; far: number; box: number; fog: string; fogK: number }) {
     const { scene, sun, lamp } = this; this.camera = new THREE.PerspectiveCamera(32, 16 / 9, o.near, o.far); scene.environment = env; scene.environmentIntensity = 0.5; this.fog = new THREE.FogExp2(o.fog, o.fogK); scene.fog = this.fog; scene.background = new THREE.Color(o.fog);
@@ -25,7 +25,7 @@ export class Place {
   rimAt(p: V3, t: V3, k: number, c = "#7CC8FF") { this.rim.position.set(...p); this.rim.target.position.set(...t); this.rim.intensity = k; this.rim.color.set(c); }
   faceAt(p: V3, k: number, c = "#FFD9B0") { this.face.position.set(...p); this.face.intensity = k; this.face.color.set(c); }
   cam(keys: Key[], f: number, o: CamOpt = {}) { const c = track(keys, f, o.ends ?? 0), h = o.hand ?? 0.012, { camera, look, lens } = this; camera.position.set(c[0] + wob(f, 1) * h, c[1] + wob(f, 2, 310) * h, c[2] + wob(f, 5, 290) * h); look.set(c[3] + wob(f, 3, 280) * h, c[4] + wob(f, 4, 330) * h, c[5]); camera.up.set(0, 1, 0); camera.lookAt(look); camera.rotateZ(o.roll ?? 0); camera.fov = c[6]; camera.near = o.near ?? this.near0; camera.updateMatrixWorld(); const t = o.focus; lens.aperture = t ? o.blur ?? 0.3 : 0; lens.focus = t ? camera.position.distanceTo(t instanceof THREE.Vector3 ? t : new THREE.Vector3(...t)) : 0; }
-  grade(g: Partial<Omit<Lens, "lift" | "focus" | "aperture">> = {}) { Object.assign(this.lens, { bloom: 1, exposure: 1.05, fade: 0, vignette: 0.58, saturation: 1.12, ao: 0.4, aoK: 0.8, contrast: 0.22 }, g); }
+  grade(g: Partial<Omit<Lens, "lift" | "focus" | "aperture">> = {}) { Object.assign(this.lens, { bloom: 1, exposure: 1.10, fade: 0, vignette: 0.46, saturation: 1.05, ao: 0.4, aoK: 0.8, contrast: 0.22 }, g); }
   /** small lights off again before every frame */
   quiet() { this.rim.intensity = this.face.intensity = this.hemi.intensity = 0; this.lamp.intensity = 0; this.tight(); this.grade(); }
 }

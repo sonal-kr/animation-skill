@@ -1,5 +1,5 @@
 /** TOMAS, the night guard: head, hair, cap, and his whole body in the poses of the film. Units: 1 = 11.2 cm, head centre = origin. */
-import { ADULT, hairMesh, headMesh } from "../../mercy/sculpt/people";
+import { ADULT, hairMesh, handMesh, headMesh } from "../../mercy/sculpt/people";
 import { child, type ChildOpt, EASY, FLAT, GRIP, type Limb } from "../../mercy/sculpt/children";
 import { cap, D, ell, fbm3, len, polygonise, rgb, save, sm, U, type V } from "../../mercy/sculpt/sdf";
 import { TOMAS } from "../../../src/videos/norhaven/three/cast";
@@ -30,3 +30,5 @@ for (const [k, o] of Object.entries(BODY)) jobs[k] = () => child(k, { ...base, .
 // a flat work cap with a short peak, and the thick knitted scarf
 jobs["t-cap"] = () => save("t-cap", polygonise((x, y, z) => { let d = ell(x, y, z, [0, 0.74, -0.16], [1.02, 0.52, 1.14]); d = U(d, ell(x, y, z, [0, 0.96, 0.02], [0.98, 0.26, 1.10]), 0.25); d = Math.max(d, 0.50 + 0.10 * z - y); d = D(d, ell(x, y, z, [0, 0.36, -0.12], [0.93, 0.62, 1.05]), 0.04); const pk = Math.max(ell(x, (y - 0.60 + 0.16 * z + 0.10 * x * x) * 2.6, z, [0, 0, 0.92], [0.70, 0.13, 0.62]), 0.55 - z); d = U(d, pk, 0.05); d += 0.012 * Math.sin(Math.atan2(x, z) * 8) * sm(0.6, 1.0, y); return d; }, [-1.3, 0.2, -1.6], [1.3, 1.5, 1.8], 0.030, (x, y, z) => { const n = 0.88 + 0.2 * fbm3(x * 9, y * 9, z * 9, 3), c = rgb("#1D3E96"); return [c[0] * n, c[1] * n, c[2] * n, 0]; }), S);
 jobs["t-scarf"] = () => save("t-scarf", polygonise((x, y, z) => { const a = Math.atan2(x, z + 0.22), R = len(x * 0.96, z + 0.22); let d = len(R - 0.66, (y + 1.58 + 0.10 * Math.cos(a)) * 0.80) - 0.235; d = U(d, len(R - 0.72, (y + 1.86 + 0.06 * Math.sin(a * 2)) * 0.9) - 0.20, 0.06); const e = cap(x, y, z, [0.34, -1.85, 0.62], [0.50, -3.35, 0.86], 0.24, 0.27); d = U(d, Math.max(len((x - 0.42 - 0.1 * (-1.9 - y) * 0.6) / 1.5, z - 0.68 + 0.13 * (y + 2) * 1) - 0.13, y + 1.75, -3.45 - y, e - 0.4), 0.08); d += 0.020 * Math.sin((a * 22 + y * 6)) + 0.03 * (fbm3(x * 2, y * 2, z * 2, 2) - 0.5); return d; }, [-1.3, -3.7, -1.4], [1.4, -1.0, 1.5], 0.036, (x, y, z) => { const c = rgb(Math.sin(y * 5.2) > 0.55 ? "#F3F6FF" : "#FDC22B"), n = 0.85 + 0.25 * fbm3(x * 8, y * 8, z * 8, 3); return [c[0] * n, c[1] * n, c[2] * n, 1]; }), S);
+// a gloved hand with one finger out, for the switch in shot 79 (wrist at the origin, finger +y)
+jobs["t-press"] = () => handMesh("t-press", { curl: [[0.12, 0.18, 0.10], [0.95, 1.15, 0.6], [1.05, 1.2, 0.62], [1.1, 1.2, 0.62]], spread: 0.1, thumb: [0.8, 0.55, 0.6], stub: -0.22 }, { skin: "#FFFFFF", nail: "#FFFFFF" }, 0.185);

@@ -1,0 +1,26 @@
+# Norhaven (video 10, "Leave 3 AIs alone"): read this before touching anything
+
+Voice 711.504 s = 42,690 frames at 60 fps + 200 tail = 42,890. Brief: Desktop/Begining/production video/video 10 ai/scrit/ANIMATOR-BRIEF.md (111 shots).
+
+## Decisions (user, 2026-12-24)
+- Juniper green, Ledger hot pink, Cinder orange (LANE). Ledger's coins stay gold. Robots: new premium design.
+- No drafts, no approval stops: build in parts, check with stills, finish the sound, then the final 4K 60 fps render on GitHub.
+- Look tests at most 5 cloud machines while video 8 renders (video 9 has the same limit). Video 9 works in the main folder; never touch it.
+- Old rules still hold: no empty papers, no readable or made-up writing, few words on screen, palette only, HUD only when a number matters, voice always leads.
+
+## Where things are
+| File | What |
+|---|---|
+| `cues.ts` | made by `scripts/norhaven/timeline.py`: SHOT[n] = first frame, last frame, day. Word offsets inside each shot: `out/tl.txt` (run the script again to print them) |
+| `blocks.ts` | who owns which of the 120 blocks at any frame; `scripts/norhaven/check.ts` compares it with the brief's score table |
+| `stage.ts` | `Stage`: `city`, `bot(w, f, pose)`, `teams[w].put()`, `tomas.pose()`, `dice`, `motes`, `props`, `letter`, `set(name)` = detail set in the city, `room(name)` = indoor place |
+| `sets/city-geo.ts`, `city.ts` | the whole city on a 60 m grid (x east, z to the sea, gate at z = -334, sea wall at z = 330); street lamps every 20 m are worked out in the shader (`LAMP_GLSL`) |
+| `sets/sky.ts` | `MOOD`: weather and time of day |
+| `sets/gate, street, tower, town, tram, rooms` | the places; `*-geo.ts` = pure geometry for the light baker (`sets/bakes.ts`) |
+| `three/robot.ts`, `tomas.ts`, `dice.ts`, `mats.ts` | cast, die, windows with rooms |
+| `parts/pN.ts` | shots of scene N; `parts/kit.ts` = shortcuts (`at(n, w)`, `shot(n, draw)`) |
+
+## Commands
+- Look test: `bash scripts/norhaven/look.sh <tag> '[[["sheet","a",[frames],3,960]]]'` → `out/look10/<tag>/` (one inner list = one machine; frames 900000+ are test pictures from `lookdev.ts`)
+- Bundle check: `npx esbuild scripts/norhaven/main.ts --bundle --format=esm --jsx=automatic --outfile=out/nh/main.js`. Types: `npx tsc -p scripts/norhaven/tsconfig.json` (slow, run in the background)
+- `node_modules` here is a junction to the main folder: never delete it with a recursive delete.
