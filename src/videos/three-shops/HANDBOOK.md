@@ -51,3 +51,22 @@ Film: Claude plays ChatGPT, Grok and itself with $1,000 each. Voice 41,796 frame
 - Stills in the cloud: `bash scripts/three-shops/look.sh <tag> "$(python scripts/three-shops/plan.py <first shot> <last shot> <machines>)"`, result in `out/look9/<tag>`.
 - Score: `gh workflow run score.yml --ref video9-three-shops -f script="shops_p1.py ... shops_p6.py" -f slug=three-shops` gives `final-mix.m4a`.
 - Final: `gh workflow run final.yml --ref video9-three-shops -f composition=Shops-Full -f cues=src/videos/three-shops/cues.ts -f audio=public/three-shops/final-mix.m4a -f piece=170 -f concurrency=2 -f output-name=ThreeShops-Full-4K60`.
+
+## State, 2026-12-24
+- All 95 shots exist. Every shot was seen twice (cloud sheets `full1`) and the faults found there are fixed.
+- Sound: score run 51428433060, music about 17 dB under the voice, effects 22 to 31 dB under. File: `public/three-shops/final-mix.m4a`.
+- The money board was seen through Remotion (stills.yml, `Shops-Full`) and is right.
+- Next: show the 8 key stills, wait for the OK, then `final.yml` (piece 170, concurrency 2, output ThreeShops-Full-4K60) and `scripts/three-shops/final.sh <run>`.
+### Lessons of the last look
+- `crown()` carries real folded leaves. Smooth noisy balls look cheap as soon as a tree is near.
+- Firework sparks are needles along their flight, never small solids.
+- Human smiles are raised in `people.ts` (the sculpted mouth rests sad); robots are not.
+- Water glint follows `mood.disc`: no sun, no glint.
+- Props that lie flat (`envelope`, `form`) have a printed picture; never put a plain sheet in view.
+- The inner light hangs at y 1.14 over the die in Part 1 and Part 6; higher, it sits on Claude's head.
+
+## Sharing the GitHub machines with video 10 (agreed 2026-12-24)
+- While video 8 renders (run 51307815537): at most 5 machines for video 9, 5 for video 10. Nobody cancels or restarts it.
+- Afterwards 10 each; during a final 4K render the other film stays at 5 or fewer. Tell the video 10 session before starting the final.
+- `final.yml` on this branch has max-parallel 15 (it cannot change once a run has started; use 5 if video 8 is still rendering).
+- Video 10 works in `.claude/worktrees/video10`, branch `video10-alone`: leave both alone.
