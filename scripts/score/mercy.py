@@ -107,3 +107,29 @@ class Mercy(Film):
 
 
 __all__ = ["Mercy", "DOWN", "FLAT", "SOFT", "SWELL", "UP"]
+
+
+class Hollow(Mercy):
+    """after shot 66 nobody misses anything, so the note A is gone from every instrument; only the years before may still play it"""
+
+    def __init__(self, start, total, seed=3, keep=()):
+        super().__init__(start, total, seed)
+        self.keep, self.lost = [(self.s(a), self.s(b)) for a, b in keep], 0
+
+    def gone(self, q, t):
+        if q % 12 != 9 or any(a <= t < b for a, b in self.keep):
+            return False
+        self.lost += 1
+        return True
+
+    def n(self, name, note, t, d, v=0.5, **k):
+        if not self.gone(note, t):
+            super().n(name, note, t, d, v, **k)
+
+    def c(self, name, notes, t, d, v=0.5, **k):
+        q = [x for x in notes if not self.gone(x, t)]
+        if q:
+            super().c(name, q, t, d, v, **k)
+
+
+__all__ = ["Mercy", "Hollow", "DOWN", "FLAT", "SOFT", "SWELL", "UP"]
