@@ -95,3 +95,16 @@ Orchestra: VSCO 2 Community Edition, CC0 1.0, https://github.com/sgossner/VSCO-2
 - 0303.mp3: https://bigsoundbank.com/grinding-metal-gate-1-s0303.html
 - 1380.mp3: https://bigsoundbank.com/goat-1-s1380.html
 - 0004.mp3: https://bigsoundbank.com/match-s0004.html
+- 0143.mp3: https://bigsoundbank.com/frying-in-the-pan-1-s0143.html
+- 0809.mp3: https://bigsoundbank.com/door-of-a-washing-machine-clothes-s0809.html
+- 3047.mp3: https://bigsoundbank.com/nespresso-coffee-maker-1-s3047.html
+- 1050.mp3: https://bigsoundbank.com/fireworks-far-away-s1050.html
+- 2672.mp3: https://bigsoundbank.com/fireworks-2-s2672.html
+- 2561.mp3: https://bigsoundbank.com/coffee-shop-at-the-capucins-s2561.html
+- 3039.mp3: https://bigsoundbank.com/metro-stopping-and-starting-1-s3039.html
+- 0566.mp3: https://bigsoundbank.com/cassette-player-rewind-and-stop-s0566.html
+- 1497.mp3: https://bigsoundbank.com/electric-shutter-closing-s1497.html
+- 1498.mp3: https://bigsoundbank.com/electric-shutter-opening-s1498.html
+- 0124.mp3: https://bigsoundbank.com/rain-and-storm-s0124.html
+- 1002.mp3: https://bigsoundbank.com/dishwasher-s1002.html
+- 0120.mp3: https://bigsoundbank.com/high-speed-train-passage-1-s0120.html

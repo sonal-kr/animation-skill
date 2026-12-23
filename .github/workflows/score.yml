@@ -46,7 +46,10 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           python3 -m venv .venv && .venv/bin/pip install --quiet numpy scipy soundfile
           ffmpeg -loglevel error -y -i "public/$SLUG/voiceover.mp3" -ac 1 -ar 48000 -c:a pcm_s16le voice48.wav
-          .venv/bin/python "scripts/score/$SCRIPT" vsco assets/sfx-cc0 voice48.wav "public/$SLUG/timeline.json" out/score
+          # one script, or several separated by spaces: these are performed side by side and joined in this order
+          mkdir -p out/score; echo "$SCRIPT" | tr ' ' '\n' | xargs -P 3 -I{} sh -c '.venv/bin/python "scripts/score/{}" vsco assets/sfx-cc0 voice48.wav "public/'"$SLUG"'/timeline.json" out/score > "out/score/{}.txt" 2>&1 || { echo "FAILED {}"; tail -5 "out/score/{}.txt"; exit 1; }'
+          cat out/score/*.txt | grep -vE "^ +[0-9.]+s voice" || true
+          if [ "$(echo "$SCRIPT" | wc -w)" -gt 1 ]; then for x in $SCRIPT; do n=$(basename $x .py); echo "file '$PWD/out/score/mix-${n##*_}.flac'"; done > list.txt; ffmpeg -loglevel error -y -f concat -safe 0 -i list.txt -c:a aac -b:a 256k out/score/final-mix.m4a; ffmpeg -loglevel error -y -f concat -safe 0 -i list.txt -b:a 192k out/score/final-mix.mp3; ffprobe -v error -show_entries format=duration -of csv=p=0 out/score/final-mix.m4a; rm -f out/score/score-*.flac out/score/effects-*.flac; fi
           for f in out/score/*.flac; do ffmpeg -loglevel error -y -i "$f" -lavfi showspectrumpic=s=1600x500:legend=0:scale=log:fscale=log:drange=90 "${f%.flac}.png"; done
       - uses: actions/upload-artifact@v7
         with:
