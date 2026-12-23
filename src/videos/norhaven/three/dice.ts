@@ -27,7 +27,7 @@ export class DiceSet {
   /** a second ball without any number, and the twelve dice of the story in a row */
   private plainBall?: THREE.Mesh; blank(on: boolean) { if (!this.plainBall) { const m = (this.ball.material as THREE.MeshPhysicalMaterial).clone(); m.map = null; m.bumpMap = null; m.color.set("#0A3FA6"); this.plainBall = mesh(this.ball.geometry, m); this.die.add(this.plainBall); } this.plainBall.visible = on; this.ball.visible = !on; }
   /** a copy of the die that shows n towards d */
-  copy(n: number, d: THREE.Vector3) { const g = new THREE.Group(), b = mesh(this.ball.geometry, this.ball.material); b.quaternion.copy(this.face(n, d)); g.add(b, mesh(new THREE.SphereGeometry(this.r * 1.001, 40, 28), this.inner)); return g; }
+  copy(n: number, d: THREE.Vector3) { const g = new THREE.Group(), b = mesh(this.ball.geometry, this.ball.material); b.quaternion.copy(this.face(n, d)); g.add(b); return g; }
   /** turns the ball, never the ring */
   setSpin(q: THREE.Quaternion) { this.ball.quaternion.copy(q); }
   glow(k: number) { this.inner.uniforms.k.value = k; }
