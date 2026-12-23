@@ -34,7 +34,7 @@ export const LAMP_GLSL = `uniform vec4 uLamp; uniform vec3 uLampC; uniform float
   float lampOne(vec2 q, vec3 p, vec3 n){ vec3 l = vec3(q.x, 5.2, q.y)-p; float d2 = dot(l,l); return lampOn(q)*max(0., dot(n, l)/sqrt(d2)*.85+.15)*(1./(1.+d2*.045))*smoothstep(420., 60., d2); }
   float lampLight(vec3 p, vec3 n){ if(uLamp.w <= 0.) return 0.; float s = 0.; vec2 c = floor(p.xz/60.+.5)*60.; vec2 al = floor(p.xz/20.)*20.+10.; s += lampOne(vec2(c.x-6.6, al.y), p, n) + lampOne(vec2(c.x+6.6, al.y), p, n); s += lampOne(vec2(al.x, c.y-6.6), p, n) + lampOne(vec2(al.x, c.y+6.6), p, n); return s*uLamp.w; }`;
 /** stored light, street lamps, snow, frost and rain for any standard material; `baked` false = a loose thing that takes the average light */
-export function setLight<T extends THREE.MeshStandardMaterial>(m: T, baked: boolean, snow = 1, gray = 0): T {
+export function setLight<T extends THREE.MeshStandardMaterial>(m: T, baked: boolean, snow = 1, gray = 0, calm = 0): T {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, BAKE);
     s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>\n${baked ? "attribute vec4 bake;" : "uniform vec3 uProp;"} varying vec3 vBk, vWp, vWn; uniform vec3 uPop;`)
@@ -46,23 +46,23 @@ export function setLight<T extends THREE.MeshStandardMaterial>(m: T, baked: bool
  vec4 pw = mQ*vec4(transformed,1.); vec2 bc = (floor(pw.xz/60.)+.5)*60.; float pk = clamp((bc.y+18.*sin(bc.x*.05)-uPop.y)/uPop.z, 0., 1.), pe = 1.-pow(1.-pk,3.); pe = pe*(1.+.22*sin(pk*3.14159)*(1.-pk)*1.6); if(pw.y > .2 && abs(pw.x) < 372. && pw.z < 312. && pw.z > -326.) transformed.y *= pe; }\n vBk = ${baked ? "bake.rgb*bake.rgb" : "uProp"}; mat4 mW = modelMatrix;\n #ifdef USE_INSTANCING\n mW = modelMatrix*instanceMatrix;\n #endif\n vWp = (mW*vec4(transformed,1.)).xyz; vWn = normalize(mat3(mW)*objectNormal);`);
     s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\n varying vec3 vBk, vWp, vWn; uniform vec3 uMoon, uBed, uGlow; uniform float uSnow, uFrost, uWet, uTime, uWin; ${NOISE} ${LAMP_GLSL}
       float snowAt(){ if(uSnow <= 0.) return 0.; vec3 n = normalize(vWn); return smoothstep(.30,.72, n.y*.95 + (nN(vWp*2.1)-.5)*.35 + (nN(vWp*9.)-.5)*.2 - (1.-uSnow)*1.2)*step(.2,n.y); }`)
-      .replace("#include <map_fragment>", `#include <map_fragment>\n ${gray ? `{ vec3 mp = diffuseColor.rgb/max(diffuse, vec3(.001)); diffuseColor.rgb = diffuse*mix(mp, vec3(dot(mp, vec3(.3,.55,.15))), ${gray.toFixed(2)}); }` : ""}`)
+      .replace("#include <map_fragment>", `#include <map_fragment>\n ${gray ? `{ vec3 mp = diffuseColor.rgb/max(diffuse, vec3(.001)); mp = mix(mp, vec3(dot(mp, vec3(.3,.55,.15))), ${gray.toFixed(2)}); ${calm ? `mp = mix(mp, vec3(uMean), ${calm.toFixed(2)});` : ""} diffuseColor.rgb = diffuse*mp; }` : ""}`)
       .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n float sK = ${snow ? "snowAt()" : "0."}; ${snow ? `if(uFrost > 0.){ float fr = uFrost*clamp(normalize(vWn).y*.6+.4,0.,1.)*(.45+.55*smoothstep(.3,.8,nN(vWp*41.)*.6+nN(vWp*9.)*.4)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.62,.74,.90), fr*.30); }
         if(uWet > 0.){ float up = smoothstep(.5,.95,normalize(vWn).y), pd = smoothstep(.46,.60,nN(vec3(vWp.xz*.33,1.))*.7+nN(vec3(vWp.xz*1.3,4.))*.3)*up; diffuseColor.rgb *= 1.-uWet*(.30+.20*pd); roughnessFactor = mix(roughnessFactor, mix(roughnessFactor*.45, .03, pd), uWet); }` : ""} diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.62,.72,.90)*(.86+.14*nN(vWp*30.)), sK); roughnessFactor = mix(roughnessFactor, .75, sK);`)
       .replace("#include <metalnessmap_fragment>", `#include <metalnessmap_fragment>\n metalnessFactor *= 1.-sK;`)
-      .replace("#include <lights_fragment_maps>", `#include <lights_fragment_maps>\n irradiance += vBk.x*uMoon + vBk.y*uBed + vBk.z*uGlow + uLampC*lampLight(vWp, normalize(vWn))*2.6; float occ = clamp(vBk.x*1.4 + vBk.z*1.2 + vBk.y*2. + .06, 0., 1.); iblIrradiance *= occ; radiance *= mix(occ, 1., .25);`);
-  }; m.customProgramCacheKey = () => `lit${baked}${snow}${gray}`; return m;
+      .replace("#include <lights_fragment_maps>", `#include <lights_fragment_maps>\n irradiance += vBk.x*uMoon + vBk.y*uBed + vBk.z*uGlow + uLampC*lampLight(vWp, normalize(vWn))*2.6; float occ = clamp(vBk.x*1.4 + vBk.z*1.2 + vBk.y*2. + .06, 0., 1.); iblIrradiance = mix(vec3(dot(iblIrradiance, vec3(.3,.55,.15))), iblIrradiance, .35)*occ*.55; radiance *= mix(occ, 1., .25);`);
+  }; m.customProgramCacheKey = () => `lit${baked}${snow}${gray}${calm}`; return m;
 }
 /** adds to a material that already went through setLight */
 export const patch = <T extends THREE.Material>(m: T, key: string, fn: (s: THREE.WebGLProgramParametersWithUniforms) => void): T => { const prev = m.onBeforeCompile, k = m.customProgramCacheKey(); m.onBeforeCompile = (s, r) => { prev.call(m, s, r); fn(s); }; m.customProgramCacheKey = () => k + key; return m; };
-export interface PbrOpt { size?: number; tint?: string; normal?: number; rough?: number; metal?: number; env?: number; baked?: boolean; snow?: number; side?: THREE.Side; gray?: number; lift?: number }
+export interface PbrOpt { size?: number; tint?: string; normal?: number; rough?: number; metal?: number; env?: number; baked?: boolean; snow?: number; side?: THREE.Side; gray?: number; lift?: number; /** 0 to 1: how much of the stains and clouds of the scan are taken away */ calm?: number }
 /** average colour of the scans (sRGB, measured): dividing by it makes `tint` the real colour of the finished surface */
 const MEAN: Record<string, [number, number, number]> = { white_plaster_rough_01: [129, 117, 90], patterned_slate_tiles: [60, 57, 54], oak_wood_planks: [169, 122, 87], metal_plate_02: [87, 75, 64], poly_wool_herringbone: [126, 122, 117], leafy_grass: [157, 136, 92], aerial_grass_rock: [118, 101, 37], bark_brown_02: [99, 90, 67], red_laterite_soil_stones: [105, 65, 48] };
 /** a scanned material; `size` = metres that one texture tile covers */
 export function pbr(id: string, o: PbrOpt = {}) {
   const k = 1 / (o.size ?? 1), T = (s: string, c: boolean) => { const t = tex(`tex/${id}_${s}.jpg`, c); t.repeat.set(k, k); return t; }, a = T("a", false);
   const m = new THREE.MeshStandardMaterial({ map: T("d", true), normalMap: T("n", false), roughnessMap: a, metalness: o.metal ?? 0, roughness: o.rough ?? 1, envMapIntensity: o.env ?? 0.6, side: o.side ?? THREE.FrontSide }); m.color.set(o.tint ?? "#ffffff").multiplyScalar(o.lift ?? 1); { const q = MEAN[id]; if (q) { const c = new THREE.Color(`rgb(${q.join(",")})`), l = c.r * 0.3 + c.g * 0.55 + c.b * 0.15, g = o.gray ?? 0; m.color.r /= lerp(c.r, l, g); m.color.g /= lerp(c.g, l, g); m.color.b /= lerp(c.b, l, g); } } m.normalScale.setScalar(o.normal ?? 1);
-  return setLight(m, o.baked ?? false, o.snow ?? 1, o.gray ?? 0);
+  const q = MEAN[id], mean = q ? new THREE.Color(`rgb(${q.join(",")})`) : new THREE.Color(1, 1, 1), l = mean.r * 0.3 + mean.g * 0.55 + mean.b * 0.15, r = setLight(m, o.baked ?? false, o.snow ?? 1, o.gray ?? 0, o.calm ?? 0); return o.calm ? patch(r, "", (s) => { s.uniforms.uMean = { value: l }; s.fragmentShader = "uniform float uMean;\n" + s.fragmentShader; }) : r;
 }
 /** plain-coloured but still lit by the room */
 export const paint = (c: string, o: THREE.MeshPhysicalMaterialParameters = {}, snow = 0) => setLight(new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.5, ...o }), false, snow);

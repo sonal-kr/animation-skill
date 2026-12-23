@@ -26,7 +26,7 @@ export class Stage implements World {
   async load(shots: Shot[], need: Need, makers: Record<string, Maker>, env: THREE.Texture) {
     this.shots = shots; const jobs: Promise<unknown>[] = [this.city.load()]; for (const n of need.sets) { const m = makers[n]; if (!m) throw new Error("no set " + n); if (m.city) jobs.push(m.city(this.city).then((k) => { this.kit[n] = k; this.city.scene.add(k.root); })); if (m.room) jobs.push(m.room(env).then((p) => { this.rooms[n] = p; })); }
     if (need.robots !== false) for (const w of [0, 1, 2] as Who[]) { const b = new Robot(w); this.bots.push(b); jobs.push(b.load()); } for (const w of [0, 1, 2] as Who[]) this.teams.push(new Team(w, need.teams ?? 16)); if (need.tomas) { this.tomas = new Tomas(); jobs.push(this.tomas.load(need.tomas)); }
-    if (need.hand) jobs.push(sculpt("t-press").then((g) => { const h = mesh(g, paint("#E9F1FF", { roughness: 0.75 })); this.sw_.add(h, mesh(new THREE.CylinderGeometry(0.036, 0.05, 0.5, 26).translate(0, -0.29, 0), paint("#1C3F9C", { roughness: 0.85 }))); this.sw_.rotation.set(-2.35, 0.25, -0.55); }));
+    if (need.hand) jobs.push(sculpt("t-press").then((g) => { const h = mesh(g, paint("#E9F1FF", { roughness: 0.75 })); this.sw_.add(h, mesh(new THREE.CylinderGeometry(0.034, 0.048, 0.34, 26).translate(0, -0.21, 0), paint("#EEF2FA", { roughness: 0.85 }))); this.sw_.rotation.set(-2.35, 0.25, -0.55); }));
     await Promise.all(jobs); await loaded(); this.update(shots[0].a); return this;
   }
   get scene() { return this.now.scene; } get camera() { return this.now.camera; } get lens() { return this.now.lens; }

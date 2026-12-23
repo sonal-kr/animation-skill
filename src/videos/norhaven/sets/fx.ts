@@ -3,16 +3,17 @@ import * as THREE from "three";
 import { brass, clamp01, lathe, merge, mesh, paint, put, rod, softTex, tube, xf, type V3 } from "../three/kit";
 import { chair, cup } from "./arch";
 import { glass } from "./common";
+const FLATQ = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
 /** up to 260 glowing balls with halos: position, colour, size, brightness */
 export class Motes {
   root = new THREE.Group(); private ball: THREE.InstancedMesh; private hal: THREE.InstancedMesh; private n = 0; private c = new THREE.Color(); private q = new THREE.Quaternion(); private M = new THREE.Matrix4();
   constructor(readonly N = 260) { this.ball = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: "#fff" }), N); this.hal = new THREE.InstancedMesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: softTex(), color: "#fff", blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, fog: false }), N); for (const m of [this.ball, this.hal]) { m.frustumCulled = false; this.root.add(m); } this.hal.renderOrder = 9; this.clear(); }
   clear() { this.n = 0; this.ball.count = this.hal.count = 0; this.root.visible = false; }
   /** flat = drawn as a flat disc on the ground */
-  put(p: V3, color: string, r: number, k = 1, o: { halo?: number; hot?: number; flat?: boolean } = {}) { if (this.n >= this.N || k <= 0.003) return; const i = this.n++; put(this.ball, i, p, o.flat ? [r, r * 0.08, r] : r); this.c.set(color).lerp(new THREE.Color("#ffffff"), o.hot ?? 0.35).multiplyScalar(0.25 + 1.9 * k); this.ball.setColorAt(i, this.c); this.c.set(color).multiplyScalar(0.55 * k); this.hal.setColorAt(i, this.c); this.hs[i] = r * (o.halo ?? 5); this.ps[i] = p; this.root.visible = true; }
-  private hs: number[] = []; private ps: V3[] = [];
+  put(p: V3, color: string, r: number, k = 1, o: { halo?: number; hot?: number; flat?: boolean } = {}) { if (this.n >= this.N || k <= 0.003) return; const i = this.n++; put(this.ball, i, p, o.flat ? [r, r * 0.08, r] : r); this.c.set(color).lerp(new THREE.Color("#ffffff"), o.hot ?? 0.35).multiplyScalar(0.25 + 1.9 * k); this.ball.setColorAt(i, this.c); this.c.set(color).multiplyScalar(0.55 * k); this.hal.setColorAt(i, this.c); this.hs[i] = r * (o.halo ?? 5); this.ps[i] = p; this.fl[i] = !!o.flat; this.root.visible = true; }
+  private hs: number[] = []; private ps: V3[] = []; private fl: boolean[] = [];
   /** halos face the camera; call when the camera is set */
-  face(cam: THREE.Camera) { cam.getWorldQuaternion(this.q); const s = new THREE.Vector3(), v = new THREE.Vector3(), e = new THREE.Vector3(); cam.getWorldPosition(e); for (let i = 0; i < this.n; i++) { v.set(...this.ps[i]); v.addScaledVector(e.clone().sub(v).normalize(), this.hs[i] * 0.12); this.hal.setMatrixAt(i, this.M.compose(v, this.q, s.setScalar(this.hs[i]))); } for (const m of [this.ball, this.hal]) { m.count = this.n; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; } }
+  face(cam: THREE.Camera) { cam.getWorldQuaternion(this.q); const s = new THREE.Vector3(), v = new THREE.Vector3(), e = new THREE.Vector3(); cam.getWorldPosition(e); for (let i = 0; i < this.n; i++) { v.set(...this.ps[i]); if (this.fl[i]) { v.y += 0.012; this.hal.setMatrixAt(i, this.M.compose(v, FLATQ, s.setScalar(this.hs[i]))); continue; } v.addScaledVector(e.clone().sub(v).normalize(), this.hs[i] * 0.12); this.hal.setMatrixAt(i, this.M.compose(v, this.q, s.setScalar(this.hs[i]))); } for (const m of [this.ball, this.hal]) { m.count = this.n; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; } }
 }
 export type Prop = "chair" | "bulb" | "part" | "part2" | "cup" | "cup2" | "ring" | "scissors" | "tool" | "cloth" | "crate" | "teapot" | "brokencup" | "motor" | "spool";
 export class Props {
@@ -27,6 +28,6 @@ export class Props {
   }
   clear() { for (const g of Object.values(this.items)) g.visible = false; }
   put(n: Prop, p: V3 | THREE.Vector3, r: V3 = [0, 0, 0], s = 1) { this.root.visible = true; const g = this.items[n]; g.visible = true; if (p instanceof THREE.Vector3) g.position.copy(p); else g.position.set(...p); g.rotation.set(...r); g.scale.setScalar(s); return g; }
-  bulb(p: V3 | THREE.Vector3, k: number, r: V3 = [0, 0, 0], s = 1) { this.put("bulb", p, r, s); this.bulbM.color.set("#FFC868").multiplyScalar(0.2 + 5 * k); this.bulbL.intensity = 2.6 * k; }
+  bulb(p: V3 | THREE.Vector3, k: number, r: V3 = [0, 0, 0], s = 1) { this.put("bulb", p, r, s); this.bulbM.color.set("#FFC868").multiplyScalar(0.2 + 2.2 * k); this.bulbL.intensity = 0.55 * k; }
 }
 void clamp01;
