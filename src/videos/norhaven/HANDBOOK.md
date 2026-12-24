@@ -33,6 +33,6 @@ Voice 711.504 s = 42,690 frames at 60 fps + 200 tail = 42,890. Brief: Desktop/Be
 - The soundtrack is finished: `public/norhaven/final-mix.m4a` (714.83 s, voice 17.5 dB over the music)
 - Full-film frames with the scoreboard: `gh workflow run stills.yml --ref video10-alone -f composition=Norhaven-Full -f frames="3118 13518"`
 - Start: `gh workflow run final.yml --ref video10-alone -f composition=Norhaven-Full -f cues=src/videos/norhaven/cues.ts -f audio=public/norhaven/final-mix.m4a -f piece=170 -f concurrency=2 -f parallel=15 -f output-name=Norhaven-Full-4K60`; failed pieces: `gh run rerun <id> --failed`
-- Running in two stages: stage 1 = run 51480764754 (pieces 0-59); stage 2 = the same command with `-f only="60-254" -f reuse="51480764754"`, started when video 9's final is done. Never change drawing code between the stages.
+- Runs on GitHub alone, PC off (`scripts/norhaven/relay.sh`): run 1 = 51480764754 (pieces 0-59), run 2 = 60-174 on 5 machines, run 3 = 175-254 starts itself when video 9's final is over (at the latest when run 2 is out of pieces), waits for runs 1 and 2, repeats failed pieces, joins the film. Never change drawing code while they run.
 - The join (`scripts/film/join.sh`, from main) sets exact frame times and must print IN SYNC; after the download check again with `node scripts/film/sync.mjs --check <film.mp4> 42890`
 - Machines (agreed with the video 9 chat): 5 each while video 8 renders, then 10 each; a final may use 15 while the other stays at 5. Tell the other chat before starting a final.

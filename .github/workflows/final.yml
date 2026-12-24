@@ -6,6 +6,7 @@
 #   gh run rerun <run-id> --failed
 
 name: final
+run-name: "${{ inputs.output-name }} ${{ inputs.only }}"
 
 on:
   workflow_dispatch:
@@ -23,7 +24,7 @@ on:
 
 permissions:
   contents: read
-  actions: read
+  actions: write # the Norhaven final starts its own next run (scripts/norhaven/relay.sh)
 
 env:
   FORCE_COLOR: "0"
@@ -39,6 +40,9 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: "22", cache: npm }
+      - if: startsWith(inputs.composition, 'Norhaven')
+        env: { GH_TOKEN: "${{ github.token }}", STEP: "${{ inputs.reuse == '' && 'rights' || 'once' }}" }
+        run: bash scripts/norhaven/relay.sh "$STEP"
       - id: p
         env: { CUES: "${{ inputs.cues }}", PIECE: "${{ inputs.piece }}", ONLY: "${{ inputs.only }}" }
         run: node scripts/final-plan.mjs "$CUES" "$PIECE" "$ONLY"
@@ -97,12 +101,25 @@ jobs:
           t=$(( $(date +%s) - s )); echo "PIECE $N frames $got/$want seconds $t bytes $(stat -c %s piece-out/piece-$N.mkv)"; [ "$got" = "$want" ]
       - uses: actions/upload-artifact@v7
         with: { name: "piece-${{ matrix.index }}", path: piece-out/*, retention-days: 14, compression-level: 0, overwrite: true }
+      - if: always() && startsWith(inputs.composition, 'Norhaven') && inputs.reuse == ''
+        continue-on-error: true
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash scripts/norhaven/relay.sh next
+
+  relay:
+    needs: [plan, piece]
+    if: always() && needs.plan.result == 'success' && startsWith(inputs.composition, 'Norhaven') && inputs.reuse == ''
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash scripts/norhaven/relay.sh next last
+        env: { GH_TOKEN: "${{ github.token }}" }
 
   join:
     needs: [plan, piece]
     if: needs.plan.outputs.whole == 'yes' || inputs.reuse != ''
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 350
     steps:
       - name: Make room
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
@@ -111,6 +128,10 @@ jobs:
         with: { node-version: "22", cache: npm }
       - name: Install project
         run: *install
+      - name: Wait for the earlier runs
+        if: inputs.reuse != ''
+        env: { GH_TOKEN: "${{ github.token }}", REUSE: "${{ inputs.reuse }}" }
+        run: bash scripts/norhaven/relay.sh wait $REUSE
       - name: Pieces from earlier runs
         if: inputs.reuse != ''
         env: { GH_TOKEN: "${{ github.token }}", REUSE: "${{ inputs.reuse }}" }
