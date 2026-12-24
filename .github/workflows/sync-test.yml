@@ -1,7 +1,0 @@
-name: sync-test
-on: { push: { branches: [fix-film-sync] } }
-permissions: { contents: read, actions: read }
-jobs:
-  draft:
-    uses: ./.github/workflows/render.yml
-    with: { composition: KitShowcase, chunks: 3, output-name: sync-test-draft.mp4, extra-args: "--scale=0.5" }
