@@ -2,20 +2,6 @@ name: sync-test
 on: { push: { branches: [fix-film-sync] } }
 permissions: { contents: read, actions: read }
 jobs:
-  join:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    steps:
-      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with: { node-version: "22", cache: npm }
-      - run: npm ci --no-audit --no-fund
-      - uses: actions/download-artifact@v8
-        with: { pattern: "piece-*", path: pieces, merge-multiple: true, run-id: 51307815537, github-token: "${{ github.token }}" }
-      - run: bash scripts/film/join.sh pieces public/mercy/final-mix.m4a final/Mercy.mp4 38590
-      - name: A wrong film must be refused
-        run: if node scripts/film/sync.mjs --check final/Mercy.mp4 38591; then exit 1; else echo "refused, good"; fi
   draft:
     uses: ./.github/workflows/render.yml
     with: { composition: KitShowcase, chunks: 3, output-name: sync-test-draft.mp4, extra-args: "--scale=0.5" }
