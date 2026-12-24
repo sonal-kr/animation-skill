@@ -76,3 +76,4 @@ Film: Claude plays ChatGPT, Grok and itself with $1,000 each. Voice 41,796 frame
 - `wait-for`: the first 22 pieces are drawn at once on 4 machines, the other 228 on 15 machines when video 8 (run 51307815537) is done.
 - If the `gate` job gives up after 5.5 hours, `gh run rerun 51463624639 --failed` starts it again. `scripts/three-shops/final.sh 51463624639` waits, re-runs failures and downloads to `out/cloud/ThreeShops-Full-4K60.mp4`.
 - Pieces take 39 to 67 minutes in 4K. Tell the video 10 session when the run is done.
+- Speed, for the next film (tip from the video 10 session, not measured here): `stage.spot` casts a shadow even at intensity 0, so its 1024 map is redrawn every frame for nothing. Set `spot.shadow.autoUpdate = false` while its intensity is 0. Trees and lamps that are out of view cost time too. Not changed during this render, because that would have meant a restart.
