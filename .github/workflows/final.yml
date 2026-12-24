@@ -108,12 +108,9 @@ jobs:
         run: *install
       - uses: actions/download-artifact@v8
         with: { pattern: "piece-*", path: pieces, merge-multiple: true }
-      - name: Join and add the soundtrack
+      - name: Join, add the soundtrack, exact frame times
         env: { FILE: "${{ inputs.output-name }}.mp4", TOTAL: "${{ needs.plan.outputs.total }}", AUDIO: "${{ inputs.audio }}" }
-        run: |
-          set -euo pipefail; mkdir -p final; for f in pieces/piece-*.mkv; do echo "file '$PWD/$f'"; done | sort > list.txt; wc -l list.txt; du -sh pieces
-          npx remotion ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i list.txt -i "$AUDIO" -map 0:v:0 -map 1:a:0 -c copy -movflags +faststart "final/$FILE"
-          frames=$(npx remotion ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of default=nw=1:nk=1 "final/$FILE" | tr -dc 0-9); npx remotion ffprobe -hide_banner "final/$FILE" 2>&1 | grep -E "Duration|Stream"; ls -la final
-          [ "$frames" = "$TOTAL" ] || { echo "::error::Frame count $frames != $TOTAL"; exit 1; }
-      - uses: actions/upload-artifact@v7
+        run: bash scripts/film/join.sh pieces "$AUDIO" "final/$FILE" "$TOTAL"
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
         with: { name: "${{ inputs.output-name }}", path: final/*, compression-level: 0, retention-days: 30 }
