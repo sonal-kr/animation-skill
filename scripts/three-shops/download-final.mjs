@@ -16,13 +16,17 @@ const clock = (s) => !isFinite(s) ? '--:--' : `${Math.floor(s / 3600)}h ${String
 mkdirSync(DIR, {recursive: true});
 if (existsSync(OUT)) { console.log('Already downloaded:', path.resolve(OUT)); process.exit(0); }
 
+// one line that always fits the window, so that it is drawn over itself
+const line = (p, text) => {
+  const room = (process.stdout.columns || 80) - 2, tail = ` ${(p * 100).toFixed(1)}% ${text}`.slice(0, room), n = Math.min(30, room - tail.length - 3), k = Math.floor(p * n);
+  process.stdout.write(`\r\x1b[2K${n > 4 ? ` [${'#'.repeat(k)}${'-'.repeat(n - k)}]` : ''}${tail}`);
+};
 let got = size(), samples = [];
 const draw = () => {
   const now = Date.now(); samples.push([now, got]);
   while (samples.length > 2 && now - samples[0][0] > 20000) samples.shift();
   const [t0, b0] = samples[0], v = now > t0 ? (got - b0) / ((now - t0) / 1000) : 0;
-  const p = got / TOTAL, n = Math.floor(p * 30);
-  process.stdout.write(`\r [${'#'.repeat(n)}${'-'.repeat(30 - n)}] ${(p * 100).toFixed(1)}%  ${(got / 1e6).toFixed(0)} / ${(TOTAL / 1e6).toFixed(0)} MB  ${(v / 1e6).toFixed(2)} MB/s  time left ${clock(v > 0 ? (TOTAL - got) / v : Infinity)}   `);
+  line(got / TOTAL, `${(got / 1e6).toFixed(0)}/${(TOTAL / 1e6).toFixed(0)} MB ${(v / 1e6).toFixed(1)} MB/s ${clock(v > 0 ? (TOTAL - got) / v : Infinity)} left`);
 };
 const link = async () => {
   const token = execFileSync('gh', ['auth', 'token'], {encoding: 'utf8'}).trim();
@@ -52,7 +56,7 @@ renameSync(path.join(DIR, names[0]), RAW);
 console.log('\n Syncing picture and voice (nothing is re-encoded)...');
 const sync = spawn(process.execPath, ['scripts/film/sync.mjs', RAW, TMP, String(FRAMES), '60'], {stdio: ['ignore', 'pipe', 'pipe']});
 let said = ''; sync.stdout.on('data', (d) => (said += d)); sync.stderr.on('data', (d) => (said += d));
-const whole = statSync(RAW).size, bar = setInterval(() => { const p = Math.min(0.99, (existsSync(TMP) ? statSync(TMP).size : 0) / whole), n = Math.floor(p * 30); process.stdout.write(`\r [${'#'.repeat(n)}${'-'.repeat(30 - n)}] ${(p * 100).toFixed(0)}%   `); }, 1000);
+const whole = statSync(RAW).size, bar = setInterval(() => { line(Math.min(0.99, (existsSync(TMP) ? statSync(TMP).size : 0) / whole), 'synced'); }, 1000);
 const [code] = await once(sync, 'close'); clearInterval(bar); console.log(`\n ${said.trim().split('\n').join('\n ')}`);
 if (code !== 0 || !/^IN SYNC/m.test(said)) { console.log(' SYNC FAILED: do not use this film yet.'); process.exit(1); }
 renameSync(TMP, OUT);
