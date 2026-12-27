@@ -6,7 +6,7 @@ import { MOOD, mixMood } from "../sets/sky";
 import { DICE } from "../sets/town";
 import type { Tram } from "../sets/tram";
 import { roofLight, slot } from "./p2";
-import { add, at, clamp01, end, hop, K, lerp, shot, ss, type V3 } from "./kit";
+import { add, at, clamp01, end, hop, K, shot, ss, type V3 } from "./kit";
 export const ROLLS = [33, 40, 85, 26, 57, 54, 77, 75, 12, 70, 56, 76], WHO = [0, 1, 2, 1, 0, 2, 1, 0, 2, 1, 0, 2];
 const SIT = 350; // shot 111: from here he sits, the second cup beside him
 const chairAt = (i: number): V3 => { const a = 0.9 - i * 0.9 + Math.PI; return [DICE.c[0] + Math.sin(a) * 2.15, DICE.y + 0.15 + 0.52, DICE.c[2] + Math.cos(a) * 2.15]; };
