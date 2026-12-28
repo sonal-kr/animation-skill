@@ -27,5 +27,6 @@
 - Sound levels: `python scripts/score/levels.py <log of the score run>`: voice must stay about 15 dB over the music.
 
 ## Final render
-`gh workflow run final.yml --ref video13-moth -f composition=Moth-Full -f cues=src/videos/moth/cues.ts -f audio=public/moth/final-mix.m4a -f piece=170 -f concurrency=2 -f parallel=20 -f output-name=Moth-Full-4K60`
+`gh workflow run final.yml --ref video13-moth -f composition=Moth-Full -f cues=src/videos/moth/cues.ts -f audio=public/moth/final-mix.m4a -f piece=150 -f concurrency=2 -f parallel=20 -f output-name=Moth-Full-4K60`
 It must print IN SYNC; check the download with `node scripts/film/sync.mjs --check <film> 34388`.
+Speed test 2026-12-28 (4K, two tabs): 38 s per frame on the bridge, slower in the ward; 150 frames per piece stays far below the limit of 340 minutes. Short test pieces: `-f cues=scripts/moth/test-cues.ts -f only="96 109"`.
