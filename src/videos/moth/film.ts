@@ -1,0 +1,11 @@
+import type * as THREE from "three";
+import type { World } from "./three/engine";
+import { K, type Shot, Stage } from "./stage";
+import { City } from "./sets/city";
+import { Pier } from "./sets/pier";
+import { Cafe, Hall } from "./sets/civic";
+import { DevFlat, TheoRoom } from "./sets/homes";
+import { SwitchRoom } from "./sets/switch";
+const S: Shot[] = [{ n: 1, a: 0, b: 40000, keys: [K(0, [120, 60, 260], [40, 10, -60], 36)], draw: () => 0 }];
+export const createFilm = async (r: THREE.WebGLRenderer): Promise<World> => new Stage(r, S, [], (f) => [6, 9, 13, 18, 21, 0][Math.floor(f / 1000) % 6], { city: (s) => new City(s), pier: () => new Pier(), sw: (s) => new SwitchRoom(s), theo: () => new TheoRoom(), flat: () => new DevFlat(), hall: () => new Hall(), cafe: () => new Cafe() });
+export const createDev = async (r: THREE.WebGLRenderer, _f: number) => createFilm(r);

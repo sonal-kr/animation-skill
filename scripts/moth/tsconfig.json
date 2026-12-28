@@ -1,0 +1,1 @@
+{ "extends": "../../tsconfig.json", "compilerOptions": { "incremental": true, "tsBuildInfoFile": "../../out/mo/tsc.json" }, "include": ["../../src/videos/moth", "main.ts", "sculpt"] }

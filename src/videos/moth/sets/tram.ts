@@ -1,0 +1,51 @@
+/** The glass trams: cream and blue, brass line, one round headlight like an eye. Front is +z, rails at x = -0.72 and 0.72, y = 0 on the rail. */
+import * as THREE from "three";
+import { Build, clamp01, Copies, glow, group, HERE, lathe, mesh, OUT, paint, rbox, ring, Room, setGlow, surf, tube, type V3 } from "../three/kit";
+import { glass, maker, once } from "./mats";
+export const TRAM = { L: 13.6, W: 2.44, head: [0, 1.02, 6.86] as V3, roof: 3.06 };
+const PLAN = ring(TRAM.W, TRAM.L, 1.12, 9); const NP = PLAN.length;
+/** a band of the body between heights: pts = [height, how far in] */
+const band = (pts: [number, number][]) => surf(NP, pts.length - 1, (u, v) => { const i = Math.round(u * NP) % NP, [x, z] = PLAN[i], [y, q] = pts[Math.round(v * (pts.length - 1))], kx = 1 - (q * 2) / TRAM.W, kz = 1 - (q * 2.4) / TRAM.L; return [x * kx, y, z * kz]; }, (u, v) => [u * 30, v]).toNonIndexed();
+const smoothN = (g: THREE.BufferGeometry) => { g.computeVertexNormals(); return g; };
+export const tramMats = () => ({ blue: once("trBlue", () => paint("#1553C8", { roughness: 0.24, envMapIntensity: 1.1 })), cream: once("trCream", () => paint("#F6EBD2", { roughness: 0.30, envMapIntensity: 1 })), navy: once("trNavy", () => paint("#0C1838", { roughness: 0.6 })), brass: once("trBrass", () => paint("#E0A850", { roughness: 0.28, metalness: 0.85 })), wood: once("trWood", () => paint("#B9743C", { roughness: 0.5 })), grey: once("trGrey", () => paint("#8C94A6", { roughness: 0.45, metalness: 0.5 })), seat: once("trSeat", () => paint("#D8583C", { roughness: 0.7 })) });
+/** outside of one tram, one geometry per material */
+export function tramShell(full = true) {
+  const M = tramMats(), B = new Build(), y0 = 1.16, y1 = 2.44; B.add(M.navy, smoothN(band([[0.20, 0.12], [0.30, 0.03], [0.46, 0.0]])), [0, 0, 0], [0, 0, 0], 1, false); B.add(M.blue, smoothN(band([[0.46, 0.0], [0.72, -0.015], [1.0, -0.01], [y0 - 0.02, 0.0]])), [0, 0, 0], [0, 0, 0], 1, false); B.add(M.brass, smoothN(band([[y0 - 0.055, -0.012], [y0 - 0.05, -0.03], [y0 - 0.005, -0.03], [y0, -0.012]])), [0, 0, 0], [0, 0, 0], 1, false);
+  B.add(M.cream, smoothN(band([[y1, 0.02], [2.52, 0.005], [2.62, 0.03], [2.76, 0.14], [2.86, 0.34], [2.92, 0.62], [2.94, 0.95], [2.94, 1.2]])), [0, 0, 0], [0, 0, 0], 1, false); B.add(M.brass, smoothN(band([[y1 + 0.075, -0.004], [y1 + 0.08, -0.02], [y1 + 0.115, -0.02], [y1 + 0.12, -0.002]])), [0, 0, 0], [0, 0, 0], 1, false);
+  const posts: V3[] = []; for (const s of [-1, 1]) for (let i = 0; i < 7; i++) { const z = -5.0 + i * 1.667; posts.push([s * (TRAM.W / 2 - 0.03), z, 0]); } for (const p of posts) B.box(M.cream, 0.07, y1 - y0 + 0.06, i4(p[1]) ? 0.13 : 0.10, [p[0], (y0 + y1) / 2, p[1]], 0.015); for (const e of [-1, 1]) for (const s of [-1, 1]) { B.box(M.cream, 0.10, y1 - y0 + 0.06, 0.10, [s * 0.92, (y0 + y1) / 2, e * 6.42], 0.02, [0, s * e * 0.7, 0]); }
+  // doors: darker frames, two leaves
+  for (const s of [-1, 1]) for (const z of [-2.5, 2.5]) { B.box(M.navy, 0.05, 1.98, 1.36, [s * (TRAM.W / 2 + 0.002), 1.46, z], 0.02); B.box(M.brass, 0.03, 0.6, 0.03, [s * (TRAM.W / 2 + 0.04), 1.35, z + 0.09], 0.01); B.box(M.brass, 0.03, 0.6, 0.03, [s * (TRAM.W / 2 + 0.04), 1.35, z - 0.09], 0.01); }
+  // floor, wheels, bumpers
+  B.box(M.wood, TRAM.W - 0.16, 0.06, TRAM.L - 0.7, [0, 0.44, 0]); for (const z of [-4.1, -2.9, 2.9, 4.1]) for (const s of [-1, 1]) { B.add(M.grey, new THREE.CylinderGeometry(0.32, 0.32, 0.12, 22).rotateZ(Math.PI / 2), [s * 0.72, 0.32, z]); B.add(M.navy, new THREE.CylinderGeometry(0.12, 0.12, 0.16, 12).rotateZ(Math.PI / 2), [s * 0.74, 0.32, z]); } for (const e of [-1, 1]) { B.box(M.navy, 1.5, 0.16, 0.24, [0, 0.36, e * 6.86], 0.06); }
+  // eye, small side lamps, wiper, coupling
+  const eye = lathe([[0.30, 0], [0.33, 0.03], [0.335, 0.08], [0.31, 0.115], [0.275, 0.12], [0.27, 0.08]], 40).rotateX(Math.PI / 2); for (const e of [-1, 1]) { const g = eye.clone(); if (e < 0) g.rotateY(Math.PI); B.add(M.brass, g, [0, TRAM.head[1], e * 6.77]); B.add(M.grey, tube([[0.1, 1.2, e * 6.83], [0.3, 1.5, e * 6.80], [0.55, 1.9, e * 6.70]], 0.012, 8, 5)); for (const s of [-1, 1]) B.add(M.brass, lathe([[0.075, 0], [0.085, 0.02], [0.085, 0.05], [0.07, 0.055]], 20).rotateX((e * Math.PI) / 2), [s * 0.74, 0.78, e * 6.62]); }
+  // roof: vents and the arm that takes the current
+  B.box(M.grey, 1.25, 0.16, 2.6, [0, 3.0, -2.6], 0.05); B.box(M.cream, 1.05, 0.13, 1.6, [0, 2.99, 2.6], 0.05); for (let i = 0; i < 9; i++) B.box(M.navy, 1.0, 0.02, 0.05, [0, 3.085, -3.6 + i * 0.25]); const A = 3.06; for (const s of [-1, 1]) { B.add(M.navy, tube([[s * 0.42, A, 0.5], [s * 0.30, A + 0.55, -0.35], [s * 0.36, A + 1.12, 0.45]], 0.022, 14, 6)); } B.box(M.navy, 1.3, 0.035, 0.09, [0, A + 1.14, 0.46], 0.01); for (const y of [0.55]) B.box(M.navy, 0.6, 0.03, 0.03, [0, A + y, -0.35]);
+  if (full) seats(B, M); return B.done();
+}
+const i4 = (z: number) => Math.abs(Math.abs(z) - 3.33) < 0.1;
+function seats(B: Build, M: ReturnType<typeof tramMats>) { for (const s of [-1, 1]) for (const z of [-5.2, -4.2, -0.9, 0.1, 1.0, 4.2, 5.2]) { B.box(M.wood, 0.72, 0.05, 0.44, [s * 0.76, 0.90, z], 0.02); B.box(M.seat, 0.68, 0.07, 0.40, [s * 0.76, 0.95, z], 0.03); B.box(M.wood, 0.72, 0.62, 0.05, [s * 0.76, 1.26, z - 0.24], 0.02); B.add(M.brass, tube([[s * 0.42, 0.9, z - 0.24], [s * 0.42, 1.62, z - 0.24], [s * 0.60, 1.66, z - 0.24]], 0.016, 8, 6)); B.box(M.grey, 0.06, 0.45, 0.06, [s * 0.76, 0.68, z]); } }
+/** panes of all windows */
+export const tramPane = () => { const g = band([[1.17, 0.012], [1.8, 0.018], [2.45, 0.026]]); g.computeVertexNormals(); return g; };
+/** many trams: place each one every frame */
+export class Trams {
+  root = new THREE.Group(); private c: Copies[] = []; private eye: Copies; private lampIn: Copies; private lampM = glow("#FFFFFF", 1); private col = new THREE.Color(); private pane: Copies; n = 0; private M = new THREE.Matrix4(); private T = new THREE.Matrix4();
+  constructor(max: number, full = false) { for (const m of tramShell(full).children as THREE.Mesh[]) { const c = new Copies(m.geometry, m.material as THREE.Material, max); this.c.push(c); this.root.add(c.m); } this.pane = new Copies(tramPane(), once("trPane", () => glass({ op: 0.10, env: 1.5 })), max); this.pane.m.renderOrder = 3; this.root.add(this.pane.m);
+    const e = new THREE.SphereGeometry(0.27, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.32, 1).rotateX(Math.PI / 2); this.eye = new Copies(e, this.lampM, max * 2, true); const l = new THREE.BoxGeometry(0.16, 0.03, 11.2); this.lampIn = new Copies(l, this.lampM, max, true); this.root.add(this.eye.m, this.lampIn.m); }
+  begin() { for (const c of [...this.c, this.pane, this.eye, this.lampIn]) c.begin(); }
+  /** M = where it stands; eye and inner lamp: colour and brightness */
+  put(M: THREE.Matrix4, o: { eye?: string; k?: number; back?: number; inK?: number; inC?: string } = {}) { for (const c of [...this.c, this.pane]) c.mat(M); const k = o.k ?? 1; this.T.makeTranslation(TRAM.head[0], TRAM.head[1], TRAM.head[2] + 0.0); this.eye.mat(this.M.multiplyMatrices(M, this.T), this.col.set(o.eye ?? "#FFC987").multiplyScalar(0.06 + 5 * k)); this.T.makeRotationY(Math.PI).setPosition(0, TRAM.head[1], -TRAM.head[2]); this.eye.mat(this.M.multiplyMatrices(M, this.T), this.col.set("#FF6A3C").multiplyScalar(0.05 + 0.9 * (o.back ?? k))); this.T.makeTranslation(0, 2.80, 0); this.lampIn.mat(this.M.multiplyMatrices(M, this.T), this.col.set(o.inC ?? "#FFC882").multiplyScalar(0.05 + 2.6 * (o.inK ?? k))); }
+  done() { for (const c of [...this.c, this.pane, this.eye, this.lampIn]) c.done(); }
+}
+/** world place of a tram on a flat line */
+export const tramAt = (p: V3, yaw: number, pitch = 0) => new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, yaw, 0, "YXZ")), new THREE.Vector3(1, 1, 1));
+/** the inside of the one tram that we ride in: lamps, straps, poles, signs without words */
+export function tramInside(room: Room) {
+  const B = new Build(), P = maker(room), cream = P.c("#F3E6CB", 0.45), brass = P.c("#E0A850", 0.28, 0.85), wood = P.p("oak_wood_planks", { size: 1.2, tint: "#C98A54", lift: 1.1, normal: 0.5 }), blue = P.c("#1553C8", 0.4), leather = P.c("#8A4A24", 0.6), g = group();
+  B.box(wood, 2.16, 0.02, 12.6, [0, 0.485, 0]); const ceil = surf(24, 1, (u, v) => { const a = (u - 0.5) * 2.1; return [Math.sin(a) * 1.16, 2.42 + 0.42 * Math.cos(a) - 0.02, (v - 0.5) * 12.6]; }).toNonIndexed(); ceil.computeVertexNormals(); { const i = ceil.attributes.position as THREE.BufferAttribute; void i; } B.add(P.c("#F7EDD8", 0.6), flip(ceil), [0, 0, 0]); for (const s of [-1, 1]) { B.box(blue, 0.05, 0.68, 12.4, [s * 1.165, 0.82, 0]); B.box(wood, 0.09, 0.05, 12.4, [s * 1.13, 1.18, 0], 0.015); B.box(cream, 0.06, 0.10, 12.4, [s * 1.13, 2.46, 0], 0.02); B.add(brass, tube([[s * 0.52, 2.18, -6], [s * 0.52, 2.18, 0], [s * 0.52, 2.18, 6]], 0.017, 6, 8)); for (let i = 0; i < 13; i++) { const z = -5.4 + i * 0.9; B.box(leather, 0.028, 0.24, 0.008, [s * 0.52, 2.06, z]); B.add(leather, new THREE.TorusGeometry(0.062, 0.011, 8, 22), [s * 0.52, 1.885, z], [0, Math.PI / 2, 0]); B.add(brass, tube([[s * 0.52, 2.18, z + 0.45], [s * 0.52, 2.60, z + 0.45]], 0.008, 2, 5)); } }
+  for (const z of [-3.3, -1.75, 1.75, 3.3]) for (const s of [-1, 1]) B.add(brass, tube([[s * 0.44, 0.48, z], [s * 0.44, 1.4, z], [s * 0.44, 2.62, z]], 0.019, 4, 10)); seats(B, { ...tramMats(), wood: P.c("#B9743C", 0.45), seat: P.p("wool_boucle", { size: 0.5, tint: "#E0644A", gray: 0.6, lift: 2 }), brass, grey: P.c("#8C94A6", 0.45, 0.5) }); g.add(B.done());
+  const lm = glow("#FFFFFF", 1), lamp = mesh(rbox(0.20, 0.05, 11.4, 0.02), lm, [0, 2.775, 0]); lamp.castShadow = false; g.add(lamp); return { root: g, lamp: (c: string, k: number) => { lm.color.set(c).multiplyScalar(k); } };
+}
+/** turn a surface inside out */
+export const flip = (g: THREE.BufferGeometry) => { const p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i += 3) { for (const a of [p, n] as THREE.BufferAttribute[]) { const x = [a.getX(i + 1), a.getY(i + 1), a.getZ(i + 1)]; a.setXYZ(i + 1, a.getX(i + 2), a.getY(i + 2), a.getZ(i + 2)); a.setXYZ(i + 2, x[0], x[1], x[2]); } } for (let i = 0; i < n.count; i++) n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i)); return g; };
+void clamp01; void HERE; void OUT; void setGlow;

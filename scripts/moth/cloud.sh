@@ -1,0 +1,12 @@
+#!/bin/bash
+# scripts/moth/cloud.sh <tag> '<sets json>': commits the moth files, pushes, draws look tests in the cloud, downloads to out/mo/<tag>
+cd "$(dirname "$0")/../.."; tag=$1; B=video13-moth; [ "$(git branch --show-current)" = "$B" ] || { echo "wrong branch"; exit 1; }
+npx tsc -p scripts/moth/tsconfig.json --noEmit || exit 1
+git add src/videos/moth scripts/moth .github/workflows/look.yml public/moth; [ -f out/mo/root ] && git add src/Root.tsx; git diff --cached --quiet || git commit -q -m "Moth: ${3:-work in progress}
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+for t in 1 2 3; do git push -q origin $B && break; sleep 4; done
+id=$(gh workflow run look.yml --ref $B -f sets="$2" | grep -oE '[0-9]+$'); [ -n "$id" ] || { sleep 5; id=$(gh run list -w look.yml -b $B -L1 --json databaseId -q '.[0].databaseId'); }; echo "run $id"
+until s=$(gh run view $id --json status,conclusion -q '.status+" "+.conclusion' 2>/dev/null); [[ "$s" == completed* ]]; do sleep 6; done; echo "$s"
+rm -rf "out/mo/$tag"; mkdir -p "out/mo/$tag"; for t in 1 2 3; do gh run download $id -D "out/mo/$tag" -p 'look-*' && break; sleep 4; done
+for f in out/mo/$tag/look-*/*; do mv "$f" "out/mo/$tag/" 2>/dev/null; done; rmdir out/mo/$tag/look-* 2>/dev/null; cut -c1-700 out/mo/$tag/log-*.txt; ls "out/mo/$tag"; [[ "$s" == *success ]] || gh run view $id --log-failed | tail -25 | cut -c1-300
