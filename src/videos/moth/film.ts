@@ -1,14 +1,19 @@
+/** The whole film as one world and one camera path. */
 import type * as THREE from "three";
-import type { World } from "./three/engine";
-import { K, type Shot, Stage } from "./stage";
+import { ALL } from "./cast";
+import { D1, S1 } from "./parts/s1";
+import { clock12, D2, S2 } from "./parts/s2";
+import { Attic } from "./sets/attic";
 import { City } from "./sets/city";
-import { Pier } from "./sets/pier";
 import { Cafe, Hall } from "./sets/civic";
 import { Depot, Ride } from "./sets/depot";
 import { Harbour, Ship } from "./sets/harbour";
-import { Hospital, Ward } from "./sets/hospital";
 import { DevFlat, TheoRoom } from "./sets/homes";
+import { Hospital, Ward } from "./sets/hospital";
+import { Pier } from "./sets/pier";
 import { SwitchRoom } from "./sets/switch";
-const S: Shot[] = [{ n: 1, a: 0, b: 40000, keys: [K(0, [120, 60, 260], [40, 10, -60], 36)], draw: () => 0 }];
-export const createFilm = async (r: THREE.WebGLRenderer): Promise<World> => new Stage(r, S, [], (f) => [6, 9, 13, 18, 21, 0][Math.floor(f / 1000) % 6], { city: (s) => new City(s), pier: () => new Pier(), sw: (s) => new SwitchRoom(s), theo: () => new TheoRoom(), flat: () => new DevFlat(), hall: () => new Hall(), cafe: () => new Cafe(), depot: () => new Depot(), ride: () => new Ride(), harbour: () => new Harbour(), ship: () => new Ship(), hosp: () => new Hospital(), ward: () => new Ward() });
+import { Stage } from "./stage";
+import { Things } from "./things";
+import type { World } from "./three/engine";
+export const createFilm = async (r: THREE.WebGLRenderer): Promise<World> => { const s = new Stage(r, [...S1, ...S2], [...D1, ...D2], clock12, { city: (q) => new City(q), pier: () => new Pier(), sw: (q) => new SwitchRoom(q), theo: () => new TheoRoom(), flat: () => new DevFlat(), hall: () => new Hall(), cafe: () => new Cafe(), depot: () => new Depot(), ride: () => new Ride(), harbour: () => new Harbour(), ship: () => new Ship(), hosp: () => new Hospital(), ward: () => new Ward(), attic: () => new Attic(), things: () => new Things() }); s.people.need(...ALL); return s; };
 export const createDev = async (r: THREE.WebGLRenderer, _f: number) => createFilm(r);

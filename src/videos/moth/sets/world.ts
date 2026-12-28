@@ -14,7 +14,7 @@ export const AT = {
 export const HB = { z: -196, y: 36, x0: 96, x1: 264 };
 export const INLET = 182;
 const flatAt: [number, number, number, number, number][] = [ // x, z, height, inner radius, outer radius
-  [AT.hall[0], AT.hall[2] + 18, AT.hall[1], 46, 78], [AT.depot[0], AT.depot[2], AT.depot[1], 48, 74], [AT.hosp[0], AT.hosp[2], AT.hosp[1], 50, 100],
+  [AT.hall[0], AT.hall[2] + 18, AT.hall[1] - 0.45, 50, 82], [AT.depot[0], AT.depot[2], AT.depot[1] - 0.5, 50, 78], [AT.hosp[0], AT.hosp[2], AT.hosp[1] - 0.1, 50, 100],
 ];
 /** height of the ground */
 export function H(x: number, z: number) {
