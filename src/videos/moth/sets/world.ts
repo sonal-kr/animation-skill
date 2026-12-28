@@ -25,4 +25,4 @@ export function H(x: number, z: number) {
   if (x > 210) h = lerp(h, 1.5, smooth(-70, -20, z)); if (z > -16) h = Math.min(h, 1.5); return h;
 }
 /** keep city houses away from here: x, z, radius */
-export const CLEAR: [number, number, number][] = [[AT.hall[0], AT.hall[2], 26], [AT.hall[0], AT.hall[2] + 30, 27], [AT.depot[0], AT.depot[2], 47], [AT.depot[0] + 34, AT.depot[2] - 30, 30], [AT.hosp[0], AT.hosp[2], 60], [AT.flat[0], AT.flat[2], 9], [AT.roof[0], AT.roof[2], 9], [0, -4, 15]];
+export const CLEAR: [number, number, number][] = [[AT.hall[0], AT.hall[2], 26], [AT.hall[0], AT.hall[2] + 30, 27], [AT.depot[0], AT.depot[2], 47], [AT.depot[0] + 34, AT.depot[2] - 30, 30], [AT.hosp[0], AT.hosp[2], 60], [AT.flat[0], AT.flat[2], 9], [AT.roof[0], AT.roof[2], 21], [0, -4, 15]];
