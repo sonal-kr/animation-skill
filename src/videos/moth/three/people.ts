@@ -36,9 +36,8 @@ export class People {
         .replace("#include <map_fragment>", `diffuseColor.rgb *= vTint;`)
         .replace("#include <roughnessmap_fragment>", `float roughnessFactor = mix(vRg.x, .07, vMx.x);`).replace("#include <metalnessmap_fragment>", `float metalnessFactor = vMx.z*.85;`)
         .replace("#include <normal_fragment_maps>", `if(vMx.w > .05){ vec3 an = abs(vRn); vec2 gu = an.x > an.z && an.x > an.y ? vRest.zy : an.y > an.z ? vRest.xz : vRest.xy; vec3 g = texture2D(uGrain, gu*17.).rgb; float fd = smoothstep(9., 2., length(vViewPosition)); normal = normalize(normal+vec3(g.rg-.5,0.)*.55*vMx.w*fd); diffuseColor.rgb *= 1.-.16*(1.-g.b)*vMx.w*fd; }`)
-        .replace("#include <emissivemap_fragment>", `totalEmissiveRadiance += diffuseColor.rgb*vec3(.13,.045,.035)*vRg.y;`)
-        .replace("#include <lights_fragment_end>", `#include <lights_fragment_end>\n { float rmv = pow(1.-saturate(dot(normal, normalize(vViewPosition))), 3.); reflectedLight.indirectDiffuse += diffuseColor.rgb*rmv*(vMx.w*.35+vRg.y*vec3(.55,.22,.18))*(iblIrradianceK()); }`)
-        .replace("void main() {", `float iblIrradianceK(){ return 1.; }\nvoid main() {`); });
+        .replace("#include <emissivemap_fragment>", ``)
+        .replace("#include <lights_fragment_end>", `#include <lights_fragment_end>\n { vec3 irA = irradiance+iblIrradiance; float irL = dot(irA, vec3(.3,.5,.2)), iK = clamp(irL*.55, .10, 1.); vec3 irT = mix(vec3(1.), irA/max(irL, .001), .5); if(vRg.y > .5) reflectedLight.indirectDiffuse += diffuseColor.rgb*vec3(.13,.062,.052)*irT*iK; float rmv = pow(1.-saturate(dot(normal, normalize(vViewPosition))), 3.); reflectedLight.indirectDiffuse += diffuseColor.rgb*rmv*(vMx.w*.35+vRg.y*vec3(.48,.27,.23))*irT*iK; }`); });
     lit(m, HERE, { row: true }); this.depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); patch(this.depth, "peopleD", (s) => vert(s as never, false));
     // eyes: one ball per side, the iris is painted by angle
     const eg = new THREE.InstancedBufferGeometry(), b = new THREE.SphereGeometry(1, 28, 20); eg.index = b.index; eg.setAttribute("position", b.attributes.position); eg.setAttribute("normal", b.attributes.normal); eg.setAttribute("uv", b.attributes.uv); const row = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 2), 1); row.setUsage(THREE.DynamicDrawUsage); eg.setAttribute("aRow", row);
