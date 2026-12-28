@@ -11,6 +11,8 @@ A = lambda n, w=0: SH[n][0] + w
 B = lambda n, w=0: SH[n][1] + w
 F = Mercy(0, 34388, seed=13)
 s, n, c = F.s, F.n, F.c
+_bed = F.bed
+F.bed = lambda i, a, b, g, **k: _bed(i, a, b, g + 4.5, **k)  # the air of each place, a little nearer
 
 
 # ── the words of the piece ──
@@ -130,8 +132,8 @@ for k in range(3):
 F.pad([40, 47, 52], A(12, 74), B(12), 0.20, att=0.8, rel=0.5, shape=UP); n("vlnT", 71, s(A(12, 150)), 2.0, 0.20, hall=0.6, att=0.8, rel=0.3, shape=UP)
 F.clock(A(13), B(13, -14), 0.30, 7, 64); F.run(A(13, 20), B(13), 40, 0.16, 0.24, 7); F.shot("3116", s(A(13, 40)), -17, off=0.6, d=3.2, lp=1700, hall=0.5, peak=False)
 F.hit(s(A(14)), 0.4, -6, 40); puppets(A(14, 10), B(14), 24, 40, 0.22, False); F.pad([40, 47, 55], A(14, 6), B(14), 0.18, att=0.8, rel=0.6)
-for k, w in enumerate((348, 411, 283)):
-    f = A(14, (198, 187, 283)[k]) if False else A(14, (110, 187, 283)[k]); F.shot("3062", s(f + 24), -16, d=0.35, hp=300, lp=4600, hall=0.3); n("anvil", 60, s(f + 24), 0.6, 0.10, hall=0.6, rel=0.5, human=0)
+for k in range(3):
+    f = A(14, (110, 187, 283)[k]); F.shot("3062", s(f + 24), -16, d=0.35, hp=300, lp=4600, hall=0.3); n("anvil", 60, s(f + 24), 0.6, 0.10, hall=0.6, rel=0.5, human=0)
 F.pad([43, 50, 58], A(15), A(15, 140), 0.18, att=0.4, rel=0.4); n("bsn", 43, s(A(15, 16)), 1.6, 0.34, hall=0.5, att=0.1, rel=0.4, shape=SWELL)
 F.pad([45, 52, 60], A(15, 142), B(15), 0.18, att=0.4, rel=0.4); F.clock(A(15, 226), B(15, -20), 0.20, 14, 57)
 for w in (239, 263, 296):
@@ -216,7 +218,7 @@ F.pad([40, 47, 53], A(49, 250), B(49), 0.24, att=0.4, rel=0.5, trem=True, shape=
 # ═══ S05 nine at night: the clock starts ═════════════════════════════════════
 F.bed("1019", s(A(50, 10)), s(A(52, 20)), -17, off=4, lp=5200, fi=1.4, fo=0.4); F.bed("0263", s(A(50, 20)), s(A(50, 330)), -19, off=2, lp=1700, fi=1.2, fo=1.4); F.shot("3116", s(A(50, 60)), -11, off=0.6, d=4.6, lp=2200, hall=0.45, peak=False)
 F.pad([40, 47, 52, 55], A(50, 10), B(50), 0.22, att=1.0, rel=0.6); tick(A(50, 96), A(52, 90), 30, 0.17); n("vc", 47, s(A(50, 190)), 2.0, 0.34, hall=0.6, att=0.3, rel=0.5, shape=SWELL); n("vc", 46, s(A(50, 300)), 2.0, 0.34, hall=0.6, att=0.3, rel=0.5, shape=SWELL)
-F.run(A(51, 20), A(51, 330), 40, 0.16, 0.34, 8); moth(A(51, 40), 0.22); hum(A(51, 20), B(51), -14, 1.1, 3000); F.pad([40, 41, 47], A(51, 110), A(51, 334), 0.22, att=0.8, rel=0.1, trem=True, shape=UP); F.low(A(51, 338), 40, 1.4, 0.56); F.shot("3116", s(A(51, 240)), -14, off=1.0, d=3.0, lp=1800, hall=0.45, peak=False)
+F.run(A(51, 20), A(51, 330), 40, 0.16, 0.34, 8); moth(A(51, 40), 0.22); hum(A(51, 20), B(51), -20, 1.1, 3000); F.pad([40, 41, 47], A(51, 110), A(51, 334), 0.22, att=0.8, rel=0.1, trem=True, shape=UP); F.low(A(51, 338), 40, 1.4, 0.56); F.shot("3116", s(A(51, 240)), -14, off=1.0, d=3.0, lp=1800, hall=0.45, peak=False)
 F.pad([52, 59, 64], A(52, 6), B(52), 0.13, att=1.0, rel=0.7); F.shot("0894", s(A(52, 100)), -26, off=6, d=1.2, lp=4200, hall=0.25, peak=False)
 for i, q in enumerate((88, 87, 83, 80)):
     n("glock", q - 5, s(A(52, 90) + i * 22), 1.4, 0.13, hall=0.75, rel=1.1, human=0)
