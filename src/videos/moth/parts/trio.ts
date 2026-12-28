@@ -8,8 +8,8 @@ export const hole = (k: number, out = 0): V3 => sw(WALL.x - 0.05 - out, WALL.hol
 export const FAR: V3[] = [sw(1.18, 0, -0.98), sw(1.18, 0, 1.0), sw(1.02, 0, 0.0)], NEAR: V3[] = [sw(2.18, 0, -0.98), sw(2.18, 0, 1.0), sw(2.12, 0, 0.06)];
 /** the low view from the foot of the wall, then along it: a = first frame of the low view, m, d = the two turns */
 export const LOW = (a: number, m: number, d: number) => [
-  K(a, sw(2.84, 0.36, -0.22), sw(0.6, 1.52, 0.0), 54), K(a + 90, sw(2.86, 0.44, 0.16), sw(0.6, 1.50, 0.0), 53),
-  K(m - 14, sw(2.50, 1.50, -2.05), sw(2.90, 1.20, -0.55), 34), K(m + 36, sw(2.52, 1.45, -1.86), sw(2.90, 1.19, -0.60), 32), K(d - 12, sw(2.50, 1.44, -0.12), sw(2.90, 1.19, 0.98), 34), K(d + 34, sw(2.52, 1.40, -0.02), sw(2.90, 1.19, 0.94), 32)];
+  K(a, sw(2.84, 0.36, -0.22), sw(0.6, 1.52, 0.0), 54), K(a + 58, sw(2.86, 0.44, 0.10), sw(0.6, 1.50, 0.0), 53),
+  K(m - 8, sw(2.50, 1.50, -2.05), sw(2.90, 1.20, -0.55), 34), K(m + 36, sw(2.52, 1.45, -1.86), sw(2.90, 1.19, -0.60), 32), K(d - 12, sw(2.50, 1.44, -0.12), sw(2.90, 1.19, 0.98), 34), K(d + 34, sw(2.52, 1.40, -0.02), sw(2.90, 1.19, 0.94), 32)];
 /** hand on a key: k 0 to 1, t = how far the key is turned */
 const onKey = (at: V3, i: number, side: "L" | "R", k: number, t: number, sc = 1): Pose => { const h = tip(at, E90, hole(i, 0.17), { back: 0.155, sc }), m = side === "L" ? 1 : -1, r: V3 = [0.23 * m, 0.92, 0.12], a = t * 1.25, p: V3 = [Math.sin(a) * -0.9 * m, -Math.cos(a), 0]; const q = mix(r, h, k); return side === "L" ? { hL: q, fL: [-0.1 * k, 0.1 * k, 1], pL: mix([-0.6, -0.8, 0], p, k) } : { hR: q, fR: [0.1 * k, 0.1 * k, 1], pR: mix([0.6, -0.8, 0], p, k) }; };
 export const POCKETS: Pose = { hL: [0.205, 0.90, 0.115], hR: [-0.205, 0.90, 0.115], fL: [0, -1, 0.3], fR: [0, -1, 0.3] };

@@ -21,6 +21,9 @@ export interface Portal { f: number; a: V3 | ((f: number) => V3); /** where one 
 export interface Shot { n: number; a: number; b: number; keys?: Key[]; draw: (f: number, s: Stage) => void }
 const TINT = { moth: [MOTH, MOTH_HOT, 1], warm: [WARM, WARM_HOT, 0.8], red: [RED, "#FFC0A0", 0.7], dark: ["#0A1430", "#5A78B8", 0.25] } as const;
 const v3 = (q: V3 | ((f: number) => V3), f: number) => (typeof q === "function" ? q(f) : q);
+/** adds yaw, pitch and log distance of the look to a key's numbers */
+const turnsOf = (v: number[]) => { const o = v.slice(0, 10), x = v[3] - v[0], y = v[4] - v[1], z = v[5] - v[2], L = Math.hypot(x, y, z) || 1e-6; o.push(Math.atan2(x, z), Math.asin(y / L), Math.log(L)); return o; };
+const unwrap = (V: (number[] | null)[]) => { const t = Math.PI * 2, fix = (r: number, i: number) => { const v = V[i]; if (v) v[10] = r + ((((v[10] - r + Math.PI) % t) + t) % t) - Math.PI; }; fix(V[1]![10], 2); fix(V[1]![10], 0); fix(V[2]![10], 3); };
 export class Path {
   private seg: { a: number; b: number; K: Key[] }[] = []; private t = new THREE.Vector3();
   constructor(keys: Key[], readonly portals: Portal[]) { const P = [...portals].sort((x, y) => x.f - y.f); this.portals = P; const cut = [-1e9, ...P.map((p) => p.f), 1e9], S = [...keys].sort((x, y) => x.f - y.f); for (let i = 0; i + 1 < cut.length; i++) this.seg.push({ a: cut[i], b: cut[i + 1], K: S.filter((k) => k.f >= cut[i] && k.f < cut[i + 1]) }); for (const s of this.seg) if (!s.K.length) throw new Error(`no camera keys between ${s.a} and ${s.b}`); }
@@ -29,9 +32,11 @@ export class Path {
   /** position and speed are continuous; corners never overshoot */
   at(f: number): number[] {
     const S = this.seg[this.segOf(f)].K, n = S.length; let r: number[]; if (n === 1 || f <= S[0].f) r = this.val(S[0], f); else if (f >= S[n - 1].f) r = this.val(S[n - 1], f); else {
-      let i = 0; while (f > S[i + 1].f) i++; const V = [i - 1, i, i + 1, i + 2].map((j) => (j >= 0 && j < n ? this.val(S[j], f) : null)), a = V[1]!, b = V[2]!, h = S[i + 1].f - S[i].f, t = (f - S[i].f) / h, t2 = t * t, t3 = t2 * t;
+      let i = 0; while (f > S[i + 1].f) i++; const V = [i - 1, i, i + 1, i + 2].map((j) => (j >= 0 && j < n ? turnsOf(this.val(S[j], f)) : null)); unwrap(V); const a = V[1]!, b = V[2]!, h = S[i + 1].f - S[i].f, t = (f - S[i].f) / h, t2 = t * t, t3 = t2 * t;
       const tan = (p: number[] | null, q: number[], s: number[] | null, fp: number, fq: number, fs: number, d: number) => { if (!p || !s) { const o = (p ? q[d] - p[d] : s![d] - q[d]) / (p ? fq - fp : fs - fq); return o * 0.35; } const s0 = (q[d] - p[d]) / (fq - fp), s1 = (s[d] - q[d]) / (fs - fq); if (s0 * s1 <= 0) return 0; const m = (s0 * (fs - fq) + s1 * (fq - fp)) / (fs - fp); return Math.sign(m) * Math.min(Math.abs(m), 2.6 * Math.min(Math.abs(s0), Math.abs(s1))); };
-      const f0 = S[i - 1]?.f ?? 0, f1 = S[i].f, f2 = S[i + 1].f, f3 = S[i + 2]?.f ?? 0; r = a.map((_, d) => (2 * t3 - 3 * t2 + 1) * a[d] + (t3 - 2 * t2 + t) * h * tan(V[0], a, b, f0, f1, f2, d) + (-2 * t3 + 3 * t2) * b[d] + (t3 - t2) * h * tan(a, b, V[3], f1, f2, f3, d)); }
+      const f0 = S[i - 1]?.f ?? 0, f1 = S[i].f, f2 = S[i + 1].f, f3 = S[i + 2]?.f ?? 0; r = a.map((_, d) => (2 * t3 - 3 * t2 + 1) * a[d] + (t3 - 2 * t2 + t) * h * tan(V[0], a, b, f0, f1, f2, d) + (-2 * t3 + 3 * t2) * b[d] + (t3 - t2) * h * tan(a, b, V[3], f1, f2, f3, d));
+      // far apart targets: turn the head evenly instead of sliding the point one looks at
+      const w = ss(Math.hypot(a[3] - b[3], a[4] - b[4], a[5] - b[5]) / Math.min(Math.exp(a[12]), Math.exp(b[12])), 0.25, 0.8); if (w > 0) { const D = Math.exp(r[12]), c = Math.cos(r[11]), L = [r[0] + Math.sin(r[10]) * c * D, r[1] + Math.sin(r[11]) * D, r[2] + Math.cos(r[10]) * c * D]; for (let q = 0; q < 3; q++) r[3 + q] = lerp(r[3 + q], L[q], w); } }
     r = r.slice(); const w = this.wire(f); if (w && w.side === "b" && !w.p.rev) { const l = [r[3] - r[0], r[4] - r[1], r[5] - r[2]], L = Math.hypot(...l), d = ((w.p.back ?? 2.2) * w.k * w.k) / L; for (let q = 0; q < 3; q++) r[q] -= l[q] * d; } else if (w) { const L = v3(w.side === "a" ? w.p.a : w.p.b!, f), k = w.k, e = k * k * k * 0.985, g = Math.min(1, k * 1.5), g2 = g * g * (3 - 2 * g); for (let d = 0; d < 3; d++) { r[d] = lerp(r[d], L[d], e); r[3 + d] = lerp(r[3 + d], L[d], g2); } if (e > 0.9) { /* never look at the point one stands in */ const l = Math.hypot(r[3] - r[0], r[4] - r[1], r[5] - r[2]); if (l < 0.004) r[5] += 0.004; } r[8] *= 1 - g2; } return r;
   }
   /** how deep in a passage: k 0 to 1 at its middle */
