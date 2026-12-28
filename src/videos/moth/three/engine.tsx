@@ -1,10 +1,11 @@
 /**
  * Film pipeline for Moth. A three.js world driven only by the frame number (seek-safe, chunk-safe).
- * HDR scene (MSAA) → contact shading and lamp haze → camera motion blur → lens blur with real bokeh → bloom and wide halation → neutral filmic grade with blue shadows, vignette, fine grain.
+ * HDR scene (MSAA) → contact shading and lamp haze → camera motion blur → lens blur with real bokeh → bloom and wide halation → neutral film curve with blue shadows and vignette → the film grade (grade.ts) → fine grain.
  */
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { AbsoluteFill, cancelRender, continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
+import { GRADE_GLSL, gradeAt, gradeUniforms } from "./grade";
 import { MIR, PX } from "./kit";
 
 export interface Lens {
@@ -82,7 +83,7 @@ export class Film {
         c = (c.r>=0. && c.g>=0. && c.b>=0.) ? c : vec3(0.); if(first>.5){ float m = max(c.r, max(c.g, c.b)); c *= smoothstep(.75, 1.9, m); } gl_FragColor = vec4(c, 1.); }`, { tMap: null, texel: new THREE.Vector2(), first: 0 });
     this.mUp = pass(`varying vec2 vUv; uniform sampler2D tMap, tAdd; uniform vec2 texel; vec3 s(vec2 o){ return texture2D(tMap, vUv+o*texel).rgb; }
       void main(){ vec3 c = s(vec2(0.))*.25 + (s(vec2(1.,0.))+s(vec2(-1.,0.))+s(vec2(0.,1.))+s(vec2(0.,-1.)))*.125 + (s(vec2(1.,1.))+s(vec2(-1.,1.))+s(vec2(1.,-1.))+s(vec2(-1.,-1.)))*.0625; gl_FragColor = vec4(texture2D(tAdd, vUv).rgb + c*.95, 1.); }`, { tMap: null, tAdd: null, texel: new THREE.Vector2() });
-    this.mOut = pass(`varying vec2 vUv; uniform sampler2D tMap, tDof, tBloom, tAo, tWide; uniform float aoK, bloom, exposure, fade, vig, time, sat, con; uniform vec4 wA; uniform vec2 wB; uniform vec3 wC, wH; uniform vec2 aoTexel, res; uniform vec3 lift; ${DEPTH}
+    this.mOut = pass(`varying vec2 vUv; uniform sampler2D tMap, tDof, tBloom, tAo, tWide; uniform float aoK, bloom, exposure, fade, vig, time, sat, con; uniform vec4 wA; uniform vec2 wB; uniform vec3 wC, wH; uniform vec2 aoTexel, res; uniform vec3 lift; ${DEPTH} ${GRADE_GLSL}
       float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
       vec3 tone(vec3 c){ float x = min(c.r, min(c.g, c.b)), o = x < .08 ? x-6.25*x*x : .04; c -= o; float p = max(c.r, max(c.g, c.b)); if(p < .74) return c; float d = 1.-.74, np = 1.-d*d/(p+d-.74); c *= np/p; float g = 1.-1./(.13*(p-np)+1.); return mix(c, vec3(np), g); }
       vec3 ok(vec3 c){ return (c.r >= 0. && c.g >= 0. && c.b >= 0.) ? min(c, vec3(60.)) : vec3(.02); }
@@ -99,8 +100,8 @@ export class Film {
         col *= exposure; float l = dot(col, vec3(.3,.55,.15)); col = max(mix(vec3(l), col, sat), vec3(0.)); col += lift*(1.-smoothstep(0., .3, l));
         float v = 1.-vig*smoothstep(.25, .95, length(q*vec2(1.25,1.1))*1.25); col *= mix(vec3(.06,.09,.2), vec3(1.), v);
         if(wA.w > .5){ vec2 p = (vUv*2.-1.)*vec2(res.x/res.y, 1.); float r; vec3 f = fibres(p, r); float e = .05+.10*wA.x, wob = .05*wA.x*sin(atan(p.y-wA.z, p.x-wA.y)*5.+wB.x*2.); float k = wB.y > .5 ? smoothstep(wA.x-e, wA.x+e*.4, r+wob) : smoothstep(wA.x+e*.4, wA.x-e, r+wob); float rim = exp(-pow((r+wob-wA.x)/(e*.9+.02), 2.))*step(.02,wA.x); col = mix(col, f, k) + mix(wC,wH,.5)*rim*.75*smoothstep(1.7,1.0,wA.x); }
-        col = toS(tone(col)); col = mix(col, col*col*(3.-2.*col), con); col += (hash(vUv*res+time)-.5)*.018; gl_FragColor = vec4(mix(col, vec3(.004,.008,.022), fade), 1.); }`,
-      { tMap: null, tDof: null, tBloom: null, tAo: null, tWide: null, aoK: 1, aoTexel: new THREE.Vector2(), tDepth: null, near: 0.1, far: 1000, focus: 0, aperture: 0, bloom: 1, exposure: 1, fade: 0, vig: 0.6, time: 0, sat: 1, con: 0.2, lift: new THREE.Color(0, 0, 0), wA: new THREE.Vector4(), wB: new THREE.Vector2(), wC: new THREE.Color(), wH: new THREE.Color(), res: new THREE.Vector2(w, h) });
+        col = toS(tone(col)); col = mix(col, col*col*(3.-2.*col), con); col = grade(col); col += (hash(vUv*res+time)-.5)*.018; gl_FragColor = vec4(mix(col, vec3(.004,.008,.022), fade), 1.); }`,
+      { tMap: null, tDof: null, tBloom: null, tAo: null, tWide: null, aoK: 1, aoTexel: new THREE.Vector2(), tDepth: null, near: 0.1, far: 1000, focus: 0, aperture: 0, bloom: 1, exposure: 1, fade: 0, vig: 0.6, time: 0, sat: 1, con: 0.2, lift: new THREE.Color(0, 0, 0), wA: new THREE.Vector4(), wB: new THREE.Vector2(), wC: new THREE.Color(), wH: new THREE.Color(), gA: new THREE.Vector4(), gB: new THREE.Vector4(), gK: 1, res: new THREE.Vector2(w, h) });
   }
   private draw(m: THREE.ShaderMaterial, to: THREE.WebGLRenderTarget | null) { this.mesh.material = m; this.r.setRenderTarget(to); this.r.render(this.qs, this.qc); }
   render(w: World, frame: number) {
@@ -114,7 +115,7 @@ export class Film {
     this.mips.forEach((m, i) => { const u = this.mDown.uniforms; u.tMap.value = src; u.texel.value.set(1 / sw, 1 / sh).multiplyScalar(i ? 1 : 1 << this.up); u.first.value = i ? 0 : 1; this.draw(this.mDown, m); src = m.texture; sw = m.width; sh = m.height; });
     for (let i = this.mips.length - 2; i >= 0; i--) { const from = i === this.mips.length - 2 ? this.mips[i + 1] : this.ups[i + 1], u = this.mUp.uniforms; u.tMap.value = from.texture; u.tAdd.value = this.mips[i].texture; u.texel.value.set(1 / from.width, 1 / from.height); this.draw(this.mUp, this.ups[i]); }
     const u = this.mOut.uniforms; u.tDof.value = lens.focus > 0 ? this.dof.texture : pic; { const W = lens.wire; u.wA.value.set(W?.r ?? 0, (W?.x ?? 0) * camera.aspect, W?.y ?? 0, W ? 1 : 0); u.wB.value.set(W?.t ?? 0, W?.out ? 1 : 0); if (W) { u.wC.value.copy(W.c); u.wH.value.copy(W.hot); } } u.tBloom.value = this.ups[0].texture; u.tWide.value = this.ups[3].texture; u.tAo.value = this.ao.texture; u.aoK.value = lens.ao > 0 ? lens.aoK : 0; u.aoTexel.value.set(1 / this.ao.width, 1 / this.ao.height);
-    u.bloom.value = lens.bloom * 0.2; u.exposure.value = lens.exposure; u.fade.value = lens.fade; u.vig.value = lens.vignette; u.sat.value = lens.saturation; u.con.value = lens.contrast; u.lift.value.copy(lens.lift); u.time.value = (frame % 97) * 0.137; this.draw(this.mOut, null);
+    u.bloom.value = lens.bloom * 0.2; u.exposure.value = lens.exposure; u.fade.value = lens.fade; u.vig.value = lens.vignette; u.sat.value = lens.saturation; u.con.value = lens.contrast; u.lift.value.copy(lens.lift); u.time.value = (frame % 97) * 0.137; { const [a, b, k] = gradeUniforms(gradeAt(frame)); u.gA.value.fromArray(a); u.gB.value.fromArray(b); u.gK.value = k; } this.draw(this.mOut, null);
   }
 }
 
