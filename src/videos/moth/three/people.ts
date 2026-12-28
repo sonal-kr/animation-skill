@@ -14,7 +14,7 @@ const VERT = `attribute vec4 aZone, aBi, aBw, aFw; attribute float aRow; uniform
   void body(vec3 p, vec3 n, out vec3 P, out vec3 N){ vec4 fc = rw(56), ey = rw(58); float hk = ey.w*4.08;
     p.y -= fc.x*aFw.x*.20*hk; p.z -= fc.x*aFw.x*.05*hk; p.y += (fc.y-.15)*aFw.y*.105*hk; p.x += sign(p.x)*max(fc.y,0.)*aFw.y*.04*hk; p.z -= fc.y*aFw.y*.02*hk; p.y += fc.z*aFw.z*.10*hk;
     if(aFw.w > .01){ vec3 q = p-vec3(sign(p.x)*ey.x, ey.y, ey.z); float a = fc.w*aFw.w*1.02, s = sin(a), c = cos(a); q.yz = vec2(q.y*c-q.z*s, q.y*s+q.z*c); p = q+vec3(sign(p.x)*ey.x, ey.y, ey.z); }
-    P = N = vec3(0.); bone(int(aBi.x+.5), aBw.x, p, n, P, N); if(aBw.y > .003) bone(int(aBi.y+.5), aBw.y, p, n, P, N); if(aBw.z > .003) bone(int(aBi.z+.5), aBw.z, p, n, P, N); if(aBw.w > .003) bone(int(aBi.w+.5), aBw.w, p, n, P, N); }`;
+    P = N = vec3(0.); bone(int(aBi.x+.5), aBw.x, p, n, P, N); if(aBw.y > .003) bone(int(aBi.y+.5), aBw.y, p, n, P, N); if(aBw.z > .003) bone(int(aBi.z+.5), aBw.z, p, n, P, N); if(aBw.w > .003) bone(int(aBi.w+.5), aBw.w, p, n, P, N); P /= max(aBw.x+(aBw.y > .003 ? aBw.y : 0.)+(aBw.z > .003 ? aBw.z : 0.)+(aBw.w > .003 ? aBw.w : 0.), 1e-4); }`;
 interface Part { geo: THREE.InstancedBufferGeometry; row: THREE.InstancedBufferAttribute; mesh: THREE.Mesh; n: number }
 export class People {
   group = new THREE.Group(); private data = new Float32Array(W * MAX * 4); private tex = new THREE.DataTexture(this.data, W, MAX, THREE.RGBAFormat, THREE.FloatType); private uni = { uRows: { value: this.tex }, uGrain: { value: grainTex() }, uTime: G.uTime};
