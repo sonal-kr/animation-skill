@@ -38,6 +38,8 @@ export const GRADE_GLSL = `uniform vec4 gA, gB; uniform float gK;
     return g2s(clamp(c, 0., 1.)); }`;
 const B: Grade = { ev: 1.1, con: 1.13, piv: 0.44, temp: 0, tint: 0, sat: 1.02, sh: 1, hi: 1, skin: 1 };
 const DAWN: Partial<Grade> = { ev: 1.12, hi: 1.3 }, NIGHT: Partial<Grade> = { ev: 1.32, con: 1.27, piv: 0.36, sh: 0.9, hi: 1.2 }, PLAY: Partial<Grade> = { ev: 1.36, con: 1.36, piv: 0.5, temp: 0.1, tint: -0.42, sat: 0.96, sh: 0.4, hi: 0.5, skin: 0 };
+/** the low view up at the three */
+const TRIO: Partial<Grade> = { ev: 1.42, con: 1.16, piv: 0.36, hi: 1.2 };
 /** where the look changes: [middle frame, half length of the change, look]. The short ones sit inside a passage of light, where nobody can see them. */
 const CUES: [number, number, Partial<Grade>][] = [
   [0, 0, DAWN], [404, 10, { ev: 1.24, con: 1.22, piv: 0.38 }], [605, 10, { ev: 1.18, temp: 0.2 }], [786, 10, { ev: 1.32, con: 1.24, piv: 0.36 }], [938, 10, NIGHT], [1196, 10, { ev: 1.32, con: 1.24, piv: 0.36 }], [1580, 50, { ev: 1.06, con: 1.18, hi: 1.4, sat: 1.05 }], [2640, 60, DAWN], [2850, 90, NIGHT], [3720, 60, { ev: 1.2, hi: 1.2 }],
@@ -45,7 +47,7 @@ const CUES: [number, number, Partial<Grade>][] = [
   [7527, 10, { ev: 1.34, con: 1.28, piv: 0.37, sh: 0.7, hi: 1.5 }], [8160, 120, { ev: 1.08, con: 1.16, hi: 1.3 }], [8870, 60, { ev: 1.12, temp: 0.15 }], [9577, 10, PLAY], [10638, 10, { ev: 1.14 }], [11243, 10, { ev: 1.12, temp: 0.1, skin: 0.8 }], [11620, 10, { ev: 1.12, con: 1.18, piv: 0.48, temp: 0.35, hi: 1.2, sat: 1.04 }],
   [13196, 10, { ev: 1.05, con: 1.16 }], [13500, 50, { ev: 1.14, con: 1.2, piv: 0.5, temp: 0.4, sat: 1.05 }], [13800, 60, { ev: 1.24, con: 1.24, piv: 0.52, temp: 0.6, sat: 1.1, hi: 1.3 }], [14480, 50, { ev: 1.06, con: 1.16, temp: 0.2, hi: 1.3 }], [14770, 50, { ev: 1.2, con: 1.18, piv: 0.48, temp: 0.45, hi: 1.2 }],
   [15475, 10, { ev: 1.46, con: 1.28, piv: 0.33, sh: 0.6, hi: 1.6 }], [15913, 60, { ev: 1.18, con: 1.16, hi: 1.4, sat: 1.04 }], [16830, 90, { ev: 1.2, con: 1.18, piv: 0.4, sh: 0.7, sat: 0.98 }], [17660, 60, { ev: 1.56, con: 1.28, piv: 0.31, temp: 0.2, sh: 0.6, hi: 1.3 }], [18868, 10, { ev: 1.18, con: 1.16 }], [19620, 60, NIGHT],
-  [21032, 10, PLAY], [21590, 10, NIGHT], [23010, 50, { ev: 1.52, con: 1.28, piv: 0.31, sh: 0.8, hi: 1.2 }], [23935, 10, DAWN], [26290, 60, { ev: 1.06, con: 1.16 }], [26670, 10, PLAY], [27376, 10, { ev: 1.14, hi: 1.2 }], [29100, 200, { ev: 1.18, hi: 1.3, temp: 0.1 }],
+  [21032, 10, PLAY], [21590, 10, NIGHT], [23010, 50, { ev: 1.52, con: 1.28, piv: 0.31, sh: 0.8, hi: 1.2 }], [23935, 10, DAWN], [24455, 25, TRIO], [24605, 25, DAWN], [24985, 40, { ev: 1.28, con: 1.05, piv: 0.4, hi: 1.2 }], [25840, 60, DAWN], [26290, 60, { ev: 1.06, con: 1.16 }], [26670, 10, PLAY], [27376, 10, { ev: 1.14, hi: 1.2 }], [29030, 25, TRIO], [29255, 25, { ev: 1.18, hi: 1.3, temp: 0.1 }],
   [30666, 10, { ev: 1.12, con: 1.18, piv: 0.48, temp: 0.3, hi: 1.3 }], [31900, 200, { ev: 1.06, con: 1.18, hi: 1.5, sat: 1.05 }], [32404, 10, { ev: 0.95, con: 1.2, piv: 0.6 }], [32736, 10, { ev: 1.48, con: 1.26, piv: 0.32, sh: 0.7, hi: 1.2, skin: 0.6 }], [33330, 90, NIGHT], [33590, 40, { ev: 1.22, con: 1.16, temp: 0.1, hi: 1.2, skin: 0.7 }], [33980, 60, { ev: 1.34, con: 1.24, piv: 0.31 }], [34110, 20, { ev: 1.04, con: 1.14 }],
 ];
 /** the keys along the film */
