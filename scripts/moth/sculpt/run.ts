@@ -17,5 +17,5 @@ const H: Record<string, Omit<HeadOpt, "h">> = {
 };
 const HERO = ["nell", "dev", "mayor", "theo", "mum", "cook", "dad", "tunic"], HH = ["nell", "dev", "mayor", "theo", "mum", "cook", "dad", "nurse"];
 for (const [k, o] of Object.entries(B)) { job["b-" + k] = () => body("b-" + k, { ...o, h: far }); if (HERO.includes(k)) job["B-" + k] = () => body("bh-" + k, { ...o, h: k === "nell" ? fine * 0.8 : fine }); }
-for (const [k, o] of Object.entries(H)) { job["h-" + k] = () => { headRig("h-" + k, { ...o, h: 0.052 }); }; if (HH.includes(k)) job["H-" + k] = () => { headRig("hh-" + k, { ...o, h: 0.021 }); }; }
+for (const [k, o] of Object.entries(H)) { job["h-" + k] = () => { headRig("h-" + k, { ...o, h: 0.052 }); }; if (HH.includes(k)) job["H-" + k] = () => { headRig("hh-" + k, { ...o, h: k === "nell" ? 0.0165 : 0.021 }); }; }
 const want = process.argv.slice(2); if (want[0] === "--list") console.log(Object.keys(job).join("\n")); else for (const [k, f] of Object.entries(job)) if (!want.length || want.includes(k)) { const t = Date.now(); f(); console.log("   ", ((Date.now() - t) / 1000).toFixed(1), "s"); }
