@@ -6,7 +6,7 @@ import { bin, G, grainTex, HERE, lit, patch, wait } from "./kit";
 import { Rig, type Pose } from "./pose";
 export type BodyId = "nell" | "dev" | "mayor" | "theo" | "mum" | "cook" | "dad" | "jacketF" | "jacketM" | "barista" | "coatF" | "dress" | "suit" | "hoodie" | "tunic" | "cardigan" | "tee" | "kidA" | "kidB";
 export type HeadId = "nell" | "dev" | "mayor" | "theo" | "mum" | "cook" | "dad" | "nadia" | "green" | "bari" | "nurse" | "bob" | "long" | "short" | "afro" | "buzz" | "bald" | "beanie" | "scarf" | "sunhat" | "cap" | "messy" | "kid1" | "kid2";
-export interface Look { b: BodyId; h?: HeadId; hi?: boolean; /** satin, wool, rubber: how the top takes light */ topR?: number; metal?: string; skin?: string; hair?: string; top?: string; low?: string; acc?: string; shoe?: string; white?: string; iris?: string; s?: number; /** inner light 0 to 1.5 */ light?: number }
+export interface Look { b: BodyId; /** seen through their own eyes: body without a head */ noHead?: boolean; h?: HeadId; hi?: boolean; /** satin, wool, rubber: how the top takes light */ topR?: number; metal?: string; skin?: string; hair?: string; top?: string; low?: string; acc?: string; shoe?: string; white?: string; iris?: string; s?: number; /** inner light 0 to 1.5 */ light?: number }
 const W = 64, MAX = 420, KIDS = new Set(["kidA", "kidB", "theo"]), HB = new Set(["nell", "dev", "mayor", "theo", "mum", "cook", "dad", "tunic"]), HH = new Set(["nell", "dev", "mayor", "theo", "mum", "cook", "dad", "nurse"]);
 const VERT = `attribute vec4 aZone, aBi, aBw, aFw; attribute float aRow; uniform highp sampler2D uRows; varying vec3 vRest, vRn, vTint; varying vec4 vMx, vFc; varying vec2 vLk, vRg; varying float vOn;
   vec4 rw(int i){ return texelFetch(uRows, ivec2(i, int(aRow+.5)), 0); }
@@ -53,7 +53,7 @@ export class People {
   light: { gC: { value: THREE.Color }; gK: { value: number } } | null = null;
   /** ask for the sculptures before the first frame */
   need(...l: Look[]) { for (const o of l) for (const n of this.names(o)) this.part(n); }
-  private names(o: Look) { return [(o.hi && HB.has(o.b) ? "bh-" : "b-") + o.b, (o.hi && o.h && HH.has(o.h) ? "hh-" : "h-") + o.h]; }
+  private names(o: Look) { const l = [(o.hi && HB.has(o.b) ? "bh-" : "b-") + o.b, (o.hi && o.h && HH.has(o.h) ? "hh-" : "h-") + o.h]; return o.noHead ? l.slice(0, 1) : l; }
   /** who stands where in this frame, for the automatic checks */ log: { k: string; p: V3; s: number; hi: boolean }[] = [];
   begin() { this.log.length = 0; this.n = 0; for (const p of this.parts.values()) p.n = 0; this.eyes.n = 0; }
   private lin(c: string) { let v = this.cache.get(c); if (!v) { this.c.set(c); this.cache.set(c, (v = [this.c.r, this.c.g, this.c.b])); } return v; }
@@ -65,7 +65,7 @@ export class People {
     C(0, o.skin ?? "#E9B391", 0.52); C(1, o.hair ?? "#2A1630", 0.55); C(2, o.top ?? PAL.azure, o.topR ?? 0.86); C(3, o.low ?? PAL.night, 0.88); C(4, o.acc ?? PAL.sun, 0.8); C(5, o.shoe ?? PAL.milk, 0.55); C(6, o.white ?? "#EEF4FF", 0.8); C(7, "#0B1550", 0.4); C(8, o.metal ?? "#D8DCE8", 0.3); 
     const K = kid ? KID : ADULT, q = at + 56 * 4, eye: V3 = kid ? [0.345, -0.05, 0.6] : [0.35, 0.03, 0.6], er = kid ? 0.262 : 0.245, v = this.lin(o.iris ?? "#2B6FD0"), lk = pose.look ?? [0, 0];
     d[q] = pose.jaw ?? 0; const sm = pose.smile ?? 0.35; d[q + 1] = sm <= 0 ? Math.max(-0.28, sm * 0.5) : Math.min(1.1, sm * 1.5 + 0.12); d[q + 2] = Math.min(1, (pose.brow ?? 0) + 0.3); d[q + 3] = pose.blink ?? 0; d[q + 4] = lk[0]; d[q + 5] = lk[1]; d[q + 6] = 1; d[q + 7] = r; d[q + 8] = K.headAt[0] + eye[0] * K.headK; d[q + 9] = K.headAt[1] + eye[1] * K.headK; d[q + 10] = K.headAt[2] + eye[2] * K.headK; d[q + 11] = er * K.headK; d[q + 12] = v[0]; d[q + 13] = v[1]; d[q + 14] = v[2]; d[q + 15] = o.light ?? 1;
-    for (const n of this.names(o)) { const p = this.part(n); (p.row.array as Float32Array)[p.n++] = r; } { const a = this.eyes.row.array as Float32Array; a[this.eyes.n++] = r + 1; a[this.eyes.n++] = -(r + 1); }
+    for (const n of this.names(o)) { const p = this.part(n); (p.row.array as Float32Array)[p.n++] = r; } if (!o.noHead) { const a = this.eyes.row.array as Float32Array; a[this.eyes.n++] = r + 1; a[this.eyes.n++] = -(r + 1); }
     return rig;
   }
   done() { for (const p of [...this.parts.values(), this.eyes]) { p.geo.instanceCount = p.n; p.mesh.visible = p.n > 0 && (p === this.eyes ? !this.light : !!p.mesh.userData.ok); p.row.needsUpdate = true; } this.tex.needsUpdate = true; }
