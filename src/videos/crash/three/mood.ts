@@ -5,12 +5,12 @@ export interface Mood { zen: string; mid: string; hor: string; gnd: string; /** 
 const M = (o: Mood) => o;
 export const MOODS = {
   /** day 1 before opening: coral and turquoise */
-  dawn: M({ zen: "#1C5FD0", mid: "#7FB2F2", hor: "#FFB58A", gnd: "#4A6FA0", sun: [62, 9], sunC: "#FFB478", sunK: 3.4, disc: 1, hemiS: "#A4C4F6", hemiG: "#F0B49A", hemiK: 1.1, fogK: 0.00055, cloud: 0.44, cloudC: "#FFC7B4", cloudS: "#7F92DC", stars: 0, win: 0.55, env: 0.6, exp: 1.04, sat: 1.12, vig: 0.34, lift: "#03071c", con: 0.2, gr: [1.08, 1.12, 0.1, 0.8, 1.3] }),
+  dawn: M({ zen: "#1C5FD0", mid: "#7FB2F2", hor: "#FFB58A", gnd: "#4A6FA0", sun: [62, 9], sunC: "#FFB478", sunK: 3.4, disc: 1, hemiS: "#A4C4F6", hemiG: "#F0B49A", hemiK: 1.1, fogK: 0.00055, cloud: 0.44, cloudC: "#FFC7B4", cloudS: "#7F92DC", stars: 0, win: 0.3, env: 0.6, exp: 1.04, sat: 1.12, vig: 0.34, lift: "#03071c", con: 0.2, gr: [1.08, 1.12, 0.1, 0.8, 1.3] }),
   /** clear spring morning */
   morning: M({ zen: "#0E62DC", mid: "#56AEFA", hor: "#E2F2FF", gnd: "#7FAFD2", sun: [42, 36], sunC: "#FFEBC8", sunK: 3.4, disc: 0.8, hemiS: "#C4DEFC", hemiG: "#E8D8BC", hemiK: 1.2, fogK: 0.0003, cloud: 0.32, cloudC: "#FFFFFF", cloudS: "#A6C4EE", stars: 0, win: 0.10, env: 0.62, exp: 1.0, sat: 1.12, vig: 0.30, lift: "#010616", con: 0.2, gr: [1.08, 1.1, 0.05, 0.8, 1] }),
   noon: M({ zen: "#0A5CD8", mid: "#44A8FA", hor: "#D4F0FF", gnd: "#80B4D4", sun: [-14, 58], sunC: "#FFFAEE", sunK: 3.7, disc: 0.7, hemiS: "#CCE4FC", hemiG: "#ECE0C6", hemiK: 1.2, fogK: 0.00026, cloud: 0.26, cloudC: "#FFFFFF", cloudS: "#A8C8F0", stars: 0, win: 0.06, env: 0.6, exp: 0.97, sat: 1.12, vig: 0.30, lift: "#010614", con: 0.22, gr: [1.06, 1.12, 0, 0.8, 0.9] }),
   /** Friday evening: gold */
-  golden: M({ zen: "#1F55C8", mid: "#7C9EE8", hor: "#FFBC62", gnd: "#7A6684", sun: [-66, 11], sunC: "#FFAA50", sunK: 3.6, disc: 1, hemiS: "#9CB2EC", hemiG: "#F4A878", hemiK: 1.0, fogK: 0.0005, cloud: 0.42, cloudC: "#FFCB98", cloudS: "#7C82C8", stars: 0, win: 0.6, env: 0.58, exp: 1.04, sat: 1.14, vig: 0.34, lift: "#04061c", con: 0.2, gr: [1.1, 1.12, 0.12, 0.9, 1.4] }),
+  golden: M({ zen: "#1F55C8", mid: "#7C9EE8", hor: "#FFBC62", gnd: "#7A6684", sun: [-66, 11], sunC: "#FFAA50", sunK: 3.6, disc: 1, hemiS: "#9CB2EC", hemiG: "#F4A878", hemiK: 1.0, fogK: 0.0005, cloud: 0.42, cloudC: "#FFCB98", cloudS: "#7C82C8", stars: 0, win: 0.38, env: 0.58, exp: 1.04, sat: 1.14, vig: 0.34, lift: "#04061c", con: 0.2, gr: [1.1, 1.12, 0.12, 0.9, 1.4] }),
   /** week two: fast clouds, cool light, deep colour */
   windy: M({ zen: "#1660D0", mid: "#6EB4F0", hor: "#EAF0EA", gnd: "#7C9CB4", sun: [34, 28], sunC: "#FFE4B6", sunK: 3.0, disc: 0.7, hemiS: "#C0D8F4", hemiG: "#DCD0BC", hemiK: 1.15, fogK: 0.0004, cloud: 0.62, cloudC: "#FFF8EC", cloudS: "#86A4CC", stars: 0, win: 0.16, env: 0.58, exp: 1.02, sat: 1.12, vig: 0.32, lift: "#020618", con: 0.2, gr: [1.08, 1.12, 0, 0.9, 1] }),
   /** blue hour */
