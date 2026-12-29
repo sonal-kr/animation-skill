@@ -22,3 +22,12 @@ Branch `video11-crash`, worktree `.claude/worktrees/video11`. 43,080 frames at 6
 ## Sound
 - `scripts/score/crash.py` through `score.yml` (`script=crash.py slug=crash`), result `public/crash/final-mix.m4a`. Silence after the key (shot 4), in the five counted seconds (shot 76), after 770, before the last bell.
 - `public/crash/voice-original.mp3` is the recording as delivered. It ends with "It was Sam Pell."; the last line of the script is missing. `voiceover.mp3` repeats "Two hundred and twelve workers." (from shot 21) at 712.1 s.
+
+## Final render
+- `gh workflow run final.yml --ref video11-crash -f composition=Crash-Full -f cues=src/videos/crash/cues.ts -f audio=public/crash/final-mix.m4a -f piece=172 -f concurrency=2 -f parallel=20 -f output-name=Crash-Full-4K60` (253 pieces). Started 2026-12-29, run 52504445486. `scripts/crash/watch.sh <run> <n>` waits for it.
+- After the download: `node scripts/film/sync.mjs --check <film> 43080` must say IN SYNC.
+- Repairing one shot later: render only its pieces with `only`, then join with `reuse` (run ids) as described at the top of `final.yml`.
+
+## Lessons
+- Only five lamps can shine at a time; `lampsOn` in `stage.ts` picks the ones that matter most to the lens. Before that, far stadium lights stole the places and faces stayed dark.
+- A dive into a phone must come along the line in front of its screen: `turn` the phone towards the lens so that the camera does not pass through its owner.
