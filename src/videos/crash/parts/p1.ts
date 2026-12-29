@@ -16,7 +16,7 @@ const CUBE: V3 = vau(-0.05, VT.th + 0.30, 0.25), SIL = [V(-2.1, 0, 20), V(0, 0, 
 const CIN6 = vau(3.5, 0, 0.2), YC = -PI / 2 + 0.25, MOUTH: V3 = [CIN6[0] + Math.sin(YC) * 0.1, CIN6[1] + 1.52, CIN6[2] + Math.cos(YC) * 0.1];
 export const C1: Cut[] = [
   dive(F(2), phonePane, view([0, 4.6, 40], [0, 0, -1], 3), { asp: 0.76, corner: 0.12, c: "#FFC22E", k: 1.4, i: 44 }),
-  dive(F(3), { p: [0, 0.03, 0], n: [0, 1, 0], up: [0, 0, -1], h: 13 }, view(tun(0, 2.2, 3.4), [0, 0, -1], 4.6), { asp: 1, round: 1, c: "#CFF2FF", k: 0.8, i: 34 }),
+  dive(F(3), { p: [0, 0.03, 0], n: [0, 1, 0], up: [0, 0, -1], h: 13 }, view(tun(0, 2.2, 3.4), [0, 0, -1], 4.6), { asp: 1, round: 1, c: "#CFF2FF", k: 0.8, i: 34, air: true }),
   dive(F(4), { p: tun(0, 2.2, -70 + 0.27), n: [0, 0, 1], h: 0.64 }, view(ctrl(2.35, 1.72, 1.55), [0.30, -0.10, 1], 0.8), { asp: 1, round: 1, c: "#46FF9E", k: 0.8, i: 30 }),
   { f: CLICK + 3, dark: 5, back: 26 },
   dive(F(6), () => ({ p: [0, 1.06 + 0.02, BOT5(F(6)).z - 0.42 - 0.215], n: [0, 0, -1], h: 0.42 }), view(vau(0, 1.55, 3.6), [0, -0.06, -1], 1.5), { asp: 1, c: "#FFC22E", k: 1.2, rim: "#FFE9A8", solid: true }),

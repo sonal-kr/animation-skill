@@ -7,7 +7,7 @@ const at = (n: number, w: string, i = 0, d = 0) => say(n, w, i) + d;
 export const PELL: V3 = [-30, 0, 46];
 export const MOVES: Move[] = [
   { at: 0, to: 910, dur: 1, jump: true }, { at: at(2, "140", 0, -34), to: 770, dur: 150, o: [0, 40], spread: 46, fall: true },
-  { at: 940, to: 1000, dur: 1, jump: true },
+  { at: 928, to: 1000, dur: 1, jump: true },
   { at: at(26, "40", 0, -8), to: 960, dur: 70, o: [3, 4], spread: 40 }, { at: at(29, "jumps", 0, -6), to: 1000, dur: 80, o: [0, 60], spread: 50 },
   { at: at(38, "40", 0, -8), to: 960, dur: 56, o: [22, -8], spread: 34 }, { at: at(39, "half", 0, -20), to: 980, dur: 110 }, { at: at(46, "40"), to: 995, dur: 90 },
   { at: at(51, "40", 0, -30), to: 955, dur: 110, o: [0, 7], spread: 70 }, { at: at(53, "high"), to: 970, dur: 80 }, { at: at(54, "decide"), to: 985, dur: 110 },
