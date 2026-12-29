@@ -1,5 +1,5 @@
 /** Auren: white stone, turquoise water, coral light, green terraces. Three clean signal colours belong to the three AIs. */
-export const JUN = "#2FF0B4", LED = "#FFC22E", CIN = "#FF5A1C", LANE = [JUN, LED, CIN] as const, HOT = ["#D6FFF0", "#FFF0C4", "#FFD9BE"] as const;
+export const JUN = "#2FF0B4", LED = "#FFC22E", CIN = "#FF6A14", LANE = [JUN, LED, CIN] as const, HOT = ["#D6FFF0", "#FFF0C4", "#FFE0BC"] as const;
 /** the line at 800 */
 export const RED = "#FF1F45";
 /** people's savings */

@@ -17,7 +17,7 @@ export interface RPose { x: number; y?: number; z: number; yaw: number; /** hips
 const LOOK: { shell: string; second: string; trim: string; rough: number; coat: number; wear: number }[] = [
   { shell: "#EFFBF5", second: "#35D6A4", trim: "#D5E2E6", rough: 0.26, coat: 1.0, wear: 0.0 },
   { shell: "#14244E", second: "#F7F1E4", trim: "#F2B233", rough: 0.20, coat: 1.0, wear: 0.0 },
-  { shell: "#F0561F", second: "#2E3A4C", trim: "#B4BECB", rough: 0.50, coat: 0.2, wear: 1.0 }];
+  { shell: "#FF7418", second: "#2E3A4C", trim: "#B4BECB", rough: 0.50, coat: 0.2, wear: 1.0 }];
 function skin(w: Who) {
   const L = LOOK[w], c = (h: string) => { const q = new THREE.Color(h); return `vec3(${q.r.toFixed(3)},${q.g.toFixed(3)},${q.b.toFixed(3)})`; };
   const m = lit(new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: L.rough, clearcoat: L.coat, clearcoatRoughness: 0.10, envMapIntensity: 1.0, metalness: 1 }), HERE);

@@ -50,7 +50,7 @@ export class Film {
   private up: number;
   constructor(private r: THREE.WebGLRenderer, w: number, h: number) { const e = (this.up = Math.max(0, Math.round(Math.log2(h / 1080))));
     const o = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false } as const;
-    this.scene = new THREE.WebGLRenderTarget(w, h, { ...o, depthBuffer: true, samples: 4 }); this.scene.depthTexture = new THREE.DepthTexture(w, h, THREE.UnsignedIntType);
+    this.scene = new THREE.WebGLRenderTarget(w, h, { ...o, depthBuffer: true, stencilBuffer: true, samples: 4 }); this.scene.depthTexture = new THREE.DepthTexture(w, h, THREE.UnsignedInt248Type); this.scene.depthTexture.format = THREE.DepthStencilFormat;
     this.dof = new THREE.WebGLRenderTarget(w >> 1, h >> 1, o); this.ao = new THREE.WebGLRenderTarget(w >> 1, h >> 1, o); this.blur = new THREE.WebGLRenderTarget(w, h, o);
     for (let i = 1; i <= 6; i++) for (const a of [this.mips, this.ups]) a.push(new THREE.WebGLRenderTarget(Math.max(2, w >> (i + e)), Math.max(2, h >> (i + e)), o));
     this.mesh.frustumCulled = false; this.qs.add(this.mesh);
@@ -101,7 +101,7 @@ export class Film {
   private draw(m: THREE.ShaderMaterial, to: THREE.WebGLRenderTarget | null) { this.mesh.material = m; this.r.setRenderTarget(to); this.r.render(this.qs, this.qc); }
   private other: THREE.WebGLRenderTarget | null = null;
   render(w: World, frame: number) {
-    if (w.through?.(frame)) { const { r } = this, s0 = this.scene; if (!this.other) { this.other = new THREE.WebGLRenderTarget(s0.width, s0.height, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: true, samples: 4 }); this.other.depthTexture = new THREE.DepthTexture(s0.width, s0.height, THREE.UnsignedIntType); } w.update(frame, true); r.shadowMap.autoUpdate = true; r.setRenderTarget(this.other); r.clear(); r.render(w.scene, w.camera); w.give!(this.other.texture, this.other.depthTexture!, s0.width, s0.height); w.update(frame, false); }
+    if (w.through?.(frame)) { const { r } = this, s0 = this.scene; if (!this.other) { this.other = new THREE.WebGLRenderTarget(s0.width, s0.height, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: true, stencilBuffer: true, samples: 4 }); this.other.depthTexture = new THREE.DepthTexture(s0.width, s0.height, THREE.UnsignedInt248Type); this.other.depthTexture.format = THREE.DepthStencilFormat; } w.update(frame, true); r.shadowMap.autoUpdate = true; r.setRenderTarget(this.other); r.clear(); r.render(w.scene, w.camera); w.give!(this.other.texture, this.other.depthTexture!, s0.width, s0.height); w.update(frame, false); }
     const { r, scene } = this, { lens, camera } = w; w.mirror?.render(r, w.scene, camera, scene.width, scene.height); r.shadowMap.autoUpdate = !w.mirror?.on; r.setRenderTarget(scene); r.clear(); r.render(w.scene, camera); r.shadowMap.autoUpdate = true;
     const th0 = Math.tan((camera.fov * Math.PI) / 360); let pic = scene.texture;
     if (w.prev && lens.shutter > 0) { const u = this.mBlur.uniforms; u.tMap.value = scene.texture; u.tDepth.value = scene.depthTexture; u.near.value = camera.near; u.far.value = camera.far; u.k.value = lens.shutter; u.hs.value = (frame * 0.618) % 1; u.tanHalf.value.set(th0 * camera.aspect, th0); u.M.value.multiplyMatrices(w.prev, camera.matrixWorld); this.draw(this.mBlur, this.blur); pic = this.blur.texture; }
