@@ -1,4 +1,4 @@
-# Look tests for Moth (video 13): draws contact sheets of the real film world, one machine per job list.
+# Look tests for the film of this branch: draws contact sheets of the real film world, one machine per job list.
 name: look
 on:
   workflow_dispatch:
@@ -19,11 +19,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           sparse-checkout: |
-            src/videos/moth
+            src/videos/crash
             src/videos/mercy/three
-            scripts/moth
+            scripts/crash
             .github
             public/moth
+            public/crash
       - uses: actions/setup-node@v7
         with: { node-version: "22", cache: npm }
       - run: npm ci --no-audit --no-fund --ignore-scripts=false
@@ -31,18 +32,18 @@ jobs:
         env:
           SET: ${{ toJSON(matrix.set) }}
         run: |
-          mkdir -p out/mo; (node scripts/moth/server.mjs &) ; sleep 2
-          URL="http://localhost:4395/?j=$(node -p 'encodeURIComponent(JSON.stringify(JSON.parse(process.env.SET)))')"
+          mkdir -p out/cr; (node scripts/crash/server.mjs &) ; sleep 2
+          URL="http://localhost:4397/?j=$(node -p 'encodeURIComponent(JSON.stringify(JSON.parse(process.env.SET)))')"
           (google-chrome --headless=new --no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist --user-data-dir=/tmp/c "$URL" > /tmp/chrome.log 2>&1 &)
-          for i in $(seq 1300); do grep -qE "^(DONE|ERR)" out/mo/log.jpg 2>/dev/null && break; sleep 1; done
-          cut -c1-2500 out/mo/log.jpg || tail -40 /tmp/chrome.log
-          mv out/mo/log.jpg out/mo/log-${{ strategy.job-index }}.txt; rm -f out/mo/step.jpg; grep -q "^DONE" out/mo/log-${{ strategy.job-index }}.txt
+          for i in $(seq 1300); do grep -qE "^(DONE|ERR)" out/cr/log.jpg 2>/dev/null && break; sleep 1; done
+          cut -c1-2500 out/cr/log.jpg || tail -40 /tmp/chrome.log
+          mv out/cr/log.jpg out/cr/log-${{ strategy.job-index }}.txt; rm -f out/cr/step.jpg; grep -q "^DONE" out/cr/log-${{ strategy.job-index }}.txt
       - if: always()
         uses: actions/upload-artifact@v7
         with:
           name: look-${{ strategy.job-index }}
           retention-days: 3
           path: |
-            out/mo/*.jpg
-            out/mo/log-*.txt
-            out/mo/steps.txt
+            out/cr/*.jpg
+            out/cr/log-*.txt
+            out/cr/steps.txt

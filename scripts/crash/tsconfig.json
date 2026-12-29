@@ -1,0 +1,1 @@
+{ "extends": "../../tsconfig.json", "compilerOptions": { "incremental": true, "tsBuildInfoFile": "../../out/cr/tsc.json" }, "include": ["main.ts"] }
