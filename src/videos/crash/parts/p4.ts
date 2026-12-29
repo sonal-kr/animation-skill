@@ -19,7 +19,7 @@ const LEVK = (f: number) => 0.5 * e(f, SET - 26, SET + 40), KNOB = (f: number): 
 /** die along the queue, from shoe to shoe to the door */
 const R4 = say(45, "roll") - 8, DP = 0.36, D4 = [{ f: R4, p: sq(-1.9, 0.06 + DP, 1.5) }, { f: R4 + 16, p: sq(-1.5, 0.06 + DP, 6.4), h: 1.2 }, { f: R4 + 30, p: sq(-1.4, 0.06 + DP, 11), h: 1.0 }, { f: R4 + 43, p: sq(-1.3, 0.06 + DP, 15.4), h: 0.9 }, { f: R4 + 56, p: sq(-1.2, 1.27 + DP, 20.8), h: 1.0 }, { f: R4 + 70, p: sq(-1.0, 1.27 + DP, 24.2), h: 0.35 }];
 const LEDR: V3 = [-43.0, 21.75, 172], PHO: V3 = sq(3.4, 0.06, -15.5), FLASH = say(47, "photo") - 2;
-const PHP = (() => { const M = phoneM(PHO, 0.05, false, 1, 0.40, 0.75), p = new THREE.Vector3(0, 0, 0.012).applyMatrix4(M), n = new THREE.Vector3(0, 0, 1).transformDirection(M), u = new THREE.Vector3(0, 1, 0).transformDirection(M); return { p: v3(p), n: v3(n), up: v3(u), h: 0.145 }; })();
+const PHP = (() => { const M = phoneM(PHO, 0.05, false, 1, 0.40, 0.75), p = new THREE.Vector3(0, 0.016, 0.012).applyMatrix4(M), n = new THREE.Vector3(0, 0, 1).transformDirection(M), u = new THREE.Vector3(0, 1, 0).transformDirection(M); return { p: v3(p), n: v3(n), up: v3(u), h: 0.118 }; })();
 const [TX, TY, TZ] = [BR.table[0], BR.table[1] + BR.th, BR.table[2]], J48: V3 = [TX - 0.15, 25, TZ - 1.42], N48: V3 = [TX + 1.35, 25, TZ + 0.25], TOP = say(48, "crash") - 4;
 const MN = Array.from({ length: 17 }, (_, i) => { const t = i / 16; return { x: TX - 0.66 + 1.32 * t, z: TZ + 0.30 * Math.sin(t * PI * 2), h: 0.16 + 0.10 * rnd(i, 1), c: ["#5FD0D0", "#7FB0F0", "#7FE0B8", "#F4B09A", "#F6D27A"][i % 5] }; });
 /** the paper plane leaves the archive and lands in the cafe */
