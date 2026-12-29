@@ -32,7 +32,7 @@ export class Square implements Place {
     this.root.add(B.done()); void models; void rbox;
   }
   reset() { this.open = 0; this.lit = 1; this.crack = 0; }
-  done(_f: number, s: Stage) { this.doors.forEach((d, i) => (d.rotation.y = (i ? 1 : -1) * -1.5 * this.open)); const w = s.mood.win; setGlow(this.inM, (0.5 + 1.6 * w) * this.lit); this.waveM.emissiveIntensity = 0.25 + 0.9 * w; setGlow(this.lampM, 0.8 + 3 * w); if (w > 0.4) for (const p of this.lamps) { s.shine(p, 2.6, 0.4 * w, "#FFCB82"); } (this.jets.material as THREE.ShaderMaterial).uniforms.k.value = 0.35 + 0.65 * clamp01(s.mood.sunK / 2.5); if (this.open > 0.05) s.lamp(sq(0, 3.6, 25.6), 26 * this.open, "#FFD59A", 16); }
+  done(_f: number, s: Stage) { this.doors.forEach((d, i) => (d.rotation.y = (i ? 1 : -1) * -1.5 * this.open)); const w = s.mood.win; setGlow(this.inM, (0.5 + 1.6 * w) * this.lit); this.waveM.emissiveIntensity = 0.25 + 0.9 * w; setGlow(this.lampM, 0.8 + 3 * w); if (w > 0.4) for (const p of this.lamps) { s.shine(p, 2.6, 0.4 * w, "#FFCB82"); } (this.jets.material as THREE.ShaderMaterial).uniforms.k.value = 0.35 + 0.65 * clamp01(s.mood.sunK / 2.5); if (this.open > 0.05) s.lamp(sq(0, 3.4, 22.6), 5 * this.open, "#FFD59A", 12); }
 }
 const mergeG = (l: THREE.BufferGeometry[]) => { let n = 0; const q = l.map((g) => (g.index ? g.toNonIndexed() : g)); for (const g of q) n += g.attributes.position.count; const o = new THREE.BufferGeometry(); for (const [k, c] of [["position", 3], ["normal", 3], ["uv", 2]] as const) { const a = new Float32Array(n * c); let i = 0; for (const g of q) { a.set(g.attributes[k].array as Float32Array, i); i += g.attributes[k].array.length; } o.setAttribute(k, new THREE.BufferAttribute(a, c)); } return o; };
 // ── the cafe: open front on the square ──

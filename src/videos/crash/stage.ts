@@ -127,7 +127,7 @@ export class Stage implements World {
   }
   private subNear = 0.1; private cam = new THREE.PerspectiveCamera(36, 16 / 9, 0.05, 6000);
   /** a small lamp without shadow; r = how far it reaches */
-  lamp(p: V3, k: number, c = "#FFD9A0", r = 14) { const l = this.points[this.pn++ % this.points.length]; l.position.set(...p); l.intensity = k; l.color.set(c); l.distance = r; }
+  lamp(p: V3, k: number, c = "#FFD9A0", r = 14) { if (k < 0.02) return; const l = this.points[this.pn++ % this.points.length]; l.position.set(...p); l.intensity = k; l.color.set(c); l.distance = r; }
   /** the one lamp that throws shadows all round */
   keyAt(p: V3, k: number, c = "#FFFFFF", r = 24) { const l = this.key; l.position.set(...p); l.intensity = k; l.color.set(c); l.distance = r; }
   spotAt(p: V3, t: V3, k: number, c = "#FFF2DC", angle = 0.6, soft = 0.6) { const s = this.spot; s.position.set(...p); s.target.position.set(...t); s.target.updateMatrixWorld(); s.intensity = k; s.color.set(c); s.angle = angle; s.penumbra = soft; }

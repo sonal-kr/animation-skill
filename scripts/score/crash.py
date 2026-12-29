@@ -348,4 +348,4 @@ F.pad([41, 48, 57], 42900, 43000, 0.14, att=0.3, rel=0.5, shape=DOWN)
 # ── nothing, and then the last bell ──
 bike(43052, 0.42, 9)
 
-F.finish("crash", check=[(s(2230), s(2350), "F major"), (s(W(94, "through")), s(W(94, "770")), "D minor")], level=-9.4, fxlevel=5.0, fxunder=4.0)
+F.finish("crash", check=[(s(2230), s(2350), "F major"), (s(W(94, "through")), s(W(94, "770")), "D minor")], level=-9.4, fxlevel=7.0, fxunder=4.0)
