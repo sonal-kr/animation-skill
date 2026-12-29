@@ -14,7 +14,7 @@ import { add, cams, clamp01, type Cut, dive, e, from, K, lerp, mat, mix, num, PI
 void add; void num; void V; void ARC; void v3; void THREE;
 const F = from, H = (x: number, y: number, z: number): V3 => [x, y, z], UPT = nearT(-3.2, -8.6), DNT = nearT(3.4, -8.8, [UPT]), JX = 0.6, JZ = 15.2, PANR = (): V3 => [VT.scale[0] + 0.265, VT.scale[1] + 0.236, VT.scale[2]];
 const MO: V3 = arc(-2.6, 1.54, -5.65), KEYO: V3 = [CT.hook[0] + 0.0134, CT.hook[1] + 0.0423, CT.hook[2] - 0.0125], SL = PI / 2 + (0.5 / 12) * 3.9;
-export const BELLRING = say(23, "bell") - 2;
+export const BELLRING = say(23, "bell") - 2; const RING1 = BELLRING;
 export const C2: Cut[] = [
   dive(F(16), visor(0, JX, JZ, 0, 25), view(vau(0.62, 1.56, 0.7), [0, -0.12, -1], 0.9), { asp: VASP[0], corner: 0.5, c: JUN, k: 1.2 }),
   dive(F(17), { p: [PANR()[0], PANR()[1] + 0.012, PANR()[2]], n: [0, 1, 0.25], up: [0, 0.25, -1], h: 0.10 }, view(arc(-3.4, 1.75, -0.6), [0.05, -0.02, -1], 1.6), { asp: 1, round: 1, c: "#FFC22E", k: 1.2, i: 30 }),
@@ -62,7 +62,7 @@ export const S2: Shot[] = [
   span(8060, F(24), (f, s) => { s.sky("morning"); s.sharp = 60; const C = s.place<Ctrl>("ctrl"), r = BELLRING; C.ring = f > r ? Math.exp(-(f - r) / 30) : 0; deskNoor(f, s); const h = s.place<Hall>("hall"); h.pulse = f > r + 8 ? { x: 0, z: -40, r: (f - r - 8) * 0.9, k: 1.7 * (1 - e(f, r + 80, r + 150)), c: "#FFF0C8" } : null; }),
 ];
 /** the hand on the bell, then on the desk */
-function deskNoor(f: number, s: import("../stage").Stage) { const at = ctrl(-0.95, 0, 1.92), pr = pulse(f, BELLRING - 26, BELLRING + 20, 18, 34), tap = pulse(f, BELLRING - 5, BELLRING + 6, 4, 6); noor(f, s, at, 0.05, { hR: mix([-0.26, 1.075, 0.42], [-0.385, 1.145 - 0.012 * tap, 0.70], pr), fR: [-0.05, -0.12 - 0.25 * pr, 1], pR: [0.2, -1, 0.1], hL: [0.25, 1.075, 0.44], fL: [-0.1, -0.05, 1], pL: [0, -1, 0], chest: [0.10 + 0.10 * pr, 0, 0], head: [0.12 + 0.12 * pr, -0.15 * pr, 0], look: [-0.1, -0.3 * pr], smile: 0.55 }); }
+export function deskNoor(f: number, s: import("../stage").Stage, BELLRING = RING1) { const at = ctrl(-0.95, 0, 1.92), pr = pulse(f, BELLRING - 26, BELLRING + 20, 18, 34), tap = pulse(f, BELLRING - 5, BELLRING + 6, 4, 6); noor(f, s, at, 0.05, { hR: mix([-0.26, 1.075, 0.42], [-0.385, 1.145 - 0.012 * tap, 0.70], pr), fR: [-0.05, -0.12 - 0.25 * pr, 1], pR: [0.2, -1, 0.1], hL: [0.25, 1.075, 0.44], fL: [-0.1, -0.05, 1], pL: [0, -1, 0], chest: [0.10 + 0.10 * pr, 0, 0], head: [0.12 + 0.12 * pr, -0.15 * pr, 0], look: [-0.1, -0.3 * pr], smile: 0.55 }); }
 const up10 = (f: number) => { const t = clamp01((f - say(10, "price") - 6) / (say(10, "grows") - say(10, "price") + 6)); return t * t * (3 - 2 * t) + shake(f - say(10, "grows"), 0.02, 0.3); }, dn10 = (f: number) => e(f, say(10, "falls") - 16, say(10, "sinks") + 4);
 /** two hundred cubes: ten wide, twenty high */
 function wall200(T: import("./kit").Things, f: number) { if (f > 90000) return; for (let i = 0; i < 200; i++) { const x = i % 10, y = Math.floor(i / 10), t = f - 4690 - y * 2.2 - x * 0.7, k = e(t, 0, 16); if (k <= 0) continue; T.cubeAt(3, [(x - 4.5) * 0.45, 0.225 + y * 0.45 + (1 - k) * 3, -W200], 0.42 * (0.4 + 0.6 * k)); } }
