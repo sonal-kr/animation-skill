@@ -1,0 +1,35 @@
+/** People and robots in the poses that come back again and again. */
+import { adult, BARISTA, DRIVER, NOOR, NURSE, SAM, WORKER } from "../cast";
+import { FER, SEATS } from "../sets/river";
+import type { RPose, Who } from "../three/robot";
+import { clamp01, idle, type Look, mat, mix, mixP, PI, type Pose, rnd, sit, ss, type Stage, stand, stroll, THREE, type Things, v3, type V3 } from "./kit";
+import { AT } from "../sets/world";
+import { COATS } from "../sets/util";
+export { adult, BARISTA, DRIVER, NOOR, NURSE, SAM, WORKER, COATS };
+/** phone in front of a person: place in the person's own space */
+const PH = (seated: boolean, h = FER.seat): V3 => (seated ? [0, 0.88 + (h - 0.46), 0.37] : [0, 1.23, 0.35]);
+export const phoneM = (at: V3, yaw: number, seated = false, s = 1, tilt = 0.62): THREE.Matrix4 => stand(at, yaw, s).multiply(mat(PH(seated), [tilt, PI, 0]));
+/** hands round a phone, eyes on it; k = 0 looks up, 1 looks down */
+export const holding = (f: number, seed: number, k: number, seated = false, base?: Pose): Pose => { const p = PH(seated), b = base ?? (seated ? sit(FER.seat + 0.04, { blink: idle(f, seed).blink }) : idle(f, seed)), w = 0.01 * Math.sin(f * 0.05 + seed); return { ...b, hR: [-0.055, p[1] - 0.085 + w * 0.2, p[2] - 0.045], hL: [0.055, p[1] - 0.085 + w * 0.2, p[2] - 0.045], fR: [0.32, 0.9, 0.22], fL: [-0.32, 0.9, 0.22], pR: [0.55, 0.05, -0.8], pL: [-0.55, 0.05, -0.8], eR: [-0.6, -0.8, -0.3], eL: [0.6, -0.8, -0.3], head: [0.06 + 0.32 * k, 0.05 * Math.sin(seed * 5), 0.03 * Math.sin(seed * 3)], look: [0, -0.15 - 0.4 * k] }; };
+/** person with a phone. light = colour of the coin on it, null = asleep */
+export function withPhone(f: number, s: Stage, T: Things, who: Look, at: V3, yaw: number, o: { k?: number; light?: string; lk?: number; photo?: number; seated?: boolean; seed?: number; base?: Pose; pose?: Pose; glow?: number } = {}) { const sd = o.seed ?? at[0] * 3 + at[2], sc = who.s ?? 1; const r = s.people.add(who, { at, yaw, ...holding(f, sd, o.k ?? 1, o.seated, o.base), ...o.pose }); const M = phoneM(at, yaw, o.seated, sc); T.phone(M, { light: o.light, k: o.lk ?? 0.4, photo: o.photo }); if (o.glow && o.light) { const p = v3(new THREE.Vector3(0, 0.02, 0.05).applyMatrix4(M)); s.shine(p, 0.42, 0.34 * o.glow, o.light, 1.1); } return r; }
+/** everybody on the ferry. on(row, seat) = 0 dark, 1 lit; up = heads lift; empty = seats that stay free */
+export function riders(f: number, s: Stage, T: Things, M: THREE.Matrix4, o: { on: (i: number, row: number) => number; light?: string; photo?: number; up?: (i: number, row: number) => number; empty?: Set<number>; hero?: Record<number, Look>; turn?: number; anger?: number }) { const q = new THREE.Vector3(); SEATS.forEach((c, i) => { if (o.empty?.has(i)) return; q.set(c.x - 0.02, FER.fl, c.z).applyMatrix4(M); const who = o.hero?.[i] ?? adult(i * 7 + 3), k = o.on(i, c.row), u = o.up?.(i, c.row) ?? 0, at = v3(q); const turn = u * ((i % 2 ? 1 : -1) * 0.55 * (rnd(i, 4) < 0.7 ? 1 : -0.6)); withPhone(f, s, T, who, at, PI / 2, { seated: true, k: 0.35 + 0.65 * k - u * 1.0, light: o.photo ? undefined : o.light ?? "#FFC22E", lk: 0.25 + 2.3 * k, photo: o.photo ? o.photo * k : undefined, glow: (o.photo ? 0.4 : 1) * k, seed: i, pose: u > 0 || k > 0 ? { ...(u > 0 ? { head: [0.38 - 0.42 * u - 0.05 * u, turn, 0], look: [turn * 0.6, -0.3 + 0.35 * u] } : {}), brow: 0.25 + 0.4 * k * (1 - u), smile: u > 0 ? -0.25 * (o.anger ?? 1) : 0.2 } : undefined }); }); }
+/** Noor at her desk or anywhere in the room */
+export const noor = (f: number, s: Stage, at: V3, yaw: number, o: Pose = {}) => s.people.add(NOOR, idle(f, 5, { at, yaw, smile: 0.25, ...o }));
+export const sam = (f: number, s: Stage, at: V3, yaw: number, o: Pose = {}) => s.people.add(SAM, idle(f, 8, { at, yaw, smile: 0.45, ...o }));
+/** the visor of a robot that stands still and looks straight ahead */
+export const visor = (w: Who, x: number, z: number, yaw: number, y = 0): { p: V3; n: V3; h: number } => { const d = [0.107, 0.093, 0.102][w], hy = [0.006, 0.012, 0.022][w] + 1.578; return { p: [x + Math.sin(yaw) * (d + 0.012), y + hy, z + Math.cos(yaw) * (d + 0.012)], n: [Math.sin(yaw), 0, Math.cos(yaw)], h: [0.105, 0.066, 0.078][w] }; }; export const VASP = [1.72, 2.3, 2.1] as const;
+/** arms of a robot in its own space */
+export const UP: RPose["R"] = { p: [-0.36, 1.56, 0.20], f: [0.05, 1, 0.05], n: [0, 0.1, 1], g: "open", e: [-1, -0.5, -0.2] };
+export const HOLD = { L: { p: [0.19, 1.06, 0.36], f: [-0.25, 0.1, 1], n: [-1, 0.1, 0.1], g: "open" } as RPose["L"], R: { p: [-0.19, 1.06, 0.36], f: [0.25, 0.1, 1], n: [1, 0.1, 0.1], g: "open" } as RPose["R"] };
+/** mixes a hand between two places */
+export const reach = (a: NonNullable<RPose["L"]>, b: NonNullable<RPose["L"]>, k: number): NonNullable<RPose["L"]> => (k <= 0 ? a : k >= 1 ? b : { p: mix(a.p, b.p, k), f: mix(a.f ?? [0, -1, 0.2], b.f ?? [0, -1, 0.2], k), n: mix(a.n ?? [0, 0, 1], b.n ?? [0, 0, 1], k), g: k < 0.5 ? a.g : b.g, e: b.e ?? a.e });
+export const HANG = (s: 1 | -1): NonNullable<RPose["L"]> => ({ p: [s * 0.27, 0.88, 0.06], f: [0, -1, 0.15], n: [-s, 0, 0.1], g: "rest" });
+/** world point in a robot's own space */
+export const toBot = (x: number, z: number, yaw: number, p: V3, y = 0): V3 => { const c = Math.cos(yaw), sn = Math.sin(yaw), a = p[0] - x, b = p[2] - z; return [a * c - b * sn, p[1] - y, a * sn + b * c]; };
+/** streams of small warm lights: n lights along ways that start somewhere and end somewhere */
+export function savings(f: number, s: Stage, n: number, o: { a: (i: number) => V3; b: (i: number) => V3; t: (i: number) => number; arch?: number; size?: number; c?: string; k?: number; wob?: number }) { for (let i = 0; i < n; i++) { const t = o.t(i); if (t <= 0 || t >= 1) continue; const a = o.a(i), b = o.b(i), e = t * t * (3 - 2 * t), w = o.wob ?? 0.5, p = mix(a, b, e); p[1] += (o.arch ?? 2) * 4 * t * (1 - t) * (0.6 + 0.8 * rnd(i, 71)); p[0] += w * Math.sin(f * 0.07 + i * 1.7); p[1] += w * 0.5 * Math.sin(f * 0.09 + i * 2.3); p[2] += w * Math.cos(f * 0.06 + i); const z = (o.size ?? 0.5) * (0.7 + 0.6 * rnd(i, 72)), al = Math.min(1, t * 10, (1 - t) * 10); s.shine(p, z, 0.9 * al * (o.k ?? 1), o.c ?? "#FFB65A", 1.5); s.shine(p, z * 0.35, al * (o.k ?? 1), "#FFF0D0", 2.2); } }
+/** walkers on the square, the bridges and the quays */
+export function strollers(f: number, s: Stage, n: number, x0: number, x1: number, z0: number, z1: number, seed = 0, y = 0.05) { for (let i = 0; i < n; i++) { const r = (k: number) => rnd(i + seed * 53, k), along = r(1) < 0.5, v = 0.018 + 0.009 * r(2), L = along ? x1 - x0 : z1 - z0, u = (((r(3) * L + f * v) % L) + L) % L, dir = r(4) < 0.5 ? 1 : -1, off = r(5), a: V3 = along ? [dir > 0 ? x0 : x1, y, z0 + off * (z1 - z0)] : [x0 + off * (x1 - x0), y, dir > 0 ? z0 : z1], b: V3 = along ? [dir > 0 ? x1 : x0, y, a[2]] : [a[0], y, dir > 0 ? z1 : z0]; const ed = Math.min(1, Math.min(u, L - u) / 1.5); s.people.add(adult(i + seed * 100), { ...stroll(f, a, b, f - u / v, v, {}, r(6)), s: ed }); } }
+void clamp01; void ss; void mixP; void AT;

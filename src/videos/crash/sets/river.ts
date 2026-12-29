@@ -33,6 +33,8 @@ export class Ferry implements Place {
 }
 /** way of the ferry: it sails along the south channel in every scene in which we see it */
 export const ferryAt = (f: number): [number, number] => { const g = f < 5000 ? f : f < 25000 ? f - 20800 : f < 34000 ? f - 30800 : f - 37500; return [-22 + g * 0.022, 108]; };
+/** the ferry's place in the world at frame f, also for the camera */
+export const ferryM = (f: number): THREE.Matrix4 => { const [x, z] = ferryAt(f); return new THREE.Matrix4().compose(new THREE.Vector3(x, RIVER + 0.05 + 0.05 * Math.sin(f * 0.031), z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.012 * Math.sin(f * 0.027), 0, 0.008 * Math.sin(f * 0.022 + 1))), new THREE.Vector3(1, 1, 1)); };
 // ── apartments ──
 const [PX, , PZ] = AT.apart; export const APT = { nx: 12, ny: 11, cw: 4.6, ch: 3.4, z: -8 }; /** middle of window i (0..11), floor j (0..10); the front looks north */
 export const winAt = (i: number, j: number): V3 => [PX + (i - (APT.nx - 1) / 2) * APT.cw, 1.9 + (j + 0.55) * APT.ch, PZ + APT.z];

@@ -28,7 +28,7 @@ export const MOODS = {
   /** days 20 and 21 */
   clean: M({ zen: "#0C66E0", mid: "#5CB6FC", hor: "#FFF0D6", gnd: "#86B8D8", sun: [50, 26], sunC: "#FFE6B8", sunK: 3.7, disc: 0.9, hemiS: "#C8E2FE", hemiG: "#F0DCBC", hemiK: 1.2, fogK: 0.00026, cloud: 0.2, cloudC: "#FFFFFF", cloudS: "#B0CEF4", stars: 0, win: 0.12, env: 0.64, exp: 1.0, sat: 1.14, vig: 0.28, lift: "#010616", con: 0.22, gr: [1.08, 1.12, 0.08, 0.7, 1.1] }),
   /** real history: a bright white room */
-  lab: M({ zen: "#EAF4FF", mid: "#F4F9FF", hor: "#FFFFFF", gnd: "#DCE8F4", sun: [-36, 52], sunC: "#FFFFFF", sunK: 2.2, disc: 0, hemiS: "#FFFFFF", hemiG: "#DCE6F2", hemiK: 1.5, fogK: 0.0, cloud: 0, cloudC: "#FFFFFF", cloudS: "#FFFFFF", stars: 0, win: 0.2, env: 0.8, exp: 0.86, sat: 1.1, vig: 0.22, lift: "#000000", con: 0.22, gr: [1.0, 1.14, 0, 0.3, 0.4] }),
+lab: M({ zen: "#BFD8EC", mid: "#D8E8F4", hor: "#F4FAFF", gnd: "#A8C0D2", sun: [-38, 46], sunC: "#FFF6E8", sunK: 2.6, disc: 0, hemiS: "#D6E8F8", hemiG: "#B4C8D8", hemiK: 0.85, fogK: 0.0, cloud: 0, cloudC: "#FFFFFF", cloudS: "#FFFFFF", stars: 0, win: 0.2, env: 0.55, exp: 0.92, sat: 1.14, vig: 0.26, lift: "#000000", con: 0.24, gr: [1.02, 1.16, 0, 0.4, 0.5] }),
 };
 export type MoodName = keyof typeof MOODS;
 export const gradeOf = (m: Mood): number[] => [m.gr[0], m.gr[1], 0.44, 1.04, m.gr[2], 0, m.gr[3], m.gr[4], 1];
