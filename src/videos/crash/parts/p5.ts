@@ -8,7 +8,7 @@ import { ferryM, type Ferry, FER } from "../sets/river";
 import { rolled } from "../sets/dice";
 import { CIN, JUN, LANE, LED } from "../palette";
 import { local } from "../cast";
-import { adult, crowd, guests, HANG, noor, phoneM, reach, riders, sam, toBot, VASP, visor, withPhone } from "./folk";
+import { adult, crowd, guests, HANG, noor, OVER, phoneM, reach, riders, sam, toBot, VASP, visor, withPhone } from "./folk";
 import { workers } from "./p2";
 import { MUG4 } from "./p4";
 import { nearT } from "./tower";
@@ -24,7 +24,6 @@ const T1 = TOWERS[1], DROP = (f: number): V3 => { const t = f - F(70); return [T
 const JB = bri(0.4, 0, -3.2), R9 = say(74, "role") - 90, N9 = say(74, "90") + 2, GZ = -121, ZS = (f: number) => num(f, [F(74) - 40, 2], [N9 - 4, GZ + 5.2]) - 0;
 const D9 = Array.from({ length: 9 }, (_, i) => { const f = R9 + i * ((N9 - R9) / 8); return { f, p: tun((i % 2 ? 0.7 : -0.6) * (i < 8 ? 1 : 0), 0.45, i < 8 ? ZS(f) - 5.5 : GZ + 1.0), h: 0.9 }; });
 const PRESS75 = say(75, "pause") - 2, N75: V3 = ctrl(1.35, 0, 1.92), OFF = say(78, "didn't") - 6, J78: V3 = bri(0.3, 0, -4.6);
-const OVER = (q: { p: V3; n: V3 }, d: number): V3 => [q.p[0] + q.n[0] * d, q.p[1] + q.n[1] * d, q.p[2] + q.n[2] * d];
 export const C5: Cut[] = [
   dive(F(57), { p: MUG4, n: [0, 1, 0], up: [1, 0, 0], h: 0.068 }, view(sq(4.7, 1.9, -13.6), [0, -1, 0.02], 1.5, [0, 0, 1]), { asp: 1, round: 1, c: "#3A2014", k: 1, i: 36 }),
   dive(F(58), PP57, (f) => { const p = v3(new THREE.Vector3(-8.2, 2.5, 0).applyMatrix4(ferryM(f))); return view(p, [1, -0.05, 0], 1.7); }, { asp: 0.76, corner: 0.1, c: "#000000", k: 0, i: 30 }),

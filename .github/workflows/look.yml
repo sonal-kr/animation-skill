@@ -35,7 +35,7 @@ jobs:
           mkdir -p out/cr; (node scripts/crash/server.mjs &) ; sleep 2
           URL="http://localhost:4397/?j=$(node -p 'encodeURIComponent(JSON.stringify(JSON.parse(process.env.SET)))')"
           (google-chrome --headless=new --no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist --user-data-dir=/tmp/c "$URL" > /tmp/chrome.log 2>&1 &)
-          for i in $(seq 1300); do grep -qE "^(DONE|ERR)" out/cr/log.jpg 2>/dev/null && break; sleep 1; done
+          for i in $(seq 2250); do grep -qE "^(DONE|ERR)" out/cr/log.jpg 2>/dev/null && break; sleep 1; done
           cut -c1-2500 out/cr/log.jpg || tail -40 /tmp/chrome.log
           mv out/cr/log.jpg out/cr/log-${{ strategy.job-index }}.txt; rm -f out/cr/step.jpg; grep -q "^DONE" out/cr/log-${{ strategy.job-index }}.txt
       - if: always()

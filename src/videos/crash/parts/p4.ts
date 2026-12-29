@@ -9,7 +9,7 @@ import { MASTS, sta, type Stadium } from "../sets/far";
 import { rolled } from "../sets/dice";
 import { CIN, JUN } from "../palette";
 import { PELL } from "../market";
-import { adult, BARISTA, DRIVER, guests, HANG, noor, NURSE, phoneM, queue, queueAt, reach, sam, toBot, UP, VASP, visor, withPhone, WORKER, savings } from "./folk";
+import { adult, BARISTA, DRIVER, guests, HANG, noor, NURSE, OVER, phoneM, queue, queueAt, reach, sam, toBot, UP, VASP, visor, withPhone, WORKER, savings } from "./folk";
 import { CUP, pell } from "./p1";
 import { workers } from "./p2";
 import { add, bwalk, cams, clamp01, type Cut, dive, e, from, hops, idle, K, lerp, mat, mix, PI, pulse, rnd, roll, say, shake, type Shot, shot, sit, span, type Stage, stand, stroll, type Things, THREE, view, v3, type V3, walk } from "./kit";
@@ -27,8 +27,6 @@ const TH = say(52, "everyone") - 4, LAND = say(53, "true") + 96, T1 = TABLES[1],
 /** smooth way through points */
 function way2(f: number, ...k: [number, V3][]): V3 { if (f <= k[0][0]) return k[0][1]; for (let i = 1; i < k.length; i++) if (f < k[i][0]) { const a = k[i - 1], b = k[i], p = k[i - 2] ?? a, n = k[i + 1] ?? b, t = (f - a[0]) / (b[0] - a[0]), t2 = t * t, t3 = t2 * t, L = b[0] - a[0]; return [0, 1, 2].map((d) => { const m0 = i > 1 ? ((b[1][d] - p[1][d]) / (b[0] - p[0])) * L : (b[1][d] - a[1][d]) * 0.6, m1 = k[i + 1] ? ((n[1][d] - a[1][d]) / (n[0] - a[0])) * L : (b[1][d] - a[1][d]) * 0.5; return (2 * t3 - 3 * t2 + 1) * a[1][d] + (t3 - 2 * t2 + t) * m0 + (-2 * t3 + 3 * t2) * b[1][d] + (t3 - t2) * m1; }) as V3; } return k[k.length - 1][1]; }
 const SAM56 = add(FAC.desk, [-0.28, 0, 0.76]), G55 = say(55, "tower") - 12; export const MUG4: V3 = add(FAC.desk, [-0.86, FAC.dh + 0.077, -0.26]); const MUGS: V3 = add(FAC.desk, [-0.86, FAC.dh + 0.077, -0.26]);
-/** a place on the straight line in front of a screen */
-const OVER = (q: { p: V3; n: V3 }, d: number): V3 => [q.p[0] + q.n[0] * d, q.p[1] + q.n[1] * d, q.p[2] + q.n[2] * d];
 export const C4: Cut[] = [
   dive(F(41), { p: LAMP, n: [-0.42, 0.02, -0.91], h: 0.44 }, view(ctrl(3.0, 1.86, 0.1), [-0.52, -0.16, 0.84], 1.8), { asp: 1, round: 1, c: "#FFD79A", k: 2.6, i: 50 }),
   dive(F(44), { p: add(BANK.fountain, [0.088, 4.55 + 0.262, 0.21]), n: [0.25, 0.75, 0.6], h: 0.66 }, view(caf(-3.0, 1.85, 0.8), [1, -0.06, -0.1], 2), { asp: 1, round: 1, c: "#E8B04C", k: 1.1, i: 44 }),

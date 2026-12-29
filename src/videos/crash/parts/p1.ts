@@ -5,11 +5,11 @@ import { ctrl, CT, type Ctrl } from "../sets/ctrl";
 import { ferryM, FER, type Ferry, SEATS } from "../sets/river";
 import { tun, type Tunnel, vau, type Vault, VT } from "../sets/under";
 import { PELL } from "../market";
-import { HANG, HOLD, noor, phoneM, reach, riders, savings, UP, WORKER } from "./folk";
+import { HANG, HOLD, noor, OVER, phoneM, reach, riders, savings, UP, WORKER } from "./folk";
 import { add, bwalk, cams, clamp01, type Cut, dive, e, from, idle, K, lerp, mat, mix, num, PI, pulse, rnd, say, shake, type Shot, shot, span, THREE, view, v3, V, type V3, way } from "./kit";
 void heightOf; void TOWERS; void savings; void idle; void mat; void rnd; void add; void UP; void nearT;
 const F = from, fer = ferryM, HERO = 21, SH = SEATS[HERO], sat = (f: number): V3 => v3(new THREE.Vector3(SH.x - 0.02, FER.fl, SH.z).applyMatrix4(fer(f)));
-const phonePane = (f: number) => { const M = phoneM(sat(f), PI / 2, true), p = new THREE.Vector3(0, 0.026, 0.0056).applyMatrix4(M), n = new THREE.Vector3(0, 0, 1).transformDirection(M), u = new THREE.Vector3(0, 1, 0).transformDirection(M); return { p: v3(p), n: v3(n), up: v3(u), h: 0.104 }; };
+const paneOf = (M: THREE.Matrix4) => { const p = new THREE.Vector3(0, 0.026, 0.010).applyMatrix4(M), n = new THREE.Vector3(0, 0, 1).transformDirection(M), u = new THREE.Vector3(0, 1, 0).transformDirection(M); return { p: v3(p), n: v3(n), up: v3(u), h: 0.104 }; }, phonePane = (f: number) => paneOf(phoneM(sat(f), PI / 2, true, 1, 0.62, 0.75)), PL = paneOf(phoneM([SH.x - 0.02, FER.fl, SH.z], PI / 2, true, 1, 0.62, 0.75));
 export const CLICK = say(4, "cheap") + 14;
 /** cube on the vault table, the place of the three silhouettes, the cup beside Pell's tower */
 const CUBE: V3 = vau(-0.05, VT.th + 0.30, 0.25), SIL = [V(-2.1, 0, 20), V(0, 0, 20), V(2.1, 0, 20)]; export const CUP: V3 = [PELL[0] + 0.17, 0.002, PELL[2] + 0.05];
@@ -26,7 +26,7 @@ export const C1: Cut[] = [
 const BOT5 = (f: number) => bwalk(f, [0, 0, 52], [0, 0, 30], F(5) - 40, F(5) + 268);
 const H = (x: number, y: number, z: number): V3 => [x, y, z];
 export const S1K = cams(
-  K(0, [10.0, 2.45, 0.1], [2, 2.0, 0], 48, { on: fer }), K(70, [8.3, 2.4, 0.05], [0, 1.95, -0.1], 48, { on: fer }), K(176, [4.2, 2.42, 0.0], [-3, 1.95, -0.6], 46, { on: fer }), K(232, [2.3, 2.62, -0.45], [1.5, 1.95, -1.5], 44, { on: fer }), K(268, [1.12, 2.62, -1.02], [1.85, 1.85, -1.5], 42, { on: fer }), K(300, [1.0, 2.5, -1.3], [1.85, 1.8, -1.5], 42, { on: fer }),
+  K(0, [10.0, 2.45, 0.1], [2, 2.0, 0], 48, { on: fer }), K(70, [8.3, 2.4, 0.05], [0, 1.95, -0.1], 48, { on: fer }), K(176, [4.2, 2.42, 0.0], [-3, 1.95, -0.6], 46, { on: fer }), K(246, OVER(PL, 1.30), PL.p, 44, { on: fer }), K(274, OVER(PL, 0.74), PL.p, 42, { on: fer }), K(300, OVER(PL, 0.45), PL.p, 42, { on: fer }),
   K(330, H(0, 4.8, 38), H(0, 6, 0), 58), K(400, H(0.4, 3.4, 20), H(-1.2, 6.4, -10), 60), K(460, H(-1.6, 5.4, 4), H(3, 6.0, -20), 60), K(520, H(0.0, 11, -0.6), H(0, 2, -3.0), 56), K(556, H(0, 11.5, 0.2), H(0, 0, -0.1), 54),
   K(596, tun(0, 2.0, -2), tun(0, 2.0, -30), 62), K(690, tun(0, 2.1, -64), tun(0, 2.2, -72), 54),
   K(726, ctrl(1.75, 1.78, 1.25), ctrl(2.75, 1.58, 3.0), 38), K(820, ctrl(2.05, 1.72, 1.75), ctrl(2.96, 1.55, 3.0), 32, { ap: 0.010 }), K(CLICK, ctrl(2.55, 1.60, 2.52), ctrl(2.97, 1.52, 3.0), 30, { ap: 0.012 }),
@@ -37,7 +37,7 @@ export const S1K = cams(
 const three = (f: number, s: import("../stage").Stage, T: import("./kit").Things, o: (w: 0 | 1 | 2) => Partial<Parameters<typeof T.bot>[2]> & { x: number; z: number; yaw: number }) => { for (const w of [0, 1, 2] as const) T.bot(w, f, { ...o(w) } as Parameters<typeof T.bot>[2], s); };
 export const S1: Shot[] = [
   S1K,
-  shot(1, (f, s, T) => { s.sky("sparkle"); s.sharp = 14; const t0 = say(1, "offer") - 8, on = (_i: number, row: number) => e(f, t0 + row * 4, t0 + row * 4 + 9); s.place<Ferry>("ferry"); riders(f, s, T, fer(f), { on, hero: { [HERO]: { ...WORKER, noHead: f > F(2) - 25 } } }); for (let r = 0; r < FER.rows; r++) { const k = on(0, r); if (k > 0.05) for (const z of [-2, 2]) { const p = v3(new THREE.Vector3(8.9 - r * 1.42, 1.85, z).applyMatrix4(fer(f))); s.glow(p, 0.05 * k, "#FFC22E"); if (r % 5 === 2) s.lamp(p, 2.2 * k, "#FFC040", 3.5); } } T.gulls.flock(f, [10, 9, 96], 9, 18, 1, 1.3); }),
+  shot(1, (f, s, T) => { s.sky("sparkle"); s.sharp = 14; const t0 = say(1, "offer") - 8, on = (_i: number, row: number) => e(f, t0 + row * 4, t0 + row * 4 + 9); s.place<Ferry>("ferry"); riders(f, s, T, fer(f), { on, show: [HERO, 0.75], hero: { [HERO]: { ...WORKER } } }); for (let r = 0; r < FER.rows; r++) { const k = on(0, r); if (k > 0.05) for (const z of [-2, 2]) { const p = v3(new THREE.Vector3(8.9 - r * 1.42, 1.85, z).applyMatrix4(fer(f))); s.glow(p, 0.05 * k, "#FFC22E"); if (r % 5 === 2) s.lamp(p, 2.2 * k, "#FFC040", 3.5); } } T.gulls.flock(f, [10, 9, 96], 9, 18, 1, 1.3); }),
   shot(2, (f, s, T) => { s.sky("sparkle"); s.sharp = 60; const h = s.place<Hall>("hall"); h.shake = pulse(f, 330, 520, 20, 40); h.life = 0.9; h.run = e(f, 330, 380); void T; }),
   shot(3, (f, s) => { const U = s.place<Tunnel>("tunnel"); U.shut = 1; U.gateZ = -70; void f; }),
   span(F(4), CLICK + 3, (f, s, T) => { s.sky("sparkle"); const C = s.place<Ctrl>("ctrl"); C.keyIn = 1; C.turn = e(f, CLICK - 12, CLICK); C.lamps = 0.5; hand4(f, s, T, C.turn); const h = s.place<Hall>("hall"); h.redK = 1; }),

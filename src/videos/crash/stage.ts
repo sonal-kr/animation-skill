@@ -137,7 +137,7 @@ export class Stage implements World {
   /** haze round a light */
   glow(p: V3, k: number, c: string | THREE.Color = "#FFD9A0") { if (this.glows.length < 24 && k > 0.001) this.glows.push({ p: new THREE.Vector3(...p), c: new THREE.Color(c as string), k }); }
   /** soft shine drawn on top */
-  shine(p: V3, s: number | [number, number], a: number, c = "#FFD9A0", k = 1) { this.lights.put(p, s, a, c, k); }
+  shine(p: V3, s: number | [number, number], a: number, c = "#FFD9A0", k = 1) { const S = Math.min(1.5, typeof s === "number" ? s : Math.max(...s)), d = Math.hypot(p[0] - this.eye.x, p[1] - this.eye.y, p[2] - this.eye.z), q = ss(d, 0.2 * S, 0.9 * S); if (q > 0) this.lights.put(p, s, a * q, c, k); }
 }
 const dist = (e: THREE.Vector3, lo: V3, hi: V3) => Math.hypot(Math.max(lo[0] - e.x, 0, e.x - hi[0]), Math.max(lo[1] - e.y, 0, e.y - hi[1]), Math.max(lo[2] - e.z, 0, e.z - hi[2]));
 /** where places are, known before they are built */
