@@ -18,7 +18,7 @@ export const BELLRING = say(23, "bell") - 2; const RING1 = BELLRING;
 export const C2: Cut[] = [
   dive(F(16), visor(0, JX, JZ, 0, 25), view(vau(0.62, 1.56, 0.7), [0, -0.12, -1], 0.9), { asp: VASP[0], corner: 0.5, c: JUN, k: 1.2 }),
   dive(F(17), { p: [PANR()[0], PANR()[1] + 0.012, PANR()[2]], n: [0, 1, 0.25], up: [0, 0.25, -1], h: 0.10 }, view(arc(-3.4, 1.75, -0.6), [0.05, -0.02, -1], 1.6), { asp: 1, round: 1, c: "#FFC22E", k: 1.2, i: 30 }),
-  dive(F(18), { p: MO, n: [0, 0, 1], h: 0.036 }, view(pre(0, 2.4, 5.6), [0, -0.05, -1], 3.4), { asp: 5, corner: 0.6, c: "#FF5A1C", k: 2.4 }),
+  dive(F(18), { p: MO, n: [0, 0, 1], h: 0.036 }, view(pre(0, 2.4, 5.6), [0, -0.05, -1], 3.4), { asp: 3.3, corner: 0.6, c: "#FF5A1C", k: 2.4 }),
   dive(F(20), { p: pre(Math.cos(SL) * 1.495, 0.39, Math.sin(SL) * 1.495), n: [Math.cos(SL), 0, Math.sin(SL)], h: 0.125 }, view(ctrl(-2.7, 1.72, 3.5), [0.86, -0.02, -0.5], 1.7), { asp: 1, round: 1, c: "#FFD890", k: 2.4 }),
   dive(F(21), { p: KEYO, n: [0, 0, -1], h: 0.0212 }, view(fac(-1.6, 2.5, 13.4), [0.05, 0.02, -1], 3), { asp: 1, round: 1, c: "#CFE8F4", k: 0.6, i: 44 }),
   dive(F(22), { p: fac(0, 7.55, 14.9), n: [0, 0, -1], h: 2.12 }, view(H(18, 28.5, -22), [-0.56, -0.12, 0.82], 5), { asp: 1, round: 1, c: "#DFF2FF", k: 0.8 }),

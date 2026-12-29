@@ -22,7 +22,7 @@ export const NG = 24;
 export interface World { scene: THREE.Scene; camera: THREE.PerspectiveCamera; lens: Lens; update: (frame: number, sub?: boolean) => void; /** lamps with haze, camera of the frame before */ glows?: Glow[]; prev?: THREE.Matrix4 | null; /** loads what this frame needs */ prepare: (frame: number) => Promise<void>; /** a level mirror (water, wet floor) for this frame */ mirror?: Mirror | null; /** a pane that shows the next place: the other place is drawn first */ through?: (f: number) => unknown; give?: (t: THREE.Texture, d: THREE.Texture, w: number, h: number) => void }
 /** Draws the scene upside down below a level plane into a small picture that water and wet ground look up. */
 export class Mirror {
-  on = false; y = 0; cam = new THREE.PerspectiveCamera(); rt: THREE.WebGLRenderTarget | null = null; hide: THREE.Object3D[] = []; uni = MIR;
+  on = false; y = 0; /** strength, rises softly after a dive */ k = 1; cam = new THREE.PerspectiveCamera(); rt: THREE.WebGLRenderTarget | null = null; hide: THREE.Object3D[] = []; uni = MIR;
   private plane = new THREE.Plane(); private v = new THREE.Vector4(); private q = new THREE.Vector4();
   render(r: THREE.WebGLRenderer, scene: THREE.Scene, main: THREE.PerspectiveCamera, w: number, h: number) {
     this.uni.uMirK.value = this.on ? 1 : 0; this.uni.uMirY.value = this.y; if (!this.on) return; const W = w >> 1, H = h >> 1; if (!this.rt || this.rt.width !== W) { this.rt?.dispose(); this.rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 0, generateMipmaps: false }); }
@@ -31,7 +31,7 @@ export class Mirror {
     const flip = new THREE.Matrix4().makeScale(-1, 1, 1); c.matrixWorld.multiplyMatrices(M, main.matrixWorld).multiply(flip); c.matrixWorldInverse.copy(c.matrixWorld).invert(); c.matrix.copy(c.matrixWorld);
     this.plane.set(new THREE.Vector3(0, 1, 0), -this.y + 0.02).applyMatrix4(c.matrixWorldInverse); const p = this.v.set(this.plane.normal.x, this.plane.normal.y, this.plane.normal.z, this.plane.constant), e = c.projectionMatrix.elements, q = this.q; q.set((Math.sign(p.x) + e[8]) / e[0], (Math.sign(p.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); p.multiplyScalar(2 / p.dot(q)); e[2] = p.x; e[6] = p.y; e[10] = p.z + 1; e[14] = p.w; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
     this.uni.uMirR.value.set(1 / w, 1 / h);
-    const was = this.hide.map((o) => o.visible); this.hide.forEach((o) => (o.visible = false)); this.uni.uMirK.value = 0; r.setRenderTarget(this.rt); r.clear(); r.render(scene, c); this.hide.forEach((o, i) => (o.visible = was[i])); this.uni.uMir.value = this.rt.texture; this.uni.uMirK.value = 1;
+    const was = this.hide.map((o) => o.visible); this.hide.forEach((o) => (o.visible = false)); this.uni.uMirK.value = 0; r.setRenderTarget(this.rt); r.clear(); r.render(scene, c); this.hide.forEach((o, i) => (o.visible = was[i])); this.uni.uMir.value = this.rt.texture; this.uni.uMirK.value = this.k;
   }
 }
 

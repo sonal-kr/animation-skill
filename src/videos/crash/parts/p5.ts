@@ -27,7 +27,7 @@ const PRESS75 = say(75, "pause") - 2, N75: V3 = ctrl(1.35, 0, 1.92), OFF = say(7
 export const C5: Cut[] = [
   dive(F(57), { p: MUG4, n: [0, 1, 0], up: [1, 0, 0], h: 0.068 }, view(sq(4.7, 1.9, -13.6), [0, -1, 0.02], 1.5, [0, 0, 1]), { asp: 1, round: 1, c: "#3A2014", k: 1, i: 36 }),
   dive(F(58), PP57, (f) => { const p = v3(new THREE.Vector3(-8.2, 2.5, 0).applyMatrix4(ferryM(f))); return view(p, [1, -0.05, 0], 1.7); }, { asp: 0.76, corner: 0.1, c: "#000000", k: 0, i: 30 }),
-  dive(F(60), { p: sq(0, 4.3, 27.9), n: [0, 0, -1], h: 5.6 }, view(H(0, 1.5, 33), [0, 0.02, -1], 2.4), { asp: 0.7, c: "#FFD9A0", k: 1.6, i: 34, air: true }),
+  dive(F(60), { p: sq(0, 4.3, 27.9), n: [0, 0, -1], h: 5.6 }, view(H(0, 1.5, 33), [0, 0.02, -1], 2.4), { asp: 1.0, c: "#FFD9A0", k: 1.6, i: 34, air: true }),
   dive(F(61), visor(2, 1.35, ZB + 0.4, 0), view(lab(-3.0, 2.6, 6.5), [0.32, 0.0, -1], 2.6), { asp: VASP[2], corner: 0.4, c: CIN, k: 1.4, i: 40 }),
   dive(F(62), { p: lab(-0.4, 1.5, -0.27), n: [0, 0, 1], h: 1.5 }, view(vau(1.0, 1.55, 2.7), [-0.42, -0.18, -0.9], 1.0), { asp: 1.5, c: "#2FB8C8", k: 1, i: 36, air: true }),
   dive(F(63), { p: add(CAM62, [Math.sin(CY) * 0.0, 0, 0]) && add(CAM62, [-Math.sin(CY) * 0.028, 0, -Math.cos(CY) * 0.028]), n: [-Math.sin(CY), 0, -Math.cos(CY)], h: 0.07 }, view(lab(1.6, 3.5, 6.5), [-0.12, -0.02, -1], 3), { asp: 1.45, corner: 0.2, c: "#0A1418", k: 1, i: 36 }),
