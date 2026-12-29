@@ -19,7 +19,7 @@ export const C1: Cut[] = [
   dive(F(3), { p: [0, 0.03, 0], n: [0, 1, 0], up: [0, 0, -1], h: 13 }, view(tun(0, 2.2, 3.4), [0, 0, -1], 4.6), { asp: 1, round: 1, c: "#CFF2FF", k: 0.8, i: 34 }),
   dive(F(4), { p: tun(0, 2.2, -70 + 0.27), n: [0, 0, 1], h: 0.64 }, view(ctrl(2.35, 1.72, 1.55), [0.30, -0.10, 1], 0.8), { asp: 1, round: 1, c: "#46FF9E", k: 0.8, i: 30 }),
   { f: CLICK + 3, dark: 5, back: 26 },
-  dive(F(6), () => ({ p: [0, 1.06 + 0.02, BOT5(F(6)).z - 0.42 - 0.215], n: [0, 0, -1], h: 0.42 }), view(vau(0, 1.55, 3.6), [0, -0.06, -1], 1.5), { asp: 1, c: "#FFC22E", k: 1.2, rim: "#FFE9A8" }),
+  dive(F(6), () => ({ p: [0, 1.06 + 0.02, BOT5(F(6)).z - 0.42 - 0.215], n: [0, 0, -1], h: 0.42 }), view(vau(0, 1.55, 3.6), [0, -0.06, -1], 1.5), { asp: 1, c: "#FFC22E", k: 1.2, rim: "#FFE9A8", solid: true }),
   dive(say(6, "one", 2) - 4, { p: MOUTH, n: [Math.sin(YC), 0.0, Math.cos(YC)], h: 0.05 }, view([0, 1.7, 34], [0, 0, -1], 2.2), { asp: 2.2, c: "#FF5A1C", k: 2, i: 40 }),
   dive(F(8), { p: [CUP[0], CUP[1] + 0.079, CUP[2]], n: [0, 1, 0], up: [-1, 0, 0], h: 0.066 }, view([520, -1.7, 66], [-1, 0, 0.0], 3.2), { asp: 1, round: 1, c: "#3A1E10", k: 1, i: 44, o: 44 }),
 ];
@@ -37,7 +37,7 @@ export const S1K = cams(
 const three = (f: number, s: import("../stage").Stage, T: import("./kit").Things, o: (w: 0 | 1 | 2) => Partial<Parameters<typeof T.bot>[2]> & { x: number; z: number; yaw: number }) => { for (const w of [0, 1, 2] as const) T.bot(w, f, { ...o(w) } as Parameters<typeof T.bot>[2], s); };
 export const S1: Shot[] = [
   S1K,
-  shot(1, (f, s, T) => { s.sky("sparkle"); s.sharp = 14; const t0 = say(1, "offer") - 8, on = (_i: number, row: number) => e(f, t0 + row * 4, t0 + row * 4 + 9); s.place<Ferry>("ferry"); riders(f, s, T, fer(f), { on, hero: { [HERO]: WORKER } }); for (let r = 0; r < FER.rows; r++) { const k = on(0, r); if (k > 0.05) for (const z of [-2, 2]) { const p = v3(new THREE.Vector3(8.9 - r * 1.42, 1.85, z).applyMatrix4(fer(f))); s.glow(p, 0.05 * k, "#FFC22E"); if (r % 5 === 2) s.lamp(p, 2.2 * k, "#FFC040", 3.5); } } T.gulls.flock(f, [10, 9, 96], 9, 18, 1, 1.3); }),
+  shot(1, (f, s, T) => { s.sky("sparkle"); s.sharp = 14; const t0 = say(1, "offer") - 8, on = (_i: number, row: number) => e(f, t0 + row * 4, t0 + row * 4 + 9); s.place<Ferry>("ferry"); riders(f, s, T, fer(f), { on, hero: { [HERO]: { ...WORKER, noHead: f > F(2) - 25 } } }); for (let r = 0; r < FER.rows; r++) { const k = on(0, r); if (k > 0.05) for (const z of [-2, 2]) { const p = v3(new THREE.Vector3(8.9 - r * 1.42, 1.85, z).applyMatrix4(fer(f))); s.glow(p, 0.05 * k, "#FFC22E"); if (r % 5 === 2) s.lamp(p, 2.2 * k, "#FFC040", 3.5); } } T.gulls.flock(f, [10, 9, 96], 9, 18, 1, 1.3); }),
   shot(2, (f, s, T) => { s.sky("sparkle"); s.sharp = 60; const h = s.place<Hall>("hall"); h.shake = pulse(f, 330, 520, 20, 40); h.life = 0.9; h.run = e(f, 330, 380); void T; }),
   shot(3, (f, s) => { const U = s.place<Tunnel>("tunnel"); U.shut = 1; U.gateZ = -70; void f; }),
   span(F(4), CLICK + 3, (f, s, T) => { s.sky("sparkle"); const C = s.place<Ctrl>("ctrl"); C.keyIn = 1; C.turn = e(f, CLICK - 12, CLICK); C.lamps = 0.5; hand4(f, s, T, C.turn); const h = s.place<Hall>("hall"); h.redK = 1; }),

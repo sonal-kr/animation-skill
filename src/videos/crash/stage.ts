@@ -20,7 +20,7 @@ export interface Pane { p: V3; n: V3; up?: V3; h: number }
 type PaneF = Pane | ((f: number) => Pane);
 /** f = the frame on which the camera passes. a = the pane in the place one leaves, b = the same pane in the place one enters.
  *  rev = false: a is a real surface that shows the next place, the camera dives in. rev = true: the camera backs out of b, a surface in the next place that shows this one. */
-export interface Gate { f: number; a: PaneF; b: PaneF; rev?: boolean; /** width / height of the pane */ asp?: number; /** 0 = rectangle, 1 = round */ round?: number; corner?: number; /** frames of the approach on the side of the pane, frames until the camera is free on the other */ i?: number; o?: number; /** colour of the pane before the next place shows in it */ c?: string; k?: number; /** colour of the edge */ rim?: string }
+export interface Gate { f: number; a: PaneF; b: PaneF; rev?: boolean; /** width / height of the pane */ asp?: number; /** 0 = rectangle, 1 = round */ round?: number; corner?: number; /** frames of the approach on the side of the pane, frames until the camera is free on the other */ i?: number; o?: number; /** colour of the pane before the next place shows in it */ c?: string; k?: number; /** colour of the edge */ rim?: string; /** the pane is a die or a cube that must fade away */ solid?: boolean }
 /** the lights go out, the camera is somewhere else when they come back */
 export interface Dark { f: number; dark: number; back: number; c?: string }
 export type Cut = Gate | Dark;
@@ -33,7 +33,7 @@ const UP = new THREE.Vector3(0, 1, 0), isDark = (c: Cut): c is Dark => "dark" in
 const basis = (q: Pane) => { const z = new THREE.Vector3(...q.n).normalize(), y = new THREE.Vector3(...(q.up ?? [0, 1, 0])); y.addScaledVector(z, -y.dot(z)); if (y.lengthSq() < 1e-6) y.set(0, 0, -1).addScaledVector(z, z.z); y.normalize(); return new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(y, z), y, z).setPosition(...q.p); };
 export class Path {
   private seg: { a: number; b: number; K: Key[] }[] = []; private t = new THREE.Vector3(); readonly cuts: Cut[];
-  constructor(keys: Key[], cuts: Cut[]) { const P = [...cuts].sort((x, y) => x.f - y.f); this.cuts = P; const c = [-1e9, ...P.map((p) => p.f), 1e9], S = [...keys].sort((x, y) => x.f - y.f); for (let i = 0; i + 1 < c.length; i++) this.seg.push({ a: c[i], b: c[i + 1], K: S.filter((k) => k.f >= c[i] && k.f < c[i + 1]) }); for (const s of this.seg) if (!s.K.length) { console.warn(`no camera keys between ${s.a} and ${s.b}`); s.K.push(K(s.a + 1, [0, 40, 40], [0, 5, 0])); } }
+  constructor(keys: Key[], cuts: Cut[]) { const P = [...cuts].sort((x, y) => x.f - y.f); this.cuts = P; const c = [-1e9, ...P.map((p) => p.f), 1e9], S = [...keys].sort((x, y) => x.f - y.f); for (let i = 0; i + 1 < c.length; i++) this.seg.push({ a: c[i], b: c[i + 1], K: S.filter((k) => k.f > c[i] && k.f <= c[i + 1]) }); for (const s of this.seg) if (!s.K.length) { console.warn(`no camera keys between ${s.a} and ${s.b}`); s.K.push(K(s.a + 1, [0, 40, 40], [0, 5, 0])); } }
   private val(k: Key, f: number): number[] { if (!k.on) return k.v; const M = k.on(f), v = k.v.slice(); for (const o of [0, 3]) { this.t.set(v[o], v[o + 1], v[o + 2]).applyMatrix4(M); v[o] = this.t.x; v[o + 1] = this.t.y; v[o + 2] = this.t.z; } return v; }
   segOf(f: number) { return this.seg.findIndex((s) => f >= s.a && f < s.b); }
   /** the keys alone; position and speed are continuous, corners never overshoot */
@@ -97,6 +97,8 @@ export class Stage implements World {
   /** the pane in this frame, if any */
   through(f: number) { return this.force ? null : this.path.through(f); }
   async prepare(f: number) { const t = this.through(f); if (t) { this.update(f, true); await loaded(); } this.update(f); (globalThis as unknown as { note?: (t: string) => void }).note?.("updated " + f); await loaded(); }
+  /** a die (or cube) one flies into fades while the next place appears in it */
+  dieFade() { const t = this.through(this.f); return t && t.g.solid ? 1 - ss(t.k, 0.10, 0.36) : 1; }
   /** hands the finished picture of the other place to the pane */
   give(t: THREE.Texture, d: THREE.Texture, w: number, h: number) { const u = this.paneU; u.t.value = t; u.td.value = d; u.res.value.set(1 / w, 1 / h); }
   /** which air: one mood or on the way between two */

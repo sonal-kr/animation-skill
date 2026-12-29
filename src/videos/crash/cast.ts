@@ -15,5 +15,5 @@ const pick = <T,>(a: readonly T[], x: number) => a[Math.min(a.length - 1, Math.f
 /** passer-by number i: always the same person */
 export function local(i: number, o: Partial<Look> = {}): Look { const r = (k: number) => rnd(i * 3.7 + 11, k), kid = o.b ? o.b.startsWith("kid") : r(1) < 0.09, b = kid ? pick(["kidA", "kidB"] as const, r(2)) : pick(BODY, r(2)), fem = b === "coatF" || b === "dress" || b === "jacketF" || (b === "tee" && r(9) < 0.5), old = b === "cardigan" && r(8) < 0.6; return { b, h: kid ? pick(["kid1", "kid2"] as const, r(3)) : pick(fem ? FH : MH, r(3)), skin: pick(SKIN, r(4)), hair: old ? "#DDE2EC" : pick(HAIR, r(5)), top: pick(TOP, r(6)), low: pick(LOW, r(7)), acc: pick(TOP, r(10)), shoe: pick(SHOE, r(11)), white: pick(["#F4F1EA", "#EAD9B4", "#D8E4F0"], r(12)), iris: pick(IRIS, r(13)), s: 0.94 + 0.12 * r(14), ...o }; }
 /** a grown-up passer-by */
-export const adult = (i: number, o: Partial<Look> = {}): Look => { let k = i, q = local(k, o); while (q.b.startsWith("kid")) q = local((k += 997), o); return q; };
+export const adult = (i: number, o: Partial<Look> = {}): Look => { let k = i, q = local(k, o); while (q.b.startsWith("kid") && !o.b?.startsWith("kid")) q = local((k += 997), o); return q; };
 export const ALL: Look[] = [NOOR, SAM];

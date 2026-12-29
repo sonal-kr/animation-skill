@@ -26,7 +26,7 @@ const MN = Array.from({ length: 17 }, (_, i) => { const t = i / 16; return { x: 
 const TH = say(52, "everyone") - 4, LAND = say(53, "true") + 96, T1 = TABLES[1], PLT = caf(T1[0] - 0.12, 0.79, T1[1] + 0.06); const PL = (f: number): V3 => way2(f, [TH, arc(-9.6, 1.5, 0.2)], [TH + 26, arc(-11.6, 3.2, 0.1)], [TH + 80, sq(18, 13.5, -3)], [TH + 140, sq(-14, 9.0, -7)], [LAND - 40, sq(-38, 3.4, -11)], [LAND, PLT]);
 /** smooth way through points */
 function way2(f: number, ...k: [number, V3][]): V3 { if (f <= k[0][0]) return k[0][1]; for (let i = 1; i < k.length; i++) if (f < k[i][0]) { const a = k[i - 1], b = k[i], p = k[i - 2] ?? a, n = k[i + 1] ?? b, t = (f - a[0]) / (b[0] - a[0]), t2 = t * t, t3 = t2 * t, L = b[0] - a[0]; return [0, 1, 2].map((d) => { const m0 = i > 1 ? ((b[1][d] - p[1][d]) / (b[0] - p[0])) * L : (b[1][d] - a[1][d]) * 0.6, m1 = k[i + 1] ? ((n[1][d] - a[1][d]) / (n[0] - a[0])) * L : (b[1][d] - a[1][d]) * 0.5; return (2 * t3 - 3 * t2 + 1) * a[1][d] + (t3 - 2 * t2 + t) * m0 + (-2 * t3 + 3 * t2) * b[1][d] + (t3 - t2) * m1; }) as V3; } return k[k.length - 1][1]; }
-const SAM56 = add(FAC.desk, [0.05, 0, 0.98]), G55 = say(55, "tower") - 12, MUGS: V3 = add(FAC.desk, [-0.86, FAC.dh + 0.077, -0.26]);
+const SAM56 = add(FAC.desk, [0.05, 0, 0.98]), G55 = say(55, "tower") - 12; export const MUG4: V3 = add(FAC.desk, [-0.86, FAC.dh + 0.077, -0.26]); const MUGS: V3 = add(FAC.desk, [-0.86, FAC.dh + 0.077, -0.26]);
 export const C4: Cut[] = [
   dive(F(41), { p: LAMP, n: [-0.42, 0.02, -0.91], h: 0.44 }, view(ctrl(3.0, 1.86, 0.1), [-0.52, -0.16, 0.84], 1.8), { asp: 1, round: 1, c: "#FFD79A", k: 2.6, i: 50 }),
   dive(F(44), { p: add(BANK.fountain, [0, 4.55, 0.32]), n: [0.25, 0.75, 0.6], h: 0.6 }, view(caf(-3.0, 1.85, 0.8), [1, -0.06, -0.1], 2), { asp: 1, round: 1, c: "#E8B04C", k: 1.1, i: 44 }),
@@ -34,7 +34,7 @@ export const C4: Cut[] = [
   dive(F(49), visor(0, J48[0], J48[2], 0.08, 25), view(sta(-36, 9, 17), [0.86, -0.16, -0.46], 5), { asp: VASP[0], corner: 0.5, c: JUN, k: 1.4, i: 40 }),
   dive(F(50), { p: add(MASTS[1], [-0.7, 0.2, 0.7]), n: [-0.72, -0.18, 0.66], h: 4.4 }, view(H(-112, 21, 112), [-0.1, -0.02, 1], 7), { asp: 1.45, corner: 0.05, c: JUN, k: 2.2, i: 40 }),
   dive(F(51), { p: add(winAt(6, 5), [0, 0, 0.55]), n: [0, 0, -1], h: 2.7 }, view(H(0, 3.4, 26), [0, -0.05, -1], 3.4), { asp: 1.3, c: "#FFD29A", k: 1.2, i: 40 }),
-  dive(F(52), { p: [0, 1.35, 0.72], n: [0.2, 0.3, 1], h: 1.2 }, view(arc(-4.4, 2.1, 1.6), [-0.95, -0.05, -0.3], 2), { asp: 1, round: 1, c: "#6CFFD0", k: 1.4 }),
+  dive(F(52), { p: [0, 1.35, 0.72], n: [0.2, 0.3, 1], h: 1.2 }, view(arc(-4.4, 2.1, 1.6), [-0.95, -0.05, -0.3], 2), { asp: 1, round: 1, c: "#6CFFD0", k: 1.4, solid: true }),
   dive(G55, { p: MUGS, n: [0, 1, 0], up: [1, 0, 0], h: 0.070 }, view(H(PELL[0] + 0.55, 0.62, PELL[2] + 0.75), [-0.5, -0.42, -0.75], 0.5), { asp: 1, round: 1, c: "#3A2014", k: 1, i: 36 }),
   dive(F(56), { p: [CUP[0], CUP[1] + 0.105 + 0.079, CUP[2]], n: [0.1, 1, 0.1], up: [-1, 0, 0], h: 0.066 }, view(fac(-7.8, 2.0, 8.6), [-0.35, -0.12, -0.92], 2.2), { asp: 1, round: 1, c: "#3A2014", k: 1, i: 36 }),
 ];
