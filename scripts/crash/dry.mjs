@@ -1,0 +1,6 @@
+// node scripts/crash/dry.mjs <first> <last> <step> [who]
+import { build } from "esbuild"; import fs from "fs"; import path from "path"; import { pathToFileURL } from "url";
+const any = () => new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => 0 : k === "width" || k === "height" ? 1 : any()), set: () => true, apply: () => any(), construct: () => any() });
+globalThis.document = { createElement: () => ({ getContext: () => any(), style: {}, width: 1, height: 1 }), createElementNS: () => ({ addEventListener() {}, removeEventListener() {} }), fonts: { load: async () => 0 } }; globalThis.self = globalThis; globalThis.window = globalThis; globalThis.addEventListener ??= () => {}; globalThis.location ??= { href: "http://x/", search: "" };
+globalThis.fetch = async (u) => { const p = path.join("public", String(u.url ?? u)); if (!fs.existsSync(p)) return { ok: false, status: 404 }; const b = fs.readFileSync(p); return { ok: true, status: 200, arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.length) }; }; process.on("unhandledRejection", () => {});
+await build({ entryPoints: ["scripts/crash/dry.ts"], bundle: true, platform: "node", format: "esm", outfile: "out/cr/dry.out.mjs", logLevel: "error", define: { "process.env.NODE_ENV": '"production"' } }); await import(pathToFileURL(path.resolve("out/cr/dry.out.mjs")));

@@ -10,7 +10,7 @@ import { AT } from "./world";
 const PI = Math.PI;
 // ── the vault ──
 const [VX, VY, VZ] = AT.vault; export const vau = (x: number, y: number, z: number): V3 => [VX + x, VY + y, VZ + z];
-export const VT = { r: 8.6, h: 9, /** table top */ th: 0.92, scale: vau(0.62, 0.92, 0), slot: vau(-0.78, 0.92, 0.1), door: vau(0, 2.3, -8.2) };
+export const VT = { r: 8.6, h: 9, /** table top */ th: 0.92, scale: vau(0.62, 0.92, -1.02), slot: vau(-0.62, 0.92, -0.86), door: vau(0, 2.3, -8.2) };
 export class Vault implements Place {
   root = new THREE.Group(); lo: V3 = vau(-VT.r, 0, -VT.r); hi: V3 = vau(VT.r, VT.h, VT.r); near = 60; soft = 3; mir = VY; room = new Room(); private cubes: Copies; private bars: Copies; private piles: Copies; private door = new THREE.Group(); private bolts: THREE.Group[] = []; private lampM = glow("#FFE2A0", 2.4); private lampR = glow("#FFD27A", 2.6); private beam = new THREE.Group(); private pans: THREE.Group[] = []; private slotM = glow(LED, 2); private cm = cubeMat("#FFB728");
   /** share of shelves that is full; only this half (+1 right, −1 left, 0 all); piles on the floor 0 to 1; door open; scale tips −1 (left down) to 1; slot light; gold light */
